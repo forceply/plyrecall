@@ -24,3 +24,4 @@ jobs:
           name: rapid-matched-v2
           path: chess-proxy-output/
           retention-days: 14
+# Retry after making the shared comparison adapter import-safe.

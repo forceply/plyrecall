@@ -12,7 +12,6 @@ import chess
 import chess.engine
 from pilot import CFG, OUT, source, events, distribution, measures
 
-MODEL=sys.argv[1]
 WEIGHTS={
     "maia2":"5090d5d0d49dc29787c08d13febbed5b2da81a18c2ddcd8a90070cd3b43c44b2",
     "maia3":"ba14208b2992d85502f5fb501934abf6aaaeb355e9f3fdf90e326911f562524f",
@@ -82,6 +81,7 @@ def prepare(name):
     raise ValueError(name)
 
 def main():
+    MODEL=sys.argv[1]
     pop=C.defaultdict(C.Counter)
     provenance={}
     frozen=json.loads(pathlib.Path("research/chess-proxies/evidence/pilot-48562685242.json").read_text())["provenance"]
