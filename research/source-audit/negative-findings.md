@@ -28,3 +28,10 @@ These are reported boundary conditions, contrary evidence and computational chec
 22. Belardi et al. 2025 correction explicitly changes relative-percent wording to absolute percentage points; use corrected values. Yang et al. 2025 report conditional retention, with repeated testing and often no significant between-group neural correlation differences. Do not equate within-group significance with group difference.
 23. Same-data re-exposure analysis found no supported positive contrast from target-unexposed nonmatch tests, while match vs exposure-only was positive. Not evidence of equivalence or a universal failure of retrieval practice.
 24. FSRS pinned documentation identifies a binned-RMSE exploit, different split protocols, version drift and a large refitting-cost confound. Our C0 counterexamples establish metric limitations, not new upstream defects.
+
+## Fourth round
+- Motz exact-response reanalysis: positive spacing contrasts in both included samples but no reliable enthusiasm or attempted-response contrast under our estimator; not equivalence and not exact Bayesian reproduction.
+- Shared-item priors improve held-out log loss descriptively but overpredict recall; unseen items are even more severely miscalibrated. No score-difference intervals. Changed study conditions and selected overlap limit transfer.
+- SELECT trial: retained-sample normalized forgetting rate conditions on post-assignment behavior; do not equate to an ITT fixed-horizon recall improvement or interval-policy superiority.
+- Older MIT-labeled Anki data still gated; no approval inferred.
+- CI runs 48567899923 and 48568451116 failed before outcome evaluation; the second log identified a truncated expected digest. Both preserved and the exact original OSF digest restored before successful run 48569024870.

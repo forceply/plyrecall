@@ -177,6 +177,66 @@
       "status": "Used for same-data reproduction",
       "version": "Zenodo record 22812671, 2026-10-19",
       "sha256": "c4216964fa51ab98a8d65858c4e0c3ca50a82b16802239c28891ccb135a731c5"
+    },
+    {
+      "id": "fsrs-dataset-18m",
+      "url": "https://huggingface.co/datasets/open-spaced-repetition/fsrs-dataset",
+      "version": "ae96575728d364265a75f2447fe7b7fa389ba96c",
+      "rights": "Dataset card MIT but access auto-gated; consent and terms not established",
+      "access": "metadata only, not acquired",
+      "purpose": "longitudinal Anki self-grade calibration",
+      "status": "hold for owner authorization"
+    },
+    {
+      "id": "srs-benchmark-raw",
+      "url": "https://huggingface.co/datasets/open-spaced-repetition/srs-benchmark-raw",
+      "version": "6b7ddc14b567dd895a9f65967154cdb16a25276d",
+      "rights": "Ungated; explicit license absent in retrieved metadata",
+      "access": "metadata only",
+      "purpose": "upstream derived benchmark results, not independent recall outcomes",
+      "status": "hold for rights"
+    },
+    {
+      "id": "vdvelde-timescale-osf",
+      "url": "https://osf.io/mzd6s/",
+      "rights": "No explicit project license verified",
+      "access": "metadata only; poster visible, no outcome dataset acquired",
+      "purpose": "short/long forgetting model qualification",
+      "status": "hold"
+    },
+    {
+      "id": "select-spaced-selection",
+      "url": "https://github.com/Human-Centric-Machine-Learning/spaced-selection",
+      "rights": "No detected SPDX/root LICENSE; article license not inherited",
+      "access": "metadata only",
+      "purpose": "item-selection study; naturalistic randomized assignment",
+      "status": "hold"
+    },
+    {
+      "id": "vdvelde-coldstart-osf",
+      "url": "https://osf.io/379sb/",
+      "rights": "No explicit project license; actual data processing agreements restrict sharing",
+      "access": "metadata only",
+      "purpose": "retrospective cold-start prior evaluation",
+      "status": "hold"
+    },
+    {
+      "id": "motz-osf-delayed",
+      "url": "https://osf.io/j2h8y/",
+      "rights": "CC BY 4.0 project license confirmed via OSF API; attribution required",
+      "access": "public official file endpoints; transient CI reads; no participant records committed",
+      "purpose": "delayed cued recall, cross-cohort item prior; not longitudinal review histories",
+      "status": "used in successful CI 48569024870; secondary analysis only",
+      "files": [
+        {
+          "id": "5915d87db83f69024d0ddfa9",
+          "sha256": "2206d0352e6ccf165b65874676b0b1fa66aa0646eec1d840c59009112bb6aba9"
+        },
+        {
+          "id": "59160bd4594d90024ec21d88",
+          "sha256": "36c04228bc7fb88871342a6b9427f7a5494e08f5c15c09f9dc986425079fd423"
+        }
+      ]
     }
   ]
 }

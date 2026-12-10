@@ -1,0 +1,56 @@
+{
+  "scope": "same-data analysis of 2AFC recognition after an interruption, not delayed chess recall or independent cohort",
+  "source": "https://zenodo.org/api/records/22812671/files/Raw%20data.zip/content",
+  "sha256": "c4216964fa51ab98a8d65858c4e0c3ca50a82b16802239c28891ccb135a731c5",
+  "subjects": 29,
+  "trials": 5800,
+  "mean_accuracy": {
+    "match": 0.7737931034482759,
+    "nonmatch_old": 0.64,
+    "nonmatch_new": 0.6220689655172413,
+    "frame": 0.7179310344827586,
+    "blank": 0.6682758620689655
+  },
+  "contrasts": {
+    "match_minus_frame": {
+      "mean": 0.05586206896551725,
+      "ci_level": 0.95,
+      "ci": [
+        0.013103448275862076,
+        0.09724137931034484
+      ]
+    },
+    "frame_minus_blank": {
+      "mean": 0.04965517241379311,
+      "ci_level": 0.9875,
+      "ci": [
+        0.0013793103448275818,
+        0.09586206896551723
+      ]
+    },
+    "nonmatch_old_minus_blank": {
+      "mean": -0.0282758620689655,
+      "ci_level": 0.9875,
+      "ci": [
+        -0.07310344827586206,
+        0.01655172413793105
+      ]
+    },
+    "nonmatch_new_minus_blank": {
+      "mean": -0.04620689655172412,
+      "ci_level": 0.9875,
+      "ci": [
+        -0.10413793103448273,
+        0.012413793103448282
+      ]
+    },
+    "nonmatch_average_minus_blank": {
+      "mean": -0.037241379310344803,
+      "ci_level": 0.9875,
+      "ci": [
+        -0.07862068965517237,
+        0.0020689655172414193
+      ]
+    }
+  }
+}

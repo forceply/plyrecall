@@ -32,3 +32,20 @@ Hautekiet, Letková & Olivers, Zenodo record 22812671, dataset publication 2026-
 
 ## F. Metric counterexamples
 Same CI run verified exact finite examples. Shared-bin RMSE 0 for excellent and reversed predictions; log loss .01005 vs 4.60517, Brier .0001 vs .9801. Monotone probability distortion preserves AUC .8 while log loss rises .5004 to 1.1306. Two-user model ranking reverses between macro and micro aggregation. These are C0 controls, not a recreation of the upstream benchmark exploit or human evaluation. All aggregate JSON and checksum manifest preserved in evidence/run-48564918097.
+
+## Fourth round: delayed vocabulary recall and cross-experiment cold start
+
+Source: Motz et al. (2017), DOI 10.1371/journal.pone.0181775; OSF j2h8y, CC BY 4.0. Frozen protocol: spacing-cross-cohort-protocol.md. Exact normalized typed-response scoring, equal-weight factorial contrasts, participant-stratified bootstrap. CI run 48569024870, commit c92a81fd50ded73f39465c504710a06117e4d910. Both earlier pre-analysis checksum failures retained; second log proved truncated expected hash, not bad source content. No outcomes inspected before correction.
+
+| Included sample | Trials | Spacing contrast | 95% bootstrap interval | Enthusiasm contrast |
+|---|---:|---:|---:|---:|
+| Experiment 1, 79 | 2844 | +16.04 pp | +7.75 to +24.36 pp | +3.55 pp (-4.92 to +11.78) |
+| Experiment 2, 199 | 7164 | +22.27 pp | +17.48 to +27.16 pp | +3.47 pp (-1.37 to +8.32) |
+
+Direction reproduced in both experiments; not exact original Bayesian estimands, and our exact scoring may differ. Attempted-response contrasts also overlap zero in our analysis; do not claim independent reproduction of the original engagement effect. Included participants are not the full randomized denominator.
+
+Novel exploratory cross-cohort prediction (not an independent replication of a published prediction claim): train only experiment 1; score all experiment 2. On 27 shared items, global log loss .697801, cell .684664, item .579146, item×cell .566467; Brier .252327/.245846/.196176/.192083. Observed success .308208; item×cell predicted .396318. Nine unseen items: observed .169738; cell predicts .514043; item×cell backs off and equals cell. The item-specific improvement is descriptive, without score-difference confidence intervals. Shared items selected using original experiment 1 performance and study conditions differed. No scheduler or longitudinal review validation.
+
+## Fourth round: generic dual-power curve
+
+128 synthetic configurations, 640 inverse checks; maximum residual 3.33e-16. Example component stabilities .2 and 10 days yield mixed .90 interval .111619 days. R(0) approximately .99999. This independently tests a general mathematical structure; no exact FSRS-7 parameter mapping, state update, implementation parity, or scheduler superiority established.
