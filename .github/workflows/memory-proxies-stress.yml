@@ -1,0 +1,27 @@
+name: Agent B assumption-only learner stress
+on:
+  push:
+    branches: [openspec/qualify-human-memory-proxies]
+    paths: ['research/memory-proxies/learners.py', 'research/memory-proxies/stress.py', 'research/memory-proxies/test_learners.py', '.github/workflows/memory-proxies-stress.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - working-directory: research/memory-proxies
+        run: python3 -m unittest test_learners
+      - working-directory: research/memory-proxies
+        run: python3 stress.py --output /tmp/plyrecall-b-stress
+      - working-directory: /tmp/plyrecall-b-stress
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: memory-proxies-stress
+          path: /tmp/plyrecall-b-stress/
+          retention-days: 14

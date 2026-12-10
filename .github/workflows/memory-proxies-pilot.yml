@@ -3,7 +3,8 @@ on:
   push:
     branches: [openspec/qualify-human-memory-proxies]
     paths:
-      - 'research/memory-proxies/**'
+      - 'research/memory-proxies/pilot.py'
+      - 'research/memory-proxies/test_pilot.py'
       - '.github/workflows/memory-proxies-pilot.yml'
   workflow_dispatch:
 permissions:
@@ -27,7 +28,7 @@ jobs:
           /tmp/plyrecall-b/bin/pip install numpy==2.2.6
       - name: Unit tests
         working-directory: research/memory-proxies
-        run: /tmp/plyrecall-b/bin/python -m unittest discover -p 'test_*.py'
+        run: /tmp/plyrecall-b/bin/python -m unittest test_pilot
       - name: Human observation pilot
         working-directory: research/memory-proxies
         run: /tmp/plyrecall-b/bin/python pilot.py --output /tmp/plyrecall-b-results
