@@ -11,7 +11,7 @@ from statistics import mean
 
 SOURCES = [
     ("https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/5915d87db83f69024d0ddfa9", "2206d0352e6ccf165b65874676b0b1fa66aa0646eec1d840c59009112bb6aba9", 79),
-    ("https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/59160bd4594d90024ec21d88", "36c04228bc7fb88871342a6b9427f5c15c09f9dc986425079fd423", 199),
+    ("https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/59160bd4594d90024ec21d88", "36c04228bc7fb88871342a6b9427f7a5494e08f5c15c09f9dc986425079fd423", 199),
 ]
 CELLS = [(s,e) for s in ("massed","spaced") for e in ("neutral","enthused")]
 
