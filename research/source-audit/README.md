@@ -26,3 +26,6 @@ See deep-review-2026-12-10.md for six detailed source assessments and search/exc
 Pinned FSRS benchmark methodology in fsrs-methodology.md; original metric controls and re-exposure secondary protocol/script, aggregate results in evidence/run-48564918097. Dataset access review expanded (OSF metadata only, except explicit CC BY Zenodo public data; CC0 naturalistic recall metadata verified). The dataset date is 2026-10-19. Negative results include published independent failed sequence-memory replication; no claim that PlyRecall ran those human experiments.
 
 The registry integrity check now verifies preserved JSON manifests, SHA-256 digests, exact successful workflow run/commit references and verification kind for every locally reproduced claim. Same-data human analyses explicitly assert no independent cohort. The check establishes artifact consistency, not scientific validity or external source truth.
+
+## Fifth-pass evidence
+longitudinal-and-chess-sources.md adds focused source assessment; chess-recall-protocol.md and chess_recall_order.py establish a novel exploratory analysis of published chess data. The primary result is explicitly inconclusive; see replication-results.md and evidence/run-48570099168/. Both original public source checksums and output manifests are pinned; no raw participant records committed.

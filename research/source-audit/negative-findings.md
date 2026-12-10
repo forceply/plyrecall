@@ -35,3 +35,6 @@ These are reported boundary conditions, contrary evidence and computational chec
 - SELECT trial: retained-sample normalized forgetting rate conditions on post-assignment behavior; do not equate to an ITT fixed-horizon recall improvement or interval-policy superiority.
 - Older MIT-labeled Anki data still gated; no approval inferred.
 - CI runs 48567899923 and 48568451116 failed before outcome evaluation; the second log identified a truncated expected digest. Both preserved and the exact original OSF digest restored before successful run 48569024870.
+
+25. Gong et al. (2015) public data permit a chess-specific exploratory analysis, but our chance-adjusted recall-order contrast is inconclusive; only 26/50 participants have eligible boards in both numeric structure codes. Secondary placement count differs, but does not measure accuracy. Do not cherry-pick the secondary finding or treat the data as proof of chunking or knowledge transfer.
+26. SELECT randomized item-selection trial (2021) reports beneficial normalized forgetting estimates after excluding short-use and cross-assignment learners and controlling post-assignment review duration/counts; early attrition also differs. Random assignment does not make every selected-subgroup estimand causal. No fixed-horizon chess test or modern adaptive baseline.

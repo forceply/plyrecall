@@ -25,3 +25,5 @@
 - Second-pass review added direct chess sequence research, independent-author HLR reimplementation, item/association interaction and adoption-vs-outcome negative evidence. CI 48562846835 reproduced a human behavioral pattern on original public data with independent estimator and protocol; no new human sample. Exact original model and chess-memory validation remain unqualified. Dataset access blockers recorded; no external code or raw subject rows imported into repository.
 
 - Third pass: pinned FSRS Python/Rust methodology and version discrepancy, exact metric counterexamples, independent public re-exposure data reproduction, additional interference and failed-replication literature. GitHub CI 48564918097 passed. Review log access remains restricted; no human scheduler comparison performed.
+
+- Fifth pass: chess-specific public dataset and frozen exploratory recall-order analysis, CI 48570099168 passed. Primary result inconclusive, secondary observed placement count not accuracy; both preserved. SELECT/time-variant forgetting source boundaries refined. No longitudinal review-history model or exact FSRS state-transition qualification.

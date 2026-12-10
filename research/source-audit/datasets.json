@@ -237,6 +237,15 @@
           "sha256": "36c04228bc7fb88871342a6b9427f7a5494e08f5c15c09f9dc986425079fd423"
         }
       ]
+    },
+    {
+      "id": "gong-chess-recall",
+      "url": "https://doi.org/10.1371/journal.pone.0118756.s001",
+      "rights": "CC BY public PLOS supplementary file; no raw participant rows redistributed",
+      "access": "Public XLSX 135369 bytes verified; aggregate-only CI",
+      "purpose": "Exploratory immediate chess board reconstruction/order, not spaced move recall",
+      "status": "Used, primary inconclusive; numeric structure labels retained",
+      "sha256": "4afc40e31be27864b455a2a6a1f1c610ce6156872f774357623d058d8eb4e5d4"
     }
   ]
 }

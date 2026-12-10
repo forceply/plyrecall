@@ -1,0 +1,47 @@
+{
+  "scope": "C0 synthetic existence proofs, not FSRS implementation or empirical rankings",
+  "bin_cancellation": {
+    "good": {
+      "logloss": 0.01005033585350145,
+      "brier": 0.0001000000000000001,
+      "auc": 1.0,
+      "one_bin_rmse": 0.0
+    },
+    "bad": {
+      "logloss": 4.605170185988091,
+      "brier": 0.9801,
+      "auc": 0.0,
+      "one_bin_rmse": 0.0
+    }
+  },
+  "rank_calibration": {
+    "calibrated": {
+      "logloss": 0.5004024235381879,
+      "brier": 0.16000000000000003,
+      "auc": 0.8,
+      "one_bin_rmse": 0.0
+    },
+    "distorted": {
+      "logloss": 1.1306266730452708,
+      "brier": 0.35805000000000003,
+      "auc": 0.8,
+      "one_bin_rmse": 0.395
+    }
+  },
+  "aggregation_reversal": {
+    "counts": [
+      1000,
+      10
+    ],
+    "models": {
+      "A": {
+        "macro": 0.55,
+        "micro": 0.10891089108910897
+      },
+      "B": {
+        "macro": 0.39999999999999997,
+        "micro": 0.39999999999999997
+      }
+    }
+  }
+}

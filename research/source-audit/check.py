@@ -46,6 +46,13 @@ for e in registry["entries"]:
         verified += 1
     else:
         assert "verification" not in e
+    if "exploratory_evidence" in e:
+        v = e["exploratory_evidence"]
+        meta, manifest = runs[v["run_id"]]
+        assert e["status"] in {"candidate", "inconclusive"}
+        assert e["version"] == meta["headSha"]
+        assert v["artifact"] in manifest and v["artifact"] != "run.json"
+        assert v["kind"] == "same-data-exploratory" and v["independent_cohort"] is False
 datasets = json.loads((root / "datasets.json").read_text())["entries"]
 assert len({d["id"] for d in datasets}) == len(datasets)
 print(f"{len(ids)} claims, {len(datasets)} datasets, {len(runs)} preserved runs, {verified} linked verification records; integrity only, not scientific admission")
