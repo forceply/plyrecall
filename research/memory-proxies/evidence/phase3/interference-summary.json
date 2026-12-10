@@ -1,0 +1,184 @@
+{
+  "source_doi": "10.1371/journal.pone.0201780.s002",
+  "input_sha256": "0ba7367ef233a95e76df79115b628d23592bb00faf9be19c02cab9d7cd122759",
+  "n": 1620,
+  "learners": 36,
+  "items": 45,
+  "summary_mismatches": [],
+  "means": {
+    "rest": {
+      "immediate": 0.7111111111111111,
+      "delayed": 0.5462962962962963,
+      "published_ratio": 0.7507029236195905,
+      "persistence": 0.7246447225613893,
+      "recovery": 0.10833333333333334
+    },
+    "2back": {
+      "immediate": 0.7314814814814815,
+      "delayed": 0.5574074074074075,
+      "published_ratio": 0.7578742245408912,
+      "persistence": 0.7453418495085162,
+      "recovery": 0.048529411764705876
+    },
+    "sounds": {
+      "immediate": 0.7185185185185186,
+      "delayed": 0.48148148148148145,
+      "published_ratio": 0.6545286503619837,
+      "persistence": 0.6437692708526042,
+      "recovery": 0.04826839826839827
+    }
+  },
+  "effects": [
+    {
+      "condition": "sounds",
+      "reference": "rest",
+      "metric": "immediate",
+      "n": 36,
+      "difference": 0.007407407407407396,
+      "paired_t_ci95": [
+        -0.05010828031718838,
+        0.06492309513200317
+      ],
+      "bootstrap_ci95": [
+        -0.046296296296296315,
+        0.06296296296296294
+      ]
+    },
+    {
+      "condition": "sounds",
+      "reference": "rest",
+      "metric": "delayed",
+      "n": 36,
+      "difference": -0.06481481481481481,
+      "paired_t_ci95": [
+        -0.13375906061978315,
+        0.004129430990153518
+      ],
+      "bootstrap_ci95": [
+        -0.12962962962962962,
+        0.001851851851851859
+      ]
+    },
+    {
+      "condition": "sounds",
+      "reference": "rest",
+      "metric": "published_ratio",
+      "n": 36,
+      "difference": -0.09617427325760658,
+      "paired_t_ci95": [
+        -0.1811473086609966,
+        -0.011201237854216575
+      ],
+      "bootstrap_ci95": [
+        -0.17955668752543757,
+        -0.018873279498279612
+      ]
+    },
+    {
+      "condition": "sounds",
+      "reference": "rest",
+      "metric": "persistence",
+      "n": 36,
+      "difference": -0.08087545170878503,
+      "paired_t_ci95": [
+        -0.16614482782807546,
+        0.004393924410505401
+      ],
+      "bootstrap_ci95": [
+        -0.16442923203339874,
+        -0.0022503692295359357
+      ]
+    },
+    {
+      "condition": "sounds",
+      "reference": "rest",
+      "metric": "recovery",
+      "n": 33,
+      "difference": -0.06991341991341993,
+      "paired_t_ci95": [
+        -0.17656144779958943,
+        0.03673460797274958
+      ],
+      "bootstrap_ci95": [
+        -0.17468073593073594,
+        0.030304834054834036
+      ]
+    },
+    {
+      "condition": "2back",
+      "reference": "rest",
+      "metric": "immediate",
+      "n": 36,
+      "difference": 0.02037037037037036,
+      "paired_t_ci95": [
+        -0.03765906330522041,
+        0.07839980404596113
+      ],
+      "bootstrap_ci95": [
+        -0.033333333333333354,
+        0.07592592592592591
+      ]
+    },
+    {
+      "condition": "2back",
+      "reference": "rest",
+      "metric": "delayed",
+      "n": 36,
+      "difference": 0.011111111111111108,
+      "paired_t_ci95": [
+        -0.05142325265937198,
+        0.0736454748815942
+      ],
+      "bootstrap_ci95": [
+        -0.04814814814814814,
+        0.07037037037037036
+      ]
+    },
+    {
+      "condition": "2back",
+      "reference": "rest",
+      "metric": "published_ratio",
+      "n": 36,
+      "difference": 0.007171300921300928,
+      "paired_t_ci95": [
+        -0.062376201173909476,
+        0.07671880301651134
+      ],
+      "bootstrap_ci95": [
+        -0.056358934275600917,
+        0.07439073079698079
+      ]
+    },
+    {
+      "condition": "2back",
+      "reference": "rest",
+      "metric": "persistence",
+      "n": 36,
+      "difference": 0.020697126947126953,
+      "paired_t_ci95": [
+        -0.04715075721136003,
+        0.08854501110561394
+      ],
+      "bootstrap_ci95": [
+        -0.041000904959238284,
+        0.08718720708304037
+      ]
+    },
+    {
+      "condition": "2back",
+      "reference": "rest",
+      "metric": "recovery",
+      "n": 34,
+      "difference": -0.03676470588235294,
+      "paired_t_ci95": [
+        -0.0945245555522426,
+        0.020995143787536703
+      ],
+      "bootstrap_ci95": [
+        -0.09462009803921569,
+        0.015196078431372547
+      ]
+    }
+  ],
+  "qualification": "same-data reanalysis; context-specific effect, not generic memory mechanism"
+}

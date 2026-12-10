@@ -143,6 +143,36 @@
       "status": "blocked",
       "observations": "randomized app item-selection policies",
       "limits": "verify randomization, attrition, exact metrics and rights before replication"
+    },
+    {
+      "id": "varma-context",
+      "source": "https://doi.org/10.1371/journal.pone.0201780.s002",
+      "paper": "https://doi.org/10.1371/journal.pone.0201780",
+      "rights": "Publisher CC BY, supporting file explicitly contains data",
+      "status": "acquired and evaluated; no raw data committed",
+      "observations": "36 participants; 45 items each; paired immediate and delayed free recall with three counterbalanced post-encoding activities",
+      "limits": "selected small cohort, cumulative free recall, order/carryover, secondary ratio vs absolute recall discrepancy",
+      "overlap": "different lab from RepFR/VFFR"
+    },
+    {
+      "id": "diachenko-anki-2026",
+      "source": "https://huggingface.co/datasets/nekear/anki-language-learning",
+      "paper": "https://aclanthology.org/2026.nlp4call-1.12/",
+      "revision": "849d482dbf4691ec770158d26ae1fcd31616b1a7",
+      "rights": "CC BY 4.0 declared in paper; HF gated=auto, raw README HTTP 401; access terms not inspected",
+      "status": "hold for legitimate access and owner approval; no data acquired",
+      "observations": "~670k graded reviews, timestamps, time taken, 8 multilingual learners",
+      "limits": "small self-selected learner cohort; rating not objective correctness; policy selection; possible overlap with other Anki corpora",
+      "overlap": "unknown"
+    },
+    {
+      "id": "xu-adaptive",
+      "source": "https://osf.io/p7rq5/",
+      "paper": "https://doi.org/10.1371/journal.pcbi.1013485",
+      "rights": "article CC BY and authors say data/code unrestricted; exact OSF license/files unverified",
+      "status": "candidate, not acquired",
+      "observations": "adaptive paired associates, accuracy and latency, 33 participants",
+      "limits": "original model-derived forgetting parameters are not direct ground truth; verify funding/conflict and data rights"
     }
   ]
 }
