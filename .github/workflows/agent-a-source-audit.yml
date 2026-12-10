@@ -23,6 +23,10 @@ jobs:
           mkdir -p evidence
           python3 research/source-audit/reanalyze.py > evidence/reanalysis.json
           cat evidence/reanalysis.json
+      - name: Reanalyze public human sequence-task data
+        run: |
+          python3 research/source-audit/sequence_reanalysis.py > evidence/sequence-reanalysis.json
+          cat evidence/sequence-reanalysis.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
