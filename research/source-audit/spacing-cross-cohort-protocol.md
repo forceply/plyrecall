@@ -6,3 +6,5 @@ Exploratory predictive evaluation: train on experiment 1 only, test experiment 2
 Transport amendment only: first CI 48567899923 failed at source hash gate, before outcome evaluation. Official OSF file-provider GET endpoints (file IDs 5915d87db83f69024d0ddfa9 and 59160bd4594d90024ec21d88) returned exact pinned bytes on aiserver. Retry via these official public endpoints without changing data hashes, hypotheses, estimator, or scoring. Failure retained separately.
 
 Transport correction: run 48568451116 revealed that the second expected SHA-256 was truncated in transcription. Restored the full original 64-character OSF metadata checksum; the received bytes matched it exactly. No outcomes inspected, no scoring or analysis changes. Both failed runs remain recorded.
+
+Second transport correction: CI 48568451116 reached both file endpoints; the second expected digest was truncated in transcription. Official OSF file metadata (version 1, 1622901 bytes) independently confirms SHA256 36c04228bc7fb88871342a6b9427f7a5494e08f5c15c09f9dc986425079fd423, also verified by transient GET on aiserver. No outcome inspected or protocol changed.
