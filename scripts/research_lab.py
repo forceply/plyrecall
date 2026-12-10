@@ -77,12 +77,47 @@ def run(args):
         write(dest / "status.json", status)
 
 
+def validate_events(r, cfg):
+    obs = r["observations"]
+    if len(obs) != r["review_count"] or sum(o["duration"] for o in obs) != r["study_time"]:
+        raise ValueError("invalid time accounting")
+    now = 0
+    base = sum(cfg[k] for k in ("navigation", "entry", "feedback", "accessibility"))
+    for i, o in enumerate(obs):
+        expected_item = i % cfg["items"] if r["policy"] == POLICIES[1] else 0
+        if (type(o["recalled"]) is not bool or o["item"] != expected_item
+                or o["at"] != now or not base + 1 <= o["duration"] <= base + 3):
+            raise ValueError("invalid baseline event sequence/cost")
+        now += o["duration"]
+        if now > cfg["horizon"]:
+            raise ValueError("event exceeds horizon")
+        if cfg["interruption_every"] and (i + 1) % cfg["interruption_every"] == 0:
+            now = min(cfg["horizon"], now + cfg["interruption_duration"])
+    if now != r["elapsed_time"]:
+        raise ValueError("elapsed time/interruption mismatch")
+    if min(cfg["budget"] - r["study_time"], cfg["horizon"] - now) >= base + 3:
+        raise ValueError("baseline stopped with sufficient time for any review")
+
+
 def load_shard(p):
     m, s = read(p / "manifest.json"), read(p / "status.json")
     if s["status"] != "passed" or sha(p / "results.jsonl") != s["results_sha256"]:
         raise ValueError("failed/corrupt shard " + str(p))
     if m["protocol"] != PROTOCOL or m["protocol_sha256"] != sha(LAB / "protocol.json"):
         raise ValueError("unexpected protocol")
+    if (m["schema_version"] != 1 or m["claim_tier"] != "C0/C3-conditional-synthetic-only"
+            or m["evaluation_status"] != check_frozen()["status"]
+            or m["dataset"]["id"] != "synthetic-generated-v1"
+            or m["dataset"]["external_data"] is not False):
+        raise ValueError("invalid manifest provenance")
+    if (type(m["shard"]) is not int or type(m["shards"]) is not int
+            or type(m["seed_count"]) is not int
+            or not 0 <= m["shard"] < m["shards"] <= 16
+            or not 1 <= m["seed_count"] <= 256
+            or m["seed_first"] != 100000 + m["shard"] * m["seed_count"]):
+        raise ValueError("invalid manifest shard bounds")
+    if not math.isfinite(s["compute_seconds"]) or s["compute_seconds"] < 0:
+        raise ValueError("invalid resource measurement")
     profile = m["profile"]
     if profile not in ("smoke", "scale", "sensitivity"):
         raise ValueError("invalid manifest profile")
@@ -107,11 +142,7 @@ def load_shard(p):
             raise ValueError("unfair or mismatched run")
         if r["probe_total"] != cfg["items"] or not 0 <= r["probe_successes"] <= r["probe_total"] or not 0 <= r["expected_recall_sum"] <= 1000000 * r["probe_total"]:
             raise ValueError("invalid probe outcome")
-        obs = r["observations"]
-        if len(obs) != r["review_count"] or sum(o["duration"] for o in obs) != r["study_time"]:
-            raise ValueError("invalid time accounting")
-        if any(not 0 <= o["item"] < cfg["items"] or o["duration"] <= 0 or o["at"] + o["duration"] > r["elapsed_time"] for o in obs):
-            raise ValueError("invalid event")
+        validate_events(r, cfg)
         rows[key] = r
     if set(rows) != expected or s["rows"] != len(rows):
         raise ValueError("missing results")
@@ -132,14 +163,24 @@ def paired_interval(diffs, alpha=0.05, repeats=4000):
 
 def aggregate(args):
     check_frozen()
+    if not 0 < args.expected_shards <= 16 or not 2 <= args.expected_count <= 256:
+        raise ValueError("invalid expected experiment extent")
+    expected_os = set(args.expected_os.split(","))
+    if not expected_os or not expected_os <= {"Linux", "Windows", "Darwin"}:
+        raise ValueError("invalid expected platforms")
     paths = sorted(Path(args.input).rglob("manifest.json"))
     if not paths:
         raise ValueError("no shards")
     groups = {}
     for path in paths:
         m, s, rows = load_shard(path.parent)
+        if (m["profile"] != args.expected_profile or m["shards"] != args.expected_shards
+                or m["seed_count"] != args.expected_count or m["runner"]["os"] not in expected_os):
+            raise ValueError("shard disagrees with requested experiment extent")
         group = (m["runner"]["os"], m["profile"])
         groups.setdefault(group, []).append((m,s,rows))
+    if set(groups) != {(o, args.expected_profile) for o in expected_os}:
+        raise ValueError("required platform/profile missing")
     summaries = []
     canon = {}
     for (os_name, profile), parts in sorted(groups.items()):
@@ -164,20 +205,23 @@ def aggregate(args):
             a = [merged[(seed,family,POLICIES[0])] for seed in seeds]
             b = [merged[(seed,family,POLICIES[1])] for seed in seeds]
             diffs = [(y["probe_successes"]-x["probe_successes"])/x["probe_total"] for x,y in zip(a,b)]
-            if family == FAMILIES[2] and any(d != 0 for d in diffs):
+            expected_diffs = [(y["expected_recall_sum"]-x["expected_recall_sum"])/(1_000_000*x["probe_total"]) for x,y in zip(a,b)]
+            if family == FAMILIES[2] and (any(d != 0 for d in diffs) or any(d != 0 for d in expected_diffs)):
                 raise ValueError("null control failed")
             ci = paired_interval(diffs, alpha=0.05/len(FAMILIES))
             margin = 0.02  # illustrative only, not an admitted practical threshold
             summaries.append({"os":os_name,"profile":profile,"family":family,"seeds":len(seeds),
                 "paired_recall_fraction_difference":statistics.fmean(diffs),"bonferroni_95_family_interval":ci,
                 "worst_seed_difference":min(diffs),"best_seed_difference":max(diffs),
+                "paired_expected_recall_difference":statistics.fmean(expected_diffs),
+                "paired_expected_recall_interval":paired_interval(expected_diffs, alpha=0.05/len(FAMILIES)),
+                "mean_unused_budget_by_policy":[statistics.fmean(r["config"]["budget"]-r["study_time"] for r in a),statistics.fmean(r["config"]["budget"]-r["study_time"] for r in b)],
+                "mean_review_count_by_policy":[statistics.fmean(r["review_count"] for r in a),statistics.fmean(r["review_count"] for r in b)],
                 "illustrative_equivalence_margin":margin,"interval_inside_margin":ci[0]>-margin and ci[1]<margin,
                 "mean_study_time_by_policy":[statistics.fmean(r["study_time"] for r in a),statistics.fmean(r["study_time"] for r in b)],
                 "compute_seconds_total":sum(s["compute_seconds"] for _,s,_ in parts),
                 "canonical_sha256":digest})
-    if args.require_platforms and {os_name for os_name,_ in groups} != {"Linux","Windows","Darwin"}:
-        raise ValueError("required platform missing")
-    write(Path(args.output),{"schema_version":1,"protocol":PROTOCOL,"scientific_status":"synthetic/provisional","comparisons":summaries})
+    write(Path(args.output),{"schema_version":2,"status":"passed","protocol":PROTOCOL,"scientific_status":"synthetic/provisional","estimand":"equal available budget; not equal realized time","comparisons":summaries})
 
 
 def main():
@@ -193,13 +237,21 @@ def main():
     a = sub.add_parser("aggregate")
     a.add_argument("--input",required=True)
     a.add_argument("--output",required=True)
-    a.add_argument("--require-platforms",action="store_true")
+    a.add_argument("--expected-profile", choices=("smoke","scale","sensitivity"), required=True)
+    a.add_argument("--expected-shards", type=int, required=True)
+    a.add_argument("--expected-count", type=int, required=True)
+    a.add_argument("--expected-os", required=True, help="comma-separated exact platform set")
     c = sub.add_parser("check")
     args = parser.parse_args()
     if args.cmd == "run":
         run(args)
     elif args.cmd == "aggregate":
-        aggregate(args)
+        try:
+            aggregate(args)
+        except Exception as exc:
+            write(Path(args.output), {"schema_version":2, "status":"failed", "protocol":PROTOCOL,
+                                     "error":str(exc), "error_type":type(exc).__name__})
+            raise
     else:
         check_frozen()
 

@@ -68,7 +68,11 @@ jobs:
         with:
           pattern: experiment-*
           path: artifacts
-      - run: python3 scripts/research_lab.py aggregate --input artifacts --output summary.json
+      - if: always()
+        env:
+          PROFILE: ${{ inputs.profile }}
+          COUNT: ${{ inputs.seeds_per_shard }}
+        run: python3 scripts/research_lab.py aggregate --input artifacts --output summary.json --expected-profile "$PROFILE" --expected-shards 4 --expected-count "$COUNT" --expected-os Linux
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

@@ -37,7 +37,6 @@ jobs:
       max-parallel: 3
       matrix:
         os: [ubuntu-24.04, windows-latest, macos-latest]
-        shard: [0, 1]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
     steps:
@@ -51,11 +50,13 @@ jobs:
         run: |
           binary=target/release/plyrecall-lab
           if [ "$RUNNER_OS" = Windows ]; then binary="$binary.exe"; fi
-          python scripts/research_lab.py run --profile smoke --binary "$binary" --shard ${{ matrix.shard }} --shards 2 --count 8 --output evidence
+          for shard in 0 1; do
+            python scripts/research_lab.py run --profile smoke --binary "$binary" --shard "$shard" --shards 2 --count 8 --output "evidence/shard-$shard" || exit 1
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: lab-${{ matrix.os }}-${{ matrix.shard }}
+          name: lab-${{ matrix.os }}
           path: evidence/
           retention-days: 14
   resources:
@@ -71,7 +72,7 @@ jobs:
       - run: |
           mkdir -p resource-evidence
           /usr/bin/time -v -o resource-evidence/time.txt python3 scripts/research_lab.py run --profile scale --binary target/release/plyrecall-lab --shard 0 --shards 1 --count 8 --output resource-evidence/scale
-          python3 scripts/research_lab.py aggregate --input resource-evidence --output resource-evidence/summary.json
+          python3 scripts/research_lab.py aggregate --input resource-evidence --output resource-evidence/summary.json --expected-profile scale --expected-shards 1 --expected-count 8 --expected-os Linux
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -91,7 +92,8 @@ jobs:
         with:
           pattern: lab-*
           path: evidence
-      - run: python3 scripts/research_lab.py aggregate --input evidence --output summary.json --require-platforms
+      - if: always()
+        run: python3 scripts/research_lab.py aggregate --input evidence --output summary.json --expected-profile smoke --expected-shards 2 --expected-count 8 --expected-os Linux,Windows,Darwin
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
