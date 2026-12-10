@@ -1,0 +1,43 @@
+name: Agent B memory proxy pilot
+on:
+  push:
+    branches: [openspec/qualify-human-memory-proxies]
+    paths:
+      - 'research/memory-proxies/**'
+      - '.github/workflows/memory-proxies-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Pinned Python dependency
+        run: |
+          python3 --version
+          python3 -m venv /tmp/plyrecall-b
+          /tmp/plyrecall-b/bin/pip install numpy==2.2.6
+      - name: Unit tests
+        working-directory: research/memory-proxies
+        run: /tmp/plyrecall-b/bin/python -m unittest discover -p 'test_*.py'
+      - name: Human observation pilot
+        working-directory: research/memory-proxies
+        run: /tmp/plyrecall-b/bin/python pilot.py --output /tmp/plyrecall-b-results
+      - name: Integrity verification
+        working-directory: /tmp/plyrecall-b-results
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: memory-proxies-pilot
+          path: /tmp/plyrecall-b-results/
+          if-no-files-found: warn
+          retention-days: 14

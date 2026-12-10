@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-10",
+  "datasets": [
+    {
+      "id": "repfr",
+      "source": "https://github.com/OpenNeuroDatasets/ds005411/blob/d8120f8d7999d2d36b5022fec732107c9db310eb/dataset_description.json",
+      "doi": "10.18112/openneuro.ds005411.v1.0.0",
+      "rights": "CC0, commercial reuse permitted under waiver; honor ethical handling",
+      "status": "approved behavioral subset only",
+      "population": "clinical intracranial EEG research participants; no demographics ingested",
+      "observations": "word exposures, list, timestamps, recalled words, output latency",
+      "limits": "seconds, free recall competition, no adaptive review outcomes or multi-day retention; no claim of randomized spacing without design documentation",
+      "overlap": "possible Kahana lab datasets; do not pool"
+    },
+    {
+      "id": "anki10k",
+      "source": "https://huggingface.co/datasets/open-spaced-repetition/anki-revlogs-10k/blob/main/LICENSE",
+      "rights": "individual/university own research; no public redistribution; other contexts require permission via Anki",
+      "status": "blocked for public organization CI",
+      "observations": "review histories, ratings, time/interval, card and learner identifiers; verify exact schema",
+      "limits": "policy-selected actions, ratings not pure correctness, missing study outside Anki",
+      "overlap": "FSRS corpus versions potentially overlap; no independent replication across them without audit"
+    },
+    {
+      "id": "anki20k",
+      "source": "https://huggingface.co/datasets/open-spaced-repetition/FSRS-Anki-20k",
+      "rights": "custom dataset license; not established",
+      "status": "blocked",
+      "overlap": "possible 10k overlap",
+      "limits": "policy selection and user-provided logs"
+    },
+    {
+      "id": "duolingo-hlr",
+      "source": "https://doi.org/10.7910/DVN/N8XJME",
+      "rights": "current Dataverse terms inaccessible (HTTP 403); code MIT is not data permission; conflicting secondary reports",
+      "status": "blocked",
+      "observations": "13M lesson-level learner-word traces, elapsed time, history counts, fractional session recall",
+      "limits": "aggregates, short logging window, no item-level response latency; no policy propensities"
+    },
+    {
+      "id": "maimemo",
+      "source": "https://huggingface.co/datasets/Maimemo/student-memory-logs",
+      "rights": "CC BY-NC 4.0; commercial use not granted",
+      "status": "blocked",
+      "limits": "platform histories; policy confounding"
+    },
+    {
+      "id": "sense-2026",
+      "source": "https://doi.org/10.17605/osf.io/mzd6s",
+      "paper": "https://doi.org/10.1038/s41539-026-00447-1",
+      "rights": "OSF metadata API HTTP 500; article license not data license",
+      "status": "blocked",
+      "observations": "multi-timescale adaptive practice",
+      "limits": "self-selected sessions and commercial platform; possible overlap with other SlimStampen corpora"
+    },
+    {
+      "id": "eglington-pavlik",
+      "source": "https://osf.io/d9rms/",
+      "paper": "https://doi.org/10.1038/s41539-020-00074-4",
+      "rights": "OSF metadata HTTP 500; article CC BY does not establish data rights",
+      "status": "blocked",
+      "observations": "Japanese-English practice, latency, final recall, controlled scheduling conditions",
+      "limits": "word learning, limited retention and population; examine design before causal claims"
+    },
+    {
+      "id": "context-joint",
+      "source": "https://api.figshare.com/v2/articles/6025313",
+      "rights": "publisher API returned null license; public access not permission",
+      "status": "blocked",
+      "observations": "study and final recall across context conditions; one-week delay",
+      "limits": "aggregated probabilities; examine randomization before causal inference"
+    },
+    {
+      "id": "rivas-beier",
+      "source": "https://doi.org/10.17632/v2mpjxvzd8.1",
+      "rights": "CC BY 4.0, commercial reuse with attribution",
+      "status": "candidate; not acquired",
+      "observations": "related/unrelated words; retrieval versus restudy difference scores",
+      "limits": "participant-level difference scores not necessarily trial trajectories; verify schema and randomization"
+    },
+    {
+      "id": "tot",
+      "source": "https://doi.org/10.17632/63vpd8xdp6.2",
+      "rights": "CC BY 4.0",
+      "status": "candidate; not acquired",
+      "observations": "72 participants, preliminary and one-week response, study/test/control",
+      "limits": "tip-of-tongue conditional population, not generic recall"
+    },
+    {
+      "id": "nfrd",
+      "source": "https://osf.io/h2pkv/",
+      "paper": "https://doi.org/10.1038/s41597-024-04082-6",
+      "rights": "CC0 per data descriptor",
+      "status": "candidate; not acquired; OSF API inaccessible",
+      "observations": "narrative free recall, aligned verbal transcripts",
+      "limits": "not repeated interval reviews; avoid publishing transcripts"
+    },
+    {
+      "id": "ednet",
+      "source": "https://github.com/riiid/ednet",
+      "rights": "original release terms not yet verified",
+      "status": "blocked",
+      "observations": "large educational question-answer histories",
+      "limits": "skill acquisition and recognition not delayed recall; derivative data licenses not assumed"
+    },
+    {
+      "id": "assistments",
+      "source": "https://www.etrialstestbed.org/data-sets/publicly-available-data-sets",
+      "rights": "release-specific terms unverified",
+      "status": "blocked",
+      "limits": "practice opportunities and skills, school data, not pure recall"
+    },
+    {
+      "id": "junyi",
+      "source": "https://www.kaggle.com/datasets/junyiacademy/learning-activity-public-dataset-by-junyi-academy",
+      "rights": "release-specific terms unverified",
+      "status": "blocked",
+      "limits": "knowledge tracing, skill practice not necessarily same-item recall"
+    },
+    {
+      "id": "chess",
+      "source": "https://database.lichess.org/",
+      "rights": "no actual chess recall dataset verified; game license does not establish memory validity",
+      "status": "no admissible dataset identified; coordinate C",
+      "limits": "move choices confounded by calculation, preparation, deliberate deviation"
+    }
+  ]
+}
