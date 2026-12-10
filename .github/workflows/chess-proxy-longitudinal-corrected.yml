@@ -1,0 +1,24 @@
+name: Chess proxy corrected longitudinal control
+on:
+  workflow_dispatch:
+  push:
+    branches: [openspec/qualify-chess-behavior-proxies]
+    paths: [.github/workflows/chess-proxy-longitudinal-corrected.yml]
+permissions:
+  contents: read
+jobs:
+  corrected:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install chess==1.11.2 zstandard==0.23.0
+      - run: python3 research/chess-proxies/longitudinal_corrected.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: longitudinal-corrected
+          path: chess-proxy-output/
+          retention-days: 14

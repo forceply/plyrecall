@@ -33,3 +33,7 @@ Chunking/templates can propose shared position representations and reconstructio
 ## Prospective experiments
 
 Recruit consenting humans, predeclare repertoire targets and acceptable alternatives, randomize equal real study time and scheduler assignment (within-player counterbalanced sets), log all exposures and feedback, separate immediate from delayed no-feedback probes. Measure target retrieval, full-line reconstruction, untrained transpositions, structurally related versus unrelated transfer, near-position lure errors, strategic explanation, latency with device/assistance covariates. Use blinded outcome scoring and later unseen games. Record accessibility/time cost separately. Negative controls: novel unstudied lines, reversed order lures, fixed uniform behavior, zero-retention learner, non-memory calculation-only policy. Include delayed tests and unknown external practice sensitivity. Without prospective labels, evidence remains C1; no C2–C5 admission.
+
+## Audit correction (2026-12-10)
+
+The original longitudinal excess-repeat comparison used a misaligned null (frequency of current choice instead of prior choice). Its excess-repeat deltas and intervals are withdrawn pending the fixed-cohort correction in longitudinal-correction.md; descriptive counts/latency and same-move percentages are not affected by that specific error. No use of the superseded contrast for scientific admission.
