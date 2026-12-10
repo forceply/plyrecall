@@ -3,7 +3,7 @@ use crate::simulation::{Decision, Learner, Policy, PublicView, SCALE};
 use serde_json::{Value, json};
 use std::io::{BufRead, BufReader, Read, Write};
 use std::process::{Child, Command, Stdio};
-use std::sync::mpsc::{Receiver, Sender, channel};
+use std::sync::mpsc::{Receiver, Sender, channel, sync_channel};
 use std::time::Duration;
 
 const MAX_MESSAGE: usize = 1_048_576;
@@ -14,6 +14,7 @@ pub struct Bridge {
     tx: Sender<Vec<u8>>,
     rx: Receiver<Result<Value, String>>,
     sequence: u64,
+    failed: bool,
 }
 impl Bridge {
     pub fn launch(program: &str, args: &[&str]) -> Result<Self, String> {
@@ -27,7 +28,7 @@ impl Bridge {
         let mut stdin = child.stdin.take().ok_or("missing stdin")?;
         let stdout = child.stdout.take().ok_or("missing stdout")?;
         let (tx, requests) = channel::<Vec<u8>>();
-        let (responses, rx) = channel();
+        let (responses, rx) = sync_channel(1);
         std::thread::spawn(move || {
             while let Ok(message) = requests.recv() {
                 if stdin
@@ -64,11 +65,33 @@ impl Bridge {
             tx,
             rx,
             sequence: 0,
+            failed: false,
         })
     }
     pub fn request(&mut self, operation: &str, payload: Value) -> Result<Value, String> {
+        self.exchange(operation, payload, false)
+    }
+
+    /// Agent B's richer draft uses string IDs and an explicit status field.
+    pub fn request_rich(&mut self, operation: &str, payload: Value) -> Result<Value, String> {
+        self.exchange(operation, payload, true)
+    }
+
+    fn exchange(&mut self, operation: &str, payload: Value, rich: bool) -> Result<Value, String> {
+        if self.failed {
+            return Err("bridge is no longer usable".into());
+        }
+        self.failed = true;
         self.sequence = self.sequence.checked_add(1).ok_or("sequence overflow")?;
-        let mut data = serde_json::to_vec(&json!({"schema_version":1,"request_id":self.sequence,"operation":operation,"payload":payload})).map_err(|e|e.to_string())?;
+        let id = if rich {
+            json!(self.sequence.to_string())
+        } else {
+            json!(self.sequence)
+        };
+        let mut data = serde_json::to_vec(
+            &json!({"schema_version":1,"request_id":id,"operation":operation,"payload":payload}),
+        )
+        .map_err(|e| e.to_string())?;
         data.push(b'\n');
         if data.len() > MAX_MESSAGE {
             return Err("external request too large".into());
@@ -76,14 +99,19 @@ impl Bridge {
         self.tx.send(data).map_err(|e| e.to_string())?;
         let response = self.rx.recv_timeout(TIMEOUT).map_err(|e| e.to_string())??;
         if response.get("schema_version").and_then(Value::as_u64) != Some(1)
-            || response.get("request_id").and_then(Value::as_u64) != Some(self.sequence)
+            || response.get("request_id") != Some(&id)
         {
             return Err("external response envelope mismatch".into());
         }
-        response
+        if rich && response.get("status").and_then(Value::as_str) != Some("ok") {
+            return Err("rich adapter rejected request".into());
+        }
+        let value = response
             .get("payload")
             .cloned()
-            .ok_or_else(|| "external response missing payload".into())
+            .ok_or("external response missing payload")?;
+        self.failed = false;
+        Ok(value)
     }
 }
 impl Drop for Bridge {

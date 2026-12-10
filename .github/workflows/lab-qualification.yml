@@ -2,9 +2,9 @@ name: Research lab qualification
 on:
   push:
     branches: [openspec/establish-research-ci-lab]
-    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', '.github/workflows/lab-*.yml', 'Cargo.*']
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
   pull_request:
-    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/research_lab.py', '.github/workflows/lab-*.yml', 'Cargo.*']
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,8 +48,10 @@ jobs:
       - run: cargo build -p plyrecall-lab --release --locked
       - shell: bash
         run: |
+          mkdir -p evidence
           binary=target/release/plyrecall-lab
           if [ "$RUNNER_OS" = Windows ]; then binary="$binary.exe"; fi
+          python scripts/research_lab.py check > evidence/preflight.txt 2>&1 || { cat evidence/preflight.txt; exit 1; }
           for shard in 0 1; do
             python scripts/research_lab.py run --profile smoke --binary "$binary" --shard "$shard" --shards 2 --count 8 --output "evidence/shard-$shard" || exit 1
           done
@@ -71,8 +73,10 @@ jobs:
       - run: cargo build -p plyrecall-lab --release --locked
       - run: |
           mkdir -p resource-evidence
-          /usr/bin/time -v -o resource-evidence/time.txt python3 scripts/research_lab.py run --profile scale --binary target/release/plyrecall-lab --shard 0 --shards 1 --count 8 --output resource-evidence/scale
-          python3 scripts/research_lab.py aggregate --input resource-evidence --output resource-evidence/summary.json --expected-profile scale --expected-shards 1 --expected-count 8 --expected-os Linux
+          for shard in 0 1 2 3; do
+            /usr/bin/time -v -o "resource-evidence/time-$shard.txt" python3 scripts/research_lab.py run --profile scale --binary target/release/plyrecall-lab --shard "$shard" --shards 4 --count 32 --output "resource-evidence/scale-$shard" || exit 1
+          done
+          python3 scripts/research_lab.py aggregate --input resource-evidence --output resource-evidence/summary.json --expected-profile scale --expected-shards 4 --expected-count 32 --expected-os Linux
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -100,9 +104,41 @@ jobs:
           name: sensitivity-evidence
           path: robustness/
           retention-days: 30
+  rich-interop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fc55c65ec8933cf2f3250be9f68f2e9ed887b104
+          path: agent-b
+          sparse-checkout: |
+            research/memory-proxies/adapter.py
+            research/memory-proxies/learners.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --locked
+      - shell: bash
+        run: |
+          mkdir -p interop
+          git -C agent-b rev-parse HEAD > interop/agent-b-revision.txt
+          sha256sum agent-b/research/memory-proxies/{adapter,learners}.py > interop/agent-b-sha256.txt
+          set -o pipefail
+          target/debug/plyrecall-lab rich-smoke python3 agent-b/research/memory-proxies/adapter.py 2>&1 | tee interop/rich-smoke.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rich-interop
+          path: interop/
+          retention-days: 30
   aggregate:
     if: always()
-    needs: [correctness, smoke, resources, robustness]
+    needs: [correctness, smoke, resources, robustness, rich-interop]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -121,5 +157,5 @@ jobs:
           name: qualification-summary
           path: summary.json
           retention-days: 30
-      - if: needs.correctness.result != 'success' || needs.smoke.result != 'success' || needs.resources.result != 'success' || needs.robustness.result != 'success'
+      - if: needs.correctness.result != 'success' || needs.smoke.result != 'success' || needs.resources.result != 'success' || needs.robustness.result != 'success' || needs.rich-interop.result != 'success'
         run: exit 1

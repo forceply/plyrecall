@@ -18,3 +18,7 @@ GitHub API metadata and repository trees inspected; README capabilities cross-ch
 | [Optuna](https://github.com/optuna/optuna/tree/a619de9639ed8bf8b4c998405b17241dee66a3a8) | MIT hyperparameter search; candidate for development-only experiments, never final holdout optimization. |
 
 This inventory is reconnaissance rather than code-level verification or an executed replication. Further inspection of actual algorithm implementations, license texts and numerical reproduction is necessary before admission. Initial Rust fixture implementation is independent and deliberately small because no existing inspected simulator has been cleared and qualified for the required graph-specific oracle and public/private contract.
+
+## Adopted engineering-only dependency
+
+cozy-chess 0.3.4 and cozy-chess-types 0.2.2: crates.io source packages pinned with Cargo.lock checksums, package manifests both declare MIT, source repository https://github.com/analog-hors/cozy-chess/. Standard/Chess960 move generation and FEN parsing provide an independent reference separate from C's behavioral predictors. The adapter uses the documented UCI conversion utilities for orthodox castling and native king-to-rook notation for Chess960. No model, training data, or private code imported. Local castling, promotion, en passant and replay tests passed; CI qualification pending. This engineering dependency is not a scientific proxy and is not a choice of production chess engine.

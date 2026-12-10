@@ -39,6 +39,54 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         println!("External fixture matched native observations and probes");
         return Ok(());
     }
+    if args.len() == 4 && args[1] == "rich-smoke" {
+        use plyrecall_lab::external::Bridge;
+        use plyrecall_lab::memory_events::{Context, Event, RichLearner};
+        use serde_json::json;
+        for family in ["half_life_growth", "dual_trace", "null", "reverse"] {
+            let replay = || -> Result<_, String> {
+                let mut l = RichLearner::reset(
+                    Bridge::launch(&args[2], &[&args[3]])?,
+                    family,
+                    json!({"transfer": 0.1, "interference": 0.2, "fatigue":0.01}),
+                )?;
+                let mut c = Context {
+                    item_id: "A".into(),
+                    now_seconds: 0.0,
+                    related_items: vec!["B".into()],
+                    distractors: 1.0,
+                };
+                let initial = l.probe(&c)?;
+                let mut future = c.clone();
+                future.now_seconds = 100.0;
+                l.probe(&future)?;
+                if l.probe(&c)? != initial {
+                    return Err("probe mutated state".into());
+                }
+                let exposure = l
+                    .observe(&c, Event::Exposure, 30.0, 100.0, 8.0)?
+                    .ok_or("missing exposure")?;
+                c.now_seconds = l.now() + 5.0;
+                let retrieval = l
+                    .observe(&c, Event::Retrieval { uniform: 0.25 }, 30.0, 100.0, 8.0)?
+                    .ok_or("missing retrieval")?;
+                c.now_seconds = l.now();
+                let final_probe = l.probe(&c)?;
+                if l.observe(&c, Event::Exposure, l.spent() + 1.0, 100.0, 8.0)?
+                    .is_some()
+                    || l.probe(&c)? != final_probe
+                {
+                    return Err("budget reservation mutated learner".into());
+                }
+                Ok((l.identity, initial, exposure, retrieval, final_probe))
+            };
+            if replay()? != replay()? {
+                return Err("rich replay mismatch".into());
+            }
+            println!("rich trusted interoperability passed: {family}");
+        }
+        return Ok(());
+    }
     if args.len() != 5 {
         return Err("usage: plyrecall-lab CONFIG FIRST_SEED COUNT FAMILY".into());
     }

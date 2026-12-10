@@ -33,6 +33,68 @@ pub trait LegalPositionOracle {
     fn verify(&self, request: &ChessRequest) -> Result<Vec<String>, String>;
 }
 
+/// Independent rules implementation pinned in Cargo.lock. Standard uses
+/// orthodox FEN and king-to-destination UCI; Chess960 uses Shredder-FEN
+/// and king-to-rook UCI. Both require exact replay including FEN counters.
+pub struct CozyLegalOracle;
+
+impl LegalPositionOracle for CozyLegalOracle {
+    fn verify(&self, request: &ChessRequest) -> Result<Vec<String>, String> {
+        use cozy_chess::util::{display_uci_move, parse_uci_move};
+        use cozy_chess::{Board, Color, File};
+        let frc = request.variant == Variant::Chess960;
+        let parse = |fen: &str| -> Result<Board, String> {
+            let board = Board::from_fen(fen, frc).map_err(|e| e.to_string())?;
+            if !frc {
+                for color in [Color::White, Color::Black] {
+                    let rights = board.castle_rights(color);
+                    if rights.short.is_some_and(|f| f != File::H)
+                        || rights.long.is_some_and(|f| f != File::A)
+                        || ((rights.short.is_some() || rights.long.is_some())
+                            && board.king(color).file() != File::E)
+                    {
+                        return Err("nonstandard castling rights".into());
+                    }
+                }
+            }
+            Ok(board)
+        };
+        let mut board = parse(&request.start_fen)?;
+        let target = parse(&request.fen)?;
+        for text in &request.history {
+            let mv = if frc {
+                text.parse()
+            } else {
+                parse_uci_move(&board, text)
+            }
+            .map_err(|_| "invalid history move")?;
+            let canonical = if frc {
+                mv.to_string()
+            } else {
+                display_uci_move(&board, mv).to_string()
+            };
+            if canonical != *text || board.try_play(mv).is_err() {
+                return Err("illegal or noncanonical history move".into());
+            }
+        }
+        if board != target {
+            return Err("history does not reproduce FEN".into());
+        }
+        let mut legal = Vec::new();
+        board.generate_moves(|moves| {
+            for mv in moves {
+                legal.push(if frc {
+                    mv.to_string()
+                } else {
+                    display_uci_move(&board, mv).to_string()
+                });
+            }
+            false
+        });
+        Ok(legal)
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(tag = "status", rename_all = "snake_case", deny_unknown_fields)]
 pub enum ChessResponse {
@@ -168,6 +230,49 @@ mod tests {
             probabilities: p,
         }))
     }
+    #[test]
+    fn real_oracle_standard_and_chess960_castling() {
+        let mut r = req();
+        r.start_fen = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1".into();
+        r.fen = r.start_fen.clone();
+        let legal = CozyLegalOracle.verify(&r).unwrap();
+        assert!(legal.contains(&"e1g1".into()) && legal.contains(&"e1c1".into()));
+        assert!(!legal.contains(&"e1h1".into()));
+        r.history = vec!["e1g1".into()];
+        r.fen = "r3k2r/8/8/8/8/8/8/R4RK1 b kq - 1 1".into();
+        assert!(CozyLegalOracle.verify(&r).is_ok());
+        r.history = vec!["e1h1".into()];
+        assert!(CozyLegalOracle.verify(&r).is_err());
+        r.variant = Variant::Chess960;
+        r.start_fen = "4k3/8/8/8/8/8/8/RK5R w HA - 0 1".into();
+        r.fen = r.start_fen.clone();
+        r.history.clear();
+        let legal = CozyLegalOracle.verify(&r).unwrap();
+        assert!(legal.contains(&"b1h1".into()) && legal.contains(&"b1a1".into()));
+        r.history = vec!["b1h1".into()];
+        r.fen = "4k3/8/8/8/8/8/8/R4RK1 b - - 1 1".into();
+        assert!(CozyLegalOracle.verify(&r).is_ok());
+        r.fen = "4k3/8/8/8/8/8/8/R4RK1 b - - 2 1".into();
+        assert!(CozyLegalOracle.verify(&r).is_err());
+    }
+
+    #[test]
+    fn real_oracle_ep_promotion_and_mismatched_history() {
+        let mut r = req();
+        r.start_fen = "4k3/7P/8/3pP3/8/8/8/4K3 w - d6 0 2".into();
+        r.fen = r.start_fen.clone();
+        let legal = CozyLegalOracle.verify(&r).unwrap();
+        assert!(legal.contains(&"e5d6".into()));
+        for piece in ["q", "r", "b", "n"] {
+            assert!(legal.contains(&format!("h7h8{piece}")));
+        }
+        r.history = vec!["e5d6".into()];
+        r.fen = "4k3/7P/3P4/8/8/8/8/4K3 b - - 0 2".into();
+        assert!(CozyLegalOracle.verify(&r).is_ok());
+        r.fen = r.start_fen.clone();
+        assert!(CozyLegalOracle.verify(&r).is_err());
+    }
+
     #[test]
     fn accepts_aligned_vector_and_rejects_bad_mass() {
         let r = req();
