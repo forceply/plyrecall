@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - run: |
           python3 -m venv /tmp/plyrecall-b
-          /tmp/plyrecall-b/bin/pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3 xarray==2025.4.0
+          /tmp/plyrecall-b/bin/pip install numpy==2.2.6 scipy==1.15.3 pandas==2.2.3 xarray==2025.4.0 typing_extensions==4.13.2
           printf '%s\n' 'rdata==1.1.0 --hash=sha256:12efb7597725d6db6cc78d84eb522a9634008f8fce1c2733b7fd42b9013bc41f' 'ebisu==2.2.0 --hash=sha256:ee333ed0de20595f2bb68dba83b07778158db3d63ad3a68c2ba370c72b6644a9' > /tmp/requirements.txt
           /tmp/plyrecall-b/bin/pip install --no-deps --require-hashes -r /tmp/requirements.txt
       - working-directory: research/memory-proxies
