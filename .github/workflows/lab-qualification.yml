@@ -2,6 +2,7 @@ name: Research lab qualification
 on:
   push:
     branches: [openspec/establish-research-ci-lab]
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', '.github/workflows/lab-*.yml', 'Cargo.*']
   pull_request:
     paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/research_lab.py', '.github/workflows/lab-*.yml', 'Cargo.*']
   workflow_dispatch:
@@ -9,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: lab-qualification-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   correctness:
     runs-on: ubuntu-24.04
@@ -25,6 +26,9 @@ jobs:
       - run: "cargo +1.97.1 test -p plyrecall-lab oracle:: --locked"
       - run: python3 scripts/research_lab.py check
       - run: python3 scripts/test_research_lab.py
+      - run: cargo +1.97.1 build -p plyrecall-lab --locked
+      - run: python3 scripts/check_lab_oracles.py target/debug/plyrecall-lab
+      - run: target/debug/plyrecall-lab external-smoke research/lab/smoke.json python3 research/lab/external_fixture.py
       - run: python3 scripts/check_sources.py
       - run: npx --yes @fission-ai/openspec@1.13.0 validate --all --strict
   smoke:
@@ -76,7 +80,7 @@ jobs:
           retention-days: 14
   aggregate:
     if: always()
-    needs: [correctness, smoke]
+    needs: [correctness, smoke, resources]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -94,5 +98,5 @@ jobs:
           name: qualification-summary
           path: summary.json
           retention-days: 30
-      - if: needs.correctness.result != 'success' || needs.smoke.result != 'success'
+      - if: needs.correctness.result != 'success' || needs.smoke.result != 'success' || needs.resources.result != 'success'
         run: exit 1

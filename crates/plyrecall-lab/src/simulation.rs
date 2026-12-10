@@ -1,7 +1,7 @@
 //! Public observations and private evaluator state are deliberately distinct.
 use serde::{Deserialize, Serialize};
 
-pub const PROTOCOL: &str = "synthetic-v1";
+pub const PROTOCOL: &str = "synthetic-v2";
 pub const SCALE: u32 = 1_000_000;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -50,21 +50,30 @@ pub struct Observation {
 /// This is the complete information handed to a native scheduler.
 pub struct PublicView<'a> {
     pub now: u32,
+    pub horizon: u32,
     pub remaining_budget: u32,
     pub items: u32,
     pub history: &'a [Observation],
 }
 
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum Decision {
+    Review(u32),
+    Wait(u32),
+    Stop,
+}
+
 pub trait Policy {
     fn id(&self) -> &str;
-    fn choose(&mut self, view: PublicView<'_>) -> Option<u32>;
+    fn choose(&mut self, view: PublicView<'_>) -> Result<Decision, String>;
 }
 
 /// Simulator environment is evaluator-owned; it is never passed to Policy.
 pub trait Learner {
     fn id(&self) -> &str;
     fn probability(&self, item: u32, now: u32) -> u32;
-    fn review(&mut self, item: u32, now: u32, recalled: bool);
+    fn review(&mut self, item: u32, now: u32, recalled: bool) -> Result<(), String>;
 }
 
 pub trait MemoryModel {
@@ -145,10 +154,11 @@ impl Learner for SyntheticLearner {
         };
         (u64::from(SCALE) * s / (s + penalty)) as u32
     }
-    fn review(&mut self, item: u32, now: u32, recalled: bool) {
+    fn review(&mut self, item: u32, now: u32, recalled: bool) -> Result<(), String> {
         let i = item as usize;
         self.last[i] = now;
         self.strength[i] = self.strength[i].saturating_add(if recalled { 2 } else { 1 });
+        Ok(())
     }
 }
 
@@ -161,12 +171,12 @@ impl Policy for Baseline {
             "first-item-v1"
         }
     }
-    fn choose(&mut self, view: PublicView<'_>) -> Option<u32> {
-        Some(if self.0 {
+    fn choose(&mut self, view: PublicView<'_>) -> Result<Decision, String> {
+        Ok(Decision::Review(if self.0 {
             (view.history.len() as u32) % view.items
         } else {
             0
-        })
+        }))
     }
 }
 
@@ -179,6 +189,7 @@ impl ReviewCost for SyntheticCost {
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Run {
+    pub schema_version: u32,
     pub protocol: String,
     pub seed: u64,
     pub learner: String,
@@ -208,13 +219,25 @@ pub fn simulate(
         if spent >= c.budget || now >= c.horizon {
             break;
         }
-        let Some(item) = policy.choose(PublicView {
-            now,
-            remaining_budget: c.budget - spent,
-            items: c.items,
-            history: &history,
-        }) else {
-            break;
+        let item = match policy
+            .choose(PublicView {
+                now,
+                horizon: c.horizon,
+                remaining_budget: c.budget - spent,
+                items: c.items,
+                history: &history,
+            })
+            .map_err(|_| "policy adapter failed")?
+        {
+            Decision::Review(item) => item,
+            Decision::Wait(dt) => {
+                if dt == 0 {
+                    return Err("zero wait");
+                }
+                now = now.saturating_add(dt).min(c.horizon);
+                continue;
+            }
+            Decision::Stop => break,
         };
         if item >= c.items {
             return Err("policy returned invalid item");
@@ -235,7 +258,9 @@ pub fn simulate(
             return Err("invalid probability");
         }
         let recalled = sample(seed, 1, item, n, p);
-        learner.review(item, end, recalled);
+        learner
+            .review(item, end, recalled)
+            .map_err(|_| "learner adapter failed")?;
         history.push(Observation {
             item,
             at: now,
@@ -260,6 +285,7 @@ pub fn simulate(
         successes += u32::from(sample(seed, 3, i, 0, p));
     }
     Ok(Run {
+        schema_version: 2,
         protocol: PROTOCOL.into(),
         seed,
         learner: learner.id().into(),
@@ -311,6 +337,38 @@ mod tests {
             a.study_time,
             a.observations.iter().map(|o| o.duration).sum::<u32>()
         );
+    }
+    #[test]
+    fn waiting_advances_virtual_time_not_study_time() {
+        struct WaitOnce(bool);
+        impl Policy for WaitOnce {
+            fn id(&self) -> &str {
+                "wait-once"
+            }
+            fn choose(&mut self, view: PublicView<'_>) -> Result<Decision, String> {
+                if !self.0 {
+                    self.0 = true;
+                    return Ok(Decision::Wait(20));
+                }
+                Ok(if view.history.is_empty() {
+                    Decision::Review(0)
+                } else {
+                    Decision::Stop
+                })
+            }
+        }
+        let c = config();
+        let run = simulate(
+            &c,
+            1,
+            &mut SyntheticLearner::new(c.items, 0),
+            &mut WaitOnce(false),
+            &SyntheticCost,
+        )
+        .unwrap();
+        assert_eq!(run.observations[0].at, 20);
+        assert_eq!(run.study_time, run.observations[0].duration);
+        assert_eq!(run.elapsed_time, run.study_time + 20);
     }
     #[test]
     fn null_environment_has_identical_probe_outcomes() {

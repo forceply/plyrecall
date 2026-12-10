@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LAB = ROOT / "research/lab"
 POLICIES = ("first-item-v1", "round-robin-v1")
 FAMILIES = ("synthetic-decay-v1", "synthetic-steeper-v1", "synthetic-null-v1")
-PROTOCOL = "synthetic-v1"
+PROTOCOL = "synthetic-v2"
 
 
 def sha(p):
@@ -83,6 +83,18 @@ def load_shard(p):
         raise ValueError("failed/corrupt shard " + str(p))
     if m["protocol"] != PROTOCOL or m["protocol_sha256"] != sha(LAB / "protocol.json"):
         raise ValueError("unexpected protocol")
+    profile = m["profile"]
+    if profile not in ("smoke", "scale", "sensitivity"):
+        raise ValueError("invalid manifest profile")
+    config_path = LAB / (profile + ".json")
+    if m["config"] != read(config_path) or m["dataset"]["config_sha256"] != sha(config_path):
+        raise ValueError("manifest config mismatch")
+    if m["revision"] != subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip():
+        raise ValueError("manifest revision differs from evaluator checkout")
+    if m["lock_sha256"] != sha(ROOT / "Cargo.lock"):
+        raise ValueError("manifest lock mismatch")
+    if tuple(m["algorithm_versions"]) != POLICIES or tuple(m["model_versions"]) != FAMILIES:
+        raise ValueError("unknown model or algorithm version")
     cfg = m["config"]
     expected = {(seed, family, policy) for seed in range(m["seed_first"], m["seed_first"] + m["seed_count"]) for family in FAMILIES for policy in POLICIES}
     rows = {}
@@ -91,7 +103,7 @@ def load_shard(p):
         key = (r["seed"], r["learner"], r["policy"])
         if key not in expected or key in rows:
             raise ValueError("duplicate/unexpected result")
-        if r["protocol"] != PROTOCOL or r["config"] != cfg or not 0 <= r["study_time"] <= cfg["budget"] or not 0 <= r["elapsed_time"] <= cfg["horizon"]:
+        if r["schema_version"] != 2 or r["protocol"] != PROTOCOL or r["config"] != cfg or not 0 <= r["study_time"] <= cfg["budget"] or not 0 <= r["elapsed_time"] <= cfg["horizon"]:
             raise ValueError("unfair or mismatched run")
         if r["probe_total"] != cfg["items"] or not 0 <= r["probe_successes"] <= r["probe_total"] or not 0 <= r["expected_recall_sum"] <= 1000000 * r["probe_total"]:
             raise ValueError("invalid probe outcome")

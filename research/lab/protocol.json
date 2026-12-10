@@ -1,14 +1,20 @@
 {
-  "protocol": "synthetic-v1",
+  "protocol": "synthetic-v2",
   "schema_version": 1,
   "sha256": {
+    "crates/plyrecall-lab/src/external.rs": "7f01bd13c641b4f03af361d1b8b7e80f6ca911dcf4e0ec0453731ad3bf332d79",
+    "crates/plyrecall-lab/src/main.rs": "f9e961c20e9aea0a868ea5720eb283a8813b63ad8f788f20c316b4674fa41b86",
     "crates/plyrecall-lab/src/oracle.rs": "5915b4139526cf6438a9e31792b6b4a1fcbde8cb7d0319a32e6c3f5826e891c9",
-    "crates/plyrecall-lab/src/simulation.rs": "fe33e5436c892509bf2d07fac959b762e2212d900b14bb6b3c03bb50ba56573e",
+    "crates/plyrecall-lab/src/simulation.rs": "fdcdfd8ab394dab0823ccd15cca46ebcbfdc2ca6e6f8b2a3efcc992a6aff20e4",
     "crates/plyrecall-lab/src/statistics.rs": "b431086231fd6ad4bc8a971ff9be47961ace1dff800022896699634c11f2e6d7",
+    "research/lab/external_fixture.py": "9d2ac6485dd9a8d0f0402449e92d82dcd1ec6f578eeb6e4b3b57383bd693253b",
+    "research/lab/manifest.schema.json": "fba624e0c8f25cd05d7d49e6e04172cbf7df7bf9e2fcfa91c3a909592584f0a1",
+    "research/lab/result.schema.json": "6abfc0f373ec40165fc705eb579f128a069c84d42e2dc80afb60ecfa91b0f446",
     "research/lab/scale.json": "6cbee2fc3946fbbae94d1801f9014d35bf205b8e8c6445904cf921f95c2b3b30",
     "research/lab/sensitivity.json": "8bdeb541e8da06349fbdb4df59c5f8761cf41e0030535d63032657f6aa426509",
     "research/lab/smoke.json": "bf1a26026158873671553e1334883eae1f5ba9736617ed080032995c011b844e",
-    "scripts/research_lab.py": "15c7808741f3a72a0fde19d81de45d90a7ed82672be6a7d47007fac589ba05ab"
+    "scripts/check_lab_oracles.py": "b2867e1abd36642338cda567b84707062b0dfad641216b46756810841759a823",
+    "scripts/research_lab.py": "38a79ae6d9b57f14ecad2f9109d83518b8336d3c3551f061a100e89d6309ec33"
   },
   "status": "development-only; no final holdout admission"
 }
