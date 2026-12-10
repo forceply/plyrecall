@@ -7,7 +7,7 @@ SEEDS=100
 def bins(n,days,last):
     count=np.digitize(n,[1,2,4,8])
     gap=np.digitize(days,[1/1440,1/24,1,3])
-    prior=np.where(last==-1,0,last+1)
+    prior=np.where(last==-1,0,last+1).astype(int)
     return count, gap, prior
 
 def fit_models(rows,train):

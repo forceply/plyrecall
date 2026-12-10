@@ -210,6 +210,17 @@
       "status": "aggregate evidence candidate",
       "observations": "Japanese-German learning, six spacings 7min\u201324h, final tests 1\u201328d",
       "limits": "nonmonotonic pattern, sleep and time precision confounds"
+    },
+    {
+      "id": "nioche-adaptive",
+      "source": "https://doi.org/10.5281/zenodo.5536916",
+      "paper": "https://doi.org/10.1145/3397481.3450696",
+      "version_record": 5536917,
+      "rights": "CC BY 4.0 per publisher metadata and Aalto portal",
+      "status": "evaluated, main data only; no raw records committed",
+      "observations": "77636 six-choice recognition trials, 53 learners, 1998 items, six days training and two final assessments per seen item",
+      "limits": "recognition not unaided recall, binary ratings adaptation, policy selection, response duration not full practice time, no action propensities",
+      "sha256": "9930d9b6b4defd544a450bce22bc99994b85ec88ec693a05d5406c5cf5b8e86c"
     }
   ]
 }
