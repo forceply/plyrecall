@@ -10,8 +10,8 @@ from collections import defaultdict
 from statistics import mean
 
 SOURCES = [
-    ("https://osf.io/download/9swgr/", "2206d0352e6ccf165b65874676b0b1fa66aa0646eec1d840c59009112bb6aba9", 79),
-    ("https://osf.io/download/rykx6/", "36c04228bc7fb88871342a6b9427f5c15c09f9dc986425079fd423", 199),
+    ("https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/5915d87db83f69024d0ddfa9", "2206d0352e6ccf165b65874676b0b1fa66aa0646eec1d840c59009112bb6aba9", 79),
+    ("https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/59160bd4594d90024ec21d88", "36c04228bc7fb88871342a6b9427f5c15c09f9dc986425079fd423", 199),
 ]
 CELLS = [(s,e) for s in ("massed","spaced") for e in ("neutral","enthused")]
 
@@ -23,7 +23,9 @@ def norm(value):
 def load(url, sha, n):
     with urllib.request.urlopen(url, timeout=40) as r:
         raw = r.read(2_000_001)
-    assert len(raw) <= 2_000_000 and hashlib.sha256(raw).hexdigest() == sha
+    actual=hashlib.sha256(raw).hexdigest()
+    if len(raw)>2_000_000 or actual!=sha:
+        raise ValueError(f'OSF source checksum mismatch: bytes={len(raw)}, actual={actual}, expected={sha}')
     people = defaultdict(list)
     for row in csv.DictReader(io.StringIO(raw.decode("utf-8-sig"))):
         if row["test_question"] != "1":
