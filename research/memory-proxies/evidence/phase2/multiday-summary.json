@@ -1,0 +1,52 @@
+{
+  "provenance": {
+    "revision": "798377a4d33134c86a239f7424531c2e8570cf61",
+    "doi": "doi:10.18112/openneuro.ds004395.v2.0.0",
+    "file_pairs": 64,
+    "input_manifest_sha256": "9f39df424013a4f7c52da2778647af61da198506cb6759a180479e26a5db2ffb",
+    "counts": {
+      "included_study_sessions": 47,
+      "included_ffr": 18,
+      "intrusion_words": 358,
+      "missing_session_terminations": 4
+    },
+    "session_aggregates": [
+      {
+        "session": 5,
+        "n": 2880,
+        "learners": 5,
+        "recall": 0.05694444444444444
+      },
+      {
+        "session": 6,
+        "n": 2304,
+        "learners": 4,
+        "recall": 0.1384548611111111
+      },
+      {
+        "session": 7,
+        "n": 1728,
+        "learners": 3,
+        "recall": 0.20081018518518517
+      },
+      {
+        "session": 8,
+        "n": 1728,
+        "learners": 3,
+        "recall": 0.28587962962962965
+      },
+      {
+        "session": 9,
+        "n": 1728,
+        "learners": 3,
+        "recall": 0.3107638888888889
+      }
+    ]
+  },
+  "n": 10368,
+  "learners": 5,
+  "items": 576,
+  "min_delay_days": 0.8483013237847222,
+  "max_delay_days": 11.073723483615451,
+  "success_only_latency_median_seconds": 209.1142578125
+}
