@@ -1,0 +1,26 @@
+name: Chess proxy matched rapid v2
+on:
+  workflow_dispatch:
+  push:
+    branches: [openspec/qualify-chess-behavior-proxies]
+    paths: [.github/workflows/chess-proxy-rapid-matched-v2.yml]
+permissions:
+  contents: read
+jobs:
+  rapid:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install chess==1.11.2 zstandard==0.23.0 fastchess==0.1.2 safetensors==0.6.2 huggingface-hub==0.34.4
+      - run: python3 -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python3 -m pip install 'git+https://github.com/PeargentLabs/otter-chess.git@3e1e6c92f04010d3352be1625fe780f6f826aa06#subdirectory=package' 'git+https://github.com/CSSLab/maia2.git@f2a55e6d616907c092aad73cde7db9fbcb863515' 'git+https://github.com/CSSLab/maia3.git@1e13597c42d4858b7cfd7cfdae01e297263364b2'
+      - run: python3 research/chess-proxies/rapid_matched_v2.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rapid-matched-v2
+          path: chess-proxy-output/
+          retention-days: 14
