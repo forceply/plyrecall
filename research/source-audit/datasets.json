@@ -297,6 +297,14 @@
       "access": "SAV file described by publisher; not acquired",
       "purpose": "Interference and sleep replication",
       "status": "Candidate"
+    },
+    {
+      "id": "lumosity-relearning",
+      "url": "https://osf.io/zkyr8/",
+      "rights": "Article open access, data reuse terms not verified; API HTTP 401; no acquisition",
+      "access": "Publisher lists view-only URL; ordinary API 401, no attempt to circumvent",
+      "purpose": "Longitudinal composite cognitive-game learning/skill, not binary recall",
+      "status": "Hold for explicit terms"
     }
   ]
 }

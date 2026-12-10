@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source": "https://journals.plos.org/plosbiology/article/file?id=10.1371%2Fjournal.pbio.3002987.s010&type=supplementary",
+  "sha256": "383276158e8cf84abebbe42e1977250144db62439d691bb6e7038fd8dc06d660",
+  "n_subjects": 33,
+  "n_aggregate_cells": 990,
+  "scope": "secondary analysis of human subject-level position/block means; not original mixed model, new sample, or causal strategy identification",
+  "primary": {
+    "positions": 4,
+    "block_mean_slopes": [
+      0.5932558802308803,
+      0.4574065043290043,
+      0.3694073196248196,
+      0.3355701118326119,
+      0.3459629329004329,
+      0.3117952417027417
+    ],
+    "block6_minus_block1_slope": {
+      "mean": -0.2814606385281386,
+      "ci95_percentile": [
+        -0.36390505411255414,
+        -0.20104678571428572
+      ],
+      "sign_flip_p_two_sided": 4.999750012499375e-05
+    },
+    "error_rate_mean_change": -0.048295454545454544,
+    "directional_result": "supported"
+  },
+  "sensitivity": {
+    "positions": 5,
+    "block_mean_slopes": [
+      0.296724880952381,
+      0.22330436507936507,
+      0.17597425324675323,
+      0.14454610389610392,
+      0.1392273629148629,
+      0.12332582611832613
+    ],
+    "block6_minus_block1_slope": {
+      "mean": -0.17339905483405485,
+      "ci95_percentile": [
+        -0.22471274531024532,
+        -0.12352232683982685
+      ],
+      "sign_flip_p_two_sided": 4.999750012499375e-05
+    },
+    "error_rate_mean_change": -0.059848484848484845,
+    "directional_result": "supported"
+  }
+}

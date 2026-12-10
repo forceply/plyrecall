@@ -1,0 +1,145 @@
+{
+  "scope": "exploratory CC0 repeated-session free recall; not elapsed-time review or scheduler validation",
+  "dataset": "10.18112/openneuro.ds004395.v2.0.0",
+  "revision": "798377a4d33134c86a239f7424531c2e8570cf61",
+  "subjects": 16,
+  "train_subjects": 8,
+  "test_subjects": 8,
+  "files": 96,
+  "included_lists": 1536,
+  "excluded_lists": 0,
+  "train_trials": 12288,
+  "test_trials": 6144,
+  "macro": {
+    "global": {
+      "logloss": 0.6416675449199759,
+      "brier": 0.22470177858031198,
+      "calibration_bias": 0.006320719334825031
+    },
+    "item": {
+      "logloss": 0.6484616697019208,
+      "brier": 0.2275932556270747,
+      "calibration_bias": 0.006977767872021134
+    },
+    "learner": {
+      "logloss": 0.6229320503483907,
+      "brier": 0.216344935011792,
+      "calibration_bias": -0.023868819800791457
+    },
+    "combined": {
+      "logloss": 0.6294610062766495,
+      "brier": 0.21933971515659706,
+      "calibration_bias": -0.022285717413512297
+    },
+    "personalized": {
+      "logloss": 0.6354055625150888,
+      "brier": 0.2219874026088003,
+      "calibration_bias": -0.022469645634310868
+    }
+  },
+  "micro": {
+    "global": {
+      "logloss": 0.6416675449199759,
+      "brier": 0.22470177858031198,
+      "calibration_bias": 0.006320719334825031
+    },
+    "item": {
+      "logloss": 0.6484616697019207,
+      "brier": 0.2275932556270747,
+      "calibration_bias": 0.006977767872021138
+    },
+    "learner": {
+      "logloss": 0.6229320503483907,
+      "brier": 0.216344935011792,
+      "calibration_bias": -0.023868819800791457
+    },
+    "combined": {
+      "logloss": 0.6294610062766495,
+      "brier": 0.21933971515659706,
+      "calibration_bias": -0.022285717413512297
+    },
+    "personalized": {
+      "logloss": 0.6354055625150888,
+      "brier": 0.2219874026088003,
+      "calibration_bias": -0.022469645634310868
+    }
+  },
+  "strata": {
+    "novel": {
+      "n": 3148,
+      "models": {
+        "global": {
+          "logloss": 0.647151905698401,
+          "brier": 0.22734070635666243,
+          "calibration_bias": 0.014293291205854257
+        },
+        "item": {
+          "logloss": 0.6554858426235513,
+          "brier": 0.23085325475561605,
+          "calibration_bias": 0.014749960813243049
+        },
+        "learner": {
+          "logloss": 0.6317052715160391,
+          "brier": 0.2203517451630387,
+          "calibration_bias": -0.01688891242523022
+        },
+        "combined": {
+          "logloss": 0.6398449549168966,
+          "brier": 0.22401062654839296,
+          "calibration_bias": -0.015542646865948731
+        },
+        "personalized": {
+          "logloss": 0.6398449549168966,
+          "brier": 0.22401062654839296,
+          "calibration_bias": -0.015542646865948731
+        }
+      }
+    },
+    "previously_exposed": {
+      "n": 2996,
+      "models": {
+        "global": {
+          "logloss": 0.6359049388684133,
+          "brier": 0.22192896661771144,
+          "calibration_bias": -0.002056335488272432
+        },
+        "item": {
+          "logloss": 0.6410811301968162,
+          "brier": 0.22416786268426825,
+          "calibration_bias": -0.0011887419340424724
+        },
+        "learner": {
+          "logloss": 0.6137137258371235,
+          "brier": 0.2121348421025381,
+          "calibration_bias": -0.031202847977783037
+        },
+        "combined": {
+          "logloss": 0.6185502351419706,
+          "brier": 0.21443182828697974,
+          "calibration_bias": -0.029370893008882824
+        },
+        "personalized": {
+          "logloss": 0.6307409405922282,
+          "brier": 0.21986153179376766,
+          "calibration_bias": -0.02974808092229618
+        }
+      }
+    }
+  },
+  "primary_logloss_contrasts": {
+    "combined_minus_global": {
+      "difference": -0.012206538643326478,
+      "ci95": [
+        -0.03375664909107891,
+        0.006393445182585639
+      ]
+    },
+    "personalized_minus_combined": {
+      "difference": 0.005944556238439404,
+      "ci95": [
+        0.0032144207745416348,
+        0.008708443948080478
+      ]
+    }
+  }
+}

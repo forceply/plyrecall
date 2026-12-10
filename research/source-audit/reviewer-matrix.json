@@ -2,23 +2,23 @@
   "schema_version": 1,
   "disclaimer": "No independent approval; null can mean unavailable or inapplicable and requires review, non-null not proof of completeness.",
   "counts": {
-    "literature input only; independent scientific review required": 67,
-    "hold for targeted verification": 10,
-    "review scoped computation only": 8,
+    "literature input only; independent scientific review required": 70,
+    "hold for targeted verification": 12,
+    "review scoped computation only": 11,
     "retain contrary or uncertain evidence; no positive admission": 5
   },
   "null_field_counts": {
-    "affiliations": 69,
-    "funding": 74,
-    "conflicts": 71,
+    "affiliations": 77,
+    "funding": 81,
+    "conflicts": 79,
     "population": 0,
-    "controls": 31,
-    "splits": 82,
-    "effect_uncertainty": 58,
+    "controls": 33,
+    "splits": 89,
+    "effect_uncertainty": 61,
     "replication": 0,
-    "code": 79,
-    "data": 62,
-    "weights": 90,
+    "code": 87,
+    "data": 69,
+    "weights": 98,
     "rights": 0
   },
   "claims": [
@@ -191,7 +191,7 @@
         "data",
         "weights"
       ],
-      "limitations": "Model-dependent; word tasks; DOI unverified and not relied on",
+      "limitations": "Model-dependent; Japanese-English paired associates; full experimental N, effect sizes and exact comparator extraction pending.",
       "source": "https://pubmed.ncbi.nlm.nih.gov/18590367/",
       "admission": "pending independent review"
     },
@@ -298,7 +298,7 @@
         "data",
         "weights"
       ],
-      "limitations": "Independent implementation and priors need verification",
+      "limitations": "Developer documentation, no peer-reviewed human validation established here; exact version-specific update/defaults and prior calibration pending",
       "source": "https://github.com/fasiha/ebisu",
       "admission": "pending independent review"
     },
@@ -356,7 +356,7 @@
         "data",
         "weights"
       ],
-      "limitations": "Natural experiment; policy-following selection and confounding require scrutiny",
+      "limitations": "Natural experiment; policy-following selection and confounding require scrutiny. Intensity penalty is model-specific, not an actual human-time budget.",
       "source": "https://doi.org/10.1073/pnas.1815156116",
       "admission": "pending independent review"
     },
@@ -1716,6 +1716,160 @@
       ],
       "limitations": "Invented weights, not fitted/default FSRS parameters; documented formulas only; no actual upstream execution, Newton implementation or full cross-language/migration parity",
       "source": "https://github.com/forceply/plyrecall/actions/runs/48585594766",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "pavlik-anderson-activation-2005",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Fitted model, not unique mechanism or prospective scheduler; full design and uncertainty not extracted",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21702785/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "ppe-evaluation-2018",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Publisher full HTML unavailable in this pass; fitted RMSE, no policy or new-user proof; exact dataset-level scores and parameter identifiability pending",
+      "source": "https://doi.org/10.1111/cogs.12602",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "kumarlumosity-models-2022",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "code",
+        "weights"
+      ],
+      "limitations": "Selected repeated users; composite speed-accuracy outcome not binary recall; within-user 80/20 allocation chronology unverified; no intervention; exact PPE supplement scores not extracted",
+      "source": "https://www.nature.com/articles/s41539-022-00142-x",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "scale-invariant-2026",
+      "tier": "C1",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Exact split, parameter identification, independent predictive results and reuse rights pending; no chess or causal scheduling claim",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/41879416/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "walsh-relearning-comparison",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Model discrimination under specific schedules, not chess transfer; abstract verified, full results pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/30148385/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "beta-static-posterior",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Static latent probability only; no learning update, moment-matching/rebalance or exact Ebisu implementation; not human evidence",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48590797522",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "ppe-units-history",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Invented coefficients; no fitted empirical results or original PPE implementation parity; activation not probability",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48590797522",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "cross-world-policy-regret",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No calibrated worlds, actual human costs or causal evidence; equal opportunity slots only; fixed maximin not robust adaptive optimum",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48590797522",
       "admission": "pending independent review"
     }
   ]

@@ -32,3 +32,6 @@ longitudinal-and-chess-sources.md adds focused source assessment; chess-recall-p
 
 ## Sixth-pass evidence
 PEERS public CC0 repeated-session exploratory prediction and exact 96-file manifest, two negative/inconclusive contrasts, documented FSRS-7 synthetic state-transition oracle, and provisional reviewer admission dossier with machine-generated claim-by-claim matrix. All local analyses qualified on GitHub-hosted CI, with original aggregate results and checksum manifests. No third-party code/learned weights imported, no raw participant rows committed. Actual review-history licensing and cross-implementation parity still open.
+
+## Seventh-pass evidence
+model-family-audit.md and memory-policy-oracles.py add ACT-R/PPE, Bayesian uncertainty and alternative policy assumptions. CI 48590797522 passed; artifact and checksum manifest retained. Mathematical counterexamples only, not calibrated human simulation or algorithm admission. Corrected MEMORIZE commentary citation and verified Pavlik/Anderson DOI.

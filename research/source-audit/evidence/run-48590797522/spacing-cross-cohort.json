@@ -1,0 +1,169 @@
+{
+  "scope": "same-data secondary reproduction and held-out cross-experiment prediction; no scheduler or new cohort collected",
+  "sources": [
+    {
+      "url": "https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/5915d87db83f69024d0ddfa9",
+      "sha256": "2206d0352e6ccf165b65874676b0b1fa66aa0646eec1d840c59009112bb6aba9"
+    },
+    {
+      "url": "https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/59160bd4594d90024ec21d88",
+      "sha256": "36c04228bc7fb88871342a6b9427f7a5494e08f5c15c09f9dc986425079fd423"
+    }
+  ],
+  "experiment1": {
+    "participants": 79,
+    "trials": 2844,
+    "overall_correct": 0.5059774964838256,
+    "overall_attempted": 0.8811533052039381,
+    "cells": {
+      "massed_neutral": {
+        "n": 20,
+        "correct": 0.36944444444444446,
+        "attempted": 0.7986111111111112
+      },
+      "massed_enthused": {
+        "n": 20,
+        "correct": 0.4847222222222222,
+        "attempted": 0.9041666666666667
+      },
+      "spaced_neutral": {
+        "n": 19,
+        "correct": 0.6096491228070176,
+        "attempted": 0.9049707602339181
+      },
+      "spaced_enthused": {
+        "n": 20,
+        "correct": 0.5652777777777778,
+        "attempted": 0.9180555555555555
+      }
+    },
+    "contrasts": {
+      "spacing_correct": {
+        "difference": 0.16038011695906432,
+        "ci95": [
+          0.07752192982456135,
+          0.243640350877193
+        ]
+      },
+      "enthusiasm_correct": {
+        "difference": 0.03545321637426899,
+        "ci95": [
+          -0.04923245614035085,
+          0.11783625730994149
+        ]
+      },
+      "enthusiasm_attempted": {
+        "difference": 0.05932017543859647,
+        "ci95": [
+          -0.012171052631578971,
+          0.13417397660818714
+        ]
+      }
+    }
+  },
+  "experiment2": {
+    "participants": 199,
+    "trials": 7164,
+    "overall_correct": 0.27359017308766054,
+    "overall_attempted": 0.8464544946957008,
+    "cells": {
+      "massed_neutral": {
+        "n": 42,
+        "correct": 0.15013227513227514,
+        "attempted": 0.8101851851851852
+      },
+      "massed_enthused": {
+        "n": 53,
+        "correct": 0.16352201257861634,
+        "attempted": 0.8794549266247379
+      },
+      "spaced_neutral": {
+        "n": 52,
+        "correct": 0.3514957264957265,
+        "attempted": 0.8242521367521367
+      },
+      "spaced_enthused": {
+        "n": 52,
+        "correct": 0.4075854700854701,
+        "attempted": 0.8643162393162394
+      }
+    },
+    "contrasts": {
+      "spacing_correct": {
+        "difference": 0.22271345443515256,
+        "ci95": [
+          0.17481651384953273,
+          0.2716302958048241
+        ]
+      },
+      "enthusiasm_correct": {
+        "difference": 0.03473974051804238,
+        "ci95": [
+          -0.013746102779121638,
+          0.08319294699011678
+        ]
+      },
+      "enthusiasm_attempted": {
+        "difference": 0.054666922001827656,
+        "ci95": [
+          -0.011668864852827143,
+          0.12225514701929796
+        ]
+      }
+    }
+  },
+  "cross_cohort": {
+    "shared": {
+      "global": {
+        "logloss": 0.6978012926833813,
+        "brier": 0.25232694450209614,
+        "predicted": 0.5059732958538299,
+        "observed": 0.3082077051926298
+      },
+      "cell": {
+        "logloss": 0.6846641718286166,
+        "brier": 0.24584577113368572,
+        "predicted": 0.5140429622004209,
+        "observed": 0.3082077051926298
+      },
+      "item": {
+        "logloss": 0.5791460853707899,
+        "brier": 0.19617631247568773,
+        "predicted": 0.37905807041609507,
+        "observed": 0.3082077051926298
+      },
+      "item_cell": {
+        "logloss": 0.566467344490355,
+        "brier": 0.19208251625387812,
+        "predicted": 0.39631780837810987,
+        "observed": 0.3082077051926298
+      }
+    },
+    "new": {
+      "global": {
+        "logloss": 0.7011099422699029,
+        "brier": 0.2539811905900356,
+        "predicted": 0.5059732958538299,
+        "observed": 0.16973757677275264
+      },
+      "cell": {
+        "logloss": 0.6982598224884589,
+        "brier": 0.2526267847536882,
+        "predicted": 0.5140429622004209,
+        "observed": 0.16973757677275264
+      },
+      "item": {
+        "logloss": 0.7011099422699029,
+        "brier": 0.2539811905900356,
+        "predicted": 0.5059732958538299,
+        "observed": 0.16973757677275264
+      },
+      "item_cell": {
+        "logloss": 0.6982598224884589,
+        "brier": 0.2526267847536882,
+        "predicted": 0.5140429622004209,
+        "observed": 0.16973757677275264
+      }
+    }
+  }
+}
