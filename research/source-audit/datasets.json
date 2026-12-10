@@ -29,7 +29,7 @@
     {
       "id": "duolingo-hlr",
       "url": "https://doi.org/10.7910/DVN/N8XJME",
-      "rights": "Dataverse terms not accessible in this pass; MIT code license does not imply data license",
+      "rights": "Harvard Dataverse API returned 403; exact terms remain unresolved",
       "access": "not acquired",
       "purpose": "~13M user-word pairs per Duolingo research page; aggregate practice recall",
       "status": "hold until exact file-level terms verified"
@@ -45,7 +45,7 @@
     {
       "id": "eglington-pavlik",
       "url": "https://osf.io/d9rms/",
-      "rights": "article links data and simulation code; separate OSF terms unverified",
+      "rights": "OSF project d9rms metadata reports no explicit license; no acquisition",
       "access": "not acquired",
       "purpose": "independent delayed recall, trial latency, adaptive schedule evaluation",
       "status": "priority replication candidate after rights"
@@ -81,6 +81,52 @@
       "access": "created",
       "purpose": "nonidentification, fixed branching sensitivity",
       "status": "used in CI; no empirical claim"
+    },
+    {
+      "id": "fsrs-anki-20k",
+      "url": "https://huggingface.co/datasets/open-spaced-repetition/FSRS-Anki-20k",
+      "doi": "10.57967/hf/3079",
+      "version": "982db773ab401c1ce5994d28c5730550479e053c",
+      "rights": "Custom license permits own research by individuals/university students; no public redistribution; other contexts require permission; gated",
+      "access": "Metadata and license only",
+      "purpose": "Memory calibration",
+      "status": "Hold for owner permission and CI authorization"
+    },
+    {
+      "id": "cowan-variability",
+      "url": "https://osf.io/k2yg9/",
+      "rights": "No explicit project license via OSF API",
+      "access": "Metadata only",
+      "purpose": "Item and associative recall interactions",
+      "status": "Hold"
+    },
+    {
+      "id": "u-behavior",
+      "url": "https://doi.org/10.5061/dryad.cnp5hqck8",
+      "version": "425169",
+      "rights": "CC0 from Dryad API",
+      "access": "Metadata only; API 401 and public file HEAD 403",
+      "purpose": "Adoption and outcomes randomized contrast",
+      "status": "Hold for ordinary authorized acquisition",
+      "file_id": 4604242,
+      "sha256": "b8813b93d19646d535e249eab58afa7c219eecdc5fae4d823c4679d4b061172d"
+    },
+    {
+      "id": "yang-jiang-sequence",
+      "url": "https://doi.org/10.1371/journal.pbio.3002987.s010",
+      "rights": "CC BY attributed PLOS supplementary data",
+      "access": "Public 213352-byte XLSX verified in CI, no raw file committed",
+      "purpose": "Independent reanalysis of human sequential retrieval latency",
+      "status": "Used for same-data reproduction only",
+      "sha256": "383276158e8cf84abebbe42e1977250144db62439d691bb6e7038fd8dc06d660"
+    },
+    {
+      "id": "retrieval-wild",
+      "url": "https://doi.org/10.5281/zenodo.23035645",
+      "rights": "Catalog CC BY but original publication prohibits sharing child-level records; no assumption catalog includes data",
+      "access": "Not acquired",
+      "purpose": "Persistence vs learning",
+      "status": "Exclude raw data unless author resolves conflict"
     }
   ]
 }

@@ -14,3 +14,8 @@ These are reported boundary conditions, contrary evidence and computational chec
 11. Rubin & Wenzel (1996): several different forgetting functions fit selected datasets similarly; Anderson & Tweney (1997) demonstrate aggregate power-like curves from heterogeneous exponential individuals. A 2024 survey (doi:10.3758/s13423-024-02514-3) merits full extraction.
 12. 2025 retrieval versus elaboration synthesis (ERIC EJ1492680): reported small advantage, g=.14, against a stronger comparator. 2026 classroom meta-analysis (doi:10.1007/s10648-026-10225-5): spacing versus less-distributed practice not significant (p=.59). Do not extrapolate a massed-versus-spaced effect to two competent adaptive schedulers.
 13. 2026 longitudinal chess practice study (doi:10.1177/09567976261452568) excluded players who discontinued activity; survivor selection and unobserved study prevent identifying causal practice effects.
+
+14. Cowan et al. (2024), doi:10.1073/pnas.2311077121: associative spacing benefits disappear with varying pair content even when item memory benefits; test association and item recall separately. Exclusion of almost half of Experiment 1 recruits limits generalization.
+15. Sadegh-Zadeh et al. (2026), doi:10.3389/feduc.2026.1818557: learner-disjoint HLR AUC .535 vs GBM .607, despite lower HLR MAE; weaker features and different labels/splits prevent a fair algorithm superiority claim.
+16. Folkestad et al. (2026), doi:10.1099/acmi.0.001226.v3: large changes in spaced/interleaved behavior without significant exam gains; adherence is not a validated outcome surrogate.
+17. Van den Broek et al. (2026), doi:10.1002/acp.70217: stepwise learner-paced MCQ increases persistence slightly without learning benefit; no user data imported due to ethical restriction.

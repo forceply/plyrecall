@@ -21,3 +21,5 @@
 - CI run 48559553980 passed on f3a221a684d1022dcdbafb42b1b3c608f0418737; raw results preserved.
 - Full primary-source extraction, systematic inclusion/exclusion log, dependency and dataset license verification, real human-data replication, and reviewer admission remain open.
 - Checkboxes intentionally remain unchecked in accordance with AGENTS.md until evidence and independent review support completion.
+
+- Second-pass review added direct chess sequence research, independent-author HLR reimplementation, item/association interaction and adoption-vs-outcome negative evidence. CI 48562846835 reproduced a human behavioral pattern on original public data with independent estimator and protocol; no new human sample. Exact original model and chess-memory validation remain unqualified. Dataset access blockers recorded; no external code or raw subject rows imported into repository.
