@@ -221,6 +221,36 @@
       "observations": "77636 six-choice recognition trials, 53 learners, 1998 items, six days training and two final assessments per seen item",
       "limits": "recognition not unaided recall, binary ratings adaptation, policy selection, response duration not full practice time, no action propensities",
       "sha256": "9930d9b6b4defd544a450bce22bc99994b85ec88ec693a05d5406c5cf5b8e86c"
+    },
+    {
+      "id": "wilschut-speech-adaptive",
+      "source": "https://osf.io/cpfsq/",
+      "paper": "https://doi.org/10.1016/j.csl.2023.101578",
+      "rights": "CC BY 4.0 explicitly verified OSF project license",
+      "status": "public behavioral file checksums verified, not evaluated",
+      "observations": "50 participants per publication; speech/typing, adaptive vs Leitner-inspired, immediate and 4\u20138 day recall, accuracy and latency",
+      "limits": "verify cohort and schema; modality and ASR scoring effects, not chess or accessibility-specific population",
+      "files": [
+        {
+          "name": "data.rds",
+          "url": "https://osf.io/download/jf62w/",
+          "sha256": "26bc3aa4015143a9e2f3eab2862970a19cecb866f9b5040999e066d7419538d5"
+        },
+        {
+          "name": "data_long.rds",
+          "url": "https://osf.io/download/723vt/",
+          "sha256": "6d8494f1e5f567b00c925e79ea5e551b8a77feb93a9b284677b2b5a5eabbcde8"
+        }
+      ]
+    },
+    {
+      "id": "belardi-spacing",
+      "source": "https://osf.io/djxmr/",
+      "paper": "https://doi.org/10.3389/fpsyg.2021.757262",
+      "rights": "OSF explicitly No license",
+      "status": "blocked, metadata only",
+      "observations": "spacing, feedback, retrieval, multimodality",
+      "limits": "check 2025 correction; author-reported evidence only"
     }
   ]
 }

@@ -2,7 +2,7 @@ name: Agent B adaptive recognition model comparison
 on:
   push:
     branches: [openspec/qualify-human-memory-proxies]
-    paths: ['research/memory-proxies/phase5*','research/memory-proxies/fsrs_external.mjs','.github/workflows/memory-proxies-phase5.yml']
+    paths: ['research/memory-proxies/phase5.py','research/memory-proxies/fsrs_external.mjs','.github/workflows/memory-proxies-phase5.yml']
   workflow_dispatch:
 permissions:
   contents: read

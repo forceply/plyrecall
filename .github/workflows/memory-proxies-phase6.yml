@@ -2,7 +2,7 @@ name: Agent B conditional learner replay and personalization
 on:
   push:
     branches: [openspec/qualify-human-memory-proxies]
-    paths: ['research/memory-proxies/phase6*','research/memory-proxies/test_phase6.py','.github/workflows/memory-proxies-phase6.yml']
+    paths: ['research/memory-proxies/phase6.py','research/memory-proxies/test_phase6.py','.github/workflows/memory-proxies-phase6.yml']
   workflow_dispatch:
 permissions:
   contents: read
