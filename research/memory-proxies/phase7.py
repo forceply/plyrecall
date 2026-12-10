@@ -75,13 +75,28 @@ def summary_policy(main,follow):
     res=[]
     for phase,df in (("learning",main),("immediate",main),("matched_immediate",follow),("delayed",follow)):
         a=aggregates(df,"immediate" if phase=="matched_immediate" else phase)
-        for modality,adapt,base in (("Typing","SST","LT"),("Speaking","SSS","LS")):
+        for modality,adapt,base,contrast in (("Typing","SST","LT","adaptive_minus_leitner"),("Speaking","SSS","LS","adaptive_minus_leitner"),("Adaptive","SSS","SST","speech_minus_typing"),("Leitner","LS","LT","speech_minus_typing")):
             pairs=[(g[adapt],g[base]) for u,g in a.items() if adapt in g and base in g and g[adapt]["n"]>0 and g[base]["n"]>0]
             def metric(fn):
                 arr=np.array([[fn(x),fn(y)] for x,y in pairs]);d=arr[:,0]-arr[:,1];ix=np.random.default_rng(SEED).integers(0,len(d),(5000,len(d)))
-                return {"adaptive_mean":float(arr[:,0].mean()),"leitner_mean":float(arr[:,1].mean()),"paired_delta":float(d.mean()),"ci95":np.quantile(d[ix].mean(axis=1),[.025,.975]).tolist()}
-            res.append({"phase":phase,"modality":modality,"paired_learners":len(pairs),"correct_items_or_trials":metric(lambda a:a["correct"]),"scored_fraction":metric(lambda a:a["correct"]/a["n"]),"scored_n":metric(lambda a:a["n"]),"all_n":metric(lambda a:a["all_trials"]),"response_seconds":metric(lambda a:a["rt"]) if phase!="delayed" else None,"finite_rt_count":metric(lambda a:a["rt_n"]) if phase!="delayed" else None})
+                return {"first_mean":float(arr[:,0].mean()),"second_mean":float(arr[:,1].mean()),"paired_delta":float(d.mean()),"ci95":np.quantile(d[ix].mean(axis=1),[.025,.975]).tolist()}
+            res.append({"phase":phase,"modality":modality,"contrast":contrast,"first_block":adapt,"second_block":base,"paired_learners":len(pairs),"correct_items_or_trials":metric(lambda a:a["correct"]),"scored_fraction":metric(lambda a:a["correct"]/a["n"]),"scored_n":metric(lambda a:a["n"]),"all_n":metric(lambda a:a["all_trials"]),"response_seconds":metric(lambda a:a["rt"]) if phase!="delayed" else None,"finite_rt_count":metric(lambda a:a["rt_n"]) if phase!="delayed" else None})
     return res
+
+def followup_recovery(follow):
+    imm={};long={}
+    for r in follow.itertuples(index=False):
+        k=key(r); d=long if r.retention=="LONG" else imm
+        if k in d:raise ValueError("duplicate followup key")
+        if r.retention=="LONG" or scored(r):d[k]=int(r.correct)
+    out=[]
+    for b in BLOCKS:
+        counts=np.zeros((2,2),int);by=collections.defaultdict(lambda:np.zeros((2,2),int))
+        for k in imm.keys()&long.keys():
+            if k[1]!=b:continue
+            i,j=imm[k],long[k];counts[i,j]+=1;by[k[0]][i,j]+=1
+        out.append({"block":b,"n":int(counts.sum()),"learners":len(by),"counts_immediate_by_delayed":counts.tolist(),"persistence_pooled":float(counts[1,1]/counts[1].sum()) if counts[1].sum() else None,"recovery_pooled":float(counts[0,1]/counts[0].sum()) if counts[0].sum() else None})
+    return out
 
 def features(r,m):
     h=r["hist"]; ex=math.log1p(r["exposures"])
@@ -133,7 +148,7 @@ def main():
     metrics,latency,cold=evaluate(rows);policy=summary_policy(main,follow);shift=transfer(rows)
     # Coverage of long test vs released immediate data; not a raw-data export.
     long=follow[follow.retention=="LONG"];imm=follow[follow.retention=="IMM"];lkeys={key(r) for r in long.itertuples(index=False)};ikeys={key(r) for r in imm.itertuples(index=False)}
-    summary={"dataset":"https://osf.io/cpfsq/","input_hashes":{k:v[1] for k,v in FILES.items()},"main_n":len(main),"followup_n":len(follow),"participants":int(main.participant_number.nunique()),"unique_items":int(main.id.nunique()),"predictive_history_counts":counts,"scored_n":len(rows),"long_n":len(long),"long_unique_keys":len(lkeys),"long_matched_immediate_keys":len(lkeys&ikeys),"policy":policy,"latency":latency,"cold":cold,"external_transfer":shift,"qualification":"exploratory cued recall reanalysis; not blind-specific or causal simulator admission"}
+    summary={"dataset":"https://osf.io/cpfsq/","input_hashes":{k:v[1] for k,v in FILES.items()},"main_n":len(main),"followup_n":len(follow),"participants":int(main.participant_number.nunique()),"unique_items":int(main.id.nunique()),"predictive_history_counts":counts,"scored_n":len(rows),"long_n":len(long),"long_unique_keys":len(lkeys),"long_matched_immediate_keys":len(lkeys&ikeys),"policy":policy,"followup_recovery":followup_recovery(follow),"latency":latency,"cold":cold,"external_transfer":shift,"qualification":"exploratory cued recall reanalysis; not blind-specific or causal simulator admission"}
     (a.output/"modality-summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")
     (a.output/"modality-metrics.jsonl").write_text("".join(json.dumps(r,allow_nan=False)+"\n" for r in metrics))
     (a.output/"SHA256SUMS").write_text("".join(hashlib.sha256(f.read_bytes()).hexdigest()+"  "+f.name+"\n" for f in sorted(a.output.glob("*.json*"))))
