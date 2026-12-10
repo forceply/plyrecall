@@ -1,0 +1,665 @@
+{
+  "dataset": "10.18112/openneuro.ds004395.v2.0.0",
+  "repository": "OpenNeuroDatasets/ds004395",
+  "revision": "798377a4d33134c86a239f7424531c2e8570cf61",
+  "license": "CC0",
+  "selection": "first 16 lexicographically ordered subjects among first 24 with six complete event-file paths and allowed byte size; alternate train/test; metadata-only selection",
+  "subjects": [
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP063/ses-0/eeg/sub-LTP063_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "cb85f01d010549ef602c0132c27003247351bdde",
+          "bytes": 154762
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP063/ses-1/eeg/sub-LTP063_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "08d558de53b714cabad617bc04307d6cb38ca3e5",
+          "bytes": 157936
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP063/ses-2/eeg/sub-LTP063_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "26ca2207aeb2d6d3edb3e01c19cbd2205072a569",
+          "bytes": 150317
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP063/ses-3/eeg/sub-LTP063_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "db12d8f52693660a4207dfd45a688d312ee6871f",
+          "bytes": 164136
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP063/ses-4/eeg/sub-LTP063_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "807a03b13a10391af320ca1c2788e61d62a8565c",
+          "bytes": 156022
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP063/ses-5/eeg/sub-LTP063_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "b90697b2a2f3deafe103e51b5abe4d5f6201d7c6",
+          "bytes": 162071
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP064/ses-0/eeg/sub-LTP064_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "355291ff7ebe319bf637de5d888b5e98f9b9f58c",
+          "bytes": 174741
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP064/ses-1/eeg/sub-LTP064_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "2452a2779668a9a9b0ef29386aeb76f44147d691",
+          "bytes": 172252
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP064/ses-2/eeg/sub-LTP064_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "cd9464315e6a210eb1206e4e9cf9de6cd0f44bc9",
+          "bytes": 158392
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP064/ses-3/eeg/sub-LTP064_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "ee2dbef0d1589a515822b7107a1d47f1f7264c77",
+          "bytes": 170955
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP064/ses-4/eeg/sub-LTP064_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "c750ab892d39e1dbb7ae3d65777a1e4d09960412",
+          "bytes": 159160
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP064/ses-5/eeg/sub-LTP064_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "e6edf6613b37ab623b38ccea66b867304f5140a6",
+          "bytes": 174069
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP065/ses-0/eeg/sub-LTP065_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "65c14090e6cee00304c31c1e40c06216780cf326",
+          "bytes": 158627
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP065/ses-1/eeg/sub-LTP065_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "5abf634ff1ed052f08e3a927abe850c71632026e",
+          "bytes": 156164
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP065/ses-2/eeg/sub-LTP065_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "c64e675073c244105c0fae8bce8ab19c256f2b56",
+          "bytes": 149845
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP065/ses-3/eeg/sub-LTP065_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "287a29e4e86a40a8ffcb6e4c0cd006245191b3a4",
+          "bytes": 154503
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP065/ses-4/eeg/sub-LTP065_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "98dd1ef7a268c0c7487278fe9c36d1bf0ebf181f",
+          "bytes": 151208
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP065/ses-5/eeg/sub-LTP065_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "feeafae9fae24423193bc250ffde527448b23c30",
+          "bytes": 148521
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP066/ses-0/eeg/sub-LTP066_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "459a592a017fe98e7b801b4e485748192203f96d",
+          "bytes": 163805
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP066/ses-1/eeg/sub-LTP066_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "45ce59cffa08da2a38100d95768fe1c5aa508635",
+          "bytes": 157810
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP066/ses-2/eeg/sub-LTP066_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "57f209e8df74c7c790b133ac01fd95ea05cfb332",
+          "bytes": 157845
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP066/ses-3/eeg/sub-LTP066_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "a01ac138d18e6f17be9c69eae4bcc520c7223080",
+          "bytes": 168020
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP066/ses-4/eeg/sub-LTP066_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "d5b45a56dc815ce99cdc9f39fe109c44c3beece2",
+          "bytes": 156837
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP066/ses-5/eeg/sub-LTP066_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "4e3cf48558375e275de4e9bd21fa2eff5978bea3",
+          "bytes": 167845
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP067/ses-0/eeg/sub-LTP067_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "48fb7e7e51291174460e6962ccd7b36b18d484fb",
+          "bytes": 168468
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP067/ses-1/eeg/sub-LTP067_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "7e323204bcfe9c76dce10518b3a31bd4488a681e",
+          "bytes": 157235
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP067/ses-2/eeg/sub-LTP067_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "2b9de5a3694d619301795e75c69b0613b8f41432",
+          "bytes": 154274
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP067/ses-3/eeg/sub-LTP067_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "9acfa48dd2c1d1d0ac94c8ecd3b5fac702ce38ad",
+          "bytes": 158997
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP067/ses-4/eeg/sub-LTP067_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "9f372d0de9fae326c499d883b209856d7ed483f5",
+          "bytes": 181867
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP067/ses-5/eeg/sub-LTP067_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "4f8aab3dd1d2305d5e6987b3c34657ea4034bffa",
+          "bytes": 173138
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP069/ses-0/eeg/sub-LTP069_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "d8f4ac178006380c12a9a6d71ca7e5a05be42705",
+          "bytes": 157365
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP069/ses-1/eeg/sub-LTP069_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "1eef17b666af9d289c8d07455dbf9e96707645b7",
+          "bytes": 153186
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP069/ses-2/eeg/sub-LTP069_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "09055625c6d2a0c39d5a10167fb48e30a7cc155a",
+          "bytes": 162212
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP069/ses-3/eeg/sub-LTP069_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "61ed786f425416c9c1b3d17d70552c951267a399",
+          "bytes": 151001
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP069/ses-4/eeg/sub-LTP069_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "7b6074d419be060391e0c8b386d226fecf4615bb",
+          "bytes": 158444
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP069/ses-5/eeg/sub-LTP069_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "91e09071a7fd916b33d1941b527fecea134a7560",
+          "bytes": 161026
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP070/ses-0/eeg/sub-LTP070_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "c5eba6dbf1ed00b81db72c7ac05ea3769ed5fce1",
+          "bytes": 152150
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP070/ses-1/eeg/sub-LTP070_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "2e2fb5b416e11c3aac63b5e07d747cfa95277da1",
+          "bytes": 147780
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP070/ses-2/eeg/sub-LTP070_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "6e073eaefe74baee0db7cecb5462de34066e0948",
+          "bytes": 151396
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP070/ses-3/eeg/sub-LTP070_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "2608d1e7139cacf4d06d4650ac22f836952cb174",
+          "bytes": 160481
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP070/ses-4/eeg/sub-LTP070_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "760501e5107550c2f9cece45f58b403b4a381c2b",
+          "bytes": 149921
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP070/ses-5/eeg/sub-LTP070_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "aeb98046bf42e160819a55aa544fc73b43dcdb7c",
+          "bytes": 162395
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP073/ses-0/eeg/sub-LTP073_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "47782f86c665cc097b61a0ce5247bdc6cd23136d",
+          "bytes": 163247
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP073/ses-1/eeg/sub-LTP073_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "5d3bc2b1bbac03417a75451d7abf2158dccf034b",
+          "bytes": 168911
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP073/ses-2/eeg/sub-LTP073_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "5fc0da311ecbc0097a06678ec874deb2bcd916f4",
+          "bytes": 151037
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP073/ses-3/eeg/sub-LTP073_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "97b9912e09c0b50ec464f40101b5e4ea50ee0f55",
+          "bytes": 153138
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP073/ses-4/eeg/sub-LTP073_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "9db23e2326f6d719f3a5937c7237b7f9cd27cd05",
+          "bytes": 169206
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP073/ses-5/eeg/sub-LTP073_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "adda9e4019fe431aca28189858c7a3532a101b71",
+          "bytes": 172036
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP074/ses-0/eeg/sub-LTP074_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "6f894c6e260d3d8b559b5e6a519e2b1b37b534e4",
+          "bytes": 161492
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP074/ses-1/eeg/sub-LTP074_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "5ea468ca16866de0c64992e1bade2cc72630cdcc",
+          "bytes": 157346
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP074/ses-2/eeg/sub-LTP074_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "65e4b909fc84f7d7552d8527b74f2223b6825c57",
+          "bytes": 168412
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP074/ses-3/eeg/sub-LTP074_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "db92f5e0af3a6f4921e5f8afcea87682cfcc140f",
+          "bytes": 169361
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP074/ses-4/eeg/sub-LTP074_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "cf8c167f7bb627d9f26ff8aacd9fc73fe114512d",
+          "bytes": 173015
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP074/ses-5/eeg/sub-LTP074_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "072d656e3ecee42871a6d5a5a9cc9b558886f2b0",
+          "bytes": 159999
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP075/ses-0/eeg/sub-LTP075_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "9b4817f172ce1ac719b1832b0c2550a61c69c126",
+          "bytes": 155596
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP075/ses-1/eeg/sub-LTP075_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "6418e1dc17122c3012322e8bcc06d7e06d43f9ac",
+          "bytes": 155543
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP075/ses-2/eeg/sub-LTP075_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "caf67c914fd87cbdc4b38f7a8607aa894ee6de48",
+          "bytes": 148477
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP075/ses-3/eeg/sub-LTP075_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "336ded55f7025398685b349c241edaa36d6aa43f",
+          "bytes": 152885
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP075/ses-4/eeg/sub-LTP075_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "8693aba20db007dfe84aad68875134c169be073c",
+          "bytes": 148880
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP075/ses-5/eeg/sub-LTP075_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "d2fa13e0abc596227dd48628e9bf20b66dec8258",
+          "bytes": 147493
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP076/ses-0/eeg/sub-LTP076_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "9e8941ba9d8746a3e3e8983c437567853079b873",
+          "bytes": 162778
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP076/ses-1/eeg/sub-LTP076_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "b43e28d97ecc737684e0b42ebc7ea85083c78c93",
+          "bytes": 152358
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP076/ses-2/eeg/sub-LTP076_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "198454e5d2c38277c3ffb5eadd875a3f6a51e28f",
+          "bytes": 158169
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP076/ses-3/eeg/sub-LTP076_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "b4e97cde60eb71ba870f170959e4c604acd26233",
+          "bytes": 176384
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP076/ses-4/eeg/sub-LTP076_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "2168fd338d0c678acd988aea8180cd4f2c9e0a19",
+          "bytes": 181098
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP076/ses-5/eeg/sub-LTP076_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "df48e2560c25cba9434d137be46d0ae398c80198",
+          "bytes": 162992
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP077/ses-0/eeg/sub-LTP077_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "0c4a9c48c000ca2c8a3c235bb9dc67feb6a350c1",
+          "bytes": 165270
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP077/ses-1/eeg/sub-LTP077_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "8f6ee2717d847b5d9bcf45872177df2bfbfeffff",
+          "bytes": 158589
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP077/ses-2/eeg/sub-LTP077_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "c2edcc104316ea708577be2809b9998e9dc04996",
+          "bytes": 170183
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP077/ses-3/eeg/sub-LTP077_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "6288d99ce73b3b422a4cd6b18fbc2b8c3f60d464",
+          "bytes": 163940
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP077/ses-4/eeg/sub-LTP077_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "78481ae4ff29d947987c3184d2e0560b9655ace2",
+          "bytes": 156610
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP077/ses-5/eeg/sub-LTP077_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "2f389a4126a33d15259a54ae1a44079b202de7b3",
+          "bytes": 167876
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP079/ses-0/eeg/sub-LTP079_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "25e99016db84882e58cd1930cbd125b0d8de2b6b",
+          "bytes": 163365
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP079/ses-1/eeg/sub-LTP079_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "1abf81b4904c4dca75b44d6e0d8c0d95b8f610d7",
+          "bytes": 161410
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP079/ses-2/eeg/sub-LTP079_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "064b26ef959368b747c19d96211f8f5e6265ee4a",
+          "bytes": 152342
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP079/ses-3/eeg/sub-LTP079_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "86bede477fb24857f19d6f71066c1eaeb15f906c",
+          "bytes": 165073
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP079/ses-4/eeg/sub-LTP079_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "1ea248968977c179c92f31ed2bb9cdd0181aa4dd",
+          "bytes": 162782
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP079/ses-5/eeg/sub-LTP079_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "af103ccea148f7b9721f8644a316ace04d62add1",
+          "bytes": 159651
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP081/ses-0/eeg/sub-LTP081_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "31e03ccd02fa75314d3ebb225498c486c769278a",
+          "bytes": 155659
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP081/ses-1/eeg/sub-LTP081_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "91aa5e5b5cc88c02a5bb3e2811dd4e00b02a926b",
+          "bytes": 159589
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP081/ses-2/eeg/sub-LTP081_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "c6e3b5b7e35f4313345f4ed418a4c9eaefaf6d60",
+          "bytes": 159668
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP081/ses-3/eeg/sub-LTP081_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "471f6dce427964910e4955db37096a0c804dde30",
+          "bytes": 158684
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP081/ses-4/eeg/sub-LTP081_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "68089e0f2909d60926fb24b54a83e090b546d7da",
+          "bytes": 152895
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP081/ses-5/eeg/sub-LTP081_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "ae2142fd4163c93f5f500d96f3fffb812d340911",
+          "bytes": 153325
+        }
+      ],
+      "split": "test"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP082/ses-0/eeg/sub-LTP082_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "45004fc95012f322d33fc0123533c05419e03b98",
+          "bytes": 161879
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP082/ses-1/eeg/sub-LTP082_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "51c30acfefe7a70066010be481c775ba51b934c6",
+          "bytes": 153439
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP082/ses-2/eeg/sub-LTP082_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "489df46d38d625fc150e73ff3ae254d62346d91d",
+          "bytes": 152828
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP082/ses-3/eeg/sub-LTP082_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "009e675b84aea57f2c006371ce84b40e70082586",
+          "bytes": 153403
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP082/ses-4/eeg/sub-LTP082_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "34b541179bc48a58d9de5d392c87b64101defb11",
+          "bytes": 160804
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP082/ses-5/eeg/sub-LTP082_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "b9b4acb3ac85948601983b06ddd671dfc9ce0e5a",
+          "bytes": 164547
+        }
+      ],
+      "split": "train"
+    },
+    {
+      "files": [
+        {
+          "session": 0,
+          "path": "sub-LTP085/ses-0/eeg/sub-LTP085_ses-0_task-ltpFR_events.tsv",
+          "git_blob_sha1": "7173616b2f1ce4c68a0587cde5714f5f9ee0fc9a",
+          "bytes": 159930
+        },
+        {
+          "session": 1,
+          "path": "sub-LTP085/ses-1/eeg/sub-LTP085_ses-1_task-ltpFR_events.tsv",
+          "git_blob_sha1": "1b1bb915ec522b7e63b22cdb8d568cf1f679e439",
+          "bytes": 162396
+        },
+        {
+          "session": 2,
+          "path": "sub-LTP085/ses-2/eeg/sub-LTP085_ses-2_task-ltpFR_events.tsv",
+          "git_blob_sha1": "ced924541d3fe68b56223318c01b8535c8587fe5",
+          "bytes": 161663
+        },
+        {
+          "session": 3,
+          "path": "sub-LTP085/ses-3/eeg/sub-LTP085_ses-3_task-ltpFR_events.tsv",
+          "git_blob_sha1": "8e210c46f20f1683ad7dc169cdf5c8dbc2d82924",
+          "bytes": 152341
+        },
+        {
+          "session": 4,
+          "path": "sub-LTP085/ses-4/eeg/sub-LTP085_ses-4_task-ltpFR_events.tsv",
+          "git_blob_sha1": "f126b61b02515020185dd7b394c0607f0835a78d",
+          "bytes": 153552
+        },
+        {
+          "session": 5,
+          "path": "sub-LTP085/ses-5/eeg/sub-LTP085_ses-5_task-ltpFR_events.tsv",
+          "git_blob_sha1": "846f6c8695cac78d8472b32201d220581fb7de0e",
+          "bytes": 168475
+        }
+      ],
+      "split": "test"
+    }
+  ]
+}

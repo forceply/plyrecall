@@ -43,6 +43,10 @@ jobs:
         run: |
           python3 research/source-audit/chess_recall_order.py > evidence/chess-recall-order.json
           cat evidence/chess-recall-order.json
+      - name: Evaluate bounded CC0 repeated-session free recall
+        run: |
+          python3 research/source-audit/peers_prediction.py > evidence/peers-prediction.json
+          cat evidence/peers-prediction.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
