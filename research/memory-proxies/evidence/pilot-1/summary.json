@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "provenance": {
+    "revision": "d8120f8d7999d2d36b5022fec732107c9db310eb",
+    "files": 97,
+    "input_manifest_sha256": "75ee50f4e1c40abdc120677e5d4b90b110bf9bbe283be3f064ff1cf431d8f4de",
+    "doi": "doi:10.18112/openneuro.ds005411.v1.0.0"
+  },
+  "counts": {
+    "practice_or_invalid": 96,
+    "included_lists": 1887,
+    "intrusion_distinct_words": 1637,
+    "invalid_lists": 1
+  },
+  "n": 22656,
+  "learners": 47,
+  "items": 618,
+  "prevalence": 0.3230049435028249,
+  "success_only_output_latency_seconds": {
+    "n": 7318,
+    "median": 3.8315000000000055
+  },
+  "causal_control": {
+    "logged_a": 0.7,
+    "target_b_world1": 0.9,
+    "target_b_world2": 0.3,
+    "target_support": 0,
+    "effect_bounds": [
+      -0.7,
+      0.3
+    ],
+    "identified": false
+  },
+  "scenario_status": "conditional, no human proxy admission",
+  "scenarios": [
+    {
+      "model_id": "null",
+      "family": "passive-exposure fitted readout",
+      "effects": [
+        {
+          "delay_seconds": 10,
+          "massed": 0.32355505820244457,
+          "spaced": 0.32355505820244457,
+          "delta": 0.0,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 60,
+          "massed": 0.32355505820244457,
+          "spaced": 0.32355505820244457,
+          "delta": 0.0,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 86400,
+          "massed": 0.32355505820244457,
+          "spaced": 0.32355505820244457,
+          "delta": 0.0,
+          "out_of_support": true
+        }
+      ],
+      "forgetting_delta_60_minus_10": 0.0,
+      "assumption_only_stress": [
+        {
+          "assumed_logit_shift": -1.0,
+          "recall": 0.14963308002770812
+        },
+        {
+          "assumed_logit_shift": -0.5,
+          "recall": 0.22487462555180238
+        },
+        {
+          "assumed_logit_shift": 0.0,
+          "recall": 0.32355505820244457
+        },
+        {
+          "assumed_logit_shift": 0.5,
+          "recall": 0.44090702375296387
+        },
+        {
+          "assumed_logit_shift": 1.0,
+          "recall": 0.5652552292579682
+        }
+      ]
+    },
+    {
+      "model_id": "count",
+      "family": "passive-exposure fitted readout",
+      "effects": [
+        {
+          "delay_seconds": 10,
+          "massed": 0.4242213930791129,
+          "spaced": 0.4242213930791129,
+          "delta": 0.0,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 60,
+          "massed": 0.4242213930791129,
+          "spaced": 0.4242213930791129,
+          "delta": 0.0,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 86400,
+          "massed": 0.4242213930791129,
+          "spaced": 0.4242213930791129,
+          "delta": 0.0,
+          "out_of_support": true
+        }
+      ],
+      "forgetting_delta_60_minus_10": 0.0,
+      "assumption_only_stress": [
+        {
+          "assumed_logit_shift": -1.0,
+          "recall": 0.21324624157366326
+        },
+        {
+          "assumed_logit_shift": -0.5,
+          "recall": 0.3088571303890324
+        },
+        {
+          "assumed_logit_shift": 0.0,
+          "recall": 0.4242213930791129
+        },
+        {
+          "assumed_logit_shift": 0.5,
+          "recall": 0.5484802727405234
+        },
+        {
+          "assumed_logit_shift": 1.0,
+          "recall": 0.6669743884839404
+        }
+      ]
+    },
+    {
+      "model_id": "gap",
+      "family": "passive-exposure fitted readout",
+      "effects": [
+        {
+          "delay_seconds": 10,
+          "massed": 0.5407847236915805,
+          "spaced": 0.5407847236915805,
+          "delta": 0.0,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 60,
+          "massed": 0.09693391692596932,
+          "spaced": 0.09693391692596932,
+          "delta": 0.0,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 86400,
+          "massed": 4.211411522650795e-06,
+          "spaced": 4.211411522650795e-06,
+          "delta": 0.0,
+          "out_of_support": true
+        }
+      ],
+      "forgetting_delta_60_minus_10": -0.44385080676561117,
+      "assumption_only_stress": [
+        {
+          "assumed_logit_shift": -1.0,
+          "recall": 0.037987647318009084
+        },
+        {
+          "assumed_logit_shift": -0.5,
+          "recall": 0.06112472151044748
+        },
+        {
+          "assumed_logit_shift": 0.0,
+          "recall": 0.09693391692596932
+        },
+        {
+          "assumed_logit_shift": 0.5,
+          "recall": 0.1503617957854992
+        },
+        {
+          "assumed_logit_shift": 1.0,
+          "recall": 0.22587243932822426
+        }
+      ]
+    },
+    {
+      "model_id": "count_gap",
+      "family": "passive-exposure fitted readout",
+      "effects": [
+        {
+          "delay_seconds": 10,
+          "massed": 0.5683060326787618,
+          "spaced": 0.5683060326787618,
+          "delta": 0.0,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 60,
+          "massed": 0.15795079386348437,
+          "spaced": 0.15795079386348437,
+          "delta": 0.0,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 86400,
+          "massed": 4.883301334569282e-05,
+          "spaced": 4.883301334569282e-05,
+          "delta": 0.0,
+          "out_of_support": true
+        }
+      ],
+      "forgetting_delta_60_minus_10": -0.4103552388152774,
+      "assumption_only_stress": [
+        {
+          "assumed_logit_shift": -1.0,
+          "recall": 0.0645519734019681
+        },
+        {
+          "assumed_logit_shift": -0.5,
+          "recall": 0.1021505316180234
+        },
+        {
+          "assumed_logit_shift": 0.0,
+          "recall": 0.15795079386348437
+        },
+        {
+          "assumed_logit_shift": 0.5,
+          "recall": 0.2362130207990831
+        },
+        {
+          "assumed_logit_shift": 1.0,
+          "recall": 0.337701297054211
+        }
+      ]
+    },
+    {
+      "model_id": "power_trace",
+      "family": "passive-exposure fitted readout",
+      "effects": [
+        {
+          "delay_seconds": 10,
+          "massed": 0.6021570501201978,
+          "spaced": 0.4506409396775047,
+          "delta": -0.15151611044269314,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 60,
+          "massed": 0.30617915875868346,
+          "spaced": 0.2569393660789225,
+          "delta": -0.049239792679760974,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 86400,
+          "massed": 0.0019451761347429345,
+          "spaced": 0.001944688324756443,
+          "delta": -4.878099864914776e-07,
+          "out_of_support": true
+        }
+      ],
+      "forgetting_delta_60_minus_10": -0.1937015735985822,
+      "assumption_only_stress": [
+        {
+          "assumed_logit_shift": -1.0,
+          "recall": 0.11285170729339987
+        },
+        {
+          "assumed_logit_shift": -0.5,
+          "recall": 0.1733688011620527
+        },
+        {
+          "assumed_logit_shift": 0.0,
+          "recall": 0.2569393660789225
+        },
+        {
+          "assumed_logit_shift": 0.5,
+          "recall": 0.3630992734054009
+        },
+        {
+          "assumed_logit_shift": 1.0,
+          "recall": 0.4845205680541307
+        }
+      ]
+    },
+    {
+      "model_id": "exp_trace",
+      "family": "passive-exposure fitted readout",
+      "effects": [
+        {
+          "delay_seconds": 10,
+          "massed": 0.6063309264625933,
+          "spaced": 0.4155729404271949,
+          "delta": -0.19075798603539845,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 60,
+          "massed": 0.1786342109932387,
+          "spaced": 0.09124581850870532,
+          "delta": -0.08738839248453338,
+          "out_of_support": false
+        },
+        {
+          "delay_seconds": 86400,
+          "massed": 6.305116760146985e-16,
+          "spaced": 6.305116760146985e-16,
+          "delta": 0.0,
+          "out_of_support": true
+        }
+      ],
+      "forgetting_delta_60_minus_10": -0.32432712191848956,
+      "assumption_only_stress": [
+        {
+          "assumed_logit_shift": -1.0,
+          "recall": 0.03562208402999595
+        },
+        {
+          "assumed_logit_shift": -0.5,
+          "recall": 0.05740434198131658
+        },
+        {
+          "assumed_logit_shift": 0.0,
+          "recall": 0.09124581850870532
+        },
+        {
+          "assumed_logit_shift": 0.5,
+          "recall": 0.1420316289493548
+        },
+        {
+          "assumed_logit_shift": 1.0,
+          "recall": 0.21441463117851312
+        }
+      ]
+    },
+    {
+      "model_id": "reverse_delay_control",
+      "recall_10s": 0.2,
+      "recall_60s": 0.8,
+      "expected_failure": true
+    },
+    {
+      "model_id": "no_learning_control",
+      "recall_10s": 0.5,
+      "recall_60s": 0.5,
+      "expected_failure": true
+    }
+  ]
+}
