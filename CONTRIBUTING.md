@@ -1,0 +1,2 @@
+# Contributing
+Use OpenSpec changes and separate branches. Pin code, weights, data versions, toolchain, splits and random seeds. Provide raw machine-readable evidence, negative results and reproduction instructions. Verify code, weights and dataset rights separately. Obtain owner approval before importing proprietary code or selecting a license. Independent review is mandatory before scientific admission.

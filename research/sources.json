@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "maia-1",
+      "url": "https://arxiv.org/abs/2006.01855",
+      "status": "author-reported",
+      "claim": "Human move prediction, original evaluation excludes first 10 plies.",
+      "limitations": "Not memory or learning intervention; opening-only replication needed.",
+      "rights": "GPL-3.0 code, weights/data unqualified"
+    },
+    {
+      "id": "maia-2",
+      "url": "https://arxiv.org/abs/2409.20553",
+      "status": "author-reported",
+      "claim": "Rating-conditioned move prediction.",
+      "limitations": "Temporal and player holdouts and frequency baselines needed.",
+      "rights": "MIT code, weights/data unqualified"
+    },
+    {
+      "id": "maia-3",
+      "url": "https://arxiv.org/abs/2605.19091",
+      "status": "author-reported",
+      "claim": "57.1% move-match reported for 79M model.",
+      "limitations": "Not recall; independent replication needed.",
+      "rights": "AGPL-3.0 code, weights/data unqualified"
+    },
+    {
+      "id": "out-of-book",
+      "url": "https://arxiv.org/abs/2612.07598",
+      "status": "candidate",
+      "claim": "Reports Maia-3 Chess960 perplexity 1.6–1.9x higher.",
+      "limitations": "Recent preprint, independence and methods unverified.",
+      "rights": "Unqualified"
+    },
+    {
+      "id": "srs-simulator",
+      "url": "https://github.com/open-spaced-repetition/srs-simulator",
+      "status": "candidate",
+      "claim": "Multiple memory environments.",
+      "limitations": "Conditional simulation only.",
+      "rights": "Unqualified"
+    },
+    {
+      "id": "human-practice",
+      "url": "https://www.nature.com/articles/s41539-020-00074-4",
+      "status": "candidate",
+      "claim": "Item performance and time cost matter.",
+      "limitations": "Domain transfer unverified.",
+      "rights": "Unqualified"
+    },
+    {
+      "id": "act-r",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18590367/",
+      "status": "candidate",
+      "claim": "Computational practice scheduling.",
+      "limitations": "Check transfer and replication.",
+      "rights": "Unqualified"
+    },
+    {
+      "id": "chrest",
+      "url": "https://www.chrest.info/software.html",
+      "status": "candidate",
+      "claim": "Chess chunking and templates.",
+      "limitations": "Not established for opening training.",
+      "rights": "Unqualified"
+    },
+    {
+      "id": "anki",
+      "url": "https://huggingface.co/datasets/open-spaced-repetition/anki-revlogs-10k",
+      "status": "candidate",
+      "claim": "Historical human reviews.",
+      "limitations": "Domain shift and policy selection.",
+      "rights": "Restricted, permission required before acquisition"
+    },
+    {
+      "id": "lichess",
+      "url": "https://database.lichess.org/",
+      "status": "candidate",
+      "claim": "Historical games.",
+      "limitations": "Moves not recall labels; unobserved study.",
+      "rights": "Verify exact subset terms"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+/target/
+/data/
+/weights/
+/.venv/
+__pycache__/
+.env
+/results/local/

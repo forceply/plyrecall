@@ -1,0 +1,14 @@
+schema: spec-driven
+context: |
+  English. Rust-first public research lab, GitHub-hosted CI.
+  Verify claims, qualify proxies independently, freeze protocols before optimization.
+  No private BlindBase source, restricted data or publishing.
+rules:
+  proposal:
+    - State scope, non-goals, dependencies and falsification criteria.
+  design:
+    - Specify evidence, licensing, independent holdouts and resource ceilings.
+  specs:
+    - Use SHALL and WHEN/THEN scenarios.
+  tasks:
+    - Require replication, negative results, CI and independent review.
