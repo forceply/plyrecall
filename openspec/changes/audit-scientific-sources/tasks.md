@@ -27,3 +27,5 @@
 - Third pass: pinned FSRS Python/Rust methodology and version discrepancy, exact metric counterexamples, independent public re-exposure data reproduction, additional interference and failed-replication literature. GitHub CI 48564918097 passed. Review log access remains restricted; no human scheduler comparison performed.
 
 - Fifth pass: chess-specific public dataset and frozen exploratory recall-order analysis, CI 48570099168 passed. Primary result inconclusive, secondary observed placement count not accuracy; both preserved. SELECT/time-variant forgetting source boundaries refined. No longitudinal review-history model or exact FSRS state-transition qualification.
+
+- Sixth pass: provisional reviewer matrix and tier-specific admission gates; PEERS CC0 six-session learner-disjoint exploratory protocol and immutable 96-file manifest; new source audit of KARL, Mnemosyne, multi-session PPE, retrieval/restudy and failed sleep/interference replication. Exact FSRS state transition and licensed flashcard-history access still open.

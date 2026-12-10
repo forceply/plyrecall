@@ -1,0 +1,1669 @@
+{
+  "schema_version": 1,
+  "disclaimer": "No independent approval; null can mean unavailable or inapplicable and requires review, non-null not proof of completeness.",
+  "counts": {
+    "literature input only; independent scientific review required": 67,
+    "hold for targeted verification": 9,
+    "review scoped computation only": 7,
+    "retain contrary or uncertain evidence; no positive admission": 4
+  },
+  "null_field_counts": {
+    "affiliations": 66,
+    "funding": 71,
+    "conflicts": 68,
+    "population": 0,
+    "controls": 31,
+    "splits": 81,
+    "effect_uncertainty": 58,
+    "replication": 0,
+    "code": 76,
+    "data": 61,
+    "weights": 87,
+    "rights": 0
+  },
+  "claims": [
+    {
+      "id": "spacing-meta",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Heterogeneous materials and intervals; no chess; publication bias and clustering need extraction",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "spacing-ridge",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not repeated adaptive schedules; no chess or universal gap",
+      "source": "https://escholarship.org/uc/item/0kp5q19x",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "forgetting",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Savings is relearning effort, not probability of correct recall; schedule/time drift",
+      "source": "https://doi.org/10.1371/journal.pone.0120644",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "retrieval",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Restudy not necessarily equal active elaboration; feedback and test format moderators",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/25150680/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "transfer",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Task similarity and transfer test matter; no chess transposition estimate",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29733621/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "interleave",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Heterogeneous interventions; no guarantee interleaving variants helps",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31556629/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "expanding",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not universal superiority of equal spacing either",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/17576148/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "classroom",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Recent paper, moderators and bias analysis pending; children not chess experts",
+      "source": "https://doi.org/10.1007/s10648-026-10225-5",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "actr",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Model-dependent; word tasks; DOI unverified and not relied on",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/18590367/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "item-time",
+      "tier": "C3/C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "weights"
+      ],
+      "limitations": "Independent items assumption; authors explicitly identify transfer as missing",
+      "source": "https://doi.org/10.1038/s41539-020-00074-4",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "hlr",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "weights"
+      ],
+      "limitations": "Company authors; aggregate p_recall not chess move recall; split and online A/B details pending",
+      "source": "https://aclanthology.org/P16-1174/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "fsrs7",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "weights"
+      ],
+      "limitations": "Retrospective self-graded reviews, unequal inputs and some split/pretrain differences. No causal comparison; parameters and formula drift. No data/code clearance.",
+      "source": "https://github.com/open-spaced-repetition/srs-benchmark",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "sm2",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Historical heuristic, not optimality proof; code rights separate",
+      "source": "https://super-memory.org/english/ol/sm2.htm",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "leitner",
+      "tier": "C0",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Original edition not inspected; rules vary",
+      "source": "https://www.supermemo.com/en/blog/licensing-and-copyrighting-of-supermemo-algorithms",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "ebisu",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Independent implementation and priors need verification",
+      "source": "https://github.com/fasiha/ebisu",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "ssp",
+      "tier": "C3",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Optimality conditional on Markov state, actions, costs, transition model; real effect pending",
+      "source": "https://dblp.org/rec/conf/kdd/YeSC22.html",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "ssp-plus",
+      "tier": "C1/C3",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "weights"
+      ],
+      "limitations": "Industry involvement; no chess; rights and causal claims pending",
+      "source": "https://ieeexplore.ieee.org/abstract/document/10059206/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "memo",
+      "tier": "C1/C3; causal admission pending",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Natural experiment; policy-following selection and confounding require scrutiny",
+      "source": "https://doi.org/10.1073/pnas.1815156116",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "templates",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Board recall != move or line recall; model underdetermination",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/8812020/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "random-chess",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Randomization method affects residual structure; not direct opening training",
+      "source": "https://doi.org/10.3758/s13421-016-0663-2",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chrest",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No opening learning qualification; licensing unresolved",
+      "source": "https://www.chrest.info/software.html",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "specialization",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Expertise selection and task specificity; not randomized scheduler trial",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21585497/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "opening-depth",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Fritz book definition; deliberate novelty, calculation and game/player clustering; no true memory labels",
+      "source": "https://doi.org/10.1371/journal.pone.0026692",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "opening-count",
+      "tier": "C0/C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Highly sensitive to branching, transpositions, actual repertoire and deliberate departures",
+      "source": "https://doi.org/10.1371/journal.pone.0026692",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-habits",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No study exposure or recall measurement; rating/selection confounding",
+      "source": "https://doi.org/10.1038/s41598-023-27735-9",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "sequence",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Motor skill != declarative chess; interference may be opposite in other settings",
+      "source": "https://doi.org/10.3758/s13421-021-01168-z",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "curriculum",
+      "tier": "C0",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not evidence for human prerequisite order",
+      "source": "https://doi.org/10.1145/1553374.1553380",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-transfer",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No ideal design with both active and passive controls",
+      "source": "https://doi.org/10.1016/j.edurev.2016.02.002",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "ope",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No support => non-identification; sequential scheduling needs stronger assumptions",
+      "source": "https://mlanthology.org/icml/2011/dudik2011icml-doubly/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "maia1",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not memory; opening evaluation excluded; compare frequency baselines",
+      "source": "https://arxiv.org/abs/2006.01855",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "maia2",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "data",
+        "weights"
+      ],
+      "limitations": "Shared authors with Maia1; not independent replication; rating not memory state",
+      "source": "https://arxiv.org/abs/2409.20553v2",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "maia3",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "data",
+        "weights"
+      ],
+      "limitations": "No evidence for recall or scheduling; shared authors",
+      "source": "https://arxiv.org/abs/2605.19091v1",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "out-of-book",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Variant distribution shift also changes geometry and search; not causal memory ablation; fresh preprint",
+      "source": "https://arxiv.org/abs/2612.07598v1",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "opening-fraction-arithmetic",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No reproduction of archival dataset or empirical correlation",
+      "source": "https://doi.org/10.1371/journal.pone.0026692",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "universal-observed-monotonicity",
+      "tier": "C0",
+      "status": "rejected",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Observed savings vary; this does not reject a monotonic latent probability",
+      "source": "https://doi.org/10.1371/journal.pone.0120644.t003",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "unsupported-policy-identification",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Synthetic existence proof only; not a human effect or policy ranking",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48559553980",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "rubin-wenzel",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Selected data sets with at least five delays and high fit; selection favors smooth patterns; no individual chess inference",
+      "source": "https://scholars.duke.edu/publication/651313",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "aggregation-artifact",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Computational analysis and reanalysis; population curve not individual law",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/9337590/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "forgetting-survey",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Full sample and effect extraction pending",
+      "source": "https://doi.org/10.3758/s13423-024-02514-3",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "personalized-review",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Offered review count matched, not necessarily actual wall-clock time; generic control not strong adaptive baseline; shared learner/items allow transfer; single instructor",
+      "source": "https://doi.org/10.1177/0956797613504302",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "retrieval-elaboration",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Full authors, methods, uncertainty and DOI pending; active controls matter",
+      "source": "https://eric.ed.gov/?id=EJ1492680",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "proactive-interference",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "List-learning task, sample and effect sizes pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/18980403/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "knowledge-tracing",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Procedural learning; assumptions on latent mastery and skill assignment; no prerequisite causality established",
+      "source": "https://doi.org/10.1007/BF01099821",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-chunking",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Classic small-sample paradigm; precise sample details pending; board reconstruction differs from move recall",
+      "source": "https://www.sciencedirect.com/science/article/pii/0010028573900042",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-chunk-revisit",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Same research lineage as template theory; independent research group evidence pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/9709441/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "rl-ope",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Theory and simulation; requires action support and suitable logging/model assumptions",
+      "source": "https://proceedings.mlr.press/v48/jiang16.html",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "rl-long-horizon",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "RL benchmarks; no spaced repetition human validation",
+      "source": "https://proceedings.mlr.press/v48/thomasa16.html",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-practice-2026",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Over 40k Chess.com players; retained active users only; longitudinal observation, not random assignment",
+      "source": "https://doi.org/10.1177/09567976261452568",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-diversity",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Observational; confounded by skill, effort, choice; sample pending",
+      "source": "https://escholarship.org/uc/item/5c76v07h",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "hlr-reanalysis-2026",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "weights"
+      ],
+      "limitations": "Not new independent population or exact original model replication; aggregate session recall; different features/splits; no policy comparison; no proof of causal benefit",
+      "source": "https://doi.org/10.3389/feduc.2026.1818557",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "hlr-prospective",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "controls",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Selection on participation in both weeks; same historical corpus; no randomized action",
+      "source": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1818557/full",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-opening-encoding",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No delayed retention; no counterbalancing verified; prior familiarity differs; fixed order/line confounding; small imbalanced groups; same Russian-language publication not independent",
+      "source": "https://psychologyinrussia.com/volumes/index.php?article=2889",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "mnemonic-variability",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Performance-based exclusions 47, incomplete trials 102, technical 5; recognition/association tasks, not chess; cannot infer direct transposition effects",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10962934/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "u-behavior",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Bundled coaching and incentives; post-treatment adherence association noncausal; nonsignificance not equivalence",
+      "source": "https://www.microbiologyresearch.org/content/journal/acmi/10.1099/acmi.0.001226.v3",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "sequence-strategy",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "effect_uncertainty",
+        "weights"
+      ],
+      "limitations": "Latent strategy not directly observed, no chess or spaced-review intervention; model comparison not unique cognitive mechanism",
+      "source": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3002987",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "sequence-slope-reanalysis",
+      "tier": "C2 (behavioral pattern only)",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "same-data-human",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Same original sample, no new experiment; aggregate means; no mechanism identification; contrast direction known from paper; not original mixed model",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48562846835",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-novice-chunks",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Two participants; competing CHREST explanation documented in contemporaneous commentary; not opening sequence retention or policy validation.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11321637/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "mcq-pacing",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Completion and short-term quiz recall differ; no delayed chess inference; individual data prohibited for ethical reasons",
+      "source": "https://onlinelibrary.wiley.com/doi/10.1002/acp.70217",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chrest-competing-explanation",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Comparison on existing two-person data, not independent cohort; models differ in predictions for random positions.",
+      "source": "https://doi.org/10.1111/1467-9450.00225",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chrest-author-reply",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Same participants and authors as original training paper; does not settle mechanism.",
+      "source": "https://doi.org/10.1111/1467-9450.00224",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "fsrs-refit",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Changes training freshness and CPU budget; developer result; no policy comparison or independent rerun",
+      "source": "https://github.com/open-spaced-repetition/srs-benchmark-rust/blob/4bf44748f0773269ee27cda2d940c6a673341d41/README.md",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "metric-cancellation",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No empirical FSRS ranking; illustrative shared history bin, not exact upstream bin implementation",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48564918097",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "reconsolidation-failed",
+      "tier": "C4",
+      "status": "failed-replication",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Specific motor and declarative sequence paradigms; no blanket disproof of reconsolidation; small individual experiments",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27114514/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "interference-retrieval",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not chess; cue-independent inhibition is a mechanism interpretation; exact group Ns pending",
+      "source": "https://www.tandfonline.com/doi/full/10.1080/09658211.2019.1710216",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "context-transfer",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Physical context and associative tasks not chess; no fixed transfer sign",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34819361/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "list-strength",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Recognition not recall; immediate task; null depends on design; not universal competition law",
+      "source": "https://link.springer.com/article/10.3758/s13421-026-01875-5",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "spacing-feedback-corrected",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Digital vocabulary learning not chess; learning trials vary by subject; correction changes units, not original numbers",
+      "source": "https://doi.org/10.3389/fpsyg.2025.1629682",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "consolidation-spacing",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Repeated tests of same pairs; retention conditional on immediate success (post-treatment selection); neural associations not causal; between-group correlations often nonsignificant",
+      "source": "https://www.nature.com/articles/s42003-025-07964-6",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "reexposure-author",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Dataset-only report; exact delay and exclusion protocol unverified; recognition after interruption, not long-term chess recall",
+      "source": "https://zenodo.org/records/22812671",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "reexposure-reanalysis",
+      "tier": "C2 (recognition pattern only)",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "same-data-human",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Original cohort, author exclusion protocol unverified, no equivalence from nonsignificance, no chess or long-delay policy inference",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48564918097",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "vdvelde-2026-timescales",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Model-dependent comparison; alternative time-variant mechanisms not uniquely distinguished; not FSRS-7 parity or chess",
+      "source": "https://doi.org/10.1038/s41539-026-00447-1",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "select-2021-item-selection",
+      "tier": "C3",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "effect_uncertainty",
+        "data",
+        "weights"
+      ],
+      "limitations": "Attrition and reinstall exclusions, conditioning on post-assignment review counts/time; estimated normalized forgetting is not fixed-horizon objective recall; review timing user-controlled; no ITT established",
+      "source": "https://doi.org/10.1038/s41539-021-00105-8",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "vdvelde-2024-coldstart",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Target speed of forgetting is fitted latent parameter; naturalistic retrospective evaluation; not directly measured memory or causal gain",
+      "source": "https://doi.org/10.1007/s11257-024-09401-5",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "motz-2017-spacing-engagement",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "code",
+        "weights"
+      ],
+      "limitations": "Included sample, not ITT; second experiment changes items, incentive and instructor; word recall not chess; null enthusiasm contrast not equivalence",
+      "source": "https://doi.org/10.1371/journal.pone.0181775",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "motz-spacing-reanalysis",
+      "tier": "C4",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "same-data-human",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Same original cohorts, exact-response scoring and factorial averaging differ from original author model; directional reproduction only; not ITT or chess",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48569024870",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "motz-cross-cohort-priors",
+      "tier": "C1",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Exploratory novel secondary analysis; 27 items selected using experiment 1 difficulty; changed items, instructor and incentive; no uncertainty interval for scores; no longitudinal histories; not an exact literature replication",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48569024870",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "dual-power-curve-properties",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Generic mathematical model, not exact FSRS weights, state transitions or scheduler parity; not empirical",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48569024870",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "gong-2015-chess-chunks",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "No masters; selected group contrast; only two boards per condition, immediate visual reconstruction, repeated presentation can create chunks; not direct move recall or unique mechanism",
+      "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118756",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-order-adjacency",
+      "tier": "C2",
+      "status": "inconclusive",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Condition-dependent complete-case selection; numeric structure mapping not documented; no duration field; conditional on shared pieces; novel metric, not exact reproduction of chunk size; no move recall",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48570099168",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chess-placement-count",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Observed placements, not accuracy; source has no duration field or explicit structure-code dictionary, conditional on observed boards; nonrandom group selection; exploratory secondary endpoint",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48570099168",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "lane-chang-declarative-chess",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Cross-sectional regression; self-reported experience, no randomized study intervention; no direct opening-move recall",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29101550/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "karl-content-prediction",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "weights"
+      ],
+      "limitations": "Feature, split, temporal cutoff, user overlap, label and uncertainty extraction pending; trivia not chess; calibration not causal policy benefit",
+      "source": "https://aclanthology.org/2024.emnlp-main.784/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "karl-online",
+      "tier": "C4",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Small sample; exact intervention randomization, path dependence, outcome horizon, baseline comparability and uncertainty pending; do not generalize",
+      "source": "https://aclanthology.org/2024.emnlp-main.784/",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "walsh-session-distribution",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Unbalanced designs, session count correlated with elapsed study time (r\u00b2=.51); no preregistration; raw data by author request; subscription body unavailable",
+      "source": "https://doi.org/10.3758/s13421-022-01361-8",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "bailes-sleep-interference",
+      "tier": "C4",
+      "status": "failed-replication",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "affiliations",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Sleep/wake and time of day confounded; different training criterion and filler tasks from original; small protective effects remain possible",
+      "source": "https://doi.org/10.1371/journal.pone.0220419",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "holm-retrieval-satisfaction",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Subjective confidence and satisfaction not verified learning benefit or causal reinforcement mechanism; OSF data rights unresolved",
+      "source": "https://doi.org/10.1371/journal.pone.0292866",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "higham-spaced-restudy",
+      "tier": "C4",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Substantial attrition, performance/exclusion criteria, ratings change time on task; specific delayed outcome magnitudes pending",
+      "source": "https://doi.org/10.1007/s10648-023-09809-2",
+      "admission": "pending independent review"
+    }
+  ]
+}

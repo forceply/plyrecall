@@ -14,3 +14,5 @@ C5: practical chess benefit requires randomized or appropriately designed prospe
 - Approve or reject explicit dataset permissions and external code imports separately; if denied, retain as blockers, do not substitute mirrors.
 - Determine whether to proceed with direct chess human study and preregistration (owner approval, consent, recruitment, fixed horizons, blind scoring).
 - Do not freeze production memory or policy architecture from this dossier. OpenSpec remains active until independent review.
+
+The matrix is generated from claim-level evidence via generate_review_matrix.py. Every entry retains the original tier, status, null fields, limitations and source URL. Suggested disposition is not independent approval. A null field may be inapplicable (e.g. weights for a theoretical paper), and non-null text can still be incomplete; the reviewer must examine original context. The code and data rights are independent. For the new sources, KARL has MIT code but missing explicit dataset licensing, SlimStampen cold-start data are restricted by agreement, and CC0 PEERS is a behavioral rather than flashcard-history corpus.

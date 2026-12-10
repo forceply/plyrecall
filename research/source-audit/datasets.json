@@ -215,7 +215,7 @@
     {
       "id": "vdvelde-coldstart-osf",
       "url": "https://osf.io/379sb/",
-      "rights": "No explicit project license; actual data processing agreements restrict sharing",
+      "rights": "Paper explicitly restricts raw data under data-processing agreement; OSF analysis code distinct; no acquisition",
       "access": "metadata only",
       "purpose": "retrospective cold-start prior evaluation",
       "status": "hold"
@@ -246,6 +246,54 @@
       "purpose": "Exploratory immediate chess board reconstruction/order, not spaced move recall",
       "status": "Used, primary inconclusive; numeric structure labels retained",
       "sha256": "4afc40e31be27864b455a2a6a1f1c610ce6156872f774357623d058d8eb4e5d4"
+    },
+    {
+      "id": "karl-trivia",
+      "url": "https://huggingface.co/datasets/nbalepur/KARL",
+      "rights": "No dataset license in HF card metadata; MIT code license not inherited",
+      "access": "Public ungated metadata only; revision 198aa632c0e8dca71c579f0647041d27d479a9e7, 123143 rows",
+      "purpose": "Content-aware longitudinal prediction",
+      "status": "Hold for explicit permission"
+    },
+    {
+      "id": "mnemosyne-logs",
+      "url": "https://mnemosyne-proj.org/help/memory-research",
+      "rights": "Project describes voluntary anonymous data availability; exact dataset release license not established",
+      "access": "Historical announcement and project documentation only",
+      "purpose": "Long-term flashcard prediction",
+      "status": "Hold"
+    },
+    {
+      "id": "peers-cc0",
+      "url": "https://doi.org/10.18112/openneuro.ds004395.v2.0.0",
+      "rights": "CC0 in pinned dataset_description.json",
+      "access": "Public behavioral TSVs, 96-file manifest fixed; only behavioral events; no EEG/demographics",
+      "purpose": "Repeated-session free-recall prediction, not elapsed-time scheduling",
+      "status": "Protocol committed; CI pending"
+    },
+    {
+      "id": "holm-reward",
+      "url": "https://osf.io/dsvp9/",
+      "rights": "OSF project-level license absent; article CC BY distinct",
+      "access": "Metadata only; EncodeTestOSF.csv 667735 bytes",
+      "purpose": "Five-session word-pair recall and confidence",
+      "status": "Hold"
+    },
+    {
+      "id": "higham-restudy",
+      "url": "https://osf.io/39p7w/",
+      "rights": "OSF project-level license absent; article CC BY distinct",
+      "access": "Metadata only",
+      "purpose": "Multi-session retrieval/restudy",
+      "status": "Hold"
+    },
+    {
+      "id": "bailes-interference",
+      "url": "https://doi.org/10.1371/journal.pone.0220419.s001",
+      "rights": "CC BY PLOS supporting data",
+      "access": "SAV file described by publisher; not acquired",
+      "purpose": "Interference and sleep replication",
+      "status": "Candidate"
     }
   ]
 }

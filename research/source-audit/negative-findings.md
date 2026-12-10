@@ -38,3 +38,7 @@ These are reported boundary conditions, contrary evidence and computational chec
 
 25. Gong et al. (2015) public data permit a chess-specific exploratory analysis, but our chance-adjusted recall-order contrast is inconclusive; only 26/50 participants have eligible boards in both numeric structure codes. Secondary placement count differs, but does not measure accuracy. Do not cherry-pick the secondary finding or treat the data as proof of chunking or knowledge transfer.
 26. SELECT randomized item-selection trial (2021) reports beneficial normalized forgetting estimates after excluding short-use and cross-assignment learners and controlling post-assignment review duration/counts; early attrition also differs. Random assignment does not make every selected-subgroup estimand causal. No fixed-horizon chess test or modern adaptive baseline.
+
+27. Bailes et al. 2020: replication of the large protective sleep-by-interference interaction failed, while main interference effect remained; small effects not excluded. Do not add a fixed large overnight protection term.
+28. Walsh et al. 2022: session count mattered more than ramp/taper/level allocation at fixed repetitions; unbalanced design, no preregistration, author-request data. Null schedule contrasts do not prove equivalence.
+29. KARL content-aware evaluation is a promising competitor but its small online sample and separate data/weights rights require verification; improved prediction does not imply universal benefit.
