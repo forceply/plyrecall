@@ -1,0 +1,42 @@
+{
+  "maia-chess": {
+    "revision": "749204cf5979ce7f8b0412e804a4ee7c83c49ff8",
+    "tree_truncated": false,
+    "scanned": 166,
+    "omitted_large": [],
+    "errors": [],
+    "matches": [],
+    "manifest_paths": [
+      "LICENSE",
+      "blunder_prediction/maia_chess_backend/torch/blocks.py",
+      "blunder_prediction/maia_chess_backend/torch/new_blocks.py",
+      "requirements.txt"
+    ]
+  },
+  "maia2": {
+    "revision": "f2a55e6d616907c092aad73cde7db9fbcb863515",
+    "tree_truncated": false,
+    "scanned": 37,
+    "omitted_large": [],
+    "errors": [],
+    "matches": [],
+    "manifest_paths": [
+      "LICENSE",
+      "maia2/requirements.txt",
+      "pyproject.toml"
+    ]
+  },
+  "maia3": {
+    "revision": "1e13597c42d4858b7cfd7cfdae01e297263364b2",
+    "tree_truncated": false,
+    "scanned": 17,
+    "omitted_large": [],
+    "errors": [],
+    "matches": [],
+    "manifest_paths": [
+      "LICENSE",
+      "pyproject.toml",
+      "requirements.txt"
+    ]
+  }
+}

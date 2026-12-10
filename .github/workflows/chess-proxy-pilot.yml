@@ -2,7 +2,7 @@ name: Chess proxy bounded pilot
 on:
   push:
     branches: [openspec/qualify-chess-behavior-proxies]
-    paths: ['research/chess-proxies/**', '.github/workflows/chess-proxy-pilot.yml']
+    paths: ['research/chess-proxies/pilot.py', 'research/chess-proxies/pilot-manifest.json', '.github/workflows/chess-proxy-pilot.yml']
   workflow_dispatch:
 permissions:
   contents: read

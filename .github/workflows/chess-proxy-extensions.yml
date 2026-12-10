@@ -1,0 +1,45 @@
+name: Chess proxy longitudinal and Chess960 pilots
+on:
+  push:
+    branches: [openspec/qualify-chess-behavior-proxies]
+    paths: ['research/chess-proxies/longitudinal.py', 'research/chess-proxies/ood.py', '.github/workflows/chess-proxy-extensions.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  longitudinal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install chess==1.11.2 zstandard==0.23.0
+      - run: python3 research/chess-proxies/longitudinal.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chess-proxy-longitudinal
+          path: chess-proxy-output/
+          retention-days: 14
+  chess960:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [5m, 23m, 79m]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install chess==1.11.2 zstandard==0.23.0
+      - run: python3 -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python3 -m pip install 'git+https://github.com/CSSLab/maia3.git@1e13597c42d4858b7cfd7cfdae01e297263364b2'
+      - run: python3 research/chess-proxies/ood.py ${{ matrix.model }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chess-proxy-ood-${{ matrix.model }}
+          path: chess-proxy-output/
+          retention-days: 14
