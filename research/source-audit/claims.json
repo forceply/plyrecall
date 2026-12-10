@@ -927,7 +927,13 @@
       "weights": null,
       "rights": "Attributed public summary facts or original synthetic construction; no upstream code",
       "audit_depth": "Executed in GitHub CI; raw output retained",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "verification": {
+        "run_id": 48559553980,
+        "artifact": "reanalysis.json",
+        "kind": "mathematical",
+        "independent_cohort": false
+      }
     },
     {
       "id": "universal-observed-monotonicity",
@@ -981,7 +987,13 @@
       "weights": null,
       "rights": "Attributed public summary facts or original synthetic construction; no upstream code",
       "audit_depth": "Executed in GitHub CI; raw output retained",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "verification": {
+        "run_id": 48559553980,
+        "artifact": "reanalysis.json",
+        "kind": "mathematical",
+        "independent_cohort": false
+      }
     },
     {
       "id": "rubin-wenzel",
@@ -1521,7 +1533,13 @@
       "weights": null,
       "rights": "CC BY attributed source, raw rows not retained or redistributed",
       "audit_depth": "GitHub CI run 48562846835 success; protocol and raw aggregate output retained",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "verification": {
+        "run_id": 48562846835,
+        "artifact": "sequence-reanalysis.json",
+        "kind": "same-data-human",
+        "independent_cohort": false
+      }
     },
     {
       "id": "chess-novice-chunks",
@@ -1683,7 +1701,13 @@
       "weights": null,
       "rights": "Original synthetic fixtures",
       "audit_depth": "Primary source or publisher metadata",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "verification": {
+        "run_id": 48564918097,
+        "artifact": "metric-controls.json",
+        "kind": "mathematical",
+        "independent_cohort": false
+      }
     },
     {
       "id": "reconsolidation-failed",
@@ -1899,7 +1923,13 @@
       "weights": null,
       "rights": "CC BY 4.0; no participant rows committed",
       "audit_depth": "Primary source or publisher metadata",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "verification": {
+        "run_id": 48564918097,
+        "artifact": "reexposure-reanalysis.json",
+        "kind": "same-data-human",
+        "independent_cohort": false
+      }
     }
   ]
 }
