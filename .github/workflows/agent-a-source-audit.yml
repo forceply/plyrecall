@@ -33,6 +33,10 @@ jobs:
           cat evidence/metric-controls.json
           python3 research/source-audit/reexposure_reanalysis.py > evidence/reexposure-reanalysis.json
           cat evidence/reexposure-reanalysis.json
+      - name: Independently reanalyze delayed recall and cross-cohort prediction
+        run: |
+          python3 research/source-audit/spacing_cross_cohort.py > evidence/spacing-cross-cohort.json
+          cat evidence/spacing-cross-cohort.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
