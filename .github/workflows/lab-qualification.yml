@@ -2,9 +2,9 @@ name: Research lab qualification
 on:
   push:
     branches: [openspec/establish-research-ci-lab]
-    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
   pull_request:
-    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +26,7 @@ jobs:
       - run: "cargo +1.97.1 test -p plyrecall-lab oracle:: --locked"
       - run: python3 scripts/research_lab.py check
       - run: python3 scripts/test_research_lab.py
+      - run: python3 scripts/test_evaluation_split.py
       - run: cargo +1.97.1 build -p plyrecall-lab --locked
       - run: python3 scripts/check_lab_oracles.py target/debug/plyrecall-lab
       - run: target/debug/plyrecall-lab external-smoke research/lab/smoke.json python3 research/lab/external_fixture.py
