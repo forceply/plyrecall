@@ -29,3 +29,5 @@
 - Fifth pass: chess-specific public dataset and frozen exploratory recall-order analysis, CI 48570099168 passed. Primary result inconclusive, secondary observed placement count not accuracy; both preserved. SELECT/time-variant forgetting source boundaries refined. No longitudinal review-history model or exact FSRS state-transition qualification.
 
 - Sixth pass: provisional reviewer matrix and tier-specific admission gates; PEERS CC0 six-session learner-disjoint exploratory protocol and immutable 96-file manifest; new source audit of KARL, Mnemosyne, multi-session PPE, retrieval/restudy and failed sleep/interference replication. Exact FSRS state transition and licensed flashcard-history access still open.
+
+- Sixth-pass qualification: CI 48584996679 and 48585594766 passed; PEERS held-out free recall negative/inconclusive results preserved, selected documented FSRS-7 equations independently checked with synthetic coefficients. Reviewer matrix covers every claim; task remains open pending independent review and unavailable data/code permissions.

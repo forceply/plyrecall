@@ -1,0 +1,72 @@
+{
+  "scope": "same-data exploratory chess placement ordering, numeric structure labels; no correct recall, chess moves or chunk identification",
+  "sha256": "4afc40e31be27864b455a2a6a1f1c610ce6156872f774357623d058d8eb4e5d4",
+  "source": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0118756.s001&type=supplementary",
+  "participants": 50,
+  "placement_rows": 2356,
+  "observed_boards": 202,
+  "accepted_boards": {
+    "0_0": 14,
+    "0_1": 21,
+    "1_0": 19,
+    "1_1": 42
+  },
+  "excluded_boards": {
+    "0_0_fewer_than_three_common": 37,
+    "0_1_fewer_than_three_common": 29,
+    "0_1_missing_or_invalid_order": 1,
+    "1_0_fewer_than_three_common": 30,
+    "1_0_missing_or_invalid_order": 1,
+    "1_1_fewer_than_three_common": 8
+  },
+  "primary_chance_adjusted_adjacency": {
+    "groups": {
+      "0": {
+        "eligible_both": 11,
+        "available_structure0": 13,
+        "available_structure1": 15,
+        "mean_structure0": 0.26212121212121214,
+        "mean_structure1": 0.3952380952380953,
+        "within_person_difference": 0.1331168831168831
+      },
+      "1": {
+        "eligible_both": 15,
+        "available_structure0": 15,
+        "available_structure1": 24,
+        "mean_structure0": 0.19444444444444445,
+        "mean_structure1": 0.2668954193954194,
+        "within_person_difference": 0.07245097495097493
+      }
+    },
+    "group1_minus_group0_difference_in_differences": -0.06066590816590818,
+    "ci95": [
+      -0.28164502164502164,
+      0.15807895807895805
+    ]
+  },
+  "secondary_first_trial_placement_count": {
+    "groups": {
+      "0": {
+        "eligible_both": 25,
+        "available_structure0": 25,
+        "available_structure1": 25,
+        "mean_structure0": 3.32,
+        "mean_structure1": 3.86,
+        "within_person_difference": 0.54
+      },
+      "1": {
+        "eligible_both": 25,
+        "available_structure0": 25,
+        "available_structure1": 25,
+        "mean_structure0": 3.96,
+        "mean_structure1": 7.6,
+        "within_person_difference": 3.64
+      }
+    },
+    "group1_minus_group0_difference_in_differences": 3.1,
+    "ci95": [
+      2.02,
+      4.199999999999999
+    ]
+  }
+}

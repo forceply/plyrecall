@@ -1,0 +1,12 @@
+{
+  "scope": "C0 general dual-power mixture, no actual FSRS parameter/state update or implementation parity",
+  "random_cases": 128,
+  "inversions": 640,
+  "max_inverse_residual": 3.3306690738754696e-16,
+  "example_component_stabilities": [
+    0.2,
+    10.0
+  ],
+  "example_mixed_90_interval": 0.11161904253272684,
+  "zero_time": 0.9999899999999999
+}

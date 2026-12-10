@@ -20,6 +20,8 @@ jobs:
         run: |
           python3 --version
           python3 research/source-audit/check.py
+          python3 research/source-audit/generate_review_matrix.py
+          git diff --exit-code -- research/source-audit/reviewer-matrix.json
           mkdir -p evidence
           python3 research/source-audit/reanalyze.py > evidence/reanalysis.json
           cat evidence/reanalysis.json

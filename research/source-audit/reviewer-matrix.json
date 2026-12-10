@@ -3,22 +3,22 @@
   "disclaimer": "No independent approval; null can mean unavailable or inapplicable and requires review, non-null not proof of completeness.",
   "counts": {
     "literature input only; independent scientific review required": 67,
-    "hold for targeted verification": 9,
-    "review scoped computation only": 7,
-    "retain contrary or uncertain evidence; no positive admission": 4
+    "hold for targeted verification": 10,
+    "review scoped computation only": 8,
+    "retain contrary or uncertain evidence; no positive admission": 5
   },
   "null_field_counts": {
-    "affiliations": 66,
-    "funding": 71,
-    "conflicts": 68,
+    "affiliations": 69,
+    "funding": 74,
+    "conflicts": 71,
     "population": 0,
     "controls": 31,
-    "splits": 81,
+    "splits": 82,
     "effect_uncertainty": 58,
     "replication": 0,
-    "code": 76,
-    "data": 61,
-    "weights": 87,
+    "code": 79,
+    "data": 62,
+    "weights": 90,
     "rights": 0
   },
   "claims": [
@@ -1663,6 +1663,59 @@
       ],
       "limitations": "Substantial attrition, performance/exclusion criteria, ratings change time on task; specific delayed outcome magnitudes pending",
       "source": "https://doi.org/10.1007/s10648-023-09809-2",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "peers-combined-prior",
+      "tier": "C1",
+      "status": "inconclusive",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "code",
+        "weights"
+      ],
+      "limitations": "Only eight test learners, availability-selected sample; free recall not individual flashcard or elapsed-day review; fixed shrinkage; no causal policy inference",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48584996679",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "peers-personalization-negative",
+      "tier": "C1",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "code",
+        "weights"
+      ],
+      "limitations": "Small selected held-out cohort; prior specification fixed; free recall rather than review logs; no general personalization inferiority or policy claim",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48584996679",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "fsrs7-documented-contract",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Invented weights, not fitted/default FSRS parameters; documented formulas only; no actual upstream execution, Newton implementation or full cross-language/migration parity",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48585594766",
       "admission": "pending independent review"
     }
   ]

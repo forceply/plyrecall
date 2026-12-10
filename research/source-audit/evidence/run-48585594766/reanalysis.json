@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "scope": "C0 aggregate arithmetic and synthetic counterexamples; not human or scheduler replication",
+  "input_sha256": "8292e6f905a52bd141ca0834e23f1b425cafe66f0b25a348c1bef4265b6f30cd",
+  "forgetting": {
+    "curves": {
+      "Ebbinghaus": {
+        "first_minus_last": 0.371,
+        "nine_hours_to_one_day_change": -0.020999999999999963,
+        "strict_increases": 0,
+        "loo_exponential": {
+          "predictions": [
+            0.3412818024328255,
+            0.363211758593708,
+            0.3777000069206249,
+            0.3762566644946254,
+            0.38022189418467184,
+            0.34752310193356445,
+            0.018147017649607706
+          ],
+          "rmse": 0.13227145931823067
+        },
+        "loo_power": {
+          "predictions": [
+            0.5144198267051204,
+            0.49325015614385803,
+            0.3615681131695543,
+            0.3161365716823194,
+            0.29544307281825183,
+            0.2548914437436603,
+            0.2037203762544001
+          ],
+          "rmse": 0.03380558023095758
+        }
+      },
+      "Mack": {
+        "first_minus_last": 0.28600000000000003,
+        "nine_hours_to_one_day_change": 0.031000000000000028,
+        "strict_increases": 2,
+        "loo_exponential": {
+          "predictions": [
+            0.34440676995291597,
+            0.36291172251560344,
+            0.3961051088476248,
+            0.3826049136665409,
+            0.365460945344115,
+            0.35354387363238976,
+            0.09152661257401572
+          ],
+          "rmse": 0.11407326290767798
+        },
+        "loo_power": {
+          "predictions": [
+            0.4250521509793994,
+            0.44163561260372164,
+            0.3827901851013015,
+            0.34154156877690356,
+            0.31042585704388426,
+            0.285878159783022,
+            0.2517121767678146
+          ],
+          "rmse": 0.0632559665734861
+        }
+      },
+      "Seitz": {
+        "first_minus_last": 0.241,
+        "nine_hours_to_one_day_change": 0.0,
+        "strict_increases": 1,
+        "loo_exponential": {
+          "predictions": [
+            0.27640122818676816,
+            0.29638772776106376,
+            0.3070398764275223,
+            0.3031619093025315,
+            0.29400948940278243,
+            0.2894402822897836,
+            0.023650642196530687
+          ],
+          "rmse": 0.09954208580872133
+        },
+        "loo_power": {
+          "predictions": [
+            0.3606752609194501,
+            0.37766505950190754,
+            0.2972853687096132,
+            0.2668658022376089,
+            0.24394704421308663,
+            0.23354964074571197,
+            0.1878904545978225
+          ],
+          "rmse": 0.04292356907985128
+        }
+      },
+      "Dros": {
+        "first_minus_last": 0.431,
+        "nine_hours_to_one_day_change": 0.04099999999999998,
+        "strict_increases": 1,
+        "loo_exponential": {
+          "predictions": [
+            0.29989491638490673,
+            0.3157564553679153,
+            0.3284446798098159,
+            0.30237470217771734,
+            0.29643104628539685,
+            0.22518083730207142,
+            0.004885651428521586
+          ],
+          "rmse": 0.08004311804345476
+        },
+        "loo_power": {
+          "predictions": [
+            0.7714773911562247,
+            0.501329898215644,
+            0.2545146475020431,
+            0.18464729087689266,
+            0.1564415125416245,
+            0.11400962652591395,
+            0.15173998845279377
+          ],
+          "rmse": 0.14378718754838618
+        }
+      }
+    },
+    "interpretation": "savings only; leave-one-delay-out model comparison exploratory, four individuals, no population inference"
+  },
+  "opening": {
+    "published_theoretical_fraction_percent_recomputed": 21.287946145052715,
+    "tree_sensitivity": [
+      {
+        "depth_plies": 16,
+        "opponent_branching": 1,
+        "white": 8,
+        "black": 8,
+        "total": 16
+      },
+      {
+        "depth_plies": 16,
+        "opponent_branching": 2,
+        "white": 255,
+        "black": 510,
+        "total": 765
+      },
+      {
+        "depth_plies": 16,
+        "opponent_branching": 3,
+        "white": 3280,
+        "black": 9840,
+        "total": 13120
+      },
+      {
+        "depth_plies": 16,
+        "opponent_branching": 4,
+        "white": 21845,
+        "black": 87380,
+        "total": 109225
+      },
+      {
+        "depth_plies": 18,
+        "opponent_branching": 1,
+        "white": 9,
+        "black": 9,
+        "total": 18
+      },
+      {
+        "depth_plies": 18,
+        "opponent_branching": 2,
+        "white": 511,
+        "black": 1022,
+        "total": 1533
+      },
+      {
+        "depth_plies": 18,
+        "opponent_branching": 3,
+        "white": 9841,
+        "black": 29523,
+        "total": 39364
+      },
+      {
+        "depth_plies": 18,
+        "opponent_branching": 4,
+        "white": 87381,
+        "black": 349524,
+        "total": 436905
+      },
+      {
+        "depth_plies": 20,
+        "opponent_branching": 1,
+        "white": 10,
+        "black": 10,
+        "total": 20
+      },
+      {
+        "depth_plies": 20,
+        "opponent_branching": 2,
+        "white": 1023,
+        "black": 2046,
+        "total": 3069
+      },
+      {
+        "depth_plies": 20,
+        "opponent_branching": 3,
+        "white": 29524,
+        "black": 88572,
+        "total": 118096
+      },
+      {
+        "depth_plies": 20,
+        "opponent_branching": 4,
+        "white": 349525,
+        "black": 1398100,
+        "total": 1747625
+      },
+      {
+        "depth_plies": 22,
+        "opponent_branching": 1,
+        "white": 11,
+        "black": 11,
+        "total": 22
+      },
+      {
+        "depth_plies": 22,
+        "opponent_branching": 2,
+        "white": 2047,
+        "black": 4094,
+        "total": 6141
+      },
+      {
+        "depth_plies": 22,
+        "opponent_branching": 3,
+        "white": 88573,
+        "black": 265719,
+        "total": 354292
+      },
+      {
+        "depth_plies": 22,
+        "opponent_branching": 4,
+        "white": 1398101,
+        "black": 5592404,
+        "total": 6990505
+      }
+    ],
+    "interpretation": "own move edges under idealized fixed branching; not an exact reproduction of Table 4 or an observed repertoire"
+  },
+  "off_policy": {
+    "same_logged_log_loss": 0.6108643020548935,
+    "worlds": [
+      {
+        "logged_action": 0,
+        "logged_success": 0.7,
+        "unlogged_success": 0.1,
+        "policy_gain": -0.6
+      },
+      {
+        "logged_action": 0,
+        "logged_success": 0.7,
+        "unlogged_success": 0.9,
+        "policy_gain": 0.20000000000000007
+      }
+    ],
+    "interpretation": "counterexample to identifying a new policy without overlap"
+  }
+}

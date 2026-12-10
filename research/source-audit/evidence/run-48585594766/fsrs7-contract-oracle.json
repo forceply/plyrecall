@@ -1,0 +1,16 @@
+{
+  "scope": "documented equations with invented weights; no upstream code/defaults, no full numerical parity",
+  "source_revision": "2877a0da6668b6d2f0a1fb08ff8dc418ce936b39",
+  "synthetic_states": 128,
+  "transitions": 2560,
+  "interval_cases": 640,
+  "max_inverse_residual": 1.1102230246251565e-16,
+  "max_scaled_derivative_error": 9.930863795834136e-08,
+  "equal_trace_raw_at_stability": 0.8,
+  "lapse_example": [
+    4.0,
+    3.2,
+    5.23401525
+  ],
+  "mixed_override_slow_changes_fast_unchanged": true
+}

@@ -29,3 +29,6 @@ The registry integrity check now verifies preserved JSON manifests, SHA-256 dige
 
 ## Fifth-pass evidence
 longitudinal-and-chess-sources.md adds focused source assessment; chess-recall-protocol.md and chess_recall_order.py establish a novel exploratory analysis of published chess data. The primary result is explicitly inconclusive; see replication-results.md and evidence/run-48570099168/. Both original public source checksums and output manifests are pinned; no raw participant records committed.
+
+## Sixth-pass evidence
+PEERS public CC0 repeated-session exploratory prediction and exact 96-file manifest, two negative/inconclusive contrasts, documented FSRS-7 synthetic state-transition oracle, and provisional reviewer admission dossier with machine-generated claim-by-claim matrix. All local analyses qualified on GitHub-hosted CI, with original aggregate results and checksum manifests. No third-party code/learned weights imported, no raw participant rows committed. Actual review-history licensing and cross-implementation parity still open.

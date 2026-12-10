@@ -269,7 +269,10 @@
       "rights": "CC0 in pinned dataset_description.json",
       "access": "Public behavioral TSVs, 96-file manifest fixed; only behavioral events; no EEG/demographics",
       "purpose": "Repeated-session free-recall prediction, not elapsed-time scheduling",
-      "status": "Protocol committed; CI pending"
+      "status": "Used for exploratory held-out repeated-session prediction; primary combined-global inconclusive, personal-item history negative; not scheduler or elapsed-time data",
+      "revision": "798377a4d33134c86a239f7424531c2e8570cf61",
+      "manifest": "peers-manifest.json",
+      "run_id": 48584996679
     },
     {
       "id": "holm-reward",
