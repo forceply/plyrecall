@@ -1,0 +1,45 @@
+name: Agent B adaptive recognition model comparison
+on:
+  push:
+    branches: [openspec/qualify-human-memory-proxies]
+    paths: ['research/memory-proxies/phase5*','research/memory-proxies/fsrs_external.mjs','.github/workflows/memory-proxies-phase5.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned research dependencies
+        run: |
+          python3 -m venv /tmp/plyrecall-b
+          /tmp/plyrecall-b/bin/pip install numpy==2.2.6 scipy==1.15.3
+          printf '%s\n' 'ebisu==2.2.0 --hash=sha256:ee333ed0de20595f2bb68dba83b07778158db3d63ad3a68c2ba370c72b6644a9' > /tmp/ebisu-requirements.txt
+          /tmp/plyrecall-b/bin/pip install --no-deps --require-hashes -r /tmp/ebisu-requirements.txt
+          mkdir -p /tmp/plyrecall-node
+          cd /tmp/plyrecall-node
+          npm init -y
+          npm install --ignore-scripts --no-audit --no-fund --save-exact ts-fsrs@6.0.1 @open-spaced-repetition/srs-kit@1.0.1
+          node -e 'const p=require("./package-lock.json").packages; if(p["node_modules/ts-fsrs"].integrity!=="sha512-0p24HPUDf1THvanl/pyq2p0jfst111BKl9lB9p7NiByHhwkEPtNOkBUd6YV2jxiucI8cD/X9DnrQs1PbcrOFmQ==" || p["node_modules/@open-spaced-repetition/srs-kit"].integrity!=="sha512-3lByXcLQjnsfoovEQabKLrGQVmjEDjbJMF7f8/d8Zeak/kqCSLtPBKrmYdT8ZxDTqBIZ37lYBbKRcStse57a5Q==") throw Error("dependency integrity mismatch");'
+          cp "$GITHUB_WORKSPACE/research/memory-proxies/fsrs_external.mjs" .
+          printf '%s\n' '[0,0,1,true]' '[0,1,0,false]' | node fsrs_external.mjs
+      - name: Adaptive model benchmark
+        working-directory: research/memory-proxies
+        run: /tmp/plyrecall-b/bin/python phase5.py --fsrs-adapter /tmp/plyrecall-node/fsrs_external.mjs --output /tmp/plyrecall-b-phase5
+      - working-directory: /tmp/plyrecall-b-phase5
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: memory-proxies-phase5
+          path: /tmp/plyrecall-b-phase5/
+          if-no-files-found: warn
+          retention-days: 14
