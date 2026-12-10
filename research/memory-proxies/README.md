@@ -16,7 +16,7 @@ The canonical reproducible procedures are the branch GitHub workflows, each pins
 | B/D bridge | trusted evaluator interoperability | lab-bridge-contract.md | 48568404505 |
 | 5 | CC BY Nioche et al. adaptive recognition; default FSRS6/7 and Ebisu | phase5-review.md | 48570024256 |
 | 6 | post-pilot personalized readouts and generative replay | phase6-review.md | 48571119054 |
-| 7 | CC BY Wilschut et al. adaptive speech/typing cued recall | phase7-review.md | 48584935778 |
+| 7 | CC BY Wilschut et al. adaptive speech/typing cued recall | phase7-review.md | 48584935778, 48585825741 |
 | 8 | trained GRU/LSTM recognition prediction | phase8-review.md | 48584714987 |
 
 The phase-specific evidence files in evidence/ are checksum-addressed. The original review-dossier.md describes phase 1 only; later conclusions supersede its then-current scope/status. Reproduction of every package transitive dependency is not fully hash-locked (explicitly documented); evidence artifacts themselves are checksummed.

@@ -227,7 +227,7 @@
       "source": "https://osf.io/cpfsq/",
       "paper": "https://doi.org/10.1016/j.csl.2023.101578",
       "rights": "CC BY 4.0 explicitly verified OSF project license",
-      "status": "main and delayed behavioral datasets evaluated in CI 48584935778; extended contrasts pending",
+      "status": "main and delayed behavioral datasets evaluated; initial CI 48584935778 and extended CI 48585825741; zero paired delayed modality contrasts reported as unavailable",
       "observations": "50 learners; 22631 learning/immediate records, 1482 distinct delayed records, 88 items; 18420 scored predictive records",
       "limits": "cued recall not blind-specific, ASR scoring, missing exact delayed times, 90 item histories excluded from time-dependent prediction due onset anomalies; incomplete paired followup",
       "files": [

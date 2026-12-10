@@ -1,0 +1,1100 @@
+{
+  "dataset": "https://osf.io/cpfsq/",
+  "input_hashes": {
+    "main": "26bc3aa4015143a9e2f3eab2862970a19cecb866f9b5040999e066d7419538d5",
+    "followup": "6d8494f1e5f567b00c925e79ea5e551b8a77feb93a9b284677b2b5a5eabbcde8"
+  },
+  "main_n": 22631,
+  "followup_n": 4539,
+  "participants": 50,
+  "unique_items": 88,
+  "predictive_history_counts": {
+    "Learning_C": 6997,
+    "nonscored_or_initial_learning_events": 3413,
+    "Learning_N": 395,
+    "Test_C": 1188,
+    "Learning_F": 1184,
+    "Test_N": 56,
+    "timing_excluded_histories": 90,
+    "timing_excluded_rows": 742,
+    "Learning_OF": 23,
+    "Learning_T": 10105,
+    "Test_T": 1628,
+    "Learning_OC": 156,
+    "Test_OC": 16,
+    "Test_F": 140,
+    "Test_OF": 1
+  },
+  "scored_n": 18420,
+  "long_n": 1482,
+  "long_unique_keys": 1482,
+  "long_matched_immediate_keys": 1466,
+  "policy": [
+    {
+      "phase": "learning",
+      "modality": "Typing",
+      "contrast": "adaptive_minus_leitner",
+      "first_block": "SST",
+      "second_block": "LT",
+      "paired_learners": 48,
+      "correct_items_or_trials": {
+        "first_mean": 95.04166666666667,
+        "second_mean": 83.375,
+        "paired_delta": 11.666666666666666,
+        "ci95": [
+          3.0619791666666667,
+          19.458854166666658
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.9076271281351346,
+        "second_mean": 0.7771135289871168,
+        "paired_delta": 0.13051359914801744,
+        "ci95": [
+          0.09216483649024983,
+          0.16682017885649025
+        ]
+      },
+      "scored_n": {
+        "first_mean": 104.54166666666667,
+        "second_mean": 105.97916666666667,
+        "paired_delta": -1.4375,
+        "ci95": [
+          -7.4796875,
+          3.8125
+        ]
+      },
+      "all_n": {
+        "first_mean": 104.54166666666667,
+        "second_mean": 105.97916666666667,
+        "paired_delta": -1.4375,
+        "ci95": [
+          -7.4796875,
+          3.8125
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 241.40808333333334,
+        "second_mean": 243.32627083333333,
+        "paired_delta": -1.9181875000000275,
+        "ci95": [
+          -18.194026041666692,
+          14.192408854166596
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 99.6875,
+        "second_mean": 100.0625,
+        "paired_delta": -0.375,
+        "ci95": [
+          -6.770833333333333,
+          5.4375
+        ]
+      }
+    },
+    {
+      "phase": "learning",
+      "modality": "Speaking",
+      "contrast": "adaptive_minus_leitner",
+      "first_block": "SSS",
+      "second_block": "LS",
+      "paired_learners": 47,
+      "correct_items_or_trials": {
+        "first_mean": 86.65957446808511,
+        "second_mean": 74.95744680851064,
+        "paired_delta": 11.702127659574469,
+        "ci95": [
+          2.8079787234042555,
+          20.128723404255304
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.8737594755139088,
+        "second_mean": 0.816595006755408,
+        "paired_delta": 0.0571644687585012,
+        "ci95": [
+          0.026384637269805777,
+          0.086952826148362
+        ]
+      },
+      "scored_n": {
+        "first_mean": 98.48936170212765,
+        "second_mean": 91.38297872340425,
+        "paired_delta": 7.1063829787234045,
+        "ci95": [
+          -0.5111702127659572,
+          14.55372340425531
+        ]
+      },
+      "all_n": {
+        "first_mean": 101.70212765957447,
+        "second_mean": 98.44680851063829,
+        "paired_delta": 3.25531914893617,
+        "ci95": [
+          -3.298404255319149,
+          9.596276595744673
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 199.01057446808514,
+        "second_mean": 246.77738297872338,
+        "paired_delta": -47.76680851063831,
+        "ci95": [
+          -70.20995106382979,
+          -25.791321276595752
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 97.1063829787234,
+        "second_mean": 90.25531914893617,
+        "paired_delta": 6.851063829787234,
+        "ci95": [
+          -1.0,
+          14.53297872340424
+        ]
+      }
+    },
+    {
+      "phase": "learning",
+      "modality": "Adaptive",
+      "contrast": "speech_minus_typing",
+      "first_block": "SSS",
+      "second_block": "SST",
+      "paired_learners": 45,
+      "correct_items_or_trials": {
+        "first_mean": 86.6,
+        "second_mean": 95.66666666666667,
+        "paired_delta": -9.066666666666666,
+        "ci95": [
+          -15.311111111111112,
+          -2.6216666666666746
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.8737186510233969,
+        "second_mean": 0.9086218245643094,
+        "paired_delta": -0.034903173540912415,
+        "ci95": [
+          -0.05738738000023734,
+          -0.012433534841170825
+        ]
+      },
+      "scored_n": {
+        "first_mean": 98.4,
+        "second_mean": 105.11111111111111,
+        "paired_delta": -6.711111111111111,
+        "ci95": [
+          -12.644444444444444,
+          -0.5327777777777859
+        ]
+      },
+      "all_n": {
+        "first_mean": 101.66666666666667,
+        "second_mean": 105.11111111111111,
+        "paired_delta": -3.4444444444444446,
+        "ci95": [
+          -9.222222222222221,
+          2.6222222222222222
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 196.4558,
+        "second_mean": 243.86966666666672,
+        "paired_delta": -47.41386666666665,
+        "ci95": [
+          -65.46127333333332,
+          -29.016602222222232
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 97.0,
+        "second_mean": 100.62222222222222,
+        "paired_delta": -3.6222222222222222,
+        "ci95": [
+          -9.6,
+          2.6666666666666665
+        ]
+      }
+    },
+    {
+      "phase": "learning",
+      "modality": "Leitner",
+      "contrast": "speech_minus_typing",
+      "first_block": "LS",
+      "second_block": "LT",
+      "paired_learners": 45,
+      "correct_items_or_trials": {
+        "first_mean": 74.04444444444445,
+        "second_mean": 84.17777777777778,
+        "paired_delta": -10.133333333333333,
+        "ci95": [
+          -19.488888888888887,
+          -0.5772222222222303
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.8170920790721092,
+        "second_mean": 0.7805589546813737,
+        "paired_delta": 0.03653312439073548,
+        "ci95": [
+          0.0002208128030997953,
+          0.07421795157554609
+        ]
+      },
+      "scored_n": {
+        "first_mean": 90.2,
+        "second_mean": 106.57777777777778,
+        "paired_delta": -16.377777777777776,
+        "ci95": [
+          -24.88888888888889,
+          -7.911111111111111
+        ]
+      },
+      "all_n": {
+        "first_mean": 97.53333333333333,
+        "second_mean": 106.57777777777778,
+        "paired_delta": -9.044444444444444,
+        "ci95": [
+          -16.91111111111111,
+          -1.2661111111111192
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 245.3491555555555,
+        "second_mean": 244.20562222222227,
+        "paired_delta": 1.1435333333333209,
+        "ci95": [
+          -21.476936666666674,
+          23.931063888888875
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 89.04444444444445,
+        "second_mean": 100.77777777777777,
+        "paired_delta": -11.733333333333333,
+        "ci95": [
+          -20.48944444444444,
+          -3.1777777777777776
+        ]
+      }
+    },
+    {
+      "phase": "immediate",
+      "modality": "Typing",
+      "contrast": "adaptive_minus_leitner",
+      "first_block": "SST",
+      "second_block": "LT",
+      "paired_learners": 48,
+      "correct_items_or_trials": {
+        "first_mean": 16.1875,
+        "second_mean": 14.520833333333334,
+        "paired_delta": 1.6666666666666667,
+        "ci95": [
+          0.875,
+          2.5625
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.9496889824893887,
+        "second_mean": 0.8574790820920852,
+        "paired_delta": 0.09220990039730366,
+        "ci95": [
+          0.0433904979049982,
+          0.14562334598809057
+        ]
+      },
+      "scored_n": {
+        "first_mean": 16.958333333333332,
+        "second_mean": 16.958333333333332,
+        "paired_delta": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "all_n": {
+        "first_mean": 16.958333333333332,
+        "second_mean": 16.958333333333332,
+        "paired_delta": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 33.63777083333333,
+        "second_mean": 38.35241666666667,
+        "paired_delta": -4.714645833333335,
+        "ci95": [
+          -10.303984375,
+          0.8010052083333318
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 16.208333333333332,
+        "second_mean": 16.041666666666668,
+        "paired_delta": 0.16666666666666666,
+        "ci95": [
+          -0.20833333333333334,
+          0.6041666666666666
+        ]
+      }
+    },
+    {
+      "phase": "immediate",
+      "modality": "Speaking",
+      "contrast": "adaptive_minus_leitner",
+      "first_block": "SSS",
+      "second_block": "LS",
+      "paired_learners": 47,
+      "correct_items_or_trials": {
+        "first_mean": 15.02127659574468,
+        "second_mean": 12.212765957446809,
+        "paired_delta": 2.8085106382978724,
+        "ci95": [
+          2.021276595744681,
+          3.6595744680851063
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.9534194109362082,
+        "second_mean": 0.8331769910552601,
+        "paired_delta": 0.12024241988094832,
+        "ci95": [
+          0.07813019890993593,
+          0.16579109110219126
+        ]
+      },
+      "scored_n": {
+        "first_mean": 15.72340425531915,
+        "second_mean": 14.680851063829786,
+        "paired_delta": 1.0425531914893618,
+        "ci95": [
+          0.6595744680851063,
+          1.446808510638298
+        ]
+      },
+      "all_n": {
+        "first_mean": 15.851063829787234,
+        "second_mean": 15.872340425531915,
+        "paired_delta": -0.02127659574468085,
+        "ci95": [
+          -0.06382978723404255,
+          0.0
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 28.400574468085107,
+        "second_mean": 39.10891489361702,
+        "paired_delta": -10.708340425531915,
+        "ci95": [
+          -15.74120159574468,
+          -5.469159574468086
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 15.361702127659575,
+        "second_mean": 14.25531914893617,
+        "paired_delta": 1.1063829787234043,
+        "ci95": [
+          0.5106382978723404,
+          1.7877659574468008
+        ]
+      }
+    },
+    {
+      "phase": "immediate",
+      "modality": "Adaptive",
+      "contrast": "speech_minus_typing",
+      "first_block": "SSS",
+      "second_block": "SST",
+      "paired_learners": 45,
+      "correct_items_or_trials": {
+        "first_mean": 15.11111111111111,
+        "second_mean": 16.333333333333332,
+        "paired_delta": -1.2222222222222223,
+        "ci95": [
+          -2.688888888888889,
+          0.26666666666666666
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.953369364553575,
+        "second_mean": 0.9521682479886814,
+        "paired_delta": 0.001201116564893656,
+        "ci95": [
+          -0.025906463505534716,
+          0.03140999148197287
+        ]
+      },
+      "scored_n": {
+        "first_mean": 15.822222222222223,
+        "second_mean": 17.066666666666666,
+        "paired_delta": -1.2444444444444445,
+        "ci95": [
+          -2.7111111111111112,
+          0.2222222222222222
+        ]
+      },
+      "all_n": {
+        "first_mean": 15.955555555555556,
+        "second_mean": 17.066666666666666,
+        "paired_delta": -1.1111111111111112,
+        "ci95": [
+          -2.6,
+          0.4
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 28.29615555555555,
+        "second_mean": 33.9404,
+        "paired_delta": -5.644244444444444,
+        "ci95": [
+          -8.799740555555555,
+          -2.4098122222222225
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 15.444444444444445,
+        "second_mean": 16.466666666666665,
+        "paired_delta": -1.0222222222222221,
+        "ci95": [
+          -2.577777777777778,
+          0.5333333333333333
+        ]
+      }
+    },
+    {
+      "phase": "immediate",
+      "modality": "Leitner",
+      "contrast": "speech_minus_typing",
+      "first_block": "LS",
+      "second_block": "LT",
+      "paired_learners": 45,
+      "correct_items_or_trials": {
+        "first_mean": 12.222222222222221,
+        "second_mean": 14.666666666666666,
+        "paired_delta": -2.4444444444444446,
+        "ci95": [
+          -3.8,
+          -1.0666666666666667
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.8292643186038441,
+        "second_mean": 0.8611258357130389,
+        "paired_delta": -0.03186151710919512,
+        "ci95": [
+          -0.08574725984704057,
+          0.02571283222663504
+        ]
+      },
+      "scored_n": {
+        "first_mean": 14.755555555555556,
+        "second_mean": 17.066666666666666,
+        "paired_delta": -2.311111111111111,
+        "ci95": [
+          -3.7333333333333334,
+          -0.8888888888888888
+        ]
+      },
+      "all_n": {
+        "first_mean": 15.977777777777778,
+        "second_mean": 17.066666666666666,
+        "paired_delta": -1.0888888888888888,
+        "ci95": [
+          -2.577777777777778,
+          0.4222222222222222
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 39.433400000000006,
+        "second_mean": 38.97753333333333,
+        "paired_delta": 0.4558666666666647,
+        "ci95": [
+          -6.608231666666667,
+          7.765174999999993
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 14.311111111111112,
+        "second_mean": 16.2,
+        "paired_delta": -1.8888888888888888,
+        "ci95": [
+          -3.3555555555555556,
+          -0.4666666666666667
+        ]
+      }
+    },
+    {
+      "phase": "matched_immediate",
+      "modality": "Typing",
+      "contrast": "adaptive_minus_leitner",
+      "first_block": "SST",
+      "second_block": "LT",
+      "paired_learners": 48,
+      "correct_items_or_trials": {
+        "first_mean": 16.1875,
+        "second_mean": 14.520833333333334,
+        "paired_delta": 1.6666666666666667,
+        "ci95": [
+          0.875,
+          2.5625
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.9496889824893887,
+        "second_mean": 0.8574790820920852,
+        "paired_delta": 0.09220990039730366,
+        "ci95": [
+          0.0433904979049982,
+          0.14562334598809057
+        ]
+      },
+      "scored_n": {
+        "first_mean": 16.958333333333332,
+        "second_mean": 16.958333333333332,
+        "paired_delta": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "all_n": {
+        "first_mean": 16.958333333333332,
+        "second_mean": 16.958333333333332,
+        "paired_delta": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 33.63777083333333,
+        "second_mean": 38.35241666666667,
+        "paired_delta": -4.714645833333335,
+        "ci95": [
+          -10.303984375,
+          0.8010052083333318
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 16.208333333333332,
+        "second_mean": 16.041666666666668,
+        "paired_delta": 0.16666666666666666,
+        "ci95": [
+          -0.20833333333333334,
+          0.6041666666666666
+        ]
+      }
+    },
+    {
+      "phase": "matched_immediate",
+      "modality": "Speaking",
+      "contrast": "adaptive_minus_leitner",
+      "first_block": "SSS",
+      "second_block": "LS",
+      "paired_learners": 47,
+      "correct_items_or_trials": {
+        "first_mean": 15.02127659574468,
+        "second_mean": 12.212765957446809,
+        "paired_delta": 2.8085106382978724,
+        "ci95": [
+          2.021276595744681,
+          3.6595744680851063
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.9534194109362082,
+        "second_mean": 0.8331769910552601,
+        "paired_delta": 0.12024241988094832,
+        "ci95": [
+          0.07813019890993593,
+          0.16579109110219126
+        ]
+      },
+      "scored_n": {
+        "first_mean": 15.72340425531915,
+        "second_mean": 14.680851063829786,
+        "paired_delta": 1.0425531914893618,
+        "ci95": [
+          0.6595744680851063,
+          1.446808510638298
+        ]
+      },
+      "all_n": {
+        "first_mean": 15.72340425531915,
+        "second_mean": 14.680851063829786,
+        "paired_delta": 1.0425531914893618,
+        "ci95": [
+          0.6595744680851063,
+          1.446808510638298
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 28.400574468085107,
+        "second_mean": 39.10891489361702,
+        "paired_delta": -10.708340425531915,
+        "ci95": [
+          -15.74120159574468,
+          -5.469159574468086
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 15.361702127659575,
+        "second_mean": 14.25531914893617,
+        "paired_delta": 1.1063829787234043,
+        "ci95": [
+          0.5106382978723404,
+          1.7877659574468008
+        ]
+      }
+    },
+    {
+      "phase": "matched_immediate",
+      "modality": "Adaptive",
+      "contrast": "speech_minus_typing",
+      "first_block": "SSS",
+      "second_block": "SST",
+      "paired_learners": 45,
+      "correct_items_or_trials": {
+        "first_mean": 15.11111111111111,
+        "second_mean": 16.333333333333332,
+        "paired_delta": -1.2222222222222223,
+        "ci95": [
+          -2.688888888888889,
+          0.26666666666666666
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.953369364553575,
+        "second_mean": 0.9521682479886814,
+        "paired_delta": 0.001201116564893656,
+        "ci95": [
+          -0.025906463505534716,
+          0.03140999148197287
+        ]
+      },
+      "scored_n": {
+        "first_mean": 15.822222222222223,
+        "second_mean": 17.066666666666666,
+        "paired_delta": -1.2444444444444445,
+        "ci95": [
+          -2.7111111111111112,
+          0.2222222222222222
+        ]
+      },
+      "all_n": {
+        "first_mean": 15.822222222222223,
+        "second_mean": 17.066666666666666,
+        "paired_delta": -1.2444444444444445,
+        "ci95": [
+          -2.7111111111111112,
+          0.2222222222222222
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 28.29615555555555,
+        "second_mean": 33.9404,
+        "paired_delta": -5.644244444444444,
+        "ci95": [
+          -8.799740555555555,
+          -2.4098122222222225
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 15.444444444444445,
+        "second_mean": 16.466666666666665,
+        "paired_delta": -1.0222222222222221,
+        "ci95": [
+          -2.577777777777778,
+          0.5333333333333333
+        ]
+      }
+    },
+    {
+      "phase": "matched_immediate",
+      "modality": "Leitner",
+      "contrast": "speech_minus_typing",
+      "first_block": "LS",
+      "second_block": "LT",
+      "paired_learners": 45,
+      "correct_items_or_trials": {
+        "first_mean": 12.222222222222221,
+        "second_mean": 14.666666666666666,
+        "paired_delta": -2.4444444444444446,
+        "ci95": [
+          -3.8,
+          -1.0666666666666667
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.8292643186038441,
+        "second_mean": 0.8611258357130389,
+        "paired_delta": -0.03186151710919512,
+        "ci95": [
+          -0.08574725984704057,
+          0.02571283222663504
+        ]
+      },
+      "scored_n": {
+        "first_mean": 14.755555555555556,
+        "second_mean": 17.066666666666666,
+        "paired_delta": -2.311111111111111,
+        "ci95": [
+          -3.7333333333333334,
+          -0.8888888888888888
+        ]
+      },
+      "all_n": {
+        "first_mean": 14.755555555555556,
+        "second_mean": 17.066666666666666,
+        "paired_delta": -2.311111111111111,
+        "ci95": [
+          -3.7333333333333334,
+          -0.8888888888888888
+        ]
+      },
+      "response_seconds": {
+        "first_mean": 39.433400000000006,
+        "second_mean": 38.97753333333333,
+        "paired_delta": 0.4558666666666647,
+        "ci95": [
+          -6.608231666666667,
+          7.765174999999993
+        ]
+      },
+      "finite_rt_count": {
+        "first_mean": 14.311111111111112,
+        "second_mean": 16.2,
+        "paired_delta": -1.8888888888888888,
+        "ci95": [
+          -3.3555555555555556,
+          -0.4666666666666667
+        ]
+      }
+    },
+    {
+      "phase": "delayed",
+      "modality": "Typing",
+      "contrast": "adaptive_minus_leitner",
+      "first_block": "SST",
+      "second_block": "LT",
+      "paired_learners": 24,
+      "correct_items_or_trials": {
+        "first_mean": 7.083333333333333,
+        "second_mean": 5.625,
+        "paired_delta": 1.4583333333333333,
+        "ci95": [
+          0.20833333333333334,
+          2.7510416666666515
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.4388222861374951,
+        "second_mean": 0.35979083463119843,
+        "paired_delta": 0.07903145150629672,
+        "ci95": [
+          -0.0019583002888924014,
+          0.16132855918483816
+        ]
+      },
+      "scored_n": {
+        "first_mean": 15.916666666666666,
+        "second_mean": 15.875,
+        "paired_delta": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.125
+        ]
+      },
+      "all_n": {
+        "first_mean": 15.916666666666666,
+        "second_mean": 15.875,
+        "paired_delta": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.125
+        ]
+      },
+      "response_seconds": null,
+      "finite_rt_count": null
+    },
+    {
+      "phase": "delayed",
+      "modality": "Speaking",
+      "contrast": "adaptive_minus_leitner",
+      "first_block": "SSS",
+      "second_block": "LS",
+      "paired_learners": 24,
+      "correct_items_or_trials": {
+        "first_mean": 6.333333333333333,
+        "second_mean": 5.083333333333333,
+        "paired_delta": 1.25,
+        "ci95": [
+          0.6666666666666666,
+          1.8333333333333333
+        ]
+      },
+      "scored_fraction": {
+        "first_mean": 0.42426201625601784,
+        "second_mean": 0.34096902516987654,
+        "paired_delta": 0.08329299108614124,
+        "ci95": [
+          0.03644081552423756,
+          0.13032429741311322
+        ]
+      },
+      "scored_n": {
+        "first_mean": 14.958333333333334,
+        "second_mean": 15.0,
+        "paired_delta": -0.041666666666666664,
+        "ci95": [
+          -0.125,
+          0.0
+        ]
+      },
+      "all_n": {
+        "first_mean": 14.958333333333334,
+        "second_mean": 15.0,
+        "paired_delta": -0.041666666666666664,
+        "ci95": [
+          -0.125,
+          0.0
+        ]
+      },
+      "response_seconds": null,
+      "finite_rt_count": null
+    },
+    {
+      "phase": "delayed",
+      "modality": "Adaptive",
+      "contrast": "speech_minus_typing",
+      "first_block": "SSS",
+      "second_block": "SST",
+      "paired_learners": 0,
+      "first_available_learners": 24,
+      "second_available_learners": 24,
+      "status": "no paired observations; no effect estimated"
+    },
+    {
+      "phase": "delayed",
+      "modality": "Leitner",
+      "contrast": "speech_minus_typing",
+      "first_block": "LS",
+      "second_block": "LT",
+      "paired_learners": 0,
+      "first_available_learners": 24,
+      "second_available_learners": 24,
+      "status": "no paired observations; no effect estimated"
+    }
+  ],
+  "followup_recovery": [
+    {
+      "block": "LT",
+      "n": 381,
+      "learners": 24,
+      "counts_immediate_by_delayed": [
+        [
+          65,
+          2
+        ],
+        [
+          181,
+          133
+        ]
+      ],
+      "persistence_pooled": 0.42356687898089174,
+      "recovery_pooled": 0.029850746268656716
+    },
+    {
+      "block": "LS",
+      "n": 345,
+      "learners": 24,
+      "counts_immediate_by_delayed": [
+        [
+          49,
+          4
+        ],
+        [
+          174,
+          118
+        ]
+      ],
+      "persistence_pooled": 0.4041095890410959,
+      "recovery_pooled": 0.07547169811320754
+    },
+    {
+      "block": "SST",
+      "n": 382,
+      "learners": 24,
+      "counts_immediate_by_delayed": [
+        [
+          13,
+          6
+        ],
+        [
+          199,
+          164
+        ]
+      ],
+      "persistence_pooled": 0.45179063360881544,
+      "recovery_pooled": 0.3157894736842105
+    },
+    {
+      "block": "SSS",
+      "n": 358,
+      "learners": 24,
+      "counts_immediate_by_delayed": [
+        [
+          20,
+          0
+        ],
+        [
+          186,
+          152
+        ]
+      ],
+      "persistence_pooled": 0.44970414201183434,
+      "recovery_pooled": 0.0
+    }
+  ],
+  "latency": [
+    {
+      "split": "learning_chronological",
+      "n": 7776,
+      "history_mae": 1.1975354315572575,
+      "median_mae": 1.1386156121399178
+    },
+    {
+      "split": "learner_immediate",
+      "n": 855,
+      "history_mae": 1.3555719698031963,
+      "median_mae": 1.061766081871345
+    },
+    {
+      "split": "item_immediate",
+      "n": 774,
+      "history_mae": 1.2724261754272785,
+      "median_mae": 1.0872842377260983
+    },
+    {
+      "split": "crossed_immediate",
+      "n": 236,
+      "history_mae": 1.3648153426498044,
+      "median_mae": 1.179050847457627
+    },
+    {
+      "split": "speech_to_typing",
+      "n": 1542,
+      "history_mae": 1.3071709809601564,
+      "median_mae": 1.0285285343709467
+    },
+    {
+      "split": "typing_to_speech",
+      "n": 1310,
+      "history_mae": 1.2775040340097894,
+      "median_mae": 1.0743519083969466
+    }
+  ],
+  "cold": [
+    {
+      "split": "learning_chronological",
+      "n": 722,
+      "rate": 0.7839335180055401,
+      "exposure_only_n": 722
+    },
+    {
+      "split": "learner_immediate",
+      "n": 4,
+      "rate": 0.5,
+      "exposure_only_n": 4
+    },
+    {
+      "split": "item_immediate",
+      "n": 4,
+      "rate": 0.75,
+      "exposure_only_n": 4
+    },
+    {
+      "split": "crossed_immediate",
+      "n": 1,
+      "rate": 0.0,
+      "exposure_only_n": 1
+    },
+    {
+      "split": "speech_to_typing",
+      "n": 6,
+      "rate": 0.6666666666666666,
+      "exposure_only_n": 6
+    },
+    {
+      "split": "typing_to_speech",
+      "n": 4,
+      "rate": 1.0,
+      "exposure_only_n": 4
+    }
+  ],
+  "external_transfer": {
+    "n": 882,
+    "source_history": {
+      "n": 882,
+      "prevalence": 0.8979591836734694,
+      "log_loss": 0.30063936442483885,
+      "brier": 0.0863527565316225,
+      "auc": 0.756341189674523,
+      "ece": 0.027124639489276455,
+      "calibration": [
+        {
+          "bin": 5,
+          "n": 1,
+          "predicted": 0.56137127923651,
+          "observed": 1.0
+        },
+        {
+          "bin": 6,
+          "n": 15,
+          "predicted": 0.6636170372171658,
+          "observed": 0.8666666666666667
+        },
+        {
+          "bin": 7,
+          "n": 18,
+          "predicted": 0.7705430564491471,
+          "observed": 0.5555555555555556
+        },
+        {
+          "bin": 8,
+          "n": 233,
+          "predicted": 0.8661677618011563,
+          "observed": 0.7982832618025751
+        },
+        {
+          "bin": 9,
+          "n": 615,
+          "predicted": 0.9451175685345011,
+          "observed": 0.9463414634146341
+        }
+      ]
+    },
+    "source_null": {
+      "n": 882,
+      "prevalence": 0.8979591836734694,
+      "log_loss": 0.3374901452554719,
+      "brier": 0.09341913590271288,
+      "auc": 0.5,
+      "ece": 0.042316046279951884,
+      "calibration": [
+        {
+          "bin": 8,
+          "n": 882,
+          "predicted": 0.8556431373935175,
+          "observed": 0.8979591836734694
+        }
+      ]
+    },
+    "target_rate": 0.8979591836734694,
+    "qualification": "domain shift diagnostic only; recognition to cued recall and timing differences"
+  },
+  "qualification": "exploratory cued recall reanalysis; not blind-specific or causal simulator admission"
+}
