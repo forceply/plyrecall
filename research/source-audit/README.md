@@ -21,3 +21,6 @@ See implementation-assessment.md, datasets.json, negative-findings.md, replicati
 
 ## Second-pass evidence
 See deep-review-2026-12-10.md for six detailed source assessments and search/exclusion notes. bibliography-crossref.json contains public bibliographic metadata, including explicit 429 errors (no retry storm); missing Crossref records are not failed scientific replications. The sequence-task reanalysis adds a same-data human behavioral reproduction, with independent paired estimator, not a new population or chess validation. Earlier wording about independently replicated C0 checks applies to first-pass results only; see claim-specific scope.
+
+## Third-pass evidence
+Pinned FSRS benchmark methodology in fsrs-methodology.md; original metric controls and re-exposure secondary protocol/script, aggregate results in evidence/run-48564918097. Dataset access review expanded (OSF metadata only, except explicit CC BY Zenodo public data; CC0 naturalistic recall metadata verified). The dataset date is 2026-10-19. Negative results include published independent failed sequence-memory replication; no claim that PlyRecall ran those human experiments.

@@ -23,3 +23,5 @@
 - Checkboxes intentionally remain unchecked in accordance with AGENTS.md until evidence and independent review support completion.
 
 - Second-pass review added direct chess sequence research, independent-author HLR reimplementation, item/association interaction and adoption-vs-outcome negative evidence. CI 48562846835 reproduced a human behavioral pattern on original public data with independent estimator and protocol; no new human sample. Exact original model and chess-memory validation remain unqualified. Dataset access blockers recorded; no external code or raw subject rows imported into repository.
+
+- Third pass: pinned FSRS Python/Rust methodology and version discrepancy, exact metric counterexamples, independent public re-exposure data reproduction, additional interference and failed-replication literature. GitHub CI 48564918097 passed. Review log access remains restricted; no human scheduler comparison performed.

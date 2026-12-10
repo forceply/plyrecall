@@ -127,6 +127,56 @@
       "access": "Not acquired",
       "purpose": "Persistence vs learning",
       "status": "Exclude raw data unless author resolves conflict"
+    },
+    {
+      "id": "hardwicke-reconsolidation",
+      "url": "https://osf.io/gpeq4/",
+      "rights": "No explicit project-level license via OSF",
+      "access": "Metadata only",
+      "purpose": "Failed sequence replication",
+      "status": "Hold"
+    },
+    {
+      "id": "cox-context",
+      "url": "https://osf.io/qj2sa/",
+      "rights": "No explicit project-level license via OSF",
+      "access": "Metadata only",
+      "purpose": "Contextual transfer/interference",
+      "status": "Hold"
+    },
+    {
+      "id": "caplan-list-strength",
+      "url": "https://osf.io/pn2bh/",
+      "rights": "No explicit project-level license via OSF",
+      "access": "Metadata only",
+      "purpose": "List-strength recognition",
+      "status": "Hold"
+    },
+    {
+      "id": "yang-consolidation",
+      "url": "https://osf.io/wc3mh/",
+      "rights": "No explicit project-level license via OSF; article CC BY-NC-ND",
+      "access": "Metadata only",
+      "purpose": "Week/month conditional retention",
+      "status": "Hold"
+    },
+    {
+      "id": "nfrd",
+      "url": "https://osf.io/h2pkv/",
+      "rights": "CC0 1.0 confirmed in OSF license API and paper",
+      "access": "Metadata only; aligned recall folders available",
+      "purpose": "Narrative recall clustering, no item-level review timing",
+      "status": "Candidate; prefer aligned derived data, avoid raw transcripts and surveys"
+    },
+    {
+      "id": "hautekiet-reexposure",
+      "url": "https://doi.org/10.5281/zenodo.22812671",
+      "rights": "CC BY 4.0 confirmed Zenodo metadata",
+      "access": "Public ZIP retrieved transiently; only aggregate CI output retained",
+      "purpose": "Working-memory retrieval vs exposure; 2AFC recognition",
+      "status": "Used for same-data reproduction",
+      "version": "Zenodo record 22812671, 2026-10-19",
+      "sha256": "c4216964fa51ab98a8d65858c4e0c3ca50a82b16802239c28891ccb135a731c5"
     }
   ]
 }
