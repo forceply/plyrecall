@@ -13,3 +13,7 @@ Audit Maia 1/2/3 primary papers, code, weights, training cutoffs, claims and ind
 ## Risks / Trade-offs
 
 Unavailable evidence or rights may block work. Report negative and inconclusive findings. Use bounded CI. Independent review is distinct from passing tests.
+
+## Agent C evidence boundary
+
+Implemented bounded frequency, CPU model, longitudinal and variant pilots under research/chess-proxies. Exact run commits and results are documented there. A move probability interface must remain distinct from the evaluator-owned recall learner. No model may be promoted from C1 to C2 based on behavioral accuracy. Independent reviewer must resolve holdout/rights and confounding gates before admission.

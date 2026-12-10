@@ -1,0 +1,15 @@
+# Independent-review handoff and Agent D interface
+
+Branch openspec/qualify-chess-behavior-proxies; requested checkpoint d449653e01935cdc4545e946c77b6df7b6557053 was not available in fetched history, used main 1107d7a340fc1cb50ed80ec49f11e89ba6db1458. Separate checkout, identity itshak. No merge/archive. Reviewers should examine exact run commits and evidence before freeze.
+
+Agent D's external contract reviewed at 4ee795ad80eabc5af9eccb87bbb0f91f08d14c4e (research/lab/external-contract.md). Its learner predicts recall in integer millionths and consumes recall observations. **Do not adapt a Maia move probability to that contract.** Add a separate optional trusted evaluator-owned chess_behavior operation, not a learner implementation and not a scheduler-visible oracle:
+
+- Request schema version 1, request ID, operation predict_chess_move, payload variant standard/chess960, complete FEN, start FEN, ordered legal UCI history, exact ordered legal UCI list, mover/opponent rating (nullable), predecision clock/time-control (nullable), model identifier/revision in manifest. Use FEN and UCI castling conventions explicitly by variant; check history reproduces FEN and legal list. Missing clocks must be declared rather than silently treated as observations.
+- Response request ID, schema version 1, model revision, full probability vector aligned to request legal moves, optional timing, declared unsupported-position reason. Reject invalid/nonfinite/negative mass, wrong length, sum outside frozen tolerance and invalid UCI; do not silently renormalize model bugs. Never expose target human move, evaluator seed or held-out outcomes to predictor. Keep identities out of neural requests; opponent-history model receives only lawful pre-game sufficient statistics.
+- Frozen dataset split, model code/checkpoint hashes, legal list parity and resource budget in manifest. Probability vectors are for C1 evaluation or hypothetical opponent behavior, not recall simulator. Evaluator samples action using its own paired RNG if needed. A behavior distribution can condition a scenario without qualifying the learner. Trusted-process bridge is not a sandbox; no untrusted policy code.
+
+No edit to Agent D's branch. This is a proposed interface for coordination; explicit Agent D acceptance and integration test outstanding. Separate schema from D's synthetic-v2 results. Use real study-time budget with later human-recall labels, not move probability.
+
+## Reviewer decision request
+
+Admit at most exploratory C1 on specified cohorts after source and metric audit. Review leakage (especially exact Maia-2 blitz cutoff), bounded prefix representativeness, Stockfish heuristic, tie/ECE semantics, subgroup sample counts, OOD matching, license boundaries and archived raw metrics. Reject any claim of recall validity from these results. Maia-1, Otter/Allie/Maia4All, family/player disjoint splits, true deep theory/out-of-book labels, full first-ten coverage, matched-player Chess960, confirmatory power, cognitive implementation rights and prospective recall outcomes remain open. No claim of full mission completion or independent acceptance.
