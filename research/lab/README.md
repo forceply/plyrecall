@@ -29,3 +29,11 @@ Compare paired recall fractions across independent synthetic seed clusters; with
 protocol.json checks SHA-256 of evaluator, scenarios and native implementations. It is a development freeze, not a sealed holdout. A reviewed immutable revision and independently held test data are needed for final evaluation; in a public repository, checksums alone cannot prevent deliberate changes or tuning. No training or holdout datasets are present. External code/data/weights require separate admission and rights review. No restricted artifacts or private code. Do not tune candidates on final holdouts.
 
 Oracle enumerates feasible single-use action orders, maintains union of shared credits, checks prerequisite credit, deadlines and budget, and reports Pareto outcomes with cost and multiple objective dimensions. Capped at ten actions and explicit search node limit; not a production solver. Partial variation goals and full conjunctive goals can coexist. Graph topology is encoded by explicit credit masks; repeated actions, stochastic optimization and arbitrary graph import remain future work.
+
+## Additional qualification safeguards
+
+The aggregate command requires the expected profile, platform set, shard count and seeds per shard from the caller, independent of the artifacts. For the two synthetic baseline policies it verifies chronological event order, configured interruption gaps, review costs and early stopping bounds. It reports both sampled recall and model-expected recall separately. A failed aggregation emits a machine-readable failed summary and returns nonzero. The robustness job pairs the same seeds across baseline and perturbed interaction-cost/interruption profiles, reporting the change in policy effect; this joint perturbation does not identify individual cost effects.
+
+A reviewer can run the protocol check against an independently retained digest using `python3 scripts/research_lab.py check --expected-protocol-sha256 DIGEST`. This provides integrity verification, not secrecy or independent holdout admission.
+
+The separate chess_behavior module defines a trusted behavior predictor and injected independent legality oracle. Its fixture tests do not establish real chess legality or proxy validity. Agent B's narrow bridge passed external interoperability on B's branch; see coordination notes.

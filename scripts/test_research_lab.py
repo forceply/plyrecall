@@ -74,6 +74,9 @@ class LabTests(unittest.TestCase):
 
     def test_frozen(self):
         self.assertEqual(lab.check_frozen()["protocol"], lab.PROTOCOL)
+        self.assertEqual(lab.check_frozen(lab.sha(lab.LAB / "protocol.json"))["protocol"], lab.PROTOCOL)
+        with self.assertRaisesRegex(ValueError, "independent protocol digest"):
+            lab.check_frozen("0" * 64)
 
 
 if __name__ == "__main__":

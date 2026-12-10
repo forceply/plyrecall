@@ -17,3 +17,10 @@ Status: development engineering only; independent acceptance and scientific admi
 5. Independently hold final manifests/data and approve split/admission criteria. Development checksums detect accidental protocol drift, not intentional tuning; no final holdout is admitted.
 6. Confirm rights at exact code/data/weight revisions before external reuse. Inventory is reconnaissance, not executed reproduction. Candidate models and graph/transfer adapters are not scientifically admitted.
 7. Verify all final CI jobs and artifacts, and manual workflows after registration on default branch. No merge, publication or archive authorized.
+
+## Follow-up evidence
+
+- [Synthetic v2 qualification 48564351782](https://github.com/forceply/plyrecall/actions/runs/48564351782) passed all nine jobs including cross-platform canonical aggregation.
+- [Integrity hardening 48569343996](https://github.com/forceply/plyrecall/actions/runs/48569343996), commit fb40507a56d4bec8dfcce27a3b9ad4f91c716996, passed all six jobs. Independent expected extent and chronological accounting checks, explicit failure summaries, logical shards grouped by platform and separate realized/unused time reporting are implemented.
+- [B/D interoperability 48568404505](https://github.com/forceply/plyrecall/actions/runs/48568404505) passed on B's pinned branch; four assumption-only families, deterministic replay. No proxy admission.
+- Separate chess behavior evaluator and bounded cost sensitivity engineering qualification added subsequently. The independent rules oracle and approved real predictor integration remain open. Reviewer must still own final manifest and split controls; supplied digest is not an enforcement boundary against deliberately modified evaluator code.

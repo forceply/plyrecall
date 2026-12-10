@@ -32,7 +32,9 @@ def write(p, obj):
     p.write_text(json.dumps(obj, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 
-def check_frozen():
+def check_frozen(expected_digest=None):
+    if expected_digest is not None and sha(LAB / "protocol.json") != expected_digest:
+        raise ValueError("independent protocol digest mismatch")
     f = read(LAB / "protocol.json")
     if f["protocol"] != PROTOCOL:
         raise ValueError("protocol mismatch")
@@ -224,6 +226,40 @@ def aggregate(args):
     write(Path(args.output),{"schema_version":2,"status":"passed","protocol":PROTOCOL,"scientific_status":"synthetic/provisional","estimand":"equal available budget; not equal realized time","comparisons":summaries})
 
 
+def sensitivity(args):
+    """Paired difference of policy effects under two explicit cost profiles."""
+    check_frozen()
+    profiles = {}
+    for profile in ("smoke", "sensitivity"):
+        directory = Path(args.input) / profile
+        aggregate(argparse.Namespace(input=str(directory), output=str(directory / "summary.json"),
+                  expected_profile=profile, expected_shards=1, expected_count=args.count, expected_os="Linux"))
+        _, _, rows = load_shard(directory / "shard")
+        profiles[profile] = rows
+    if profiles["smoke"].keys() != profiles["sensitivity"].keys():
+        raise ValueError("sensitivity pairs differ")
+    seeds = sorted({k[0] for k in profiles["smoke"]})
+    comparisons = []
+    for family in FAMILIES:
+        diffs = []
+        for seed in seeds:
+            effects = []
+            for rows in profiles.values():
+                a, b = (rows[(seed, family, p)] for p in POLICIES)
+                if a["probe_total"] != b["probe_total"]:
+                    raise ValueError("different sensitivity denominators")
+                effects.append((b["probe_successes"] - a["probe_successes"]) / a["probe_total"])
+            diffs.append(effects[1] - effects[0])
+        comparisons.append({"family": family, "seed_clusters": len(seeds),
+                            "change_in_paired_policy_effect": statistics.fmean(diffs),
+                            "bonferroni_95_family_interval": paired_interval(diffs, alpha=0.05/len(FAMILIES)),
+                            "worst_seed_change": min(diffs), "best_seed_change": max(diffs)})
+    write(Path(args.output), {"schema_version": 1, "status": "passed", "protocol": PROTOCOL,
+        "scientific_status": "synthetic/provisional", "baseline_profile": "smoke",
+        "perturbed_profile": "sensitivity", "interpretation": "joint cost and interruption perturbation, not causal human evidence",
+        "comparisons": comparisons})
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -241,19 +277,24 @@ def main():
     a.add_argument("--expected-shards", type=int, required=True)
     a.add_argument("--expected-count", type=int, required=True)
     a.add_argument("--expected-os", required=True, help="comma-separated exact platform set")
+    t = sub.add_parser("sensitivity")
+    t.add_argument("--input", required=True)
+    t.add_argument("--output", required=True)
+    t.add_argument("--count", type=int, required=True)
     c = sub.add_parser("check")
+    c.add_argument("--expected-protocol-sha256")
     args = parser.parse_args()
     if args.cmd == "run":
         run(args)
-    elif args.cmd == "aggregate":
+    elif args.cmd in ("aggregate", "sensitivity"):
         try:
-            aggregate(args)
+            (aggregate if args.cmd == "aggregate" else sensitivity)(args)
         except Exception as exc:
             write(Path(args.output), {"schema_version":2, "status":"failed", "protocol":PROTOCOL,
                                      "error":str(exc), "error_type":type(exc).__name__})
             raise
     else:
-        check_frozen()
+        check_frozen(args.expected_protocol_sha256)
 
 
 if __name__ == "__main__":
