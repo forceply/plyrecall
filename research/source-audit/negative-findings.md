@@ -1,0 +1,16 @@
+# Contrary evidence and negative findings
+1. Karpicke & Roediger (2007), doi:10.1037/0278-7393.33.4.704: short-term expanding benefits did not imply delayed superiority; use equal spacing and fixed test delays.
+2. Brunmair & Richter (2019), doi:10.1037/bul0000209: word-based tasks favored blocked practice (g=-0.39). No blanket interleaving benefit; test discriminability and interference separately.
+3. Murre & Dros (2015), doi:10.1371/journal.pone.0120644: one-participant replication and variation across four people, including nonmonotonic measured savings; CI found a reversal of curve ranking. Not universal probability law.
+4. Eglington & Pavlik (2020), doi:10.1038/s41539-020-00074-4: 86% and 94% target conditions were better than 40%, 98%, and conventional S15, but 70/86/94 comparisons not significant; authors' simulation underestimated performance. No unique 94% target justified even in that task; no chess target.
+5. Sala & Gobet (2016), doi:10.1016/j.edurev.2016.02.002: no ideal active+passive randomized control study in meta-analysis of far transfer from chess. Active-control follow-up (https://doi.org/10.3758/s13420-017-0280-3) warrants full extraction. Do not infer chess benefits beyond the tested construct.
+6. Chassy & Gobet (2011): acknowledge theory-departure ambiguity, fixed branching and depth, and Fritz book limitations. Our tree sensitivity demonstrates that an inferred repertoire size is not a direct measurement.
+7. Rigaki & Garcia (2026) arXiv:2612.07598v1: author reports opposite model-size ordering under Chess960 shift, concentrated in early plies. Not yet peer-reviewed; independent author group is not an independent replication of a memory claim.
+8. FSRS-7 maintainer benchmark: penalty variant intentionally gives up predictive fit for sensible scheduling; model fit cannot be a proxy for policy superiority.
+9. Synthetic counterexample: unsupported actions cannot be evaluated from prediction on a deterministic historical policy, even with perfectly calibrated predictions. No real policy effect demonstrated.
+10. Chess skill trajectories can deviate from simple learning curves (https://doi.org/10.3389/fpsyg.2014.00923); full extraction pending. Do not impose a single learner curve without checking individual heterogeneity.
+
+These are reported boundary conditions, contrary evidence and computational checks, not all failed replications. Explicitly distinguish new human replication (none), published independent replications, and aggregate or synthetic checks.
+11. Rubin & Wenzel (1996): several different forgetting functions fit selected datasets similarly; Anderson & Tweney (1997) demonstrate aggregate power-like curves from heterogeneous exponential individuals. A 2024 survey (doi:10.3758/s13423-024-02514-3) merits full extraction.
+12. 2025 retrieval versus elaboration synthesis (ERIC EJ1492680): reported small advantage, g=.14, against a stronger comparator. 2026 classroom meta-analysis (doi:10.1007/s10648-026-10225-5): spacing versus less-distributed practice not significant (p=.59). Do not extrapolate a massed-versus-spaced effect to two competent adaptive schedulers.
+13. 2026 longitudinal chess practice study (doi:10.1177/09567976261452568) excluded players who discontinued activity; survivor selection and unobserved study prevent identifying causal practice effects.

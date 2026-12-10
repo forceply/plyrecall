@@ -13,3 +13,11 @@
 ## 4. Review
 
 - [ ] 4.1 Publish claim matrix and unresolved assumptions for reviewer.
+
+## Agent A implementation progress (not independent acceptance)
+
+- Initial machine-readable claim inventory, source review, negative findings and bounded computational checks are in research/source-audit/.
+- Pinned implementation metadata and distinct dataset rights assessment are present.
+- CI run 48559553980 passed on f3a221a684d1022dcdbafb42b1b3c608f0418737; raw results preserved.
+- Full primary-source extraction, systematic inclusion/exclusion log, dependency and dataset license verification, real human-data replication, and reviewer admission remain open.
+- Checkboxes intentionally remain unchecked in accordance with AGENTS.md until evidence and independent review support completion.

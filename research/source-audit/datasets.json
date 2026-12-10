@@ -1,0 +1,86 @@
+{
+  "as_of": "2026-12-10",
+  "entries": [
+    {
+      "id": "forgetting-aggregate",
+      "url": "https://doi.org/10.1371/journal.pone.0120644.t003",
+      "rights": "CC BY article table, attributed",
+      "access": "public table; 28 published observations transcribed",
+      "purpose": "aggregate reanalysis of savings; no recall labels",
+      "status": "used; underlying OSF raw data rights unresolved"
+    },
+    {
+      "id": "anki-revlogs-10k",
+      "url": "https://huggingface.co/datasets/open-spaced-repetition/anki-revlogs-10k",
+      "doi": "10.57967/hf/3435",
+      "rights": "custom anki-revlogs-10k license; gated contact sharing and agreement",
+      "access": "not acquired",
+      "purpose": "historical flashcard calibration, not causal policy",
+      "status": "hold owner approval and exact agreement; no public CI redistribution"
+    },
+    {
+      "id": "maimemo",
+      "url": "https://huggingface.co/datasets/Maimemo/student-memory-logs",
+      "rights": "CC BY-NC 4.0 per dataset card; gated",
+      "access": "not acquired; alternate Dataverse edition terms not verified",
+      "purpose": "220M language review records; observational",
+      "status": "hold; noncommercial and gated conditions; no public CI redistribution"
+    },
+    {
+      "id": "duolingo-hlr",
+      "url": "https://doi.org/10.7910/DVN/N8XJME",
+      "rights": "Dataverse terms not accessible in this pass; MIT code license does not imply data license",
+      "access": "not acquired",
+      "purpose": "~13M user-word pairs per Duolingo research page; aggregate practice recall",
+      "status": "hold until exact file-level terms verified"
+    },
+    {
+      "id": "lichess",
+      "url": "https://database.lichess.org/",
+      "rights": "CC0 for official database exports per publisher",
+      "access": "not downloaded by A; pin month/variant checksum before use",
+      "purpose": "move prediction, opening frequency, exposure proxies; not recall labels",
+      "status": "candidate for C after corpus manifest and privacy review"
+    },
+    {
+      "id": "eglington-pavlik",
+      "url": "https://osf.io/d9rms/",
+      "rights": "article links data and simulation code; separate OSF terms unverified",
+      "access": "not acquired",
+      "purpose": "independent delayed recall, trial latency, adaptive schedule evaluation",
+      "status": "priority replication candidate after rights"
+    },
+    {
+      "id": "chassy-gobet",
+      "url": "https://doi.org/10.1371/journal.pone.0026692",
+      "rights": "article CC BY; historical proprietary chess database and Fritz book not covered",
+      "access": "aggregate values used; original corpus not acquired",
+      "purpose": "opening depth and tree assumptions",
+      "status": "original replication blocked; independent Lichess conceptual replication possible"
+    },
+    {
+      "id": "maia-weights",
+      "url": "https://github.com/CSSLab/maia-chess",
+      "rights": "all three model generations: exact weight files, licenses and training corpora rights not verified separately",
+      "access": "not acquired",
+      "purpose": "human move likelihood",
+      "status": "hold until specific artifacts approved"
+    },
+    {
+      "id": "out-of-book",
+      "url": "https://arxiv.org/abs/2612.07598v1",
+      "rights": "paper mentions benchmark; dataset redistribution and code terms unresolved",
+      "access": "not acquired",
+      "purpose": "Chess960 shift; no known memory exposure",
+      "status": "hold until exact files and licenses verified"
+    },
+    {
+      "id": "synthetic",
+      "url": null,
+      "rights": "original mathematical fixtures authored in this repository; outbound project license pending",
+      "access": "created",
+      "purpose": "nonidentification, fixed branching sensitivity",
+      "status": "used in CI; no empirical claim"
+    }
+  ]
+}
