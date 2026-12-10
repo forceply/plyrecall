@@ -72,6 +72,15 @@ class Learner:
         duration=(3. if kind=="expose" else 2.+4.*(1-pr)+(0. if success else 2.))/p.speed
         # Distinct virtual clock and total actual study budget; end-of-review learning.
         start=self.time; self.advance(start+duration); self.study_seconds+=duration; self.session_seconds+=duration
+        self._update(key,s,kind,success)
+        return {"p_before":pr,"success":success,"duration_seconds":duration}
+    def observe_at(self,key,now,recalled):
+        """Host has sampled recall and accounted for study cost."""
+        if type(recalled) is not bool: raise ValueError("observed recall must be boolean")
+        self.advance(now)
+        self._update(key,self.item(key),"retrieve",recalled)
+    def _update(self,key,s,kind,success):
+        p=self.params
         dt=0. if s.last is None else self.time-s.last
         spaced=1-math.exp(-dt/max(s.half_life,1.))
         gain=p.exposure_gain if kind=="expose" else p.retrieval_gain if success else p.failure_gain
@@ -81,4 +90,3 @@ class Learner:
             s.fast=s.fast*math.exp(-dt/p.fast_decay)+2.*gain
             s.slow=s.slow*math.exp(-dt/p.slow_decay)+.5*gain*(1+p.spacing_gain*(1-math.exp(-dt/p.fast_decay)))
         s.last=self.time; s.attempts+=1; self.items[key]=s
-        return {"p_before":pr,"success":success,"duration_seconds":duration}

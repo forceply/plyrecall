@@ -1,0 +1,36 @@
+name: Agent B and D trusted learner interoperability
+on:
+  push:
+    branches: [openspec/qualify-human-memory-proxies]
+    paths: ['research/memory-proxies/lab_bridge.py','research/memory-proxies/test_lab_bridge.py','research/memory-proxies/lab-smoke.rs','research/memory-proxies/learners.py','.github/workflows/memory-proxies-lab-bridge.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - working-directory: research/memory-proxies
+        run: python3 -m unittest test_lab_bridge test_learners test_adapter
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ee4ba8578f02dcde2cf1a77827b3f1bf0e306bed
+          path: agent-d-lab
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: |
+          mkdir -p agent-d-lab/crates/plyrecall-lab/src/bin /tmp/plyrecall-bridge-evidence
+          cp research/memory-proxies/lab-smoke.rs agent-d-lab/crates/plyrecall-lab/src/bin/b_bridge_smoke.rs
+          cd agent-d-lab
+          cargo +1.97.1 run --locked -p plyrecall-lab --bin b_bridge_smoke -- research/lab/smoke.json "$GITHUB_WORKSPACE/research/memory-proxies/lab_bridge.py" | tee /tmp/plyrecall-bridge-evidence/bridge.json
+          cd /tmp/plyrecall-bridge-evidence
+          sha256sum bridge.json > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: memory-proxies-lab-bridge
+          path: /tmp/plyrecall-bridge-evidence/
+          retention-days: 14
