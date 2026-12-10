@@ -25,3 +25,4 @@ jobs:
           name: matched-960
           path: chess-proxy-output/
           retention-days: 14
+# Retry after capturing engine metadata before shutdown.

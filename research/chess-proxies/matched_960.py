@@ -131,6 +131,7 @@ def main():
     t=time.perf_counter(); predict,close,meta=prepare("maia3"); init=time.perf_counter()-t
     engine=chess.engine.SimpleEngine.popen_uci("/usr/games/stockfish")
     engine.configure({"Threads":1,"Hash":16})
+    engine_id=dict(engine.id)
     rows=[]; timing=C.defaultdict(list); digest=hashlib.sha256()
     def score(b,m,ratings):
         legal=tuple(sorted(x.uci() for x in b.legal_moves))
@@ -169,7 +170,7 @@ def main():
     finally:
         close(); engine.quit()
     report.update(status="scored" if len({r["pair"] for r in rows})>=MIN_PAIRS else "insufficient_scored_support",
-                  attrition=dict(attr),meta=meta,engine=engine.id,model_init_s=init,sample_sha256=digest.hexdigest(),
+                  attrition=dict(attr),meta=meta,engine=engine_id,model_init_s=init,sample_sha256=digest.hexdigest(),
                   scored=len(rows),median_gap_days=S.median(p[0] for p in pairs),
                   median_inference_ms={k:S.median(v)/1e6 for k,v in timing.items()},
                   peak_rss_kib=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,elapsed_s=time.perf_counter()-start)
