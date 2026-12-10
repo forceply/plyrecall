@@ -1,0 +1,42 @@
+[
+  {
+    "elapsed_time": 299,
+    "expected_recall_sum": 11688075,
+    "family": "half_life_growth",
+    "probe_total": 12,
+    "qualification": "trusted interoperability only",
+    "replay_equal": true,
+    "review_count": 28,
+    "study_time": 234
+  },
+  {
+    "elapsed_time": 299,
+    "expected_recall_sum": 11586385,
+    "family": "dual_trace",
+    "probe_total": 12,
+    "qualification": "trusted interoperability only",
+    "replay_equal": true,
+    "review_count": 28,
+    "study_time": 234
+  },
+  {
+    "elapsed_time": 299,
+    "expected_recall_sum": 6000000,
+    "family": "null",
+    "probe_total": 12,
+    "qualification": "trusted interoperability only",
+    "replay_equal": true,
+    "review_count": 28,
+    "study_time": 234
+  },
+  {
+    "elapsed_time": 299,
+    "expected_recall_sum": 1240137,
+    "family": "reverse",
+    "probe_total": 12,
+    "qualification": "trusted interoperability only",
+    "replay_equal": true,
+    "review_count": 28,
+    "study_time": 234
+  }
+]

@@ -173,6 +173,43 @@
       "status": "candidate, not acquired",
       "observations": "adaptive paired associates, accuracy and latency, 33 participants",
       "limits": "original model-derived forgetting parameters are not direct ground truth; verify funding/conflict and data rights"
+    },
+    {
+      "id": "ye-memory-updating",
+      "source": "https://doi.org/10.18112/openneuro.ds002773.v1.0.0",
+      "paper": "https://doi.org/10.7554/eLife.57023",
+      "revision": "ea98c948aadb55bc4683d499d5d018e2a1d0bf54",
+      "rights": "CC0 per immutable dataset description",
+      "status": "behavioral subset evaluated",
+      "observations": "19 learners, 2736 final category responses, 8208 practice judgments, active retrieval/restudy with controlled competing associations",
+      "limits": "one-day fixed retention, category responses not exact identity, small cohort, no adaptive scheduler",
+      "overlap": "different lab from prior phases"
+    },
+    {
+      "id": "openneuro-pal",
+      "source": "https://doi.org/10.18112/openneuro.ds005059.v1.0.6",
+      "revision": "1be0ba9c8907e6aa0ec5dedb337b9d19063d00e6",
+      "rights": "CC0 per dataset description",
+      "status": "metadata only, candidate",
+      "observations": "cued paired associate recall with distractor, 142 behavioral session TSVs",
+      "limits": "clinical cohort and short delays; possible overlap with previous Kahana datasets"
+    },
+    {
+      "id": "motz-spacing",
+      "source": "https://osf.io/j2h8y/",
+      "paper": "https://doi.org/10.1371/journal.pone.0181775",
+      "rights": "article CC BY, OSF raw license unresolved",
+      "status": "not acquired",
+      "observations": "spacing/massed and enthusiasm interventions, recall counts",
+      "limits": "verify data schema, experiment retention intervals and rights"
+    },
+    {
+      "id": "kornmeier-spacing",
+      "source": "https://doi.org/10.1371/journal.pone.0090656",
+      "rights": "published article CC BY; individual observations unverified",
+      "status": "aggregate evidence candidate",
+      "observations": "Japanese-German learning, six spacings 7min\u201324h, final tests 1\u201328d",
+      "limits": "nonmonotonic pattern, sleep and time precision confounds"
     }
   ]
 }
