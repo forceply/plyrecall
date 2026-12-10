@@ -77,6 +77,9 @@ def summary_policy(main,follow):
         a=aggregates(df,"immediate" if phase=="matched_immediate" else phase)
         for modality,adapt,base,contrast in (("Typing","SST","LT","adaptive_minus_leitner"),("Speaking","SSS","LS","adaptive_minus_leitner"),("Adaptive","SSS","SST","speech_minus_typing"),("Leitner","LS","LT","speech_minus_typing")):
             pairs=[(g[adapt],g[base]) for u,g in a.items() if adapt in g and base in g and g[adapt]["n"]>0 and g[base]["n"]>0]
+            if not pairs:
+                res.append({"phase":phase,"modality":modality,"contrast":contrast,"first_block":adapt,"second_block":base,"paired_learners":0,"first_available_learners":sum(adapt in g and g[adapt]["n"]>0 for g in a.values()),"second_available_learners":sum(base in g and g[base]["n"]>0 for g in a.values()),"status":"no paired observations; no effect estimated"})
+                continue
             def metric(fn):
                 arr=np.array([[fn(x),fn(y)] for x,y in pairs]);d=arr[:,0]-arr[:,1];ix=np.random.default_rng(SEED).integers(0,len(d),(5000,len(d)))
                 return {"first_mean":float(arr[:,0].mean()),"second_mean":float(arr[:,1].mean()),"paired_delta":float(d.mean()),"ci95":np.quantile(d[ix].mean(axis=1),[.025,.975]).tolist()}
