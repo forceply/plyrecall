@@ -1,18 +1,34 @@
-# Agent B — provisional memory proxy laboratory
+# Agent B — human-memory proxy research laboratory
 
-Status: pilot only; no human scheduling or chess proxy admission. Requested checkpoint d449653e01935cdc4545e946c77b6df7b6557053 was unavailable in the public clone and shared repository; actual foundation 1107d7a340fc1cb50ed80ec49f11e89ba6db1458. Separate branch/workspace. Coordination issue: https://github.com/forceply/plyrecall/issues/1 (D agreement pending). No shared interfaces changed.
+Status: executable exploratory human-data benchmarks and conditional simulation falsification; no general human learner or chess proxy admitted. Requested checkpoint d449653e01935cdc4545e946c77b6df7b6557053 unavailable in original public clone/shared repository; actual foundation 1107d7a340fc1cb50ed80ec49f11e89ba6db1458. Separate branch/workspace. Coordination https://github.com/forceply/plyrecall/issues/1. Trusted B/D bridge tested at D ee4ba8578f02dcde2cf1a77827b3f1bf0e306bed; no shared interfaces modified and not an OS sandbox. No merge/archive.
 
-## Reproduction
+## Evidence and reproduction
 
-From this directory, Python 3.12 and numpy==2.2.6:
-```
-python -m unittest discover -p 'test_*.py'
-python pilot.py --output results
-```
-The CI workflow runs on the Agent B branch. The only data acquired is the behavioral TSV subset of CC0 OpenNeuro ds005411 v1.0.0; pinned Git commit d8120f8d7999d2d36b5022fec732107c9db310eb, DOI 10.18112/openneuro.ds005411.v1.0.0 (Haydn G. Herrema and Michael J. Kahana). No EEG, raw trial artifacts, patient characteristics, or restricted sources are redistributed. Results contain aggregate metrics and input digests, not participant IDs or words.
+The canonical reproducible procedures are the branch GitHub workflows, each pins relevant dependencies and source identifiers/checksums. Use the workflow for the specific phase rather than blanket Python unittest discovery (dependencies differ). Data are downloaded into ephemeral runner memory or scratch; public artifacts contain only aggregate results, no raw histories, IDs, word lists, transcripts, demographics or EEG. Rights/provenance: inventory.json and each phase protocol/dossier.
 
-## Scope and claims
+| Phase | Data / task | Dossier | Successful run |
+|---|---|---|---|
+| 1 | CC0 RepFR short-term free recall | review-dossier.md | 48559971618 |
+| 2 | CC0 VFFR multi-day free recall; permutation controls | phase2-review.md | 48561934825 |
+| Stress | assumption-only stateful learners | phase2-review.md | 48562216479 |
+| 3 | CC BY Varma et al. context manipulation | phase3-review.md | 48565086762 |
+| 4 | CC0 Ye et al. retrieval vs restudy, categorical updating | phase4-review.md | 48567910860 |
+| B/D bridge | trusted evaluator interoperability | lab-bridge-contract.md | 48568404505 |
+| 5 | CC BY Nioche et al. adaptive recognition; default FSRS6/7 and Ebisu | phase5-review.md | 48570024256 |
+| 6 | post-pilot personalized readouts and generative replay | phase6-review.md | 48571119054 |
+| 7 | CC BY Wilschut et al. adaptive speech/typing cued recall | phase7-review.md | 48584935778 |
+| 8 | trained GRU/LSTM recognition prediction | phase8-review.md | 48584714987 |
 
-C0 implementation tests; C1 narrow held-out short-delay free recall prediction, pending run and independent review. C2 not admitted: free recall in a repeated-word laboratory task is not spaced flashcard retrieval or chess opening recall. C3 scenario stress tests are conditional only. C4/C5 unsupported. Missing long-term trials, lapse/relearning, repeated testing vs study, cue-specific latency, transfer, fatigue, interruptions, and interventional action probabilities cannot be repaired by more synthetic samples. No policy winner.
+The phase-specific evidence files in evidence/ are checksum-addressed. The original review-dossier.md describes phase 1 only; later conclusions supersede its then-current scope/status. Reproduction of every package transitive dependency is not fully hash-locked (explicitly documented); evidence artifacts themselves are checksummed.
 
-See protocol.md, inventory.json, models.md and causal.md. Candidate model names do not imply implementations; pilot models are original statistical baselines, not exact ACT-R, HLR or FSRS implementations. Remaining tasks stay open.
+## Claim-specific status
+
+C0: CI engineering and integrity tests passed for listed runs, independent reviewer acceptance pending. C1: exploratory held-out prediction across short-term free recall, multi-day free recall, category recall, adaptive recognition and cued recall; actual released FSRS6/7/Ebisu default library comparisons, calibrated heuristic readouts, original compact GRU/LSTM. Source and locally fitted models do not consistently dominate all holdouts. No independent confirmatory superiority claim.
+
+C2: limited protocol-specific categorical surrogates match marginal effects in Ye et al., but fixed-path adaptive recognition replay failed qualification; both fitted learners underestimate final recognition by about 12pp and substantially miss recovery, while constant control can match final marginal. No admitted general-purpose human memory environment. Context, active retrieval and speaking/typing treatment effects are protocol-specific; precise duration, broad interference/fatigue, transfer and chess constructs not validated. Do not equate recognition, free recall, cued recall, category accuracy, self-rating and actual move recall.
+
+C3: stress tests conditional; no scheduler contest or policy winner. C4/C5: no general human causal scheduler or chess benefit established. Logged actions depend on observed outcomes, so fixed logged-path simulation is not on-policy; no counterfactual inference without overlap and credible design. Equal trials are not equal time. Median duration often beats fitted regression; no validated duration generator.
+
+## Open work
+
+Independent human review and new confirmatory holdouts; empirical generative calibration with valid interventions; full personalized FSRS weights, exact ACT-R and other published algorithms (heuristic readouts clearly labeled); independent trained neural transfer; accessibility-specific and chess validation coordinated with C/D; latency and actual study cost models; missing data rights for gated adaptive logs. Source rights verified before acquisition, no restricted data downloaded. All four OpenSpec tasks remain open until complete evidence and reviewer acceptance. Do not start a human-proxy championship from these results.
