@@ -47,6 +47,10 @@ jobs:
         run: |
           python3 research/source-audit/peers_prediction.py > evidence/peers-prediction.json
           cat evidence/peers-prediction.json
+      - name: Check documented FSRS-7 mathematical state transitions
+        run: |
+          python3 research/source-audit/fsrs7_contract_oracle.py > evidence/fsrs7-contract-oracle.json
+          cat evidence/fsrs7-contract-oracle.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
