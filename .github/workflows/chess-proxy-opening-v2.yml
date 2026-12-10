@@ -1,6 +1,9 @@
 name: Chess proxy opening v2
 on:
   workflow_dispatch:
+  push:
+    branches: [openspec/qualify-chess-behavior-proxies]
+    paths: [.github/workflows/chess-proxy-opening-v2.yml]
 permissions:
   contents: read
 jobs:
