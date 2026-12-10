@@ -16,7 +16,8 @@ import pilot
 REV="ea98c948aadb55bc4683d499d5d018e2a1d0bf54"
 REPO="OpenNeuroDatasets/ds002773"
 BASE=f"https://raw.githubusercontent.com/{REPO}/{REV}/"
-CATS=("target","competitor","other","no response")
+CATS=("target","competitor","other","no response","don't know")
+K=len(CATS)
 FAMILIES=("markov","exchangeable","context_blind","reversed")
 MODELS=("null","condition","active_history","combined","markov","context_blind")
 
@@ -28,7 +29,7 @@ def event(e):
     if c not in CATS: raise ValueError("response category")
     key={"target":"cate_c","competitor":"cate_b","other":"cate_o"}
     if c in key and e["response"]!=e[key[c]]: raise ValueError("category mismatch")
-    if e["trial_type"]!={"target":"remember","competitor":"forget","other":"forget","no response":"no response"}[c]: raise ValueError("trial type mismatch")
+    if e["trial_type"]!={"target":"remember","competitor":"forget","other":"forget","no response":"no response","don't know":"don't know"}[c]: raise ValueError("trial type mismatch")
     if len({e["cate_c"],e["cate_b"],e["cate_o"]})!=3: raise ValueError("nonunique categories")
     rt=None if e["response_time"]=="n/a" else float(e["response_time"])
     if rt is not None and (not math.isfinite(rt) or not 0<=rt<=1.1): raise ValueError("invalid response latency")
@@ -94,7 +95,7 @@ def acquire():
     return rows,{"doi":meta["DatasetDOI"],"revision":REV,"files":len(paths),"input_manifest_sha256":digest.hexdigest(),"rejected_learners":dict(rejects)}
 
 def probs(values):
-    return (np.bincount(values,minlength=4)+1)/(len(values)+4)
+    return (np.bincount(values,minlength=K)+1)/(len(values)+K)
 
 def fit_family(rows,family):
     active=[r for r in rows if r["arm"]=="retprac"]; rest=[r for r in rows if r["arm"]=="restudy"]
@@ -102,8 +103,8 @@ def fit_family(rows,family):
     first=probs([r["practice"][0] for r in active])
     trans=[]
     for stage in (1,2):
-        trans.append(np.array([probs([r["practice"][stage] for r in active if family!="markov" or r["practice"][stage-1]==prior]) for prior in range(4)]))
-    final=np.array([probs([r["final"] for r in active if (r["practice"][-1] if family=="markov" else r["practice"].count(0))==k]) for k in range(4)])
+        trans.append(np.array([probs([r["practice"][stage] for r in active if family!="markov" or r["practice"][stage-1]==prior]) for prior in range(K)]))
+    final=np.array([probs([r["final"] for r in active if (r["practice"][-1] if family=="markov" else r["practice"].count(0))==k]) for k in range(K if family=="markov" else 4)])
     return {"family":family,"first":first,"trans":trans,"final":final,"rest":probs([r["final"] for r in rest]),"pooled":probs([r["final"] for r in rows])}
 
 def conditional(model,r):
@@ -116,20 +117,20 @@ def conditional(model,r):
 def marginal(model):
     f=model["family"]
     if f=="context_blind": return model["pooled"],model["pooled"]
-    active=np.zeros(4)
-    for a in range(4):
-        for b in range(4):
-            for c in range(4):
+    active=np.zeros(K)
+    for a in range(K):
+        for b in range(K):
+            for c in range(K):
                 weight=model["first"][a]*model["trans"][0][a,b]*model["trans"][1][b,c]
                 k=c if f=="markov" else (a==0)+(b==0)+(c==0)
                 active+=weight*model["final"][k]
     return (model["rest"],active) if f=="reversed" else (active,model["rest"])
 
 def sample_cat(p,u):
-    return min(3,int(np.searchsorted(np.cumsum(p),u,side="right")))
+    return min(K-1,int(np.searchsorted(np.cumsum(p),u,side="right")))
 
 def simulate(model,uniforms):
-    f=model["family"]; a_counts=np.zeros(4); r_counts=np.zeros(4)
+    f=model["family"]; a_counts=np.zeros(K); r_counts=np.zeros(K)
     for u in uniforms:
         if f=="context_blind": active=rest=sample_cat(model["pooled"],u[3])
         else:
@@ -149,12 +150,12 @@ def summary(rows):
     learners=sorted({r["learner"] for r in rows})
     def arm_mean(u,arm,k):
         return np.mean([r["final"]==k for r in rows if r["learner"]==u and r["arm"]==arm])
-    rates={a:{CATS[k]:float(np.mean([arm_mean(u,a,k) for u in learners])) for k in range(4)} for a in ("retprac","restudy")}
-    effects={CATS[k]:paired([arm_mean(u,"retprac",k)-arm_mean(u,"restudy",k) for u in learners]) for k in range(4)}
+    rates={a:{CATS[k]:float(np.mean([arm_mean(u,a,k) for u in learners])) for k in range(K)} for a in ("retprac","restudy")}
+    effects={CATS[k]:paired([arm_mean(u,"retprac",k)-arm_mean(u,"restudy",k) for u in learners]) for k in range(K)}
     practice={}
     for a in ("retprac","restudy"):
         sub=[r for r in rows if r["arm"]==a]
-        practice[a]=[{CATS[k]:float(np.mean([r["practice"][j]==k for r in sub])) for k in range(4)} for j in range(3)]
+        practice[a]=[{CATS[k]:float(np.mean([r["practice"][j]==k for r in sub])) for k in range(K)} for j in range(3)]
     latency={}
     for a in ("retprac","restudy"):
         sub=[r for r in rows if r["arm"]==a]
@@ -227,7 +228,7 @@ def validate_families(rows):
             a,b=marginal(model); sim_a,sim_b=simulate(model,np.random.default_rng(20261210).random((1000,4)))
             err=max(np.max(abs(sim_a-a)),np.max(abs(sim_b-b))); max_error=max(max_error,float(err))
             if err>.05: raise ValueError("simulation probability mismatch")
-            actual.append([np.mean([r["final"]==k for r in test if r["arm"]=="retprac"])-np.mean([r["final"]==k for r in test if r["arm"]=="restudy"]) for k in range(4)])
+            actual.append([np.mean([r["final"]==k for r in test if r["arm"]=="retprac"])-np.mean([r["final"]==k for r in test if r["arm"]=="restudy"]) for k in range(K)])
             predicted.append(a-b)
         actual=np.array(actual); predicted=np.array(predicted); contrasts={}
         for k,c in enumerate(CATS):

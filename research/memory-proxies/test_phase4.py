@@ -20,4 +20,4 @@ class UpdatingTests(unittest.TestCase):
         a={"arm":"restudy","practice":[0,0,0]}; b={"arm":"restudy","practice":[1,2,3]}
         for m in ("active_history","combined"): self.assertEqual(phase4.feature(a,m),phase4.feature(b,m))
     def test_smoothing(self):
-        np.testing.assert_allclose(phase4.probs([]),[.25]*4)
+        np.testing.assert_allclose(phase4.probs([]),[.2]*5)
