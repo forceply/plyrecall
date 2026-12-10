@@ -1,0 +1,52 @@
+{
+  "source": "https://doi.org/10.1371/journal.pone.0120644.t003",
+  "article": "Murre & Dros (2015), Table 3, CC BY; transcribed from publisher PDF screenshot",
+  "units": "fraction of relearning savings (not probability of recall)",
+  "days": [
+    0.013888888888888888,
+    0.041666666666666664,
+    0.375,
+    1,
+    2,
+    6,
+    31
+  ],
+  "series": {
+    "Ebbinghaus": [
+      0.582,
+      0.442,
+      0.358,
+      0.337,
+      0.278,
+      0.254,
+      0.211
+    ],
+    "Mack": [
+      0.544,
+      0.432,
+      0.285,
+      0.316,
+      0.365,
+      0.309,
+      0.258
+    ],
+    "Seitz": [
+      0.442,
+      0.325,
+      0.27,
+      0.27,
+      0.286,
+      0.205,
+      0.201
+    ],
+    "Dros": [
+      0.472,
+      0.373,
+      0.276,
+      0.317,
+      0.23,
+      0.168,
+      0.041
+    ]
+  }
+}

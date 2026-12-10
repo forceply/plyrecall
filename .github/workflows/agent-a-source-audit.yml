@@ -1,0 +1,31 @@
+name: Agent A source audit
+on:
+  push:
+    branches: [openspec/audit-scientific-sources]
+    paths:
+      - 'research/source-audit/**'
+      - '.github/workflows/agent-a-source-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate and run independent aggregate reanalysis
+        run: |
+          python3 --version
+          python3 research/source-audit/check.py
+          mkdir -p evidence
+          python3 research/source-audit/reanalyze.py > evidence/reanalysis.json
+          cat evidence/reanalysis.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: agent-a-reanalysis
+          path: evidence/
+          retention-days: 30

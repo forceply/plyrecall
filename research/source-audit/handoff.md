@@ -1,0 +1,12 @@
+# Independent-review handoff (preliminary)
+## P0 blockers / questions
+B: establish whether self-graded reviews are usable for calibration; separately examine immediate and delayed recall and latency, grade mapping, censoring, learner attrition, user/card/deck separation. Obtain owner rights approval before acquiring Anki data. Use multiple unrelated transition models and independently measured effects; do not let a model win only in its own simulator.
+C: freeze Lichess export checksums; chronological and player/family disjoint holdouts; early plies inclusive; position-frequency, player repertoire and rating baselines; explicitly separate legal alternatives, repertoire knowledge, search, novelty, clock pressure, and errors. A game move cannot identify recall. Chess960 is a distribution-shift control, not a memory intervention.
+D: implement independent exact small-state policy oracle; enforce equal wall-clock practice costs, paired seeds, fixed budgets, leakage checks and negative controls. Do not optimize an evaluator against its own simulator. Require overlap diagnostics before off-policy estimation; report missing support.
+R: no C2 admission from C1 fit, no C4 or C5 from simulated policy gains. Require source snapshots, rights, risk-of-bias and actual human tests. Review the arithmetic/synthetic checks separately from human evidence.
+
+## Benchmark protocol recommendations
+Freeze primary outcomes before running: delayed unprompted move recall (multiple approved answers handled), time-to-correct, new-position transfer, wrong-variation confusion, and equal-time coverage; C5 practical game outcome separately. Assess at 1 day, 7 days and 30 days, with fixed assessment exposure; blind scoring, random assignment, active controls, counterbalance opening families, cluster uncertainty by learner and item/family. Report confidence intervals, subgroup effects and negative results. Include fixed, random, Leitner, SM-2, independent HLR/FSRS/Ebisu, mixed-family simulators and deliberately misspecified controls; match features and tuning budgets. Do not select the winning scheduler until review. No private material. No archive or merge.
+
+## Open work
+Full literature extraction and source/implementation immutable versions, funding/affiliation details, rights for data/weights, real logged review replication and independent chess experiment remain open. Proposed human protocol requires consent, recruitment and owner approval; not performed. Check CI artifacts for computational checks only.
