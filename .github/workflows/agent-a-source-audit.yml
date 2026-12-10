@@ -27,6 +27,12 @@ jobs:
         run: |
           python3 research/source-audit/sequence_reanalysis.py > evidence/sequence-reanalysis.json
           cat evidence/sequence-reanalysis.json
+      - name: Independent metric counterexamples and re-exposure analysis
+        run: |
+          python3 research/source-audit/metric_controls.py > evidence/metric-controls.json
+          cat evidence/metric-controls.json
+          python3 research/source-audit/reexposure_reanalysis.py > evidence/reexposure-reanalysis.json
+          cat evidence/reexposure-reanalysis.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
