@@ -1,0 +1,9 @@
+{
+  "source_sha256": "9930d9b6b4defd544a450bce22bc99994b85ec88ec693a05d5406c5cf5b8e86c",
+  "torch": "2.7.1+cpu",
+  "seed": 20261210,
+  "epochs": 12,
+  "hidden": 12,
+  "results": 14,
+  "qualification": "post-pilot predictive only, not general simulator"
+}

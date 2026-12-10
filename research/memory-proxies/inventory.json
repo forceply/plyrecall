@@ -227,9 +227,9 @@
       "source": "https://osf.io/cpfsq/",
       "paper": "https://doi.org/10.1016/j.csl.2023.101578",
       "rights": "CC BY 4.0 explicitly verified OSF project license",
-      "status": "public behavioral file checksums verified, not evaluated",
-      "observations": "50 participants per publication; speech/typing, adaptive vs Leitner-inspired, immediate and 4\u20138 day recall, accuracy and latency",
-      "limits": "verify cohort and schema; modality and ASR scoring effects, not chess or accessibility-specific population",
+      "status": "main and delayed behavioral datasets evaluated in CI 48584935778; extended contrasts pending",
+      "observations": "50 learners; 22631 learning/immediate records, 1482 distinct delayed records, 88 items; 18420 scored predictive records",
+      "limits": "cued recall not blind-specific, ASR scoring, missing exact delayed times, 90 item histories excluded from time-dependent prediction due onset anomalies; incomplete paired followup",
       "files": [
         {
           "name": "data.rds",

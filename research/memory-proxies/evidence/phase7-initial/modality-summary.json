@@ -1,0 +1,612 @@
+{
+  "dataset": "https://osf.io/cpfsq/",
+  "input_hashes": {
+    "main": "26bc3aa4015143a9e2f3eab2862970a19cecb866f9b5040999e066d7419538d5",
+    "followup": "6d8494f1e5f567b00c925e79ea5e551b8a77feb93a9b284677b2b5a5eabbcde8"
+  },
+  "main_n": 22631,
+  "followup_n": 4539,
+  "participants": 50,
+  "unique_items": 88,
+  "predictive_history_counts": {
+    "Learning_C": 6997,
+    "nonscored_or_initial_learning_events": 3413,
+    "Learning_N": 395,
+    "Test_C": 1188,
+    "Learning_F": 1184,
+    "Test_N": 56,
+    "timing_excluded_histories": 90,
+    "timing_excluded_rows": 742,
+    "Learning_OF": 23,
+    "Learning_T": 10105,
+    "Test_T": 1628,
+    "Learning_OC": 156,
+    "Test_OC": 16,
+    "Test_F": 140,
+    "Test_OF": 1
+  },
+  "scored_n": 18420,
+  "long_n": 1482,
+  "long_unique_keys": 1482,
+  "long_matched_immediate_keys": 1466,
+  "policy": [
+    {
+      "phase": "learning",
+      "modality": "Typing",
+      "paired_learners": 48,
+      "correct_items_or_trials": {
+        "adaptive_mean": 95.04166666666667,
+        "leitner_mean": 83.375,
+        "paired_delta": 11.666666666666666,
+        "ci95": [
+          3.0619791666666667,
+          19.458854166666658
+        ]
+      },
+      "scored_fraction": {
+        "adaptive_mean": 0.9076271281351346,
+        "leitner_mean": 0.7771135289871168,
+        "paired_delta": 0.13051359914801744,
+        "ci95": [
+          0.09216483649024983,
+          0.16682017885649025
+        ]
+      },
+      "scored_n": {
+        "adaptive_mean": 104.54166666666667,
+        "leitner_mean": 105.97916666666667,
+        "paired_delta": -1.4375,
+        "ci95": [
+          -7.4796875,
+          3.8125
+        ]
+      },
+      "all_n": {
+        "adaptive_mean": 104.54166666666667,
+        "leitner_mean": 105.97916666666667,
+        "paired_delta": -1.4375,
+        "ci95": [
+          -7.4796875,
+          3.8125
+        ]
+      },
+      "response_seconds": {
+        "adaptive_mean": 241.40808333333334,
+        "leitner_mean": 243.32627083333333,
+        "paired_delta": -1.9181875000000275,
+        "ci95": [
+          -18.194026041666692,
+          14.192408854166596
+        ]
+      },
+      "finite_rt_count": {
+        "adaptive_mean": 99.6875,
+        "leitner_mean": 100.0625,
+        "paired_delta": -0.375,
+        "ci95": [
+          -6.770833333333333,
+          5.4375
+        ]
+      }
+    },
+    {
+      "phase": "learning",
+      "modality": "Speaking",
+      "paired_learners": 47,
+      "correct_items_or_trials": {
+        "adaptive_mean": 86.65957446808511,
+        "leitner_mean": 74.95744680851064,
+        "paired_delta": 11.702127659574469,
+        "ci95": [
+          2.8079787234042555,
+          20.128723404255304
+        ]
+      },
+      "scored_fraction": {
+        "adaptive_mean": 0.8737594755139088,
+        "leitner_mean": 0.816595006755408,
+        "paired_delta": 0.0571644687585012,
+        "ci95": [
+          0.026384637269805777,
+          0.086952826148362
+        ]
+      },
+      "scored_n": {
+        "adaptive_mean": 98.48936170212765,
+        "leitner_mean": 91.38297872340425,
+        "paired_delta": 7.1063829787234045,
+        "ci95": [
+          -0.5111702127659572,
+          14.55372340425531
+        ]
+      },
+      "all_n": {
+        "adaptive_mean": 101.70212765957447,
+        "leitner_mean": 98.44680851063829,
+        "paired_delta": 3.25531914893617,
+        "ci95": [
+          -3.298404255319149,
+          9.596276595744673
+        ]
+      },
+      "response_seconds": {
+        "adaptive_mean": 199.01057446808514,
+        "leitner_mean": 246.77738297872338,
+        "paired_delta": -47.76680851063831,
+        "ci95": [
+          -70.20995106382979,
+          -25.791321276595752
+        ]
+      },
+      "finite_rt_count": {
+        "adaptive_mean": 97.1063829787234,
+        "leitner_mean": 90.25531914893617,
+        "paired_delta": 6.851063829787234,
+        "ci95": [
+          -1.0,
+          14.53297872340424
+        ]
+      }
+    },
+    {
+      "phase": "immediate",
+      "modality": "Typing",
+      "paired_learners": 48,
+      "correct_items_or_trials": {
+        "adaptive_mean": 16.1875,
+        "leitner_mean": 14.520833333333334,
+        "paired_delta": 1.6666666666666667,
+        "ci95": [
+          0.875,
+          2.5625
+        ]
+      },
+      "scored_fraction": {
+        "adaptive_mean": 0.9496889824893887,
+        "leitner_mean": 0.8574790820920852,
+        "paired_delta": 0.09220990039730366,
+        "ci95": [
+          0.0433904979049982,
+          0.14562334598809057
+        ]
+      },
+      "scored_n": {
+        "adaptive_mean": 16.958333333333332,
+        "leitner_mean": 16.958333333333332,
+        "paired_delta": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "all_n": {
+        "adaptive_mean": 16.958333333333332,
+        "leitner_mean": 16.958333333333332,
+        "paired_delta": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "response_seconds": {
+        "adaptive_mean": 33.63777083333333,
+        "leitner_mean": 38.35241666666667,
+        "paired_delta": -4.714645833333335,
+        "ci95": [
+          -10.303984375,
+          0.8010052083333318
+        ]
+      },
+      "finite_rt_count": {
+        "adaptive_mean": 16.208333333333332,
+        "leitner_mean": 16.041666666666668,
+        "paired_delta": 0.16666666666666666,
+        "ci95": [
+          -0.20833333333333334,
+          0.6041666666666666
+        ]
+      }
+    },
+    {
+      "phase": "immediate",
+      "modality": "Speaking",
+      "paired_learners": 47,
+      "correct_items_or_trials": {
+        "adaptive_mean": 15.02127659574468,
+        "leitner_mean": 12.212765957446809,
+        "paired_delta": 2.8085106382978724,
+        "ci95": [
+          2.021276595744681,
+          3.6595744680851063
+        ]
+      },
+      "scored_fraction": {
+        "adaptive_mean": 0.9534194109362082,
+        "leitner_mean": 0.8331769910552601,
+        "paired_delta": 0.12024241988094832,
+        "ci95": [
+          0.07813019890993593,
+          0.16579109110219126
+        ]
+      },
+      "scored_n": {
+        "adaptive_mean": 15.72340425531915,
+        "leitner_mean": 14.680851063829786,
+        "paired_delta": 1.0425531914893618,
+        "ci95": [
+          0.6595744680851063,
+          1.446808510638298
+        ]
+      },
+      "all_n": {
+        "adaptive_mean": 15.851063829787234,
+        "leitner_mean": 15.872340425531915,
+        "paired_delta": -0.02127659574468085,
+        "ci95": [
+          -0.06382978723404255,
+          0.0
+        ]
+      },
+      "response_seconds": {
+        "adaptive_mean": 28.400574468085107,
+        "leitner_mean": 39.10891489361702,
+        "paired_delta": -10.708340425531915,
+        "ci95": [
+          -15.74120159574468,
+          -5.469159574468086
+        ]
+      },
+      "finite_rt_count": {
+        "adaptive_mean": 15.361702127659575,
+        "leitner_mean": 14.25531914893617,
+        "paired_delta": 1.1063829787234043,
+        "ci95": [
+          0.5106382978723404,
+          1.7877659574468008
+        ]
+      }
+    },
+    {
+      "phase": "matched_immediate",
+      "modality": "Typing",
+      "paired_learners": 48,
+      "correct_items_or_trials": {
+        "adaptive_mean": 16.1875,
+        "leitner_mean": 14.520833333333334,
+        "paired_delta": 1.6666666666666667,
+        "ci95": [
+          0.875,
+          2.5625
+        ]
+      },
+      "scored_fraction": {
+        "adaptive_mean": 0.9496889824893887,
+        "leitner_mean": 0.8574790820920852,
+        "paired_delta": 0.09220990039730366,
+        "ci95": [
+          0.0433904979049982,
+          0.14562334598809057
+        ]
+      },
+      "scored_n": {
+        "adaptive_mean": 16.958333333333332,
+        "leitner_mean": 16.958333333333332,
+        "paired_delta": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "all_n": {
+        "adaptive_mean": 16.958333333333332,
+        "leitner_mean": 16.958333333333332,
+        "paired_delta": 0.0,
+        "ci95": [
+          -0.0625,
+          0.0625
+        ]
+      },
+      "response_seconds": {
+        "adaptive_mean": 33.63777083333333,
+        "leitner_mean": 38.35241666666667,
+        "paired_delta": -4.714645833333335,
+        "ci95": [
+          -10.303984375,
+          0.8010052083333318
+        ]
+      },
+      "finite_rt_count": {
+        "adaptive_mean": 16.208333333333332,
+        "leitner_mean": 16.041666666666668,
+        "paired_delta": 0.16666666666666666,
+        "ci95": [
+          -0.20833333333333334,
+          0.6041666666666666
+        ]
+      }
+    },
+    {
+      "phase": "matched_immediate",
+      "modality": "Speaking",
+      "paired_learners": 47,
+      "correct_items_or_trials": {
+        "adaptive_mean": 15.02127659574468,
+        "leitner_mean": 12.212765957446809,
+        "paired_delta": 2.8085106382978724,
+        "ci95": [
+          2.021276595744681,
+          3.6595744680851063
+        ]
+      },
+      "scored_fraction": {
+        "adaptive_mean": 0.9534194109362082,
+        "leitner_mean": 0.8331769910552601,
+        "paired_delta": 0.12024241988094832,
+        "ci95": [
+          0.07813019890993593,
+          0.16579109110219126
+        ]
+      },
+      "scored_n": {
+        "adaptive_mean": 15.72340425531915,
+        "leitner_mean": 14.680851063829786,
+        "paired_delta": 1.0425531914893618,
+        "ci95": [
+          0.6595744680851063,
+          1.446808510638298
+        ]
+      },
+      "all_n": {
+        "adaptive_mean": 15.72340425531915,
+        "leitner_mean": 14.680851063829786,
+        "paired_delta": 1.0425531914893618,
+        "ci95": [
+          0.6595744680851063,
+          1.446808510638298
+        ]
+      },
+      "response_seconds": {
+        "adaptive_mean": 28.400574468085107,
+        "leitner_mean": 39.10891489361702,
+        "paired_delta": -10.708340425531915,
+        "ci95": [
+          -15.74120159574468,
+          -5.469159574468086
+        ]
+      },
+      "finite_rt_count": {
+        "adaptive_mean": 15.361702127659575,
+        "leitner_mean": 14.25531914893617,
+        "paired_delta": 1.1063829787234043,
+        "ci95": [
+          0.5106382978723404,
+          1.7877659574468008
+        ]
+      }
+    },
+    {
+      "phase": "delayed",
+      "modality": "Typing",
+      "paired_learners": 24,
+      "correct_items_or_trials": {
+        "adaptive_mean": 7.083333333333333,
+        "leitner_mean": 5.625,
+        "paired_delta": 1.4583333333333333,
+        "ci95": [
+          0.20833333333333334,
+          2.7510416666666515
+        ]
+      },
+      "scored_fraction": {
+        "adaptive_mean": 0.4388222861374951,
+        "leitner_mean": 0.35979083463119843,
+        "paired_delta": 0.07903145150629672,
+        "ci95": [
+          -0.0019583002888924014,
+          0.16132855918483816
+        ]
+      },
+      "scored_n": {
+        "adaptive_mean": 15.916666666666666,
+        "leitner_mean": 15.875,
+        "paired_delta": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.125
+        ]
+      },
+      "all_n": {
+        "adaptive_mean": 15.916666666666666,
+        "leitner_mean": 15.875,
+        "paired_delta": 0.041666666666666664,
+        "ci95": [
+          0.0,
+          0.125
+        ]
+      },
+      "response_seconds": null,
+      "finite_rt_count": null
+    },
+    {
+      "phase": "delayed",
+      "modality": "Speaking",
+      "paired_learners": 24,
+      "correct_items_or_trials": {
+        "adaptive_mean": 6.333333333333333,
+        "leitner_mean": 5.083333333333333,
+        "paired_delta": 1.25,
+        "ci95": [
+          0.6666666666666666,
+          1.8333333333333333
+        ]
+      },
+      "scored_fraction": {
+        "adaptive_mean": 0.42426201625601784,
+        "leitner_mean": 0.34096902516987654,
+        "paired_delta": 0.08329299108614124,
+        "ci95": [
+          0.03644081552423756,
+          0.13032429741311322
+        ]
+      },
+      "scored_n": {
+        "adaptive_mean": 14.958333333333334,
+        "leitner_mean": 15.0,
+        "paired_delta": -0.041666666666666664,
+        "ci95": [
+          -0.125,
+          0.0
+        ]
+      },
+      "all_n": {
+        "adaptive_mean": 14.958333333333334,
+        "leitner_mean": 15.0,
+        "paired_delta": -0.041666666666666664,
+        "ci95": [
+          -0.125,
+          0.0
+        ]
+      },
+      "response_seconds": null,
+      "finite_rt_count": null
+    }
+  ],
+  "latency": [
+    {
+      "split": "learning_chronological",
+      "n": 7776,
+      "history_mae": 1.1975354315572575,
+      "median_mae": 1.1386156121399178
+    },
+    {
+      "split": "learner_immediate",
+      "n": 855,
+      "history_mae": 1.3555719698031963,
+      "median_mae": 1.061766081871345
+    },
+    {
+      "split": "item_immediate",
+      "n": 774,
+      "history_mae": 1.2724261754272785,
+      "median_mae": 1.0872842377260983
+    },
+    {
+      "split": "crossed_immediate",
+      "n": 236,
+      "history_mae": 1.3648153426498044,
+      "median_mae": 1.179050847457627
+    },
+    {
+      "split": "speech_to_typing",
+      "n": 1542,
+      "history_mae": 1.3071709809601564,
+      "median_mae": 1.0285285343709467
+    },
+    {
+      "split": "typing_to_speech",
+      "n": 1310,
+      "history_mae": 1.2775040340097894,
+      "median_mae": 1.0743519083969466
+    }
+  ],
+  "cold": [
+    {
+      "split": "learning_chronological",
+      "n": 722,
+      "rate": 0.7839335180055401,
+      "exposure_only_n": 722
+    },
+    {
+      "split": "learner_immediate",
+      "n": 4,
+      "rate": 0.5,
+      "exposure_only_n": 4
+    },
+    {
+      "split": "item_immediate",
+      "n": 4,
+      "rate": 0.75,
+      "exposure_only_n": 4
+    },
+    {
+      "split": "crossed_immediate",
+      "n": 1,
+      "rate": 0.0,
+      "exposure_only_n": 1
+    },
+    {
+      "split": "speech_to_typing",
+      "n": 6,
+      "rate": 0.6666666666666666,
+      "exposure_only_n": 6
+    },
+    {
+      "split": "typing_to_speech",
+      "n": 4,
+      "rate": 1.0,
+      "exposure_only_n": 4
+    }
+  ],
+  "external_transfer": {
+    "n": 882,
+    "source_history": {
+      "n": 882,
+      "prevalence": 0.8979591836734694,
+      "log_loss": 0.30063936442483885,
+      "brier": 0.0863527565316225,
+      "auc": 0.756341189674523,
+      "ece": 0.027124639489276455,
+      "calibration": [
+        {
+          "bin": 5,
+          "n": 1,
+          "predicted": 0.56137127923651,
+          "observed": 1.0
+        },
+        {
+          "bin": 6,
+          "n": 15,
+          "predicted": 0.6636170372171658,
+          "observed": 0.8666666666666667
+        },
+        {
+          "bin": 7,
+          "n": 18,
+          "predicted": 0.7705430564491471,
+          "observed": 0.5555555555555556
+        },
+        {
+          "bin": 8,
+          "n": 233,
+          "predicted": 0.8661677618011563,
+          "observed": 0.7982832618025751
+        },
+        {
+          "bin": 9,
+          "n": 615,
+          "predicted": 0.9451175685345011,
+          "observed": 0.9463414634146341
+        }
+      ]
+    },
+    "source_null": {
+      "n": 882,
+      "prevalence": 0.8979591836734694,
+      "log_loss": 0.3374901452554719,
+      "brier": 0.09341913590271288,
+      "auc": 0.5,
+      "ece": 0.042316046279951884,
+      "calibration": [
+        {
+          "bin": 8,
+          "n": 882,
+          "predicted": 0.8556431373935175,
+          "observed": 0.8979591836734694
+        }
+      ]
+    },
+    "target_rate": 0.8979591836734694,
+    "qualification": "domain shift diagnostic only; recognition to cued recall and timing differences"
+  },
+  "qualification": "exploratory cued recall reanalysis; not blind-specific or causal simulator admission"
+}
