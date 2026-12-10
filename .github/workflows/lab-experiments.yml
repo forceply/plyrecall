@@ -1,0 +1,79 @@
+name: Research lab bounded experiments
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        required: true
+        options: [smoke, sensitivity, scale]
+      seeds_per_shard:
+        type: choice
+        required: true
+        options: ['8', '32', '128']
+      revision:
+        description: Exact source SHA to reproduce (must match dispatch ref)
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: lab-experiment-${{ github.ref }}-${{ inputs.profile }}
+  cancel-in-progress: false
+jobs:
+  experiment:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify requested immutable revision
+        env:
+          EXPECTED: ${{ inputs.revision }}
+        run: test "$(git rev-parse HEAD)" = "$EXPECTED"
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --release --locked
+      - name: Execute bounded synthetic experiment
+        env:
+          PROFILE: ${{ inputs.profile }}
+          COUNT: ${{ inputs.seeds_per_shard }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p resources
+          /usr/bin/time -v -o resources/time.txt python3 scripts/research_lab.py run --profile "$PROFILE" --binary target/release/plyrecall-lab --shard "$SHARD" --shards 4 --count "$COUNT" --output evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: experiment-${{ matrix.shard }}
+          path: |
+            evidence/
+            resources/
+          retention-days: 30
+  aggregate:
+    if: always()
+    needs: experiment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: experiment-*
+          path: artifacts
+      - run: python3 scripts/research_lab.py aggregate --input artifacts --output summary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: experiment-summary
+          path: summary.json
+          retention-days: 30
+      - if: needs.experiment.result != 'success'
+        run: exit 1

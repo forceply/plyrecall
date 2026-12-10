@@ -1,0 +1,14 @@
+{
+  "protocol": "synthetic-v1",
+  "schema_version": 1,
+  "sha256": {
+    "crates/plyrecall-lab/src/oracle.rs": "5915b4139526cf6438a9e31792b6b4a1fcbde8cb7d0319a32e6c3f5826e891c9",
+    "crates/plyrecall-lab/src/simulation.rs": "fe33e5436c892509bf2d07fac959b762e2212d900b14bb6b3c03bb50ba56573e",
+    "crates/plyrecall-lab/src/statistics.rs": "b431086231fd6ad4bc8a971ff9be47961ace1dff800022896699634c11f2e6d7",
+    "research/lab/scale.json": "6cbee2fc3946fbbae94d1801f9014d35bf205b8e8c6445904cf921f95c2b3b30",
+    "research/lab/sensitivity.json": "8bdeb541e8da06349fbdb4df59c5f8761cf41e0030535d63032657f6aa426509",
+    "research/lab/smoke.json": "bf1a26026158873671553e1334883eae1f5ba9736617ed080032995c011b844e",
+    "scripts/research_lab.py": "15c7808741f3a72a0fde19d81de45d90a7ed82672be6a7d47007fac589ba05ab"
+  },
+  "status": "development-only; no final holdout admission"
+}

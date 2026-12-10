@@ -1,0 +1,20 @@
+# Upstream reconnaissance — public source inventory, 2026-12-10
+
+GitHub API metadata and repository trees inspected; README capabilities cross-checked against public sources. No source imported, no datasets downloaded, no weights loaded. Revisions are observations, not qualified dependencies. An absent root license is a reuse blocker; dataset licenses are separate. Owner has not chosen PlyRecall's outbound license.
+
+| Candidate and inspected revision | Capability / decision |
+|---|---|
+| [srs-simulator](https://github.com/open-spaced-repetition/srs-simulator/tree/a274ec57f2f957a5ce0b207a91e11dd8eeab1347) | Python dual-engine simulation, multiple models and scheduling policies, experiments/tests/locked Python dependencies; useful comparator design. No LICENSE found in tree; reference only. Models trained on related review data cannot independently validate causal transfer. |
+| [srs-benchmark](https://github.com/open-spaced-repetition/srs-benchmark/tree/57c0b0700c8a63cc7b68ffb9c8270271db8fd021) | Python data loader, evaluate/model processors, significance scripts, metrics and weights; chronological prediction comparison. No root code license; dataset/LICENSE is not code permission. No acquisition or reuse. |
+| [srs-benchmark-rust](https://github.com/open-spaced-repetition/srs-benchmark-rust/tree/4bf44748f0773269ee27cda2d940c6a673341d41) | Rust reproduction/throughput comparator; checkpoint-dependent models. No LICENSE in tree; reference only. Port agreement is not independent human validation. |
+| [fsrs-rs](https://github.com/open-spaced-repetition/fsrs-rs/tree/e5d5a43b76df4fcc550247203ac53627d0720599) | BSD-3-Clause Rust optimizer/scheduler and simulation examples. Strong candidate for optional adapter after B/R approval, not selected environment or scheduler. |
+| [anki-time-benchmark](https://github.com/open-spaced-repetition/anki-time-benchmark/tree/237fba01928d010c775767893083c856c02ff33a) | Review-duration regression, moving-average baseline, calibration and checkpoints; no LICENSE found. Flashcard duration does not validate chess/accessibility costs. |
+| [pyKT](https://github.com/pykt-team/pykt-toolkit/tree/ccbaf37b07e3e7ff7b2415475b2faacb967d54ea) | MIT knowledge-tracing toolkit and leakage-aware evaluation candidate; distinct knowledge-component domain. No data acquisition or training. |
+| [pyactr](https://github.com/jakdot/pyactr/tree/1deeff8390cc7aefd0bc08c4d88cbc2919c99293) | GPL-3.0 ACT-R cognitive simulation; possible independent external comparator after rights review; no linking or importing. |
+| [Sacred](https://github.com/IDSIA/sacred/tree/86865b03d05e83da35ca582392ca31777db88d11) | MIT experiment config/provenance/observers; useful orchestration candidate; no database service required for initial CI. |
+| [Hydra](https://github.com/hydra-ecosystem/hydra/tree/6886cc2ee9d7a40bed4a1d5959a3f97fa58f71c4) | MIT configuration composition; candidate for Python adapters, unnecessary dependency for fixed native profiles. |
+| [SciPy](https://github.com/scipy/scipy/tree/4ac58e81326b492b7a41eba2205aba106a32b2e0) | BSD-3-Clause scientific statistics/optimization; candidate for independent reference and advanced inference after protocol freeze. |
+| [SSP-MMC-FSRS](https://github.com/open-spaced-repetition/SSP-MMC-FSRS/tree/3c1fbe18f88beb7c9eef0eee7e791305b91319a0) | stochastic shortest path / value iteration for memorization cost; conditional MDP optimum, not graph oracle. No LICENSE found, reference only. |
+| [Optuna](https://github.com/optuna/optuna/tree/a619de9639ed8bf8b4c998405b17241dee66a3a8) | MIT hyperparameter search; candidate for development-only experiments, never final holdout optimization. |
+
+This inventory is reconnaissance rather than code-level verification or an executed replication. Further inspection of actual algorithm implementations, license texts and numerical reproduction is necessary before admission. Initial Rust fixture implementation is independent and deliberately small because no existing inspected simulator has been cleared and qualified for the required graph-specific oracle and public/private contract.
