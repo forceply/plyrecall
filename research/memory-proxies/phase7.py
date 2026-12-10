@@ -26,14 +26,17 @@ def group_rows(main):
     for r in main.itertuples(index=False):
         if r.types=="Learning":groups[(int(r.participant_number),str(r.block))].append(r)
     for k,g in groups.items():
-        g.sort(key=lambda r:float(r.presentation_start_time))
-        if len({float(r.presentation_start_time) for r in g})!=len(g):raise ValueError("duplicate presentation within block")
-        for i,r in enumerate(g): ranks[(k,float(r.presentation_start_time))]=i<len(g)//2
+        g.sort(key=lambda r:(int(r.session),int(r.trial_index)))
+        if len({(int(r.session),int(r.trial_index)) for r in g})!=len(g):raise ValueError("duplicate trial index")
+        for i,r in enumerate(g): ranks[(k,int(r.session),int(r.trial_index))]=i<len(g)//2
     groups=collections.defaultdict(list)
     for r in main.itertuples(index=False):groups[key(r)].append(r)
     out=[]; rng=np.random.default_rng(SEED);W=rng.normal(0,.3,(8,8));V=rng.normal(0,.5,(8,3));counts=collections.Counter()
     for (u,b,item),g in sorted(groups.items()):
-        g.sort(key=lambda r:float(r.presentation_start_time))
+        g.sort(key=lambda r:(int(r.session),int(r.trial_index)))
+        ts0=[float(r.presentation_start_time) for r in g]
+        if any(not math.isfinite(t) for t in ts0) or any(b<=a for a,b in zip(ts0,ts0[1:])):
+            counts["timing_excluded_histories"]+=1;counts["timing_excluded_rows"]+=len(g);continue
         times=[]; scored_count=0; wins=0; last=-1; streak=0; h=np.zeros(8); exposures=0
         for r in g:
             ts=float(r.presentation_start_time)/1000.; delta=(ts-times[-1])/86400 if times else 0.
@@ -43,17 +46,17 @@ def group_rows(main):
             trace=math.log1p(sum((1+(ts-t)/60)**-.5 for t in times))
             if r.types not in ("Learning","Test"):raise ValueError("type")
             istrain=r.types=="Learning"
-            good=scored(r)
+            good=scored(r) and not (istrain and (not times or (not pd.isna(r.study) and bool(r.study))))
             counts[str(r.types)+"_"+str(r.response_cat)]+=1
             if good:
                 rt=None if pd.isna(r.rt) or not math.isfinite(float(r.rt)) or float(r.rt)<=0 else float(r.rt)/1000.
-                out.append({"u":u,"item":item,"block":b,"modality":str(r.condition),"teacher":bool(r.method_adaptive),"train":istrain,"prefix":ranks.get(((u,b),float(r.presentation_start_time)),False),"y":int(r.correct),"rt":rt,"delta":delta,"n":scored_count,"exposures":exposures,"last":last,"hist":hist,"trace":trace,"recur":h.tolist()})
+                out.append({"u":u,"item":item,"block":b,"modality":str(r.condition),"teacher":bool(r.method_adaptive),"train":istrain,"prefix":ranks.get(((u,b),int(r.session),int(r.trial_index)),False),"y":int(r.correct),"rt":rt,"delta":delta,"n":scored_count,"exposures":exposures,"last":last,"hist":hist,"trace":trace,"recur":h.tolist()})
             if istrain:
                 times.append(ts)
                 if good:
                     y=int(r.correct);h=np.tanh(W@h+V@np.array([float(y),hist[1],1.]))
                     scored_count+=1; wins+=y;last=y;streak=streak+1 if y else 0
-                else:exposures+=1
+                else:exposures+=1;counts["nonscored_or_initial_learning_events"]+=1
     return out,dict(counts)
 
 def summary_policy(main,follow):
@@ -130,7 +133,7 @@ def main():
     metrics,latency,cold=evaluate(rows);policy=summary_policy(main,follow);shift=transfer(rows)
     # Coverage of long test vs released immediate data; not a raw-data export.
     long=follow[follow.retention=="LONG"];imm=follow[follow.retention=="IMM"];lkeys={key(r) for r in long.itertuples(index=False)};ikeys={key(r) for r in imm.itertuples(index=False)}
-    summary={"dataset":"https://osf.io/cpfsq/","input_hashes":{k:v[1] for k,v in FILES.items()},"main_n":len(main),"followup_n":len(follow),"participants":int(main.participant_number.nunique()),"unique_items":int(main.id.nunique()),"response_categories":counts,"scored_n":len(rows),"long_n":len(long),"long_unique_keys":len(lkeys),"long_matched_immediate_keys":len(lkeys&ikeys),"policy":policy,"latency":latency,"cold":cold,"external_transfer":shift,"qualification":"exploratory cued recall reanalysis; not blind-specific or causal simulator admission"}
+    summary={"dataset":"https://osf.io/cpfsq/","input_hashes":{k:v[1] for k,v in FILES.items()},"main_n":len(main),"followup_n":len(follow),"participants":int(main.participant_number.nunique()),"unique_items":int(main.id.nunique()),"predictive_history_counts":counts,"scored_n":len(rows),"long_n":len(long),"long_unique_keys":len(lkeys),"long_matched_immediate_keys":len(lkeys&ikeys),"policy":policy,"latency":latency,"cold":cold,"external_transfer":shift,"qualification":"exploratory cued recall reanalysis; not blind-specific or causal simulator admission"}
     (a.output/"modality-summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False)+"\n")
     (a.output/"modality-metrics.jsonl").write_text("".join(json.dumps(r,allow_nan=False)+"\n" for r in metrics))
     (a.output/"SHA256SUMS").write_text("".join(hashlib.sha256(f.read_bytes()).hexdigest()+"  "+f.name+"\n" for f in sorted(a.output.glob("*.json*"))))
