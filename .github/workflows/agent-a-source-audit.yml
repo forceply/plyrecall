@@ -39,6 +39,10 @@ jobs:
           cat evidence/spacing-cross-cohort.json
           python3 research/source-audit/fsrs_curve_properties.py > evidence/fsrs-curve-properties.json
           cat evidence/fsrs-curve-properties.json
+      - name: Explore public chess recall ordering
+        run: |
+          python3 research/source-audit/chess_recall_order.py > evidence/chess-recall-order.json
+          cat evidence/chess-recall-order.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
