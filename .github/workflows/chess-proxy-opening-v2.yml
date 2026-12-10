@@ -1,0 +1,33 @@
+name: Chess proxy opening v2
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  predict:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [frequency, maia2, maia3, stockfish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install chess==1.11.2 zstandard==0.23.0
+      - if: matrix.model == 'maia2' || matrix.model == 'maia3'
+        run: python3 -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - if: matrix.model == 'maia2'
+        run: python3 -m pip install 'git+https://github.com/CSSLab/maia2.git@f2a55e6d616907c092aad73cde7db9fbcb863515'
+      - if: matrix.model == 'maia3'
+        run: python3 -m pip install 'git+https://github.com/CSSLab/maia3.git@1e13597c42d4858b7cfd7cfdae01e297263364b2'
+      - if: matrix.model == 'stockfish'
+        run: sudo apt-get update -qq && sudo apt-get install -y stockfish
+      - run: python3 research/chess-proxies/opening_v2.py ${{ matrix.model }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: opening-v2-${{ matrix.model }}
+          path: chess-proxy-output/
+          retention-days: 14

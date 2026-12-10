@@ -1,0 +1,46 @@
+{
+  "version": 2,
+  "train": {
+    "2025-09": 6000,
+    "2025-10": 6000
+  },
+  "validation": {
+    "2025-11": 100
+  },
+  "test": {
+    "2025-12": 200
+  },
+  "pool_games": 2000,
+  "compressed_cap": 8388608,
+  "seed": 20261211,
+  "plies": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40
+  ],
+  "speed": "blitz",
+  "stockfish_temperatures_cp": [
+    25,
+    50,
+    100,
+    200,
+    400,
+    800
+  ],
+  "hypothesis": "Frequency baselines will be competitive on common early positions; neural policies may improve NLL on unseen positions. Stockfish temperature is selected only on November games.",
+  "limits": "Bounded monthly prefixes, not a full opening database; no verified external opening book. Observational strata, not strict training disjointness for published neural models. No human recall labels. Maia2 blitz cutoff not attested."
+}
