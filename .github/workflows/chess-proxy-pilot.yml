@@ -1,0 +1,24 @@
+name: Chess proxy bounded pilot
+on:
+  push:
+    branches: [openspec/qualify-chess-behavior-proxies]
+    paths: ['research/chess-proxies/**', '.github/workflows/chess-proxy-pilot.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  frequencies:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install --disable-pip-version-check chess==1.11.2 zstandard==0.23.0
+      - run: python3 research/chess-proxies/pilot.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chess-proxy-pilot
+          path: chess-proxy-output/
+          retention-days: 14

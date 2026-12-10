@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "months": {
+    "2025-08": 2000,
+    "2025-09": 2000,
+    "2025-10": 1000
+  },
+  "compressed_cap": 8388608,
+  "max_plies": 30,
+  "seed": 20261210,
+  "scope": "bounded prefix sample; normal termination; standard rated; strictly chronological monthly holdout; descriptive, no final admission",
+  "data_license": "CC0-1.0",
+  "cutoff": "Maia-3 published training cutoff July 2025; no neural model run in this pilot",
+  "hypothesis": "Population frequency improves over uniform; personal shrinkage may improve over population only for observed player-position pairs.",
+  "limitations": "No true opening-book labels, no player/family disjoint test, sample within first prefix of each month, no recall labels; model inference not yet qualified."
+}
