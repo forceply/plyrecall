@@ -24,3 +24,4 @@ jobs:
           name: personal-neural
           path: chess-proxy-output/
           retention-days: 14
+# Retry unchanged cohort after fixing non-inserting prior-position membership.

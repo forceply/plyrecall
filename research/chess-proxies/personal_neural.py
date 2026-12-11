@@ -109,7 +109,7 @@ def main():
         for i,r in enumerate(test_rows):
             fen,legal,m,rr,k,ply,_=r
             u=[1/len(legal)]*len(legal); prior=distribution(pop[k]-own[p,k],legal,u,1)
-            vs={"uniform":u,"population":prior,"personal_bayes":distribution(local[k],legal,prior,5)}
+            vs={"uniform":u,"population":prior,"personal_bayes":distribution(local.get(k,{}),legal,prior,5)}
             for name,q in probs.items():
                 v=q[i,ids[i]].tolist(); assert abs(sum(v)-1)<1e-6
                 v=[max(z,1e-300) for z in v]; total=sum(v); vs[name]=[z/total for z in v]
