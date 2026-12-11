@@ -39,6 +39,42 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         println!("External fixture matched native observations and probes");
         return Ok(());
     }
+    if args.len() == 5 && args[1] == "chess-interop" {
+        use plyrecall_lab::chess_behavior::{
+            ChessRequest, ChessResponse, CozyLegalOracle, ExternalChessBehavior, Variant, evaluate,
+        };
+        use plyrecall_lab::external::Bridge;
+        use std::io::BufRead;
+        let mut predictor =
+            ExternalChessBehavior(Bridge::launch(&args[3], &[&args[4], "uniform"])?);
+        let mut counts = [0u64; 2];
+        for line in io::BufReader::new(std::fs::File::open(&args[2])?).lines() {
+            let request: ChessRequest = serde_json::from_str(&line?)?;
+            let response = evaluate(
+                &CozyLegalOracle,
+                &mut predictor,
+                &request,
+                "uniform-legal-v1",
+                1e-9,
+            )?;
+            let ChessResponse::Supported { probabilities, .. } = response else {
+                return Err("unexpected unsupported uniform fixture".into());
+            };
+            let p = 1.0 / request.legal_moves.len() as f64;
+            if probabilities.iter().any(|v| (v - p).abs() > 1e-12) {
+                return Err("uniform fixture distribution mismatch".into());
+            }
+            counts[usize::from(request.variant == Variant::Chess960)] += 1;
+        }
+        if counts.contains(&0) {
+            return Err("missing variant coverage".into());
+        }
+        println!(
+            "{}",
+            serde_json::json!({"standard":counts[0],"chess960":counts[1],"status":"passed","scope":"synthetic uniform interoperability only"})
+        );
+        return Ok(());
+    }
     if args.len() == 4 && args[1] == "rich-smoke" {
         use plyrecall_lab::external::Bridge;
         use plyrecall_lab::memory_events::{Context, Event, RichLearner};

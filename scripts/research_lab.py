@@ -38,6 +38,11 @@ def check_frozen(expected_digest=None):
     f = read(LAB / "protocol.json")
     if f["protocol"] != PROTOCOL:
         raise ValueError("protocol mismatch")
+    names = [*f["sha256"], "research/lab/protocol.json"]
+    attributes = subprocess.check_output(["git", "check-attr", "-z", "eol", "--", *names], cwd=ROOT)
+    expected = b"".join(name.encode() + b"\0eol\0lf\0" for name in names)
+    if attributes != expected:
+        raise ValueError("frozen files must have explicit LF checkout policy")
     for name, digest in f["sha256"].items():
         if sha(ROOT / name) != digest:
             raise ValueError("frozen protocol changed: " + name)
@@ -223,6 +228,9 @@ def aggregate(args):
                 "mean_study_time_by_policy":[statistics.fmean(r["study_time"] for r in a),statistics.fmean(r["study_time"] for r in b)],
                 "compute_seconds_total":sum(s["compute_seconds"] for _,s,_ in parts),
                 "canonical_sha256":digest})
+    expected_digest = getattr(args, "expected_canonical_sha256", None)
+    if expected_digest is not None and canon[args.expected_profile] != expected_digest:
+        raise ValueError("independent canonical outcome checksum mismatch")
     write(Path(args.output),{"schema_version":2,"status":"passed","protocol":PROTOCOL,"scientific_status":"synthetic/provisional","estimand":"equal available budget; not equal realized time","comparisons":summaries})
 
 
@@ -277,6 +285,7 @@ def main():
     a.add_argument("--expected-shards", type=int, required=True)
     a.add_argument("--expected-count", type=int, required=True)
     a.add_argument("--expected-os", required=True, help="comma-separated exact platform set")
+    a.add_argument("--expected-canonical-sha256")
     t = sub.add_parser("sensitivity")
     t.add_argument("--input", required=True)
     t.add_argument("--output", required=True)

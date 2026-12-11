@@ -35,7 +35,8 @@ pub trait LegalPositionOracle {
 
 /// Independent rules implementation pinned in Cargo.lock. Standard uses
 /// orthodox FEN and king-to-destination UCI; Chess960 uses Shredder-FEN
-/// and king-to-rook UCI. Both require exact replay including FEN counters.
+/// and king-to-rook UCI. Replay includes FEN counters and legal EP rights;
+/// an irrelevant EP marker is normalized by FIDE position equality.
 pub struct CozyLegalOracle;
 
 impl LegalPositionOracle for CozyLegalOracle {
@@ -77,7 +78,10 @@ impl LegalPositionOracle for CozyLegalOracle {
                 return Err("illegal or noncanonical history move".into());
             }
         }
-        if board != target {
+        if !board.same_position(&target)
+            || board.halfmove_clock() != target.halfmove_clock()
+            || board.fullmove_number() != target.fullmove_number()
+        {
             return Err("history does not reproduce FEN".into());
         }
         let mut legal = Vec::new();
@@ -271,6 +275,23 @@ mod tests {
         assert!(CozyLegalOracle.verify(&r).is_ok());
         r.fen = r.start_fen.clone();
         assert!(CozyLegalOracle.verify(&r).is_err());
+    }
+
+    #[test]
+    fn normalizes_irrelevant_en_passant_only() {
+        let mut r = req();
+        r.start_fen = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1".into();
+        r.history = vec!["e2e4".into()];
+        r.fen = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1".into();
+        assert!(CozyLegalOracle.verify(&r).is_ok());
+        r.fen = "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1".into();
+        assert!(CozyLegalOracle.verify(&r).is_ok());
+        r.start_fen = "4k3/3p4/8/4P3/8/8/8/4K3 b - - 0 1".into();
+        r.history = vec!["d7d5".into()];
+        r.fen = "4k3/8/8/3pP3/8/8/8/4K3 w - - 0 2".into();
+        assert!(CozyLegalOracle.verify(&r).is_err());
+        r.fen = "4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 2".into();
+        assert!(CozyLegalOracle.verify(&r).is_ok());
     }
 
     #[test]

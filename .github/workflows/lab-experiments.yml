@@ -14,6 +14,14 @@ on:
         description: Exact source SHA to reproduce (must match dispatch ref)
         type: string
         required: true
+      protocol_sha256:
+        description: Independently retained protocol SHA-256
+        type: string
+        required: true
+      canonical_sha256:
+        description: Expected canonical output SHA-256 for independent reproduction (empty for new development experiment)
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -35,7 +43,10 @@ jobs:
       - name: Verify requested immutable revision
         env:
           EXPECTED: ${{ inputs.revision }}
-        run: test "$(git rev-parse HEAD)" = "$EXPECTED"
+          PROTOCOL: ${{ inputs.protocol_sha256 }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          python3 scripts/research_lab.py check --expected-protocol-sha256 "$PROTOCOL"
       - run: rustup toolchain install 1.97.1 --profile minimal
       - run: rustup override set 1.97.1
       - run: cargo build -p plyrecall-lab --release --locked
@@ -72,7 +83,15 @@ jobs:
         env:
           PROFILE: ${{ inputs.profile }}
           COUNT: ${{ inputs.seeds_per_shard }}
-        run: python3 scripts/research_lab.py aggregate --input artifacts --output summary.json --expected-profile "$PROFILE" --expected-shards 4 --expected-count "$COUNT" --expected-os Linux
+          EXPECTED: ${{ inputs.revision }}
+          PROTOCOL: ${{ inputs.protocol_sha256 }}
+          CANONICAL: ${{ inputs.canonical_sha256 }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          python3 scripts/research_lab.py check --expected-protocol-sha256 "$PROTOCOL"
+          extra=()
+          if [ -n "$CANONICAL" ]; then extra+=(--expected-canonical-sha256 "$CANONICAL"); fi
+          python3 scripts/research_lab.py aggregate --input artifacts --output summary.json --expected-profile "$PROFILE" --expected-shards 4 --expected-count "$COUNT" --expected-os Linux "${extra[@]}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

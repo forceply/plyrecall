@@ -2,9 +2,9 @@ name: Research lab qualification
 on:
   push:
     branches: [openspec/establish-research-ci-lab]
-    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', 'scripts/check_chess_interop.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
   pull_request:
-    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', 'scripts/check_chess_interop.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
   workflow_dispatch:
 permissions:
   contents: read
@@ -137,9 +137,38 @@ jobs:
           name: rich-interop
           path: interop/
           retention-days: 30
+  chess-interop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: da9376364faf28aa3c1de01437695d23eeb30419
+          path: agent-c
+          sparse-checkout: research/chess-proxies/behavior_adapter.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 -m pip install chess==1.11.2
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --locked
+      - run: |
+          mkdir -p chess-interop
+          git -C agent-c rev-parse HEAD > chess-interop/agent-c-revision.txt
+          sha256sum agent-c/research/chess-proxies/behavior_adapter.py > chess-interop/adapter-sha256.txt
+          python3 scripts/check_chess_interop.py --binary target/debug/plyrecall-lab --adapter agent-c/research/chess-proxies/behavior_adapter.py --output chess-interop
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chess-interop
+          path: chess-interop/
+          retention-days: 30
   aggregate:
     if: always()
-    needs: [correctness, smoke, resources, robustness, rich-interop]
+    needs: [correctness, smoke, resources, robustness, rich-interop, chess-interop]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -158,5 +187,5 @@ jobs:
           name: qualification-summary
           path: summary.json
           retention-days: 30
-      - if: needs.correctness.result != 'success' || needs.smoke.result != 'success' || needs.resources.result != 'success' || needs.robustness.result != 'success' || needs.rich-interop.result != 'success'
+      - if: needs.correctness.result != 'success' || needs.smoke.result != 'success' || needs.resources.result != 'success' || needs.robustness.result != 'success' || needs.rich-interop.result != 'success' || needs.chess-interop.result != 'success'
         run: exit 1
