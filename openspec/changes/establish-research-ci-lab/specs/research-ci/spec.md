@@ -34,3 +34,21 @@ The laboratory SHALL distinguish synthetic comparison, predictive metrics and ma
 #### Scenario: Synthetic policy improvement
 - **WHEN** a policy outperforms a baseline in a synthetic learner environment
 - **THEN** the result is presented only as conditional synthetic evidence and does not admit the proxy or establish human benefit.
+
+### Requirement: Graph-aware experimental scenarios
+The laboratory SHALL distinguish canonical knowledge identity, observable direct practice, latent recall, transfer assumptions and opponent-reach assumptions, with separate partial and complete path metrics.
+
+#### Scenario: Repertoire transposition
+- **WHEN** a graph action references the same knowledge object through multiple edges
+- **THEN** direct recall is observed once for that object in the action, and indirect transfer cannot fabricate prerequisite practice or a direct recall observation.
+
+#### Scenario: Alternative evaluator assumptions
+- **WHEN** an opponent reach or transfer assumption is replaced in an otherwise paired experiment
+- **THEN** the scenario, available time and evaluator random domains remain explicit, and no hidden state or future labels are supplied to the policy.
+
+### Requirement: Clustered evaluation and separate metrics
+The laboratory SHALL provide reusable paired cluster-level inference, explicit subgroup and multiplicity reporting, and separate binary and multiclass predictive metrics without an aggregate scientific leaderboard.
+
+#### Scenario: Repeated observations per learner
+- **WHEN** clusters contain unequal numbers of paired observations
+- **THEN** the declared equal-cluster estimand gives each independent cluster equal weight, reports observed row and cluster counts and flags insufficient subgroups rather than inventing uncertainty.

@@ -9,6 +9,50 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         println!("{}", serde_json::to_string(&instance.solve(4_000_000)?)?);
         return Ok(());
     }
+    if args.len() == 3 && args[1] == "graph-oracle" {
+        let scenario: plyrecall_lab::graph::Scenario =
+            serde_json::from_str(&std::fs::read_to_string(&args[2])?)?;
+        let frontier = scenario.exact_instance()?.solve(4_000_000)?;
+        println!("{}", serde_json::to_string(&frontier)?);
+        return Ok(());
+    }
+    if args.len() == 5 && args[1] == "graph-run" {
+        use plyrecall_lab::graph::{self, AdjacentTransfer, NoTransfer, SyntheticEnvironment};
+        let scenario: graph::Scenario = serde_json::from_str(&std::fs::read_to_string(&args[2])?)?;
+        scenario.validate()?;
+        let first: u64 = args[3].parse()?;
+        let count: u64 = args[4].parse()?;
+        if count == 0 || count > 256 {
+            return Err("invalid graph experiment extent".into());
+        }
+        let end = first.checked_add(count).ok_or("seed overflow")?;
+        let mut out = io::BufWriter::new(io::stdout().lock());
+        for seed in first..end {
+            for family in 0..3 {
+                for novel in [false, true] {
+                    for transfer in [false, true] {
+                        let adjacent = AdjacentTransfer(scenario.credits);
+                        let t: &dyn graph::Transfer =
+                            if transfer { &adjacent } else { &NoTransfer };
+                        let r = graph::simulate(
+                            &scenario,
+                            seed,
+                            &mut SyntheticEnvironment(SyntheticLearner::new(
+                                scenario.credits,
+                                family,
+                            )),
+                            &mut graph::Baseline(novel),
+                            t,
+                        )?;
+                        serde_json::to_writer(&mut out, &r)?;
+                        writeln!(out)?;
+                    }
+                }
+            }
+        }
+        out.flush()?;
+        return Ok(());
+    }
     if args.len() == 5 && args[1] == "external-smoke" {
         use plyrecall_lab::external::{Bridge, ExternalLearner, ExternalPolicy};
         let config: Config = serde_json::from_str(&std::fs::read_to_string(&args[2])?)?;
