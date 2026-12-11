@@ -52,3 +52,15 @@ C supplied a compatible trusted adapter at da9376364faf28aa3c1de01437695d23eeb30
 ## Graph and statistics follow-up
 
 Added validated repertoire DAG, canonical path credit, evaluator-owned synthetic transfer and opponent-reach contracts, dynamic review, partial/complete recall and multi-objective reporting. Static single-use oracle explicitly refuses interruptions. New CI exercises 192 synthetic graph rows, independent set/permutation reference, null controls and cross-platform replay. Lightweight local smoke passed; final GitHub evidence required. The synthetic novel-credit policy has both positive and negative contrasts depending on assumptions; this is a plumbing check, not policy selection. Added separate multiclass predictive metrics and reusable exploratory paired cluster/subgroup inference with explicit comparison-family size and optional margin. Agent R must still review estimands, bootstrap validity, model/source rights and final holdout custody.
+
+## Qualified graph and statistics checkpoint 70e3ee2
+
+Exact implementation revision: 70e3ee2bde4a5682c273377dae745d9817b7390b.
+[GitHub run 48682818239](https://github.com/forceply/plyrecall/actions/runs/48682818239) passed all ten jobs, including graph qualification and cross-platform aggregation. Downloaded and inspected graph-evidence, qualification-summary and scale-resources artifacts.
+
+- Graph: 192 result rows per OS, 16 paired seeds, 3 environments, 2 policies and 2 transfer assumptions. Independent set/permutation enumeration agreed on all 7 static oracle frontier points. Graph canonical SHA-256 b8c4cfb6f3682d1bf7fdb82b38e0b710338ea3610d1b056ff9fef1670c4b4f1f, byte-identical across all three platforms and independent Linux graph qualification. Graph harness wall time 0.161696962s, including reference and reporting; not a production performance claim.
+- Flat smoke and scale canonical digests are unchanged from d8fe864 (b69de4d3441f4c1a434a272a7f2cb8104e51908f073f91099d8d678baca8e5a8 and 5800f703393a11455603d987a386360c45d37f700d2d63c3c7afe15c11048e06).
+- Protocol digest at exact implementation revision: e31ac672f8f51ba427db0a38595fdc0bf942c6c879106a1b0436237b0994da89.
+- Scoped upstream source inspection now documented in upstream-review.md. No new upstream research dependency adopted.
+
+Engineering handoff: reviewer can inspect the exact qualified code and all retained workflow artifacts without changing the implementation. The policy hypotheses and synthetic assumptions remain provisional. Outstanding gates: independently held real evaluation manifests, candidate-specific rights and construct validity, external isolation for untrusted policies, final reviewed estimands and admission; expensive workflow dispatch registration requires default-branch integration, which D is not authorized to perform. Do not merge/archive solely on CI success. Request Agent R's independent engineering and scientific review as separate verdicts.
