@@ -15,3 +15,11 @@ https://github.com/forceply/plyrecall/actions/runs/48563331020
 https://github.com/forceply/plyrecall/actions/runs/48564185146
 
 No external code or weights are vendored. CPU experiments invoke upstream dependencies in isolated runners. No private BlindBase assets. All scripts are provisional research, not a public API.
+
+## Extended experiments
+- Opening v2 and Otter: opening-v2-results.md, next-pilots.md.
+- Direct matched rapid and negative hybrid: rapid-hybrid-results.md.
+- Matched Chess960, corrected longitudinal and adapter: matched-longitudinal-results.md. Original excess-repeat contrast withdrawn.
+- Player/family disjoint statistical training: disjoint-results.md.
+- Cross-language verification: handoff.md (run 48679805174).
+- Dated named reference and CPU personal embedding: named-book-protocol.md, personal-neural-protocol.md, pending artifact audit.
