@@ -1,0 +1,397 @@
+{
+  "provenance": {
+    "2025-01": {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-01.pgn.zst",
+      "prefix_sha256": "71049eb3d4cac3c3174b96a1563ea42f4934377fef8147c1a3eb844e980fb9f0",
+      "prefix_bytes": 8388608,
+      "games": 6000
+    },
+    "2025-03": {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-03.pgn.zst",
+      "prefix_sha256": "6cfa5ff62109c05452a93c65c47c7c02d1f37fb8090c13df4ce2d4ffa44f7524",
+      "prefix_bytes": 8388608,
+      "games": 6000
+    },
+    "2025-05": {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-05.pgn.zst",
+      "prefix_sha256": "6f4e23d044dfd432a2329083af3d19fc3ced84aa089c0e903a977b1a22c0929c",
+      "prefix_bytes": 8388608,
+      "games": 6000
+    },
+    "2025-07": {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-07.pgn.zst",
+      "prefix_sha256": "87cf27baba3f403a758e8d8d3ef66a5bfe5668fbcabe9a78a9cda878564d06a0",
+      "prefix_bytes": 8388608,
+      "games": 6000
+    },
+    "2025-08": {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-08.pgn.zst",
+      "prefix_sha256": "019bd0e73104474070cc2be0b252bc04aea103373b2f9dd5ca8e2631a5d95589",
+      "prefix_bytes": 8388608,
+      "games": 6000
+    },
+    "2025-09": {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-09.pgn.zst",
+      "prefix_sha256": "2076b1bbec446117675918a5a4718927d6a18a2b162aff51aff85e4f85c35a82",
+      "prefix_bytes": 8388608,
+      "games": 6000
+    },
+    "2025-10": {
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-10.pgn.zst",
+      "prefix_sha256": "f7236c318c93508ce2093a2e3cd4714a4e6237150947b97bc0f3d28406ac8a81",
+      "prefix_bytes": 8388608,
+      "games": 1000
+    }
+  },
+  "cohorts": {
+    "all": {
+      "n": 3209,
+      "players": 1952,
+      "same_move": 0.8261140542224992,
+      "control_n": 2909,
+      "same_move_control_subset": 0.8322447576486766,
+      "other_player_match": 0.3631756189858938,
+      "clock_n": 869,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 94,
+      "population_nll": 1.5214808243828304,
+      "personal_nll": 1.0818552527384162,
+      "population_top1": 0.5247507734616706,
+      "personal_top1": 0.6058783086971468,
+      "personal_nll_delta95": [
+        -0.4767523841218636,
+        -0.40646347312419845
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.4543426311140309,
+        0.4843263165837654
+      ]
+    },
+    "gap_45_100d": {
+      "n": 1229,
+      "players": 795,
+      "same_move": 0.8331977217249796,
+      "control_n": 1093,
+      "same_move_control_subset": 0.8435498627630376,
+      "other_player_match": 0.36401662948102986,
+      "clock_n": 333,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 39,
+      "population_nll": 1.5329893771697793,
+      "personal_nll": 1.0728730739560512,
+      "population_top1": 0.5155535224153706,
+      "personal_top1": 0.5864592863677951,
+      "personal_nll_delta95": [
+        -0.5310174041642632,
+        -0.398907361502246
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.45524392167800365,
+        0.5023365378456596
+      ]
+    },
+    "first_move": {
+      "n": 2340,
+      "players": 1946,
+      "same_move": 0.8252136752136752,
+      "control_n": 2331,
+      "same_move_control_subset": 0.8266838266838267,
+      "other_player_match": 0.3573067007345557,
+      "clock_n": 0,
+      "median_latency_s": null,
+      "median_latency_change_s": null,
+      "new_path_n": 0,
+      "population_nll": 1.5242647780939824,
+      "personal_nll": 1.0947117880190365,
+      "population_top1": 0.5201630201630202,
+      "personal_top1": 0.5993135993135993,
+      "personal_nll_delta95": [
+        -0.47080914057099194,
+        -0.3911866868492043
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.45301553698684466,
+        0.4881473593273623
+      ]
+    },
+    "prior_once": {
+      "n": 2905,
+      "players": 1889,
+      "same_move": 0.8240963855421687,
+      "control_n": 2615,
+      "same_move_control_subset": 0.8305927342256214,
+      "other_player_match": 0.36021989825033657,
+      "clock_n": 834,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 91,
+      "population_nll": 1.5427932042625967,
+      "personal_nll": 1.1101189556074915,
+      "population_top1": 0.5151051625239006,
+      "personal_top1": 0.5877629063097515,
+      "personal_nll_delta95": [
+        -0.46725192460461124,
+        -0.3998392992084814
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.45438867576482606,
+        0.4870151189579267
+      ]
+    },
+    "stable_speed_rating": {
+      "n": 1943,
+      "players": 1181,
+      "same_move": 0.840452907874421,
+      "control_n": 1741,
+      "same_move_control_subset": 0.8472142446869615,
+      "other_player_match": 0.36955483425964,
+      "clock_n": 563,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 68,
+      "population_nll": 1.479163938549852,
+      "personal_nll": 1.0432729023320195,
+      "population_top1": 0.5436530729465824,
+      "personal_top1": 0.6234922458357266,
+      "personal_nll_delta95": [
+        -0.4773861636624509,
+        -0.397177530052001
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.4581808264309119,
+        0.4987655446823332
+      ]
+    },
+    "stable_gap_45_100d": {
+      "n": 736,
+      "players": 476,
+      "same_move": 0.8505434782608695,
+      "control_n": 649,
+      "same_move_control_subset": 0.8597842835130971,
+      "other_player_match": 0.37361587069245,
+      "clock_n": 206,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 27,
+      "population_nll": 1.47261476930584,
+      "personal_nll": 1.0171265481363787,
+      "population_top1": 0.5377503852080123,
+      "personal_top1": 0.6040061633281972,
+      "personal_nll_delta95": [
+        -0.5289820713101119,
+        -0.39050262702823724
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.45564454758446243,
+        0.5147066324688162
+      ]
+    },
+    "later_opening": {
+      "n": 869,
+      "players": 519,
+      "same_move": 0.8285385500575374,
+      "control_n": 578,
+      "same_move_control_subset": 0.8546712802768166,
+      "other_player_match": 0.38684421490954274,
+      "clock_n": 869,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 94,
+      "population_nll": 1.5102534954888933,
+      "personal_nll": 1.030006491944081,
+      "population_top1": 0.5432525951557093,
+      "personal_top1": 0.6323529411764706,
+      "personal_nll_delta95": [
+        -0.5617119110803009,
+        -0.4085354991994022
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.43358039652779945,
+        0.5047637444847437
+      ]
+    },
+    "prior_multiple": {
+      "n": 304,
+      "players": 215,
+      "same_move": 0.8453947368421053,
+      "control_n": 294,
+      "same_move_control_subset": 0.8469387755102041,
+      "other_player_match": 0.3894654479773298,
+      "clock_n": 35,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 3,
+      "population_nll": 1.3319166291937512,
+      "personal_nll": 0.8304621132736816,
+      "population_top1": 0.6105442176870748,
+      "personal_top1": 0.7670068027210885,
+      "personal_nll_delta95": [
+        -0.6565799890030839,
+        -0.38452051886681105
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.41167664389426306,
+        0.5098221555116574
+      ]
+    },
+    "different_path": {
+      "n": 94,
+      "players": 70,
+      "same_move": 0.6276595744680851,
+      "control_n": 21,
+      "same_move_control_subset": 0.7142857142857143,
+      "other_player_match": 0.3218529805048852,
+      "clock_n": 94,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 94,
+      "population_nll": 2.191739415735117,
+      "personal_nll": 1.5791871419030215,
+      "population_top1": 0.42857142857142855,
+      "personal_top1": 0.5238095238095238,
+      "personal_nll_delta95": [
+        -1.2639264398344792,
+        -0.14139881332463494
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.20286233212602842,
+        0.5937167786272646
+      ]
+    },
+    "gap_100d_plus": {
+      "n": 1315,
+      "players": 857,
+      "same_move": 0.8159695817490494,
+      "control_n": 1207,
+      "same_move_control_subset": 0.8218724109362054,
+      "other_player_match": 0.3618770164886614,
+      "clock_n": 353,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 38,
+      "population_nll": 1.512465647218433,
+      "personal_nll": 1.1013157901149997,
+      "population_top1": 0.5298260149130074,
+      "personal_top1": 0.6143330571665285,
+      "personal_nll_delta95": [
+        -0.45924414143809356,
+        -0.3673760527742685
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.4361248881649735,
+        0.4846286628725837
+      ]
+    },
+    "stable_gap_100d_plus": {
+      "n": 747,
+      "players": 484,
+      "same_move": 0.8246318607764391,
+      "control_n": 678,
+      "same_move_control_subset": 0.8303834808259587,
+      "other_player_match": 0.36657111409924964,
+      "clock_n": 216,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 25,
+      "population_nll": 1.5034421912775071,
+      "personal_nll": 1.087873562715025,
+      "population_top1": 0.5412979351032449,
+      "personal_top1": 0.6216814159292036,
+      "personal_nll_delta95": [
+        -0.48049935500832847,
+        -0.35497442835566084
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.43249943816269015,
+        0.49798348128746533
+      ]
+    },
+    "gap_under_45d": {
+      "n": 665,
+      "players": 418,
+      "same_move": 0.8330827067669173,
+      "control_n": 609,
+      "same_move_control_subset": 0.8325123152709359,
+      "other_player_match": 0.3642399683175454,
+      "clock_n": 183,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 17,
+      "population_nll": 1.5186934198529325,
+      "personal_nll": 1.0594064067541609,
+      "population_top1": 0.5311986863711001,
+      "personal_top1": 0.6239737274220033,
+      "personal_nll_delta95": [
+        -0.5359982002474095,
+        -0.39002035827299353
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.43421663675004685,
+        0.5020993676644231
+      ]
+    },
+    "stable_gap_under_45d": {
+      "n": 460,
+      "players": 285,
+      "same_move": 0.85,
+      "control_n": 414,
+      "same_move_control_subset": 0.855072463768116,
+      "other_player_match": 0.3680750024331929,
+      "clock_n": 141,
+      "median_latency_s": 1.0,
+      "median_latency_change_s": 0.0,
+      "new_path_n": 16,
+      "population_nll": 1.4496705943228316,
+      "personal_nll": 1.0112191248762061,
+      "population_top1": 0.5567632850241546,
+      "personal_top1": 0.6570048309178744,
+      "personal_nll_delta95": [
+        -0.520013583898495,
+        -0.35868409111921606
+      ],
+      "cluster_bootstrap_delta_95": [
+        0.4495334940971314,
+        0.5258124021380415
+      ]
+    }
+  },
+  "scaled_population_same_cpu_subset": {
+    "all": {
+      "n": 355,
+      "seen": 0.4,
+      "top1": 0.27181551278629706,
+      "top5": 0.4612803675890702,
+      "nll": 2.675679245189094,
+      "brier": 0.8084061437539397
+    },
+    "ply_1_10": {
+      "n": 120,
+      "seen": 1,
+      "top1": 0.6416666666666667,
+      "top5": 0.8957602339181286,
+      "nll": 1.439090531150424,
+      "brier": 0.5662655728708874
+    },
+    "ply_11_20": {
+      "n": 120,
+      "seen": 0.18333333333333332,
+      "top1": 0.12014225637069294,
+      "top5": 0.2920232309779138,
+      "nll": 3.1680236654276794,
+      "brier": 0.9092479046899535
+    },
+    "ply_21_30": {
+      "n": 115,
+      "seen": 0,
+      "top1": 0.04415161977958522,
+      "top5": 0.18452621483995507,
+      "nll": 3.4522819865457044,
+      "brier": 0.9558483802204147
+    }
+  },
+  "training_games": 36000,
+  "elapsed_seconds": 243.88112334999997,
+  "peak_rss_kib": 2057380
+}
