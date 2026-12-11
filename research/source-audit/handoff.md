@@ -35,3 +35,6 @@ B: inspect model-family-audit.md and original memory-policy-oracles.py. Static B
 
 ## Eighth-pass handoff
 C/B/R: chess-transfer-audit.md covers 24-player specialization experiment, independent Einstellung boundary-condition study, auditory and blindfold research and novice evidence. Proposed equal-time randomized family-cluster study separates delayed exact move recall, transpositions, near transfer, wrong-branch lures, chess quality and nonvisual access. No claim that sighted blindfold studies validate blind/low-vision populations. D: published-summary arithmetic checks passed 48679666779; hypothetical paired-study power grid, not human enrollment or actual sample-size approval. Bibliography deposits captured and author strings corrected with prior values preserved. Exact license-file endpoints audited; no external code/data import authorized.
+
+## Ninth-pass handoff
+B/C/D/R: retrieval-relatedness-audit.md records the new Gupta randomized study with ordinary and model-relative estimands separated. Matching licensed OSF project has an empty data folder; alternate identifiers are not substitutes. Mendeley dataset has explicit rights but ordinary file-list access failed. Exact subgroup-selection and reference-model C0 controls passed 48721078239; do not claim validated human personalization from selected within-sample signs. No new raw records acquired.

@@ -38,3 +38,6 @@ model-family-audit.md and memory-policy-oracles.py add ACT-R/PPE, Bayesian uncer
 
 ## Eighth-pass evidence
 chess-transfer-audit.md, chess_specialization_controls.py, two Crossref bibliographic batches, bibliographic correction log and pinned-license-audit.json. CI 48679666779 passed; mathematical evidence preserved. Source screenshot unavailable; extracted text used. Proposed human study awaits owner/reviewer approval; no participant enrollment. All claims remain pending independent review.
+
+## Ninth-pass evidence
+retrieval-relatedness-audit.md and relatedness_math.py document controlled relatedness research, source-access discrepancies and exact synthetic subgroup/reference-model diagnostics. CI 48721078239 passed; original aggregate artifact and checksums retained. No gated or inaccessible data acquired.

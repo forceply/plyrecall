@@ -2,23 +2,23 @@
   "schema_version": 1,
   "disclaimer": "No independent approval; null can mean unavailable or inapplicable and requires review, non-null not proof of completeness.",
   "counts": {
-    "literature input only; independent scientific review required": 76,
-    "hold for targeted verification": 14,
-    "review scoped computation only": 12,
+    "literature input only; independent scientific review required": 78,
+    "hold for targeted verification": 15,
+    "review scoped computation only": 14,
     "retain contrary or uncertain evidence; no positive admission": 5
   },
   "null_field_counts": {
-    "affiliations": 69,
-    "funding": 73,
-    "conflicts": 87,
+    "affiliations": 71,
+    "funding": 78,
+    "conflicts": 90,
     "population": 0,
     "controls": 38,
-    "splits": 98,
-    "effect_uncertainty": 67,
+    "splits": 102,
+    "effect_uncertainty": 68,
     "replication": 0,
-    "code": 95,
-    "data": 78,
-    "weights": 107,
+    "code": 99,
+    "data": 80,
+    "weights": 112,
     "rights": 0
   },
   "claims": [
@@ -2016,6 +2016,92 @@
       ],
       "limitations": "Arithmetic only; transformed recall units not percentages; no mixed-model re-estimation, new cohort or causal conclusion",
       "source": "https://github.com/forceply/plyrecall/actions/runs/48679666779",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "gupta-relatedness-raw-2026",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "weights"
+      ],
+      "limitations": "Single lab student population, no preregistration, short horizon; cue-target relatedness differs from cross-item chess graph similarity; null interaction is not equivalence or universal invariance.",
+      "source": "https://www.nature.com/articles/s41539-026-00416-8",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "gupta-model-relative-2026",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Model-dependent relative deficit, not a 26 percentage-point raw causal effect; independence and equal study/test memory assumptions; separately sorted marginal distributions do not identify paired response heterogeneity; no chess transfer data.",
+      "source": "https://www.nature.com/articles/s41539-026-00416-8",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "rivas-beier-outcome-subgroups",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Outcome-defined subgroup selection and absolute difference can create apparent advantages; companion peer review and independent repeat measures not established; raw file listing returned 403.",
+      "source": "https://data.mendeley.com/datasets/v2mpjxvzd8/1",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "outcome-defined-subgroup-math",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not a reanalysis of Rivas and Beier or estimate of participant heterogeneity; independent equal-probability item assumptions are invented",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48721078239",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "reference-model-baseline-math",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not a human effect or validation of the dual-memory theory; equality or inequality of raw contrasts does not identify a latent mechanism",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48721078239",
       "admission": "pending independent review"
     }
   ]

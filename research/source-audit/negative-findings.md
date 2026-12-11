@@ -51,3 +51,6 @@ These are reported boundary conditions, contrary evidence and computational chec
 
 34. Familiar chess moves may impair discovery of better solutions. The Einstellung results and independent author group boundary-condition study distinguish attractive inferior moves from clear blunders. Do not generalize to delayed opening interference or claim that memorization necessarily causes harm.
 35. Opening specialization's Table 3 recall measure is transformed, not raw percent; the roughly one-skill-SD comparison is not causal Elo gain. Separate memory and problem solving, and report nonvisual modality uncertainty.
+
+36. Gupta et al. 2026: ordinary accuracy interaction p=.74; authors' 26% smaller incremental retrieval efficacy is relative to a dual-memory model, not an absolute effect. Neither the null raw interaction nor the model deviation establishes a universal mechanism.
+37. Rivas and Beier data description defines advantage groups by observed outcome sign. Exact synthetic selection control produces 14.33 pp positive observed advantage with 20 items per arm despite identical treatment probabilities; expected fresh-assessment advantage zero. Not a reanalysis or assertion that the published participants have zero real heterogeneity.

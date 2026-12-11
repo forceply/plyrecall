@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "entries": [
     {
       "id": "forgetting-aggregate",
@@ -305,6 +305,30 @@
       "access": "Publisher lists view-only URL; ordinary API 401, no attempt to circumvent",
       "purpose": "Longitudinal composite cognitive-game learning/skill, not binary recall",
       "status": "Hold for explicit terms"
+    },
+    {
+      "id": "gupta-relatedness-osf",
+      "url": "https://osf.io/dyv3h/",
+      "rights": "Project CC BY 4.0, OSF license ID 563c1cf88c5e4a3877f9e96a",
+      "access": "Matching project; data folder 65b350084aa63c0804df1f4b empty by API. t5r2h node 404; qsrvd different project.",
+      "purpose": "24-hour randomized retrieval/restudy relatedness study",
+      "status": "Hold for author-confirmed archive; no acquisition"
+    },
+    {
+      "id": "rivas-beier-relatedness",
+      "url": "https://doi.org/10.17632/v2mpjxvzd8.1",
+      "rights": "Mendeley Data V1 CC BY 4.0",
+      "access": "Public description; file-list HTTP 403; no acquisition",
+      "purpose": "Relatedness, 24-hour recall, prospective subgroup evaluation",
+      "status": "Hold for ordinary data access and design verification"
+    },
+    {
+      "id": "semantic-clusters-62suq",
+      "url": "https://doi.org/10.17605/OSF.IO/62SUQ",
+      "rights": "No explicit root license in OSF API; article open practices statement not permission",
+      "access": "Metadata only: two experiment folders; publisher full text inaccessible",
+      "purpose": "Semantic clustering and recall order; candidate, not assessed fully",
+      "status": "Hold for rights and full source verification"
     }
   ]
 }

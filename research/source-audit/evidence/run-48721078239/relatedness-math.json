@@ -1,0 +1,51 @@
+{
+  "scope": "C0 invented probabilities; not a human estimate",
+  "outcome_defined_groups": [
+    {
+      "items_per_treatment": 10,
+      "tie_probability": 0.17619705200195312,
+      "selected_group_observed_advantage": 0.2138825218216758,
+      "independent_assessment_expected_advantage": 0.0
+    },
+    {
+      "items_per_treatment": 20,
+      "tie_probability": 0.12537068761957926,
+      "selected_group_observed_advantage": 0.14334151147800678,
+      "independent_assessment_expected_advantage": 0.0
+    },
+    {
+      "items_per_treatment": 40,
+      "tie_probability": 0.08892787877390723,
+      "selected_group_observed_advantage": 0.09760794639861313,
+      "independent_assessment_expected_advantage": 0.0
+    },
+    {
+      "items_per_treatment": 80,
+      "tie_probability": 0.06297983078680193,
+      "selected_group_observed_advantage": 0.06721288703922475,
+      "independent_assessment_expected_advantage": 0.0
+    }
+  ],
+  "equal_mechanism_different_baselines": [
+    {
+      "restudy": 0.3,
+      "test": 0.51,
+      "difference": 0.21
+    },
+    {
+      "restudy": 0.7,
+      "test": 0.91,
+      "difference": 0.21
+    },
+    {
+      "restudy": 0.5,
+      "test": 0.75,
+      "difference": 0.25
+    },
+    {
+      "restudy": 0.8,
+      "test": 0.96,
+      "difference": 0.16
+    }
+  ]
+}

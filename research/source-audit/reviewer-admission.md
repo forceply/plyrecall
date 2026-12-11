@@ -25,3 +25,6 @@ Alternative memory-family source audit and three C0 mathematical verification re
 
 ### Eighth-round evidence
 Chess-specific source extraction, accessibility/transfer study proposal, independent aggregate arithmetic and hypothetical paired-study sizing. No causal opening intervention, independent human cohort, or approved recruitment. Two Crossref metadata batches cover 71 lookups (69 responses, including supporting-object responses with no title/authors, and two errors); deposits do not establish scientific validity, and title/author normalization is separate from source content verification. Explicitly inspect correction log, unknown funding/conflict fields and pinned license endpoints. No legal clearance.
+
+### Ninth-round evidence
+Gupta et al. 2026: 231 analyzed participants, randomized cue-target relatedness, objective 24-hour recall. Raw interaction not significant; model-relative efficacy deficit must remain a distinct claim. Conflicting archive links and empty licensed data folder prevent independent reanalysis. Rivas/Beier: dataset description plus exact C0 outcome-defined subgroup warning; no raw reanalysis. Two original mathematical diagnostics passed CI 48721078239, with synthetic assumptions and artifacts preserved. No C1–C5 admission follows from these checks.
