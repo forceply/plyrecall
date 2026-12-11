@@ -1,0 +1,1530 @@
+{
+  "scope": "Crossref deposit metadata only; no funder/affiliation field means unknown, license metadata not data/code clearance",
+  "date": "2026-12-11",
+  "records": [
+    {
+      "id": "templates",
+      "doi": "10.1006/cogp.1996.0011",
+      "title": [
+        "Templates in Chess Memory: A Mechanism for Recalling Several Boards"
+      ],
+      "authors": [
+        {
+          "given": "Fernand",
+          "family": "Gobet",
+          "affiliation": []
+        },
+        {
+          "given": "Herbert A.",
+          "family": "Simon",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            1996,
+            8
+          ]
+        ]
+      },
+      "container": [
+        "Cognitive Psychology"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                1996,
+                8,
+                1
+              ]
+            ],
+            "date-time": "1996-08-01T00:00:00Z",
+            "timestamp": 838857600000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "random-chess",
+      "doi": "10.3758/s13421-016-0663-2",
+      "title": [
+        "Experts’ memory superiority for domain-specific random material generalizes across fields of expertise: A meta-analysis"
+      ],
+      "authors": [
+        {
+          "given": "Giovanni",
+          "family": "Sala",
+          "affiliation": []
+        },
+        {
+          "given": "Fernand",
+          "family": "Gobet",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2016,
+            10,
+            21
+          ]
+        ]
+      },
+      "container": [
+        "Memory &amp; Cognition"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2016,
+                10,
+                21
+              ]
+            ],
+            "date-time": "2016-10-21T00:00:00Z",
+            "timestamp": 1477008000000
+          },
+          "content-version": "unspecified",
+          "delay-in-days": 0,
+          "URL": "http://creativecommons.org/licenses/by/4.0"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "specialization",
+      "doi": "10.1111/j.1551-6709.2009.01030.x",
+      "title": [
+        "Specialization Effect and Its Influence on Memory and Problem Solving in Expert Chess Players"
+      ],
+      "authors": [
+        {
+          "given": "Merim",
+          "family": "Bilalić",
+          "affiliation": []
+        },
+        {
+          "given": "Peter",
+          "family": "McLeod",
+          "affiliation": []
+        },
+        {
+          "given": "Fernand",
+          "family": "Gobet",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2009,
+            7,
+            23
+          ]
+        ]
+      },
+      "container": [
+        "Cognitive Science"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2009,
+                4,
+                8
+              ]
+            ],
+            "date-time": "2009-04-08T00:00:00Z",
+            "timestamp": 1239148800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "chess-novice-chunks",
+      "doi": "10.1111/1467-9450.00223",
+      "title": [
+        "Novice construction of chess memory"
+      ],
+      "authors": [
+        {
+          "given": "Pertti",
+          "family": "Saariluoma",
+          "affiliation": []
+        },
+        {
+          "given": "Tei",
+          "family": "Laine",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2001,
+            4
+          ]
+        ]
+      },
+      "container": [
+        "Scandinavian Journal of Psychology"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2001,
+                12,
+                21
+              ]
+            ],
+            "date-time": "2001-12-21T00:00:00Z",
+            "timestamp": 1008892800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 264,
+          "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "interference-retrieval",
+      "doi": "10.1080/09658211.2019.1710216",
+      "title": [
+        "Does retrieving a memory insulate it against memory inhibition? A retroactive interference study"
+      ],
+      "authors": [
+        {
+          "given": "Justin C.",
+          "family": "Hulbert",
+          "affiliation": [
+            {
+              "name": "Psychology Program, Bard College, Annandale-on-Hudson, NY, USA"
+            }
+          ]
+        },
+        {
+          "given": "Michael C.",
+          "family": "Anderson",
+          "affiliation": [
+            {
+              "name": "MRC Cognition and Brain Sciences Unit, University of Cambridge, Cambridge, UK"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            1,
+            19
+          ]
+        ]
+      },
+      "container": [
+        "Memory"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2020,
+                1,
+                19
+              ]
+            ],
+            "date-time": "2020-01-19T00:00:00Z",
+            "timestamp": 1579392000000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "context-transfer",
+      "doi": "10.1073/pnas.2101509118",
+      "title": [
+        "Episodic memory enhancement versus impairment is determined by contextual similarity across events"
+      ],
+      "authors": [
+        {
+          "given": "Wouter R.",
+          "family": "Cox",
+          "affiliation": [
+            {
+              "name": "Department of Clinical Psychology, University of Amsterdam, 1001 NK Amsterdam, The Netherlands;"
+            }
+          ]
+        },
+        {
+          "given": "Simone",
+          "family": "Dobbelaar",
+          "affiliation": [
+            {
+              "name": "Department of Developmental and Educational Psychology, Leiden University, 2311 EZ Leiden, The Netherlands;"
+            },
+            {
+              "name": "Department of Psychology, Education, and Child Studies, Erasmus University Rotterdam, 3062 PA Rotterdam, The Netherlands;"
+            }
+          ]
+        },
+        {
+          "given": "Martijn",
+          "family": "Meeter",
+          "affiliation": [
+            {
+              "name": "LEARN! Research Institute, Vrije Universiteit Amsterdam, 1081 HV Amsterdam, The Netherlands"
+            }
+          ]
+        },
+        {
+          "given": "Merel",
+          "family": "Kindt",
+          "affiliation": [
+            {
+              "name": "Department of Clinical Psychology, University of Amsterdam, 1001 NK Amsterdam, The Netherlands;"
+            }
+          ]
+        },
+        {
+          "given": "Vanessa A.",
+          "family": "van Ast",
+          "affiliation": [
+            {
+              "name": "Department of Clinical Psychology, University of Amsterdam, 1001 NK Amsterdam, The Netherlands;"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2021,
+            11,
+            24
+          ]
+        ]
+      },
+      "container": [
+        "Proceedings of the National Academy of Sciences"
+      ],
+      "funder": [
+        {
+          "DOI": "10.13039/501100003246",
+          "name": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "406-16-557"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "406-16-557"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100003246",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100003246",
+          "name": "Nederlandse Organisatie voor Wetenschappelijk Onderzoek",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "451-16-021"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "451-16-021"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100003246",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2022,
+                5,
+                24
+              ]
+            ],
+            "date-time": "2022-05-24T00:00:00Z",
+            "timestamp": 1653350400000
+          },
+          "content-version": "vor",
+          "delay-in-days": 181,
+          "URL": "https://www.pnas.org/site/aboutpnas/licenses.xhtml"
+        }
+      ],
+      "relation": {
+        "has-preprint": [
+          {
+            "id-type": "doi",
+            "id": "10.31234/osf.io/w7csx",
+            "asserted-by": "object"
+          }
+        ]
+      }
+    },
+    {
+      "id": "list-strength",
+      "doi": "10.3758/s13421-026-01875-5",
+      "title": [
+        "Spaced repetition and list-strength in recognition memory"
+      ],
+      "authors": [
+        {
+          "given": "Jeremy B.",
+          "family": "Caplan",
+          "affiliation": []
+        },
+        {
+          "given": "Dominic",
+          "family": "Guitard",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            26
+          ]
+        ]
+      },
+      "container": [
+        "Memory &amp; Cognition"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                26
+              ]
+            ],
+            "date-time": "2026-09-26T00:00:00Z",
+            "timestamp": 1790380800000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                9,
+                26
+              ]
+            ],
+            "date-time": "2026-09-26T00:00:00Z",
+            "timestamp": 1790380800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "spacing-feedback-corrected",
+      "doi": "10.3389/fpsyg.2021.757262",
+      "title": [
+        "Spacing, Feedback, and Testing Boost Vocabulary Learning in a Web Application"
+      ],
+      "authors": [
+        {
+          "given": "Angelo",
+          "family": "Belardi",
+          "affiliation": []
+        },
+        {
+          "given": "Salome",
+          "family": "Pedrett",
+          "affiliation": []
+        },
+        {
+          "given": "Nicolas",
+          "family": "Rothen",
+          "affiliation": []
+        },
+        {
+          "given": "Thomas P.",
+          "family": "Reber",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2021,
+            11,
+            15
+          ]
+        ]
+      },
+      "container": [
+        "Frontiers in Psychology"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                11,
+                15
+              ]
+            ],
+            "date-time": "2021-11-15T00:00:00Z",
+            "timestamp": 1636934400000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "relation": {
+        "has-preprint": [
+          {
+            "id-type": "doi",
+            "id": "10.31234/osf.io/yqsrx",
+            "asserted-by": "object"
+          }
+        ],
+        "has-part": [
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.3389/fpsyg.2021.757262.s001",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.3389/fpsyg.2021.757262.s002",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.3389/fpsyg.2021.757262.s003",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.3389/fpsyg.2021.757262.s004",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.3389/fpsyg.2021.757262.s005",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.3389/fpsyg.2021.757262.s006",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.3389/fpsyg.2021.757262.s007",
+            "asserted-by": "subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "consolidation-spacing",
+      "doi": "10.1038/s42003-025-07964-6",
+      "title": [
+        "Time-dependent consolidation mechanisms of durable memory in spaced learning"
+      ],
+      "authors": [
+        {
+          "given": "Yifeixue",
+          "family": "Yang",
+          "affiliation": []
+        },
+        {
+          "given": "Ziyi",
+          "family": "Huang",
+          "affiliation": []
+        },
+        {
+          "given": "Yun",
+          "family": "Yang",
+          "affiliation": []
+        },
+        {
+          "given": "Mingxia",
+          "family": "Fan",
+          "affiliation": []
+        },
+        {
+          "given": "Dazhi",
+          "family": "Yin",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            4,
+            1
+          ]
+        ]
+      },
+      "container": [
+        "Communications Biology"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2025-04-01T00:00:00Z",
+            "timestamp": 1743465600000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2025-04-01T00:00:00Z",
+            "timestamp": 1743465600000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "reexposure-author",
+      "doi": "10.5281/zenodo.22812671",
+      "error": "HTTPError: HTTP Error 404: Not Found"
+    },
+    {
+      "id": "vdvelde-2026-timescales",
+      "doi": "10.1038/s41539-026-00447-1",
+      "title": [
+        "Explaining forgetting at different timescales requires a time-variant forgetting function"
+      ],
+      "authors": [
+        {
+          "given": "Maarten",
+          "family": "van der Velde",
+          "affiliation": []
+        },
+        {
+          "given": "Florian",
+          "family": "Sense",
+          "affiliation": []
+        },
+        {
+          "given": "Jelmer P.",
+          "family": "Borst",
+          "affiliation": []
+        },
+        {
+          "given": "Hedderik",
+          "family": "van Rijn",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            8,
+            19
+          ]
+        ]
+      },
+      "container": [
+        "npj Science of Learning"
+      ],
+      "funder": [
+        {
+          "name": "U.S. Air Force Research Laboratory",
+          "id": [
+            {
+              "id": "https://ror.org/02e2egq70",
+              "id-type": "ROR",
+              "asserted-by": "crossref"
+            }
+          ]
+        }
+      ],
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                8,
+                19
+              ]
+            ],
+            "date-time": "2026-08-19T00:00:00Z",
+            "timestamp": 1787097600000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                12,
+                1
+              ]
+            ],
+            "date-time": "2026-12-01T00:00:00Z",
+            "timestamp": 1796083200000
+          },
+          "content-version": "vor",
+          "delay-in-days": 104,
+          "URL": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "walsh-session-distribution",
+      "doi": "10.3758/s13421-022-01361-8",
+      "title": [
+        "Enhancing learning and retention through the distribution of practice repetitions across multiple sessions"
+      ],
+      "authors": [
+        {
+          "given": "Matthew M.",
+          "family": "Walsh",
+          "affiliation": []
+        },
+        {
+          "given": "Michael A.",
+          "family": "Krusmark",
+          "affiliation": []
+        },
+        {
+          "given": "Tiffany",
+          "family": "Jastrembski",
+          "affiliation": []
+        },
+        {
+          "given": "Devon A.",
+          "family": "Hansen",
+          "affiliation": []
+        },
+        {
+          "given": "Kimberly A.",
+          "family": "Honn",
+          "affiliation": []
+        },
+        {
+          "given": "Glenn",
+          "family": "Gunzelmann",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            10,
+            3
+          ]
+        ]
+      },
+      "container": [
+        "Memory &amp; Cognition"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2022,
+                10,
+                3
+              ]
+            ],
+            "date-time": "2022-10-03T00:00:00Z",
+            "timestamp": 1664755200000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2022,
+                10,
+                3
+              ]
+            ],
+            "date-time": "2022-10-03T00:00:00Z",
+            "timestamp": 1664755200000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://www.springernature.com/gp/researchers/text-and-data-mining"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "bailes-sleep-interference",
+      "doi": "10.1371/journal.pone.0220419",
+      "title": [
+        "Does sleep protect memories against interference? A failure to replicate"
+      ],
+      "authors": [
+        {
+          "given": "Carrie",
+          "family": "Bailes",
+          "affiliation": []
+        },
+        {
+          "given": "Mary",
+          "family": "Caldwell",
+          "affiliation": []
+        },
+        {
+          "given": "Erin J.",
+          "family": "Wamsley",
+          "affiliation": []
+        },
+        {
+          "given": "Matthew A.",
+          "family": "Tucker",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2020,
+            2,
+            13
+          ]
+        ]
+      },
+      "container": [
+        "PLOS ONE"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2020,
+                2,
+                13
+              ]
+            ],
+            "date-time": "2020-02-13T00:00:00Z",
+            "timestamp": 1581552000000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "relation": {
+        "has-preprint": [
+          {
+            "id-type": "doi",
+            "id": "10.1101/705798",
+            "asserted-by": "object"
+          }
+        ],
+        "has-part": [
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.1371/journal.pone.0220419.g001",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.1371/journal.pone.0220419.g002",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.1371/journal.pone.0220419.g003",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.1371/journal.pone.0220419.t001",
+            "asserted-by": "subject"
+          },
+          {
+            "id-type": "doi",
+            "id": "https://doi.org/10.1371/journal.pone.0220419.s001",
+            "asserted-by": "subject"
+          }
+        ]
+      }
+    },
+    {
+      "id": "holm-retrieval-satisfaction",
+      "doi": "10.1371/journal.pone.0292866",
+      "title": [
+        "Reliable retrieval is intrinsically rewarding: Recency, item difficulty, study session memory, and subjective confidence predict satisfaction in word-pair recall"
+      ],
+      "authors": [
+        {
+          "given": "Linus",
+          "family": "Holm",
+          "affiliation": []
+        },
+        {
+          "given": "Michael",
+          "family": "Wells",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            10,
+            19
+          ]
+        ]
+      },
+      "container": [
+        "PLOS ONE"
+      ],
+      "funder": [
+        {
+          "DOI": "10.13039/501100004359",
+          "name": "Vetenskapsrådet",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "2019-02997"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "2019-02997"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100004359",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                10,
+                19
+              ]
+            ],
+            "date-time": "2023-10-19T00:00:00Z",
+            "timestamp": 1697673600000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "higham-spaced-restudy",
+      "doi": "10.1007/s10648-023-09809-2",
+      "title": [
+        "Spaced Retrieval Practice: Can Restudying Trump Retrieval?"
+      ],
+      "authors": [
+        {
+          "given": "Philip A.",
+          "family": "Higham",
+          "affiliation": []
+        },
+        {
+          "given": "Greta M.",
+          "family": "Fastrich",
+          "affiliation": []
+        },
+        {
+          "given": "Rosalind",
+          "family": "Potts",
+          "affiliation": []
+        },
+        {
+          "given": "Kou",
+          "family": "Murayama",
+          "affiliation": []
+        },
+        {
+          "given": "Jade S.",
+          "family": "Pickering",
+          "affiliation": []
+        },
+        {
+          "given": "Julie A.",
+          "family": "Hadwin",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            9,
+            26
+          ]
+        ]
+      },
+      "container": [
+        "Educational Psychology Review"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                9,
+                26
+              ]
+            ],
+            "date-time": "2023-09-26T00:00:00Z",
+            "timestamp": 1695686400000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                9,
+                26
+              ]
+            ],
+            "date-time": "2023-09-26T00:00:00Z",
+            "timestamp": 1695686400000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "pavlik-anderson-activation-2005",
+      "doi": "10.1207/s15516709cog0000_14",
+      "title": [
+        "Practice and Forgetting Effects on Vocabulary Memory: An Activation‐Based Model of the Spacing Effect"
+      ],
+      "authors": [
+        {
+          "given": "Philip I.",
+          "family": "Pavlik",
+          "affiliation": []
+        },
+        {
+          "given": "John R.",
+          "family": "Anderson",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2005,
+            7
+          ]
+        ]
+      },
+      "container": [
+        "Cognitive Science"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2005,
+                7,
+                1
+              ]
+            ],
+            "date-time": "2005-07-01T00:00:00Z",
+            "timestamp": 1120176000000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "ppe-evaluation-2018",
+      "doi": "10.1111/cogs.12602",
+      "title": [
+        "Evaluating the Theoretic Adequacy and Applied Potential of Computational Models of the Spacing Effect"
+      ],
+      "authors": [
+        {
+          "given": "Matthew M.",
+          "family": "Walsh",
+          "affiliation": [
+            {
+              "name": "The RAND Corporation"
+            }
+          ]
+        },
+        {
+          "given": "Kevin A.",
+          "family": "Gluck",
+          "affiliation": [
+            {
+              "name": "Air Force Research Laboratory Wright‐Patterson Air Force Base"
+            }
+          ]
+        },
+        {
+          "given": "Glenn",
+          "family": "Gunzelmann",
+          "affiliation": [
+            {
+              "name": "Air Force Research Laboratory Wright‐Patterson Air Force Base"
+            }
+          ]
+        },
+        {
+          "given": "Tiffany",
+          "family": "Jastrzembski",
+          "affiliation": [
+            {
+              "name": "Air Force Research Laboratory Wright‐Patterson Air Force Base"
+            }
+          ]
+        },
+        {
+          "given": "Michael",
+          "family": "Krusmark",
+          "affiliation": [
+            {
+              "name": "Air Force Research Laboratory Wright‐Patterson Air Force Base"
+            },
+            {
+              "name": "L‐3 Communications Wright‐Patterson Air Force Base"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2018,
+            3,
+            2
+          ]
+        ]
+      },
+      "container": [
+        "Cognitive Science"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2018,
+                3,
+                2
+              ]
+            ],
+            "date-time": "2018-03-02T00:00:00Z",
+            "timestamp": 1519948800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "kumarlumosity-models-2022",
+      "doi": "10.1038/s41539-022-00142-x",
+      "title": [
+        "Comparing models of learning and relearning in large-scale cognitive training data sets"
+      ],
+      "authors": [
+        {
+          "given": "Aakriti",
+          "family": "Kumar",
+          "affiliation": []
+        },
+        {
+          "given": "Aaron S.",
+          "family": "Benjamin",
+          "affiliation": []
+        },
+        {
+          "given": "Andrew",
+          "family": "Heathcote",
+          "affiliation": []
+        },
+        {
+          "given": "Mark",
+          "family": "Steyvers",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            10,
+            4
+          ]
+        ]
+      },
+      "container": [
+        "npj Science of Learning"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2022,
+                10,
+                4
+              ]
+            ],
+            "date-time": "2022-10-04T00:00:00Z",
+            "timestamp": 1664841600000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2022,
+                10,
+                4
+              ]
+            ],
+            "date-time": "2022-10-04T00:00:00Z",
+            "timestamp": 1664841600000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "scale-invariant-2026",
+      "doi": "10.1111/cogs.70200",
+      "title": [
+        "A Scale‐Invariant Learning Model for Distributed Practice Effects"
+      ],
+      "authors": [
+        {
+          "given": "Martin",
+          "family": "Riopel",
+          "affiliation": [
+            {
+              "name": "Département de didactique Université du Québec à Montréal"
+            }
+          ]
+        },
+        {
+          "given": "Patrice",
+          "family": "Potvin",
+          "affiliation": [
+            {
+              "name": "Département de didactique Université du Québec à Montréal"
+            }
+          ]
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            3
+          ]
+        ]
+      },
+      "container": [
+        "Cognitive Science"
+      ],
+      "funder": null,
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                3,
+                25
+              ]
+            ],
+            "date-time": "2026-03-25T00:00:00Z",
+            "timestamp": 1774396800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 24,
+          "URL": "http://creativecommons.org/licenses/by/4.0/"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                3,
+                1
+              ]
+            ],
+            "date-time": "2026-03-01T00:00:00Z",
+            "timestamp": 1772323200000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+        }
+      ],
+      "relation": {}
+    },
+    {
+      "id": "walsh-relearning-comparison",
+      "doi": "10.1037/xge0000416",
+      "title": [
+        "Mechanisms underlying the spacing effect in learning: A comparison of three computational models."
+      ],
+      "authors": [
+        {
+          "given": "Matthew M.",
+          "family": "Walsh",
+          "affiliation": []
+        },
+        {
+          "given": "Kevin A.",
+          "family": "Gluck",
+          "affiliation": []
+        },
+        {
+          "given": "Glenn",
+          "family": "Gunzelmann",
+          "affiliation": []
+        },
+        {
+          "given": "Tiffany",
+          "family": "Jastrzembski",
+          "affiliation": []
+        },
+        {
+          "given": "Michael",
+          "family": "Krusmark",
+          "affiliation": []
+        },
+        {
+          "given": "Jay I.",
+          "family": "Myung",
+          "affiliation": []
+        },
+        {
+          "given": "Mark A.",
+          "family": "Pitt",
+          "affiliation": []
+        },
+        {
+          "given": "Ran",
+          "family": "Zhou",
+          "affiliation": []
+        }
+      ],
+      "published": {
+        "date-parts": [
+          [
+            2018,
+            9
+          ]
+        ]
+      },
+      "container": [
+        "Journal of Experimental Psychology: General"
+      ],
+      "funder": [
+        {
+          "DOI": "10.13039/100006602",
+          "name": "United States Air Force Research Laboratory",
+          "doi-asserted-by": "crossref",
+          "id": [
+            {
+              "id": "10.13039/100006602",
+              "id-type": "DOI",
+              "asserted-by": "crossref"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/100000181",
+          "name": "Air Force Office of Scientific Research",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "13RH15COR"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "13RH15COR"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/100000181",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "type": "journal-article",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2019,
+                8,
+                27
+              ]
+            ],
+            "date-time": "2019-08-27T00:00:00Z",
+            "timestamp": 1566864000000
+          },
+          "content-version": "am",
+          "delay-in-days": 360,
+          "URL": "http://www.apa.org/pubs/journals/resources/open-access.aspx"
+        }
+      ],
+      "relation": {}
+    }
+  ]
+}

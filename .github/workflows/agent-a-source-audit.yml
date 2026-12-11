@@ -57,6 +57,10 @@ jobs:
         run: |
           python3 research/source-audit/memory-policy-oracles.py > evidence/memory-policy-oracles.json
           cat evidence/memory-policy-oracles.json
+      - name: Check chess-specialization summaries and hypothetical paired-study sizing
+        run: |
+          python3 research/source-audit/chess_specialization_controls.py > evidence/chess-specialization-controls.json
+          cat evidence/chess-specialization-controls.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

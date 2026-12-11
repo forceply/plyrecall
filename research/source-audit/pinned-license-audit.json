@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-11",
+  "entries": [
+    {
+      "repository": "open-spaced-repetition/fsrs-rs",
+      "revision": "e5d5a43b76df4fcc550247203ac53627d0720599",
+      "spdx": "BSD-3-Clause",
+      "path": "LICENSE",
+      "git_blob_sha1": "dc2aa193b36022182575184bee396d8b438a8000",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "open-spaced-repetition/srs-benchmark",
+      "revision": "57c0b0700c8a63cc7b68ffb9c8270271db8fd021",
+      "spdx": null,
+      "path": null,
+      "git_blob_sha1": null,
+      "endpoint_error": "gh: Not Found (HTTP 404)",
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "open-spaced-repetition/srs-simulator",
+      "revision": "a274ec57f2f957a5ce0b207a91e11dd8eeab1347",
+      "spdx": null,
+      "path": null,
+      "git_blob_sha1": null,
+      "endpoint_error": "gh: Not Found (HTTP 404)",
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "open-spaced-repetition/fsrs4anki",
+      "revision": "ff7c85cee735472d1c9cec0b9252d184087f74d8",
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "git_blob_sha1": "200c20b56e6bb4aa6739450acf1fb9ba26d082c1",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "open-spaced-repetition/fsrs-optimizer",
+      "revision": "ac2a82d222c4ea809985236e2a52e058da524c40",
+      "spdx": "BSD-3-Clause",
+      "path": "LICENSE",
+      "git_blob_sha1": "dc2aa193b36022182575184bee396d8b438a8000",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "fasiha/ebisu",
+      "revision": "497f87bc59c125ffb8f6dc959bf98f2be2fa804e",
+      "spdx": "Unlicense",
+      "path": "UNLICENSE",
+      "git_blob_sha1": "68a49daad8ff7e35068f2b7a97d643aab440eaec",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "duolingo/halflife-regression",
+      "revision": "0041df0dcd436bf1b4aa7a17a020d9c670db70d8",
+      "spdx": "MIT",
+      "path": "LICENSE.md",
+      "git_blob_sha1": "c5a2b3e1aada0a7747f0cd013ff3b4ca755d7185",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "maimemo/SSP-MMC-Plus",
+      "revision": "b20a49f2f7403c5013b0c9f0937d5296a7b50fd6",
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "git_blob_sha1": "5a5425278c7348d81fc01eca02489927b1ace09e",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "CSSLab/maia-chess",
+      "revision": "749204cf5979ce7f8b0412e804a4ee7c83c49ff8",
+      "spdx": "GPL-3.0",
+      "path": "LICENSE",
+      "git_blob_sha1": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "CSSLab/maia2",
+      "revision": "f2a55e6d616907c092aad73cde7db9fbcb863515",
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "git_blob_sha1": "55b69fa7c02f699a92008b932e5d886d76449fbe",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "CSSLab/maia3",
+      "revision": "1e13597c42d4858b7cfd7cfdae01e297263364b2",
+      "spdx": "AGPL-3.0",
+      "path": "LICENSE",
+      "git_blob_sha1": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance"
+    },
+    {
+      "repository": "mlk5060/chrest",
+      "revision": "c949637e61fcc04a0f2b1f3e925e773b039f8ebf",
+      "spdx": null,
+      "path": null,
+      "git_blob_sha1": null,
+      "endpoint_error": "gh: Not Found (HTTP 404)",
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance",
+      "default_branch": "master",
+      "stars": 2,
+      "pushed_at": "2016-05-06T10:56:56Z",
+      "forks": 3,
+      "import_authorized": false
+    },
+    {
+      "repository": "Voskod/pyCHREST",
+      "endpoint_error": "gh: Not Found (HTTP 404)",
+      "revision": null,
+      "scope": "repo metadata not accessible"
+    },
+    {
+      "repository": "open-spaced-repetition/srs-benchmark-rust",
+      "revision": "4bf44748f0773269ee27cda2d940c6a673341d41",
+      "spdx": null,
+      "path": null,
+      "git_blob_sha1": null,
+      "endpoint_error": "gh: Not Found (HTTP 404)",
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance",
+      "default_branch": "main",
+      "stars": 1,
+      "pushed_at": "2026-08-30T14:20:11Z",
+      "forks": 0,
+      "import_authorized": false
+    },
+    {
+      "repository": "Pinafore/fact-repetition",
+      "revision": "2bdcb801232dab5362610fa8297119dc5e9876f2",
+      "spdx": "MIT",
+      "path": "LICENSE",
+      "git_blob_sha1": "9cfa434d2f14655496a0601c1d707eb855979568",
+      "endpoint_error": null,
+      "scope": "GitHub pinned license endpoint; not full obligations or dependency clearance",
+      "default_branch": "master",
+      "stars": 8,
+      "pushed_at": "2024-02-28T17:29:48Z",
+      "forks": 1,
+      "import_authorized": false
+    }
+  ]
+}
