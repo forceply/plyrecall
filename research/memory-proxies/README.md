@@ -19,12 +19,13 @@ The canonical reproducible procedures are the branch GitHub workflows, each pins
 | 7 | CC BY Wilschut et al. adaptive speech/typing cued recall | phase7-review.md | 48584935778, 48585825741 |
 | 8 | trained GRU/LSTM recognition prediction | phase8-review.md | 48584714987 |
 | 9 | teacher-forced versus generated trajectory diagnosis | phase9-review.md | 48679520252 |
+| 10 | exact upstream FSRS6/7 population and personal optimization | phase10-review.md | 48680161323, 48680532061 |
 
 The phase-specific evidence files in evidence/ are checksum-addressed. The original review-dossier.md describes phase 1 only; later conclusions supersede its then-current scope/status. Reproduction of every package transitive dependency is not fully hash-locked (explicitly documented); evidence artifacts themselves are checksummed.
 
 ## Claim-specific status
 
-C0: CI engineering and integrity tests passed for listed runs, independent reviewer acceptance pending. C1: exploratory held-out prediction across short-term free recall, multi-day free recall, category recall, adaptive recognition and cued recall; actual released FSRS6/7/Ebisu default library comparisons, calibrated heuristic readouts, original compact GRU/LSTM. Source and locally fitted models do not consistently dominate all holdouts. No independent confirmatory superiority claim.
+C0: CI engineering and integrity tests passed for listed runs, independent reviewer acceptance pending. C1: exploratory held-out prediction across short-term free recall, multi-day free recall, category recall, adaptive recognition and cued recall; actual released FSRS6/7/Ebisu default library comparisons, audited upstream FSRS6/7 population and personal optimizer fits, calibrated heuristic readouts, original compact GRU/LSTM. Source and locally fitted models do not consistently dominate all holdouts. No independent confirmatory superiority claim.
 
 C2: limited protocol-specific categorical surrogates match marginal effects in Ye et al., but fixed-path adaptive recognition replay failed qualification; both fitted learners underestimate final recognition by about 12pp and substantially miss recovery, while constant control can match final marginal. Phase9 protocol-aware personalized logistic matches 10/11 conditional targets, but every model fails recovery; full-protocol fits use other learners' final data and cannot imply novel-schedule validity. No admitted general-purpose human memory environment. Context, active retrieval and speaking/typing treatment effects are protocol-specific; precise duration, broad interference/fatigue, transfer and chess constructs not validated. Do not equate recognition, free recall, cued recall, category accuracy, self-rating and actual move recall.
 
@@ -32,4 +33,4 @@ C3: stress tests conditional; no scheduler contest or policy winner. C4/C5: no g
 
 ## Open work
 
-Independent human review and new confirmatory holdouts; empirical generative calibration with valid interventions; full personalized FSRS weights, exact ACT-R and other published algorithms (heuristic readouts clearly labeled); independent trained neural transfer; accessibility-specific and chess validation coordinated with C/D; latency and actual study cost models; missing data rights for gated adaptive logs. Source rights verified before acquisition, no restricted data downloaded. All four OpenSpec tasks remain open until complete evidence and reviewer acceptance. Do not start a human-proxy championship from these results.
+Independent human review and new confirmatory holdouts; empirical generative calibration with valid interventions; independent personalized FSRS validation, exact ACT-R and other published algorithms (heuristic readouts clearly labeled); independent trained neural transfer; accessibility-specific and chess validation coordinated with C/D; latency and actual study cost models; missing data rights for gated adaptive logs. Source rights verified before acquisition, no restricted data downloaded. All four OpenSpec tasks remain open until complete evidence and reviewer acceptance. Do not start a human-proxy championship from these results.
