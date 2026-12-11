@@ -8,7 +8,7 @@ Inventory as of 2026-12-10. Priority is evidence and feasible independent qualif
 | Population, recent, Elo/time-filtered | Lichess CC0 observed games | Dataset https://database.lichess.org/ | Required; scale & smooth |
 | Personal frequencies / hierarchical Dirichlet | Actual prior observations; avoids black-box memory assumption | Same data | Required conditional on coverage |
 | Stockfish | Search-quality baseline, not human probability | GPL-3.0 engine; version 16 CPU experiment | Required; preregister temperature fitting on validation only |
-| Maia-1 | KDD 2020, nine bands | GPL-3.0; weight grant unresolved | Hold acquisition |
+| Maia-1 | KDD 2020, nine bands | GPL-3.0; weight grant unresolved | Isolated GPL research acquisition approved by Agent C interpretation; independent downstream rights review required |
 | Maia-2 | NeurIPS 2024 | MIT code and explicit MIT weights; cutoff caveat | Primary permissive baseline |
 | Maia-3 | ICLR 2026, independent OOD challenge | AGPL-3.0 code and weights; Lichess source | 5M preferred experiment; larger models stress controls |
 | Allie | ICLR 2025, https://arxiv.org/abs/2410.03893 ; Zhang, Jacob, Lai, Fried, Ippolito; policy/value/search | https://github.com/ippolito-cmu/allie MIT code; exact original checkpoints and data cutoff need verification. Newer Allie 2.1 separately listed MIT model, multi-GB weights; do not substitute versions | Separate GPU/large-runner gate |
@@ -26,7 +26,7 @@ Inventory as of 2026-12-10. Priority is evidence and feasible independent qualif
 
 Lichess monthly game exports state CC0; scripts download bounded public prefixes only, retain provenance/checksums and deidentified aggregate results, never raw player names in committed results. Public PGN does not justify publishing personal behavioral dossiers. Python-chess GPL is invoked as a research dependency; no private or third-party code copied. Upstream license obligations remain applicable to any redistribution. Maia-3 is a separately acquired research dependency, not bundled into a permissive production library. Owner must decide outbound license and obtain qualified legal review if shipping models or combining code.
 
-Maia-1 weights, Allie exact variants, Maia4All, CHREST implementations and any third-party memory dataset remain gated. No model or dataset with unresolved acquisition rights was imported. Published ForcePly libraries have MIT repository metadata confirmed 2026-12-10: forceply/chessdb, forceply/plybyte, forceply/scidvault, itshak/gigachess-rs, itshak/cbvault. Exact crate releases and feature/license closure require checks before adoption.
+Allie exact variants, CHREST implementations and any third-party memory dataset remain acquisition-gated. Maia4All public base/enriched checkpoints acquired only in disposable CI under stated GPL repository grant; exact cutoff and downstream rights still require review. Maia-1 original repository files selected for isolated research based on maintainer GPL-3 clarification (see dossier), downstream rights remain gated. No author-linked player dataset or private data imported. Published ForcePly libraries have MIT repository metadata confirmed 2026-12-10: forceply/chessdb, forceply/plybyte, forceply/scidvault, itshak/gigachess-rs, itshak/cbvault. Exact crate releases and feature/license closure require checks before adoption.
 
 ## Integration opportunities
 
