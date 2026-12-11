@@ -1,0 +1,39 @@
+name: Agent B neural trajectory and drift diagnosis
+on:
+  push:
+    branches: [openspec/qualify-human-memory-proxies]
+    paths: ['research/memory-proxies/phase9.py','research/memory-proxies/test_phase9.py','.github/workflows/memory-proxies-phase9.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trajectory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/plyrecall-b
+          /tmp/plyrecall-b/bin/pip install numpy==2.2.6 scipy==1.15.3
+          printf '%s\n' 'ebisu==2.2.0 --hash=sha256:ee333ed0de20595f2bb68dba83b07778158db3d63ad3a68c2ba370c72b6644a9' > /tmp/requirements.txt
+          /tmp/plyrecall-b/bin/pip install --no-deps --require-hashes -r /tmp/requirements.txt
+          /tmp/plyrecall-b/bin/pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - working-directory: research/memory-proxies
+        run: /tmp/plyrecall-b/bin/python -m unittest test_phase8 test_phase9
+      - working-directory: research/memory-proxies
+        run: /tmp/plyrecall-b/bin/python phase9.py --output /tmp/plyrecall-b-phase9
+      - working-directory: /tmp/plyrecall-b-phase9
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: memory-proxies-phase9
+          path: /tmp/plyrecall-b-phase9/
+          if-no-files-found: warn
+          retention-days: 14
