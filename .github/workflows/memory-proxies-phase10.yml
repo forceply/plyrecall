@@ -1,0 +1,49 @@
+name: Agent B actual personalized FSRS optimization
+on:
+  push:
+    branches: [openspec/qualify-human-memory-proxies]
+    paths: ['research/memory-proxies/phase10.py','research/memory-proxies/fsrs_fit/**','.github/workflows/memory-proxies-phase10.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  optimize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '2'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build exact released FSRS research wrapper
+        run: |
+          rustc --version
+          cp -r research/memory-proxies/fsrs_fit /tmp/plyrecall-fsrs-fit
+          cd /tmp/plyrecall-fsrs-fit
+          cargo generate-lockfile
+          python3 -c 'import tomllib; p=next(x for x in tomllib.load(open("Cargo.lock","rb"))["package"] if x["name"]=="fsrs"); assert p["version"]=="7.0.0" and p["checksum"]=="5cfbc88edd1cc96cec10317192b57cc5a5c50bd48f3144d3920b9bf5da87fa69"'
+          cargo test --locked --release
+          cargo build --locked --release
+      - run: |
+          python3 -m venv /tmp/plyrecall-b
+          /tmp/plyrecall-b/bin/pip install numpy==2.2.6 scipy==1.15.3
+          printf '%s\n' 'ebisu==2.2.0 --hash=sha256:ee333ed0de20595f2bb68dba83b07778158db3d63ad3a68c2ba370c72b6644a9' > /tmp/requirements.txt
+          /tmp/plyrecall-b/bin/pip install --no-deps --require-hashes -r /tmp/requirements.txt
+      - working-directory: research/memory-proxies
+        run: /tmp/plyrecall-b/bin/python phase10.py --binary /tmp/plyrecall-fsrs-fit/target/release/plyrecall-fsrs-fit-research --output /tmp/plyrecall-b-phase10
+      - working-directory: /tmp/plyrecall-b-phase10
+        run: |
+          cp /tmp/plyrecall-fsrs-fit/Cargo.lock Cargo.lock
+          sha256sum Cargo.lock >> SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: memory-proxies-phase10
+          path: /tmp/plyrecall-b-phase10/
+          if-no-files-found: warn
+          retention-days: 14
