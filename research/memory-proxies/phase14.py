@@ -35,17 +35,19 @@ def load(spec):
         if set(o)!={"Q0"} or not isinstance(o["Q0"],str):raise ValueError("response")
         test[key]=(int(norm(o["Q0"])==key[2]),cell(r))
     if set(study)!=set(test) or len(test)!=count*36:raise ValueError("join")
-    rows=[];overlap=0
+    rows=[];overlap=0;conflict=set()
     for k,g in sorted(study.items()):
-        g.sort();y,c=test[k];people[k[0]].add(c)
-        if [r[0] for r in g]!=list(range(4)) or any(r[-1]!=c for r in g):raise ValueError("exposure count/condition")
+        g.sort();y,c=test[k];study_cell=g[0][-1];people[k[0]].add(c)
+        if [r[0] for r in g]!=list(range(4)) or any(r[-1]!=study_cell for r in g):raise ValueError("exposure count/condition")
+        if study_cell!=c:conflict.add(k[0])
         ts=np.array([r[2] for r in g]);front=np.array([r[3] for r in g]);back=np.array([r[4] for r in g]);gap=np.diff(ts,prepend=ts[0])
         if not (np.diff([r[1] for r in g])>0).all() or (gap[1:]<=0).any():raise ValueError("event order")
         overlap+=int(np.sum(gap[1:]+.01<(front+back)[1:]))
-        rows.append({"user":k[0],"item":k[1:],"cell":c,"y":y,"gap":gap,"front":front,"back":back})
+        rows.append({"user":k[0],"item":k[1:],"cell":c,"study_cell":study_cell,"y":y,"gap":gap,"front":front,"back":back})
     if len(people)!=count or any(len(v)!=1 for v in people.values()):raise ValueError("participant assignment")
     if any(n!=36 for n in collections.Counter(r["user"] for r in rows).values()):raise ValueError("participant coverage")
-    return rows,{"people":count,"items":len(rows),"study_events":len(rows)*4,"approx_completion_overlap":overlap}
+    eligible=[r for r in rows if r["user"] not in conflict]
+    return eligible,{"people":count,"items":len(rows),"study_events":len(rows)*4,"approx_completion_overlap":overlap,"assignment_conflict_learners":len(conflict),"eligible_people":count-len(conflict),"eligible_items":len(eligible)}
 def features(rows,m,days=7):
     out=[]
     for r in rows:
