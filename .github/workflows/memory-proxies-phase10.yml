@@ -24,7 +24,6 @@ jobs:
           rustc --version
           cp -r research/memory-proxies/fsrs_fit /tmp/plyrecall-fsrs-fit
           cd /tmp/plyrecall-fsrs-fit
-          cargo generate-lockfile
           python3 -c 'import tomllib; p=next(x for x in tomllib.load(open("Cargo.lock","rb"))["package"] if x["name"]=="fsrs"); assert p["version"]=="7.0.0" and p["checksum"]=="5cfbc88edd1cc96cec10317192b57cc5a5c50bd48f3144d3920b9bf5da87fa69"'
           cargo test --locked --release
           cargo build --locked --release

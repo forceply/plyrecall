@@ -16,7 +16,7 @@ def main():
     train=[r["y"] for r in rows if pilot.bucket(r["u"],"aalto-user")!=0 and r["s"]<=3 and r["n"]>0]
     for result in output:
         v=result["version"];personal=result["personal"];pm=result["population"]
-        meta.append({"version":v,"population":pm,"personal_count":len(personal),"personal_same_as_default":sum(x["same_as_default"] for x in personal),"personal_train_n_range":[min(x["n"] for x in personal),max(x["n"] for x in personal)],"personal_seconds_total":sum(x["seconds"] for x in personal),"weight_count":personal[0]["parameters"]})
+        meta.append({"version":v,"interval_mode":"floor" if v==60 else "rounded" if v==6 else "fractional","population":pm,"personal_count":len(personal),"personal_same_as_default":sum(x["same_as_default"] for x in personal),"personal_batch_training_count":sum(x["progress_total"]>0 for x in personal),"personal_reported_progress_count":sum(x["progress_current"]>0 for x in personal),"personal_noninitial_weight_changes_count":sum(x["changed_after_initial_four"]>0 for x in personal),"personal_progress_total_sum":sum(x["progress_total"] for x in personal),"personal_progress_current_sum":sum(x["progress_current"] for x in personal),"personal_finished_count":sum(x["progress_finished"] for x in personal),"personal_train_n_range":[min(x["n"] for x in personal),max(x["n"] for x in personal)],"personal_seconds_total":sum(x["seconds"] for x in personal),"weight_count":personal[0]["parameters"]})
         target=[];probs=[]
         for r in result["rows"]:
             assert payload[r["group"]]["held"]
