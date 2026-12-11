@@ -118,7 +118,7 @@ def replay(model,p,bias,domain,control=None):
             v=p["valid"][sl,i];pre=p["prefix"][sl,i];fin=p["final"][sl,i];test=v&~pre;active=v&~fin
             if not v.any():break
             obs=p["y"][sl,i];gap=p["gap"][sl,i];n=p["n"][sl,i];ex=p["ex"][sl,i];sp=p["speech"][sl,i]
-            z=model.score(feat(n[:,None],gap[:,None],ex[:,None],pre[:,None],fin[:,None],sp[:,None],wins,last,streak,model.hist))+bias[sl,None]
+            z=model.score(feat(n[:,None],gap[:,None],ex[:,None],pre[:,None],fin[:,None],sp[:,None],np.where(v[:,None],wins,0.),last,streak,model.hist))+bias[sl,None]
             a=model.prob(z);ta=model.prob(model.score(p["x"][sl,i])+bias[sl])
             pr=(w*a).sum(axis=-1);tp=(tw*ta).sum(axis=-1)
             if control=="reverse":pr=1-pr;tp=1-tp
@@ -135,7 +135,7 @@ def replay(model,p,bias,domain,control=None):
                 np.add.at(fn[:,k],uid[sl],(yy*fm).mean(axis=1));np.add.at(fd[:,k],uid[sl],fm.mean(axis=1))
             w=posterior_update(w,a,yy,active[:,None]);tw=posterior_update(tw,ta,obs,active)
             wins+=yy*active[:,None];last=np.where(active[:,None],yy,last);streak=np.where(active[:,None],np.where(yy==1,streak+1,0),streak)
-        if not np.allclose(w.sum(-1),1):raise ValueError("posterior normalization")
+        if not np.allclose(w.sum(-1),1) or not np.isfinite(teacher_prob[sl]).all():raise ValueError("posterior normalization")
     out=[]
     for k,name in enumerate(CATS):
         ok=(hd[:,k]>0)&(td[:,k]>0)&(fd[:,k]>0)
@@ -143,25 +143,31 @@ def replay(model,p,bias,domain,control=None):
         h=hn[ok,k]/hd[ok,k];t=tn[ok,k]/td[ok,k];f=fn[ok,k]/fd[ok,k];res=f-h
         ix=np.random.default_rng(SEED+1).integers(0,len(res),(5000,len(res)));ci=np.quantile(res[ix].mean(axis=1),[.025,.975])
         out.append({"slice":name,"learners":int(ok.sum()),"human_n":int(hd[:,k].sum()),"human":float(h.mean()),"teacher_forced":float(t.mean()),"generated":float(f.mean()),"residual":float(res.mean()),"teacher_error":float((t-h).mean()),"generated_drift":float((f-t).mean()),"ci95":ci.tolist(),"within_5pp":bool(ci[0]>=-.05 and ci[1]<=.05)})
-    scores={}
+    scores={};raw={}
     for name,m in (("late",p["valid"]&~p["prefix"]&~p["final"]),("final",p["valid"]&p["final"])):
         y=p["y"][m];pred=teacher_prob[m];scores[name]={"metrics":pilot.metrics(y,pred),"n":len(y)}
-    return out,scores
+        raw[name]=(y,pred,np.broadcast_to(p["user"][:,None],m.shape)[m])
+    return out,scores,raw
 
 def evaluate(domain):
-    groups=data(domain);results=[]
+    groups=data(domain);results=[];baseline=None
     for name,hist,hier,slip in MODELS:
         p=pack(groups,hist);start=time.perf_counter();model=Model(p,hist,hier,slip,domain);elapsed=time.perf_counter()-start
         b=model.biases(p)
         for personal in (False,True):
             bias=b[p["held"]] if personal else np.zeros(p["held"].sum())
-            slices,scores=replay(model,p,bias,domain)
+            slices,scores,raw=replay(model,p,bias,domain)
+            if baseline is None:baseline=raw
+            for key,(y,pred,u) in raw.items():
+                by,bp,bu=baseline[key];np.testing.assert_array_equal(y,by);np.testing.assert_array_equal(u,bu)
+                delta=pilot.losses(y,pred)-pilot.losses(by,bp)
+                scores[key]["delta_vs_history_population"]=float(delta.mean());scores[key]["delta_ci95"]=pilot.cluster_ci(delta,u)
             r={"model":name,"personal":personal,"fit":model.meta,"fit_seconds":elapsed,"slices":slices,"one_step":scores}
             results.append(r);print(domain,name,personal,[(x["slice"],round(x["residual"],4)) for x in slices if "residual" in x],flush=True)
         if name=="history":
             null=float(p["y"][p["valid"]&~p["held"][:,None]].mean())
             for label,control in (("constant",null),("reversed","reverse")):
-                slices,scores=replay(model,p,np.zeros(p["held"].sum()),domain,control)
+                slices,scores,_=replay(model,p,np.zeros(p["held"].sum()),domain,control)
                 results.append({"model":label,"personal":False,"slices":slices,"one_step":scores})
     return {"domain":domain,"held_learners":len({u for u,h,g in groups if h}),"groups":len(groups),"results":results}
 
