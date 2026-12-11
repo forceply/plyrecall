@@ -1,0 +1,161 @@
+{
+  "scope": "C0 exact/synthetic mathematical controls; no actual human or chess policy effect",
+  "beta": {
+    "posterior_cases": 72,
+    "max_quadrature_error": 4.943765063991634e-09,
+    "beta_2_2": {
+      "0.25": {
+        "integrated": 0.8205128205128214,
+        "plugin": 0.8408964152537145
+      },
+      "1.0": {
+        "integrated": 0.5000000000000004,
+        "plugin": 0.5
+      },
+      "2.0": {
+        "integrated": 0.30000000000000004,
+        "plugin": 0.25
+      },
+      "4.0": {
+        "integrated": 0.14285714285714296,
+        "plugin": 0.0625
+      }
+    }
+  },
+  "ppe": {
+    "massed": {
+      "decay": 0.1271876092032107,
+      "weighted_age": 3609.9889196358477,
+      "activation": 0.39376894247609845
+    },
+    "spaced": {
+      "decay": 0.09465300955772486,
+      "weighted_age": 6401.765400165415,
+      "activation": 0.48689397267745194
+    },
+    "unit_mismatch_days_instead_of_seconds": {
+      "decay": 0.19820191036827417,
+      "weighted_age": 0.07409450694635898,
+      "activation": 1.8694880650725263
+    }
+  },
+  "policy": {
+    "world_parameters": {
+      "reinforcement": [
+        1,
+        2,
+        1,
+        0
+      ],
+      "error_feedback": [
+        1,
+        1,
+        3,
+        0
+      ],
+      "interference": [
+        1,
+        2,
+        1,
+        -1
+      ],
+      "positive_transfer": [
+        1,
+        2,
+        1,
+        2
+      ]
+    },
+    "start": [
+      1,
+      3
+    ],
+    "slots": 4,
+    "exact_tree_checks": 100,
+    "fixed_schedules_per_world": 81,
+    "robust_fixed_schedule": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "matrix": {
+      "reinforcement": {
+        "optimal": 0.6319444444444444,
+        "optimal_first_action": 0,
+        "greedy_weakest": 0.6319444444444444,
+        "best_fixed": 0.6226851851851852,
+        "fixed_maximin": 0.5,
+        "transferred_policies": {
+          "reinforcement": 0.6319444444444444,
+          "error_feedback": 0.6157407407407407,
+          "interference": 0.5,
+          "positive_transfer": 0.6157407407407407
+        },
+        "regrets": {
+          "reinforcement": 0.0,
+          "error_feedback": 0.016203703703703703,
+          "interference": 0.13194444444444445,
+          "positive_transfer": 0.016203703703703703
+        }
+      },
+      "error_feedback": {
+        "optimal": 0.7129629629629629,
+        "optimal_first_action": 0,
+        "greedy_weakest": 0.7129629629629629,
+        "best_fixed": 0.7106481481481481,
+        "fixed_maximin": 0.5,
+        "transferred_policies": {
+          "reinforcement": 0.7129629629629629,
+          "error_feedback": 0.7129629629629629,
+          "interference": 0.6527777777777778,
+          "positive_transfer": 0.6990740740740741
+        },
+        "regrets": {
+          "reinforcement": 0.0,
+          "error_feedback": 0.0,
+          "interference": 0.06018518518518518,
+          "positive_transfer": 0.013888888888888888
+        }
+      },
+      "interference": {
+        "optimal": 0.5,
+        "optimal_first_action": 0,
+        "greedy_weakest": 0.3055555555555556,
+        "best_fixed": 0.5,
+        "fixed_maximin": 0.5,
+        "transferred_policies": {
+          "reinforcement": 0.45010288065843623,
+          "error_feedback": 0.3765432098765432,
+          "interference": 0.5,
+          "positive_transfer": 0.43132716049382713
+        },
+        "regrets": {
+          "reinforcement": 0.04989711934156379,
+          "error_feedback": 0.12345679012345678,
+          "interference": 0.0,
+          "positive_transfer": 0.06867283950617284
+        }
+      },
+      "positive_transfer": {
+        "optimal": 0.8333333333333334,
+        "optimal_first_action": 0,
+        "greedy_weakest": 0.8333333333333334,
+        "best_fixed": 0.8333333333333334,
+        "fixed_maximin": 0.8333333333333334,
+        "transferred_policies": {
+          "reinforcement": 0.8333333333333334,
+          "error_feedback": 0.8333333333333334,
+          "interference": 0.8333333333333334,
+          "positive_transfer": 0.8333333333333334
+        },
+        "regrets": {
+          "reinforcement": 0.0,
+          "error_feedback": 0.0,
+          "interference": 0.0,
+          "positive_transfer": 0.0
+        }
+      }
+    }
+  }
+}

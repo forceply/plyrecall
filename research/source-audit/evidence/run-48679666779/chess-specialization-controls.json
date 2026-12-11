@@ -1,0 +1,78 @@
+{
+  "scope": "C0 printed-summary arithmetic, not raw recall percent or inferential replication; hypothetical paired-design planning only",
+  "source": "10.1111/j.1551-6709.2009.01030.x",
+  "recall_transformed": {
+    "own": 77.0,
+    "other": 69.5,
+    "own_minus_other": 7.5
+  },
+  "solution_error_pawns": {
+    "own": 0.31,
+    "other": 0.725,
+    "own_minus_other": -0.415
+  },
+  "partial_eta_squared": {
+    "recall_interaction": 0.23137564052029957,
+    "solution_interaction": 0.17811737511236675
+  },
+  "power_sensitivity": {
+    "power": 0.9,
+    "two_sided_alpha": 0.05,
+    "rows": [
+      {
+        "sd": 0.15,
+        "target_absolute_difference": 0.05,
+        "completers": 95,
+        "enrolled_at_20pct_missing": 119
+      },
+      {
+        "sd": 0.15,
+        "target_absolute_difference": 0.08,
+        "completers": 37,
+        "enrolled_at_20pct_missing": 47
+      },
+      {
+        "sd": 0.15,
+        "target_absolute_difference": 0.1,
+        "completers": 24,
+        "enrolled_at_20pct_missing": 30
+      },
+      {
+        "sd": 0.25,
+        "target_absolute_difference": 0.05,
+        "completers": 263,
+        "enrolled_at_20pct_missing": 329
+      },
+      {
+        "sd": 0.25,
+        "target_absolute_difference": 0.08,
+        "completers": 103,
+        "enrolled_at_20pct_missing": 129
+      },
+      {
+        "sd": 0.25,
+        "target_absolute_difference": 0.1,
+        "completers": 66,
+        "enrolled_at_20pct_missing": 83
+      },
+      {
+        "sd": 0.35,
+        "target_absolute_difference": 0.05,
+        "completers": 515,
+        "enrolled_at_20pct_missing": 644
+      },
+      {
+        "sd": 0.35,
+        "target_absolute_difference": 0.08,
+        "completers": 202,
+        "enrolled_at_20pct_missing": 253
+      },
+      {
+        "sd": 0.35,
+        "target_absolute_difference": 0.1,
+        "completers": 129,
+        "enrolled_at_20pct_missing": 162
+      }
+    ]
+  }
+}

@@ -2,23 +2,23 @@
   "schema_version": 1,
   "disclaimer": "No independent approval; null can mean unavailable or inapplicable and requires review, non-null not proof of completeness.",
   "counts": {
-    "literature input only; independent scientific review required": 70,
-    "hold for targeted verification": 12,
-    "review scoped computation only": 11,
+    "literature input only; independent scientific review required": 76,
+    "hold for targeted verification": 14,
+    "review scoped computation only": 12,
     "retain contrary or uncertain evidence; no positive admission": 5
   },
   "null_field_counts": {
-    "affiliations": 77,
-    "funding": 81,
-    "conflicts": 79,
+    "affiliations": 69,
+    "funding": 73,
+    "conflicts": 87,
     "population": 0,
-    "controls": 33,
-    "splits": 89,
-    "effect_uncertainty": 61,
+    "controls": 38,
+    "splits": 98,
+    "effect_uncertainty": 67,
     "replication": 0,
-    "code": 87,
-    "data": 69,
-    "weights": 98,
+    "code": 95,
+    "data": 78,
+    "weights": 107,
     "rights": 0
   },
   "claims": [
@@ -30,7 +30,6 @@
       "scope": "author-reported",
       "null_fields": [
         "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -49,7 +48,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
         "funding",
         "conflicts",
         "splits",
@@ -105,7 +103,6 @@
       "scope": "author-reported",
       "null_fields": [
         "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -125,7 +122,6 @@
       "scope": "author-reported",
       "null_fields": [
         "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -145,7 +141,6 @@
       "scope": "author-reported",
       "null_fields": [
         "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -165,7 +160,6 @@
       "scope": "author-reported",
       "null_fields": [
         "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "code",
@@ -183,7 +177,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -309,8 +302,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -347,7 +338,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
         "funding",
         "conflicts",
         "splits",
@@ -412,11 +402,10 @@
         "conflicts",
         "splits",
         "effect_uncertainty",
-        "code",
         "data",
         "weights"
       ],
-      "limitations": "No opening learning qualification; licensing unresolved",
+      "limitations": "Architecture/model fit not implementation-qualified; no direct opening scheduler validation; source rights unresolved",
       "source": "https://www.chrest.info/software.html",
       "admission": "pending independent review"
     },
@@ -427,16 +416,13 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
-        "funding",
         "conflicts",
         "splits",
-        "effect_uncertainty",
         "code",
         "data",
         "weights"
       ],
-      "limitations": "Expertise selection and task specificity; not randomized scheduler trial",
+      "limitations": "Selected specialists, no random training assignment; recall transformed, not raw percentage; repeated exposure before problem solving; small sample/limited opening families; no delayed move recall or causal scheduler effect",
       "source": "https://pubmed.ncbi.nlm.nih.gov/21585497/",
       "admission": "pending independent review"
     },
@@ -481,7 +467,6 @@
       "scope": "author-reported",
       "null_fields": [
         "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -501,7 +486,6 @@
       "scope": "author-reported",
       "null_fields": [
         "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -520,7 +504,6 @@
       "recommended_disposition": "hold for targeted verification",
       "scope": "exploratory or incomplete evidence",
       "null_fields": [
-        "affiliations",
         "funding",
         "conflicts",
         "splits",
@@ -580,8 +563,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -947,7 +928,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
         "funding",
         "conflicts",
         "controls",
@@ -1002,7 +982,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
         "controls",
         "code",
         "data",
@@ -1053,7 +1032,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
         "funding",
         "splits",
         "code",
@@ -1122,8 +1100,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -1223,7 +1199,6 @@
       "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
       "scope": "published negative result or bounded counterexample/exploration",
       "null_fields": [
-        "funding",
         "conflicts",
         "splits",
         "effect_uncertainty",
@@ -1258,8 +1233,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
-        "funding",
         "controls",
         "splits",
         "effect_uncertainty",
@@ -1543,7 +1516,6 @@
       "scope": "author-reported",
       "null_fields": [
         "affiliations",
-        "funding",
         "conflicts",
         "controls",
         "splits",
@@ -1745,7 +1717,6 @@
       "recommended_disposition": "literature input only; independent scientific review required",
       "scope": "author-reported",
       "null_fields": [
-        "affiliations",
         "funding",
         "conflicts",
         "controls",
@@ -1782,7 +1753,6 @@
       "recommended_disposition": "hold for targeted verification",
       "scope": "exploratory or incomplete evidence",
       "null_fields": [
-        "affiliations",
         "funding",
         "conflicts",
         "controls",
@@ -1870,6 +1840,182 @@
       ],
       "limitations": "No calibrated worlds, actual human costs or causal evidence; equal opportunity slots only; fixed maximin not robust adaptive optimum",
       "source": "https://github.com/forceply/plyrecall/actions/runs/48590797522",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "einstellung-2008",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Task-specific experimental stimuli; full effect extraction pending; not a delayed learning or opening-study intervention",
+      "source": "https://doi.org/10.1016/j.cogpsych.2007.02.001",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "einstellung-2013",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Only one suboptimal problem vs three blunder problems, different position features; eye movements grouped by final choice, not causal mediation; no delayed recall or training trial",
+      "source": "https://doi.org/10.1371/journal.pone.0075796",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "blindfold-1991",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Sighted blindfold task does not establish results for blind or low-vision learners; no delayed scheduler experiment",
+      "source": "https://doi.org/10.1016/0001-6918(91)90065-8",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "auditory-chess-1989",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Bibliographic discovery only; results and cross-modality comparisons not verified",
+      "source": "https://doi.org/10.1080/09541448908403091",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "functional-figure-1998",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No direct move-recall or blind/low-vision participant validation; exact effects pending",
+      "source": "https://doi.org/10.1080/741941600",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "blindfold-distractors-2005",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Visual distractors in blindfold task are not interference between learned opening variants; no claim for accessibility equivalence",
+      "source": "https://doi.org/10.1080/09541440340000349",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "chrest-review-2015",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Model-author review; competing architectures and fit underdetermination; no direct opening learning qualification",
+      "source": "https://doi.org/10.3389/fpsyg.2015.01785",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "novice-cognitive-2026",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Correlational convenience sample, no randomized training; full regression and uncertainty pending; no nonvisual sample",
+      "source": "https://doi.org/10.1080/02640414.2026.2632505",
+      "admission": "pending independent review"
+    },
+    {
+      "id": "specialization-arithmetic",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Arithmetic only; transformed recall units not percentages; no mixed-model re-estimation, new cohort or causal conclusion",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48679666779",
       "admission": "pending independent review"
     }
   ]

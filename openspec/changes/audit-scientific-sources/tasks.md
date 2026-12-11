@@ -33,3 +33,5 @@
 - Sixth-pass qualification: CI 48584996679 and 48585594766 passed; PEERS held-out free recall negative/inconclusive results preserved, selected documented FSRS-7 equations independently checked with synthetic coefficients. Reviewer matrix covers every claim; task remains open pending independent review and unavailable data/code permissions.
 
 - Seventh pass: expanded alternative model-family research, exact Bayesian/PPE/policy mathematical diagnostics and preserved cross-world regret findings; GitHub CI 48590797522 passed. Corrected misclassified MEMORIZE commentary. No empirical scheduler or full external implementation parity admitted.
+
+- Eighth pass: direct chess specialization, negative transfer and nonvisual recall audit; mathematical printed-summary and hypothetical study sizing controls passed CI 48679666779; bibliographic metadata correction and pinned license checks. Explicit human protocol proposal only; no authorization, data collection or independent admission.

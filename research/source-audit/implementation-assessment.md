@@ -20,3 +20,6 @@ Maintainer benchmark at pinned srs-benchmark head is a living, developer-authore
 
 ## Dataset gate
 See datasets.json for distinct code/data/weight rights. In particular MaiMemo's HF card identifies CC BY-NC 4.0 and gated access; Anki custom terms and contact sharing are required. No gated corpus may be redistributed through Actions, committed, or treated as commercial-compatible. Lichess official exports have CC0 terms but public usernames and behavior require minimization and corpus documentation. No weight rights inferred from code licenses.
+
+## Eighth-round immutable license endpoint checks
+pinned-license-audit.json records 15 repository inquiries, ten successful pinned license-file lookups (with immutable revision and Git blob hash) and five 404s/inaccessible entries. CHREST Java and Rust benchmark port are reference-only absent confirmed rights; pyCHREST repository inaccessible. KARL MIT code license verified, but its dataset/checkpoint terms remain independent. These are license metadata checks, not legal clearance or full transitive dependency review.

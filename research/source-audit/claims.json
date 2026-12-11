@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-12-10",
+  "as_of": "2026-12-11",
   "status_vocabulary": [
     "candidate",
     "author-reported",
@@ -13,7 +13,7 @@
   "entries": [
     {
       "id": "spacing-meta",
-      "authors": "Cepeda, Pashler, Vul, Wixted, Rohrer (2006)",
+      "authors": "Nicholas J. Cepeda; Harold Pashler; Edward Vul; John T. Wixted; Doug Rohrer",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
       "doi": "10.1037/0033-2909.132.3.354",
       "venue": "Psychological Bulletin, peer-reviewed meta-analysis",
@@ -25,7 +25,7 @@
       "purpose": "Design spacing vs massed controls; not select a scheduler",
       "version": "version of record or living page; immutable snapshot pending",
       "affiliations": null,
-      "funding": null,
+      "funding": "Crossref deposited funding: US Department of Education awards R305H020061; R305H040108",
       "conflicts": null,
       "controls": "Heterogeneous materials and intervals; no chess; publication bias and clustering need extraction",
       "splits": null,
@@ -36,11 +36,25 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1037/0033-2909.132.3.354",
+        "title": [
+          "Distributed practice in verbal recall tasks: A review and quantitative synthesis."
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2006
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "spacing-ridge",
-      "authors": "Cepeda et al. (2008)",
+      "authors": "Nicholas J. Cepeda; Edward Vul; Doug Rohrer; John T. Wixted; Harold Pashler",
       "url": "https://escholarship.org/uc/item/0kp5q19x",
       "doi": "10.1111/j.1467-9280.2008.02209.x",
       "venue": "Psychological Science, peer-reviewed experiment",
@@ -51,7 +65,7 @@
       "limitations": "Not repeated adaptive schedules; no chess or universal gap",
       "purpose": "Vary retention horizon",
       "version": "version of record or living page; immutable snapshot pending",
-      "affiliations": null,
+      "affiliations": "Crossref deposited author affiliations: Massachusetts Institute of Technology; University of California, San Diego; University of South Florida; York University",
       "funding": null,
       "conflicts": null,
       "controls": "Not repeated adaptive schedules; no chess or universal gap",
@@ -63,11 +77,26 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1111/j.1467-9280.2008.02209.x",
+        "title": [
+          "Spacing Effects in Learning"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2008,
+              11
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "forgetting",
-      "authors": "Murre & Dros (2015)",
+      "authors": "Jaap M. J. Murre; Joeri Dros",
       "url": "https://doi.org/10.1371/journal.pone.0120644",
       "doi": "10.1371/journal.pone.0120644",
       "venue": "PLOS ONE, peer-reviewed replication",
@@ -90,11 +119,27 @@
       "weights": null,
       "rights": "Article CC BY; underlying data separate",
       "audit_depth": "Version-of-record full text and PDF Table 3 screenshot",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1371/journal.pone.0120644",
+        "title": [
+          "Replication and Analysis of Ebbinghaus’ Forgetting Curve"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              7,
+              6
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "retrieval",
-      "authors": "Rowland (2014)",
+      "authors": "Christopher A. Rowland",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25150680/",
       "doi": "10.1037/a0037559",
       "venue": "Psychological Bulletin, peer-reviewed meta-analysis",
@@ -117,11 +162,25 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1037/a0037559",
+        "title": [
+          "The effect of testing versus restudy on retention: A meta-analytic review of the testing effect."
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2014
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "transfer",
-      "authors": "Pan & Rickard (2018)",
+      "authors": "Steven C. Pan; Timothy C. Rickard",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29733621/",
       "doi": "10.1037/bul0000151",
       "venue": "Psychological Bulletin, peer-reviewed meta-analysis",
@@ -133,7 +192,7 @@
       "purpose": "Separate trained and novel prompts",
       "version": "version of record or living page; immutable snapshot pending",
       "affiliations": null,
-      "funding": null,
+      "funding": "Crossref deposited funding: American Psychological Association; National Science Foundation",
       "conflicts": null,
       "controls": "Task similarity and transfer test matter; no chess transposition estimate",
       "splits": null,
@@ -144,11 +203,26 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1037/bul0000151",
+        "title": [
+          "Transfer of test-enhanced learning: Meta-analytic review and synthesis."
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              7
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "interleave",
-      "authors": "Brunmair & Richter (2019)",
+      "authors": "Matthias Brunmair; Tobias Richter",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31556629/",
       "doi": "10.1037/bul0000209",
       "venue": "Psychological Bulletin, peer-reviewed meta-analysis",
@@ -160,7 +234,7 @@
       "purpose": "Test blocked, random, contrastive schedules",
       "version": "version of record or living page; immutable snapshot pending",
       "affiliations": null,
-      "funding": null,
+      "funding": "Crossref deposited funding: State of Hessen",
       "conflicts": null,
       "controls": "Heterogeneous interventions; no guarantee interleaving variants helps",
       "splits": null,
@@ -171,11 +245,26 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1037/bul0000209",
+        "title": [
+          "Similarity matters: A meta-analysis of interleaved learning and its moderators."
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              11
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "expanding",
-      "authors": "Karpicke & Roediger (2007)",
+      "authors": "Jeffrey D. Karpicke; Henry L. Roediger",
       "url": "https://pubmed.ncbi.nlm.nih.gov/17576148/",
       "doi": "10.1037/0278-7393.33.4.704",
       "venue": "JEP Learning Memory and Cognition, peer-reviewed",
@@ -187,7 +276,7 @@
       "purpose": "Equal-interval baseline, short and delayed tests",
       "version": "version of record or living page; immutable snapshot pending",
       "affiliations": null,
-      "funding": null,
+      "funding": "Crossref deposited funding: Institute for Education Sciences; James S. McDonnell Foundation",
       "conflicts": null,
       "controls": "Not universal superiority of equal spacing either",
       "splits": null,
@@ -198,11 +287,25 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1037/0278-7393.33.4.704",
+        "title": [
+          "Expanding retrieval practice promotes short-term retention, but equally spaced retrieval enhances long-term retention."
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2007
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "classroom",
-      "authors": "2026 classroom meta-analysis",
+      "authors": "Sterre K. Ruitenburg; Mieke Goos; Guus Lambert; Paul A. Kirschner; Halszka Jarodzka; Gino Camp",
       "url": "https://doi.org/10.1007/s10648-026-10225-5",
       "doi": "10.1007/s10648-026-10225-5",
       "venue": "Educational Psychology Review, meta-analysis",
@@ -214,7 +317,7 @@
       "purpose": "External validity check",
       "version": "version of record or living page; immutable snapshot pending",
       "affiliations": null,
-      "funding": null,
+      "funding": "Crossref deposited funding: Dutch educational publisher ThiemeMeulenhoff",
       "conflicts": null,
       "controls": "Recent paper, moderators and bias analysis pending; children not chess experts",
       "splits": null,
@@ -225,14 +328,30 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1007/s10648-026-10225-5",
+        "title": [
+          "A Meta-Analysis of the Effectiveness and Boundary Conditions of Retrieval Practice, Distributed Practice, and Interleaved Practice in Authentic School Classrooms"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              10,
+              29
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "actr",
-      "authors": "Pavlik & Anderson (2008)",
+      "authors": "Philip I. Pavlik; John R. Anderson",
       "url": "https://pubmed.ncbi.nlm.nih.gov/18590367/",
       "doi": "10.1037/1076-898X.14.2.101",
-      "venue": "Journal of Experimental Psychology: Applied 14(2), 101\u2013117",
+      "venue": "Journal of Experimental Psychology: Applied 14(2), 101–117",
       "claim": "Model trades spacing benefit against retrieval failure/time cost.",
       "tier": "C4",
       "status": "author-reported",
@@ -241,7 +360,7 @@
       "purpose": "Use cost per attempt, competing memory family",
       "version": "2008 version of record",
       "affiliations": "Carnegie Mellon University",
-      "funding": null,
+      "funding": "Crossref deposited funding: National Institutes of Health awards MH 62011; National Institutes of Health awards R01 MH 68234; Ronald Zdrojkowski",
       "conflicts": null,
       "controls": "Optimized vs other practice schedules in published experiment; abstract confirms balancing long-term gain and retrieval time/failure costs.",
       "splits": null,
@@ -252,11 +371,26 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "Primary bibliographic record and abstract verified; full methods pending",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1037/1076-898X.14.2.101",
+        "title": [
+          "Using a model to compute the optimal schedule of practice."
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2008,
+              6
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "item-time",
-      "authors": "Eglington & Pavlik (2020)",
+      "authors": "Luke G. Eglington; Philip I. Pavlik Jr",
       "url": "https://doi.org/10.1038/s41539-020-00074-4",
       "doi": "10.1038/s41539-020-00074-4",
       "venue": "npj Science of Learning, peer-reviewed",
@@ -272,18 +406,34 @@
       "conflicts": null,
       "controls": "S15 plus five adaptive thresholds; self-paced attempts, fixed feedback for failures",
       "splits": "Separate experiment for model fitting and subsequent experimental test; same word-pair source",
-      "effect_uncertainty": "86/94 targets recall .48/.47; p=.64 comparison; 94 ~40% higher retention vs S15; 70 not statistically distinguishable; AUC .871 CI .868\u2013.874 reported",
+      "effect_uncertainty": "86/94 targets recall .48/.47; p=.64 comparison; 94 ~40% higher retention vs S15; 70 not statistically distinguishable; AUC .871 CI .868–.874 reported",
       "replication": "No independent replication established in this pass",
       "code": "https://osf.io/d9rms/",
       "data": "https://osf.io/d9rms/",
       "weights": null,
       "rights": "Article open access; OSF data/code rights pending",
       "audit_depth": "Methods/results/availability/funding sections inspected",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1038/s41539-020-00074-4",
+        "title": [
+          "Optimizing practice scheduling requires quantitative tracking of individual item performance"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              10,
+              15
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "hlr",
-      "authors": "Settles & Meeder (2016)",
+      "authors": "Burr Settles; Brendan Meeder",
       "url": "https://aclanthology.org/P16-1174/",
       "doi": "10.18653/v1/P16-1174",
       "venue": "ACL, peer-reviewed",
@@ -306,7 +456,21 @@
       "weights": null,
       "rights": "MIT code per pinned GitHub; Dataverse terms unverified",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.18653/v1/P16-1174",
+        "title": [
+          "A Trainable Spaced Repetition Model for Language Learning"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "fsrs7",
@@ -418,7 +582,7 @@
     },
     {
       "id": "ssp",
-      "authors": "Ye, Su, Cao (2022)",
+      "authors": "Junyao Ye; Jingyong Su; Yilong Cao",
       "url": "https://dblp.org/rec/conf/kdd/YeSC22.html",
       "doi": "10.1145/3534678.3539081",
       "venue": "KDD, peer-reviewed conference",
@@ -429,8 +593,8 @@
       "limitations": "Optimality conditional on Markov state, actions, costs, transition model; real effect pending",
       "purpose": "Small exact oracle, competing simulators",
       "version": "version of record or living page; immutable snapshot pending",
-      "affiliations": null,
-      "funding": null,
+      "affiliations": "Crossref deposited author affiliations: Harbin Institute of Technology, Shenzhen, Shenzhen, China; MaiMemo Inc., Qingyuan, China",
+      "funding": "Crossref deposited funding: GuangDong Basic and Applied Basic Research Foundation awards 2022A1515010800",
       "conflicts": null,
       "controls": "Optimality conditional on Markov state, actions, costs, transition model; real effect pending",
       "splits": null,
@@ -441,7 +605,23 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1145/3534678.3539081",
+        "title": [
+          "A Stochastic Shortest Path Algorithm for Optimizing Spaced Repetition Scheduling"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              8,
+              14
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "ssp-plus",
@@ -472,7 +652,7 @@
     },
     {
       "id": "memo",
-      "authors": "Tabibian, Upadhyaya, De, Zarezade, Sch\u00f6lkopf, Gomez-Rodriguez (2019)",
+      "authors": "Behzad Tabibian; Utkarsh Upadhyay; Abir De; Ali Zarezade; Bernhard Schölkopf; Manuel Gomez-Rodriguez",
       "url": "https://doi.org/10.1073/pnas.1815156116",
       "doi": "10.1073/pnas.1815156116",
       "venue": "PNAS, peer-reviewed; related independent commentary 10.1073/pnas.1900370116, not a correction",
@@ -483,7 +663,7 @@
       "limitations": "Natural experiment; policy-following selection and confounding require scrutiny. Intensity penalty is model-specific, not an actual human-time budget.",
       "purpose": "Audit exact control objective, empirical adherence selection, comparison and cost assumptions",
       "version": "version of record or living page; immutable snapshot pending",
-      "affiliations": null,
+      "affiliations": "Crossref deposited author affiliations: Empirical Inference Department, Max Planck Institute for Intelligent Systems, 72076 Tübingen, Germany; Networks Learning Group, Max Planck Institute for Software Systems, 67663 Kaiserslautern, Germany;",
       "funding": null,
       "conflicts": null,
       "controls": "Do not conflate modeled optimality with randomized human outcomes",
@@ -495,11 +675,27 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1073/pnas.1815156116",
+        "title": [
+          "Enhancing human learning via spaced repetition optimization"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2019,
+              1,
+              22
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "templates",
-      "authors": "Gobet & Simon (1996)",
+      "authors": "Fernand Gobet; Herbert A. Simon",
       "url": "https://pubmed.ncbi.nlm.nih.gov/8812020/",
       "doi": "10.1006/cogp.1996.0011",
       "venue": "Cognitive Psychology, peer-reviewed",
@@ -522,11 +718,26 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1006/cogp.1996.0011",
+        "title": [
+          "Templates in Chess Memory: A Mechanism for Recalling Several Boards"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1996,
+              8
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "random-chess",
-      "authors": "Gobet et al. (2016/2017)",
+      "authors": "Giovanni Sala; Fernand Gobet",
       "url": "https://doi.org/10.3758/s13421-016-0663-2",
       "doi": "10.3758/s13421-016-0663-2",
       "venue": "Memory & Cognition, meta-analysis",
@@ -549,7 +760,23 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3758/s13421-016-0663-2",
+        "title": [
+          "Experts’ memory superiority for domain-specific random material generalizes across fields of expertise: A meta-analysis"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              10,
+              21
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chrest",
@@ -561,9 +788,9 @@
       "tier": "C2",
       "status": "candidate",
       "population": "implementation and fit not audited",
-      "limitations": "No opening learning qualification; licensing unresolved",
+      "limitations": "Architecture/model fit not implementation-qualified; no direct opening scheduler validation; source rights unresolved",
       "purpose": "Model family only",
-      "version": "version of record or living page; immutable snapshot pending",
+      "version": "Java repository c949637e61fcc04a0f2b1f3e925e773b039f8ebf; official software page inspected",
       "affiliations": null,
       "funding": null,
       "conflicts": null,
@@ -571,57 +798,73 @@
       "splits": null,
       "effect_uncertainty": null,
       "replication": "No independent replication established in this pass",
-      "code": null,
+      "code": "https://github.com/mlk5060/chrest",
       "data": null,
       "weights": null,
-      "rights": "Not cleared; see inventory",
+      "rights": "Pinned license endpoint 404; Voskod/pyCHREST repository 404; no import permission established",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
       "admission": "pending independent review"
     },
     {
       "id": "specialization",
-      "authors": "Bilalic, McLeod & Gobet (2009)",
+      "authors": "Merim Bilalić; Peter McLeod; Fernand Gobet",
       "url": "https://pubmed.ncbi.nlm.nih.gov/21585497/",
       "doi": "10.1111/j.1551-6709.2009.01030.x",
       "venue": "Cognitive Science, peer-reviewed",
       "claim": "Opening specialization affects recall and problem solving, reported ~1 SD skill equivalent.",
       "tier": "C2",
       "status": "author-reported",
-      "population": "chess specialists; N pending",
-      "limitations": "Expertise selection and task specificity; not randomized scheduler trial",
+      "population": "24 selected experts, 12 French and 12 Sicilian specialists, four per skill tier per group",
+      "limitations": "Selected specialists, no random training assignment; recall transformed, not raw percentage; repeated exposure before problem solving; small sample/limited opening families; no delayed move recall or causal scheduler effect",
       "purpose": "Opening-family holdouts",
-      "version": "version of record or living page; immutable snapshot pending",
-      "affiliations": null,
-      "funding": null,
+      "version": "2009 version of record",
+      "affiliations": "Oxford University; Brunel University",
+      "funding": "Clarendon/ORS scholarships and ESRC postdoctoral fellowship",
       "conflicts": null,
-      "controls": "Expertise selection and task specificity; not randomized scheduler trial",
+      "controls": "Four Winawer, four Najdorf, four neutral and two random boards; visual presentation 5 s, immediate recall; later six previously seen boards for best-move think aloud; random positions always last",
       "splits": null,
-      "effect_uncertainty": null,
+      "effect_uncertainty": "Memory interaction F(1,156)=46.96 partial eta² .23; problem solving F(1,64)=13.87 partial eta² .18; transformed score 77 vs 69.5 and average solution error .310 vs .725 pawns computed from tables",
       "replication": "No independent replication established in this pass",
       "code": null,
       "data": null,
       "weights": null,
-      "rights": "Not cleared; see inventory",
-      "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "rights": "Publisher copyright reserved; author-hosted paper readable; full stimuli by request, no raw data or source acquired",
+      "audit_depth": "Full paper methods, tables, results and acknowledgments; PDF screenshots failed; extracted text used",
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1111/j.1551-6709.2009.01030.x",
+        "title": [
+          "Specialization Effect and Its Influence on Memory and Problem Solving in Expert Chess Players"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2009,
+              7,
+              23
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "opening-depth",
-      "authors": "Chassy & Gobet (2011)",
+      "authors": "Philippe Chassy; Fernand Gobet",
       "url": "https://doi.org/10.1371/journal.pone.0026692",
       "doi": "10.1371/journal.pone.0026692",
       "venue": "PLOS ONE, peer-reviewed archival",
       "claim": "Stronger players depart from theory later.",
       "tier": "C2",
       "status": "author-reported",
-      "population": "76,562 2008 games, Elo 1600\u20132399; mean 16.76 theoretical plies, SE .02",
+      "population": "76,562 2008 games, Elo 1600–2399; mean 16.76 theoretical plies, SE .02",
       "limitations": "Fritz book definition; deliberate novelty, calculation and game/player clustering; no true memory labels",
       "purpose": "Behavioral construct hypothesis",
       "version": "version of record or living page; immutable snapshot pending",
-      "affiliations": "University Hospital T\u00fcbingen; Brunel University",
+      "affiliations": "University Hospital Tübingen; Brunel University",
       "funding": "ESRC fellowship for Gobet",
       "conflicts": "Authors declare none",
-      "controls": "2008 games, valid result, >1 ply, Elo 1600\u20132399, color and relative skill considered; first deviation from Fritz book",
+      "controls": "2008 games, valid result, >1 ply, Elo 1600–2399, color and relative skill considered; first deviation from Fritz book",
       "splits": null,
       "effect_uncertainty": "Mean theoretical plies 16.76 (SE .02); game length 78.73 (SE .12); player clustering not independently evaluated",
       "replication": "No independent replication established in this pass",
@@ -630,11 +873,27 @@
       "weights": null,
       "rights": "Article CC BY; underlying data separate",
       "audit_depth": "Version-of-record methods/results/limitations",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1371/journal.pone.0026692",
+        "title": [
+          "Measuring Chess Experts' Single-Use Sequence Knowledge: An Archival Study of Departure from ‘Theoretical’ Openings"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2011,
+              11,
+              16
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "opening-count",
-      "authors": "Chassy & Gobet (2011)",
+      "authors": "Philippe Chassy; Fernand Gobet",
       "url": "https://doi.org/10.1371/journal.pone.0026692",
       "doi": "10.1371/journal.pone.0026692",
       "venue": "PLOS ONE, peer-reviewed theoretical extrapolation",
@@ -645,7 +904,7 @@
       "limitations": "Highly sensitive to branching, transpositions, actual repertoire and deliberate departures",
       "purpose": "Sensitivity test, not target curriculum size",
       "version": "version of record or living page; immutable snapshot pending",
-      "affiliations": "University Hospital T\u00fcbingen; Brunel University",
+      "affiliations": "University Hospital Tübingen; Brunel University",
       "funding": "ESRC fellowship for Gobet",
       "conflicts": "Authors declare none",
       "controls": "Highly sensitive to branching, transpositions, actual repertoire and deliberate departures",
@@ -657,11 +916,27 @@
       "weights": null,
       "rights": "Article CC BY; underlying data separate",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1371/journal.pone.0026692",
+        "title": [
+          "Measuring Chess Experts' Single-Use Sequence Knowledge: An Archival Study of Departure from ‘Theoretical’ Openings"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2011,
+              11,
+              16
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chess-habits",
-      "authors": "2023 Quantifying human performance in chess authors",
+      "authors": "Sandeep Chowdhary; Iacopo Iacopini; Federico Battiston",
       "url": "https://doi.org/10.1038/s41598-023-27735-9",
       "doi": "10.1038/s41598-023-27735-9",
       "venue": "Scientific Reports, peer-reviewed observational",
@@ -673,7 +948,7 @@
       "purpose": "Frequency and family baselines",
       "version": "version of record or living page; immutable snapshot pending",
       "affiliations": null,
-      "funding": null,
+      "funding": "Crossref deposited funding: James S. McDonnell Foundation awards 21st Century Science Initiative Understanding Dynamic and Multi-scale Systems - Postdoctoral Fellowship Award; Air Force Office of Scientific Research awards FA8655-22-1-7025",
       "conflicts": null,
       "controls": "No study exposure or recall measurement; rating/selection confounding",
       "splits": null,
@@ -684,11 +959,27 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1038/s41598-023-27735-9",
+        "title": [
+          "Quantifying human performance in chess"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              2,
+              6
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "sequence",
-      "authors": "2021 interleaving motor sequence study authors",
+      "authors": "Julia M. Schorn; Barbara J. Knowlton",
       "url": "https://doi.org/10.3758/s13421-021-01168-z",
       "doi": "10.3758/s13421-021-01168-z",
       "venue": "Memory & Cognition, peer-reviewed",
@@ -700,7 +991,7 @@
       "purpose": "Positive/negative transfer stress cases",
       "version": "version of record or living page; immutable snapshot pending",
       "affiliations": null,
-      "funding": null,
+      "funding": "Crossref deposited funding: National Science Foundation awards BCS- 1634157",
       "conflicts": null,
       "controls": "Motor skill != declarative chess; interference may be opposite in other settings",
       "splits": null,
@@ -711,11 +1002,27 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3758/s13421-021-01168-z",
+        "title": [
+          "Interleaved practice benefits implicit sequence learning and transfer"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              4,
+              1
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "curriculum",
-      "authors": "Bengio et al. (2009)",
+      "authors": "Yoshua Bengio; Jérôme Louradour; Ronan Collobert; Jason Weston",
       "url": "https://doi.org/10.1145/1553374.1553380",
       "doi": "10.1145/1553374.1553380",
       "venue": "ICML, peer-reviewed",
@@ -726,7 +1033,7 @@
       "limitations": "Not evidence for human prerequisite order",
       "purpose": "Hypothesis only",
       "version": "version of record or living page; immutable snapshot pending",
-      "affiliations": null,
+      "affiliations": "Crossref deposited author affiliations: NEC Laboratories America, Princeton, NJ; U. Montreal, Montreal, Canada; U. Montreal, Montreal, Canada and A2iA SA, Paris, France",
       "funding": null,
       "conflicts": null,
       "controls": "Not evidence for human prerequisite order",
@@ -738,11 +1045,27 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1145/1553374.1553380",
+        "title": [
+          "Curriculum learning"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2009,
+              6,
+              14
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chess-transfer",
-      "authors": "Sala & Gobet (2016)",
+      "authors": "Giovanni Sala; Fernand Gobet",
       "url": "https://doi.org/10.1016/j.edurev.2016.02.002",
       "doi": "10.1016/j.edurev.2016.02.002",
       "venue": "Educational Research Review, peer-reviewed meta-analysis",
@@ -765,7 +1088,22 @@
       "weights": null,
       "rights": "Not cleared; see inventory",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1016/j.edurev.2016.02.002",
+        "title": [
+          "Do the benefits of chess instruction transfer to academic and cognitive skills? A meta-analysis"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              5
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "ope",
@@ -796,7 +1134,7 @@
     },
     {
       "id": "maia1",
-      "authors": "McIlroy-Young, Sen, Kleinberg, Anderson (2020)",
+      "authors": "Reid McIlroy-Young; Siddhartha Sen; Jon Kleinberg; Ashton Anderson",
       "url": "https://arxiv.org/abs/2006.01855",
       "doi": "10.1145/3394486.3403219",
       "venue": "KDD 2020, peer-reviewed",
@@ -807,8 +1145,8 @@
       "limitations": "Not memory; opening evaluation excluded; compare frequency baselines",
       "purpose": "Behavior prediction only",
       "version": "version of record or living page; immutable snapshot pending",
-      "affiliations": null,
-      "funding": null,
+      "affiliations": "Crossref deposited author affiliations: Cornell University, Ithaca, NY, USA; Microsoft Research, New York City, NY, USA; University of Toronto, Toronto, ON, Canada",
+      "funding": "Crossref deposited funding: Vannevar Bush Faculty Fellowship Program; CFI grant; NSERC grant; Army Research Office awards MURI grant; Simons Foundation awards Simons Investigator Award",
       "conflicts": null,
       "controls": "Not memory; opening evaluation excluded; compare frequency baselines",
       "splits": null,
@@ -819,7 +1157,23 @@
       "weights": null,
       "rights": "GPL-3.0 per GitHub code metadata; weights/data independently unverified",
       "audit_depth": "initial primary abstract/selected full text; null fields unverified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1145/3394486.3403219",
+        "title": [
+          "Aligning Superhuman AI with Human Behavior"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              8,
+              20
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "maia2",
@@ -881,7 +1235,7 @@
       "url": "https://arxiv.org/abs/2612.07598v1",
       "doi": null,
       "venue": "arXiv preprint",
-      "claim": "Same-player Chess960 perplexity 1.6\u20131.9x standard; size reversal concentrated early.",
+      "claim": "Same-player Chess960 perplexity 1.6–1.9x standard; size reversal concentrated early.",
       "tier": "C1",
       "status": "author-reported",
       "population": "paired player cohorts; holdout starting positions and players claimed",
@@ -997,7 +1351,7 @@
     },
     {
       "id": "rubin-wenzel",
-      "authors": "Rubin & Wenzel (1996)",
+      "authors": "David C. Rubin; Amy E. Wenzel",
       "url": "https://scholars.duke.edu/publication/651313",
       "doi": "10.1037/0033-295X.103.4.734",
       "venue": "Psychological Review",
@@ -1020,7 +1374,22 @@
       "weights": null,
       "rights": "Not cleared; article citation only",
       "audit_depth": "Primary abstract or publisher metadata, not complete risk-of-bias extraction",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1037/0033-295X.103.4.734",
+        "title": [
+          "One hundred years of forgetting: A quantitative description of retention."
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1996,
+              10
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "aggregation-artifact",
@@ -1051,7 +1420,7 @@
     },
     {
       "id": "forgetting-survey",
-      "authors": "2024 Memory from nonsense syllables to novels authors",
+      "authors": "Gabriel A. Radvansky; Dani Parra; Abigail C. Doolen",
       "url": "https://doi.org/10.3758/s13423-024-02514-3",
       "doi": "10.3758/s13423-024-02514-3",
       "venue": "Psychonomic Bulletin & Review",
@@ -1074,11 +1443,27 @@
       "weights": null,
       "rights": "Not cleared; article citation only",
       "audit_depth": "Primary abstract or publisher metadata, not complete risk-of-bias extraction",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3758/s13423-024-02514-3",
+        "title": [
+          "Memory from nonsense syllables to novels: A survey of retention"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              5,
+              7
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "personalized-review",
-      "authors": "Lindsey, Shroyer, Pashler, Mozer (2014)",
+      "authors": "Robert V. Lindsey; Jeffery D. Shroyer; Harold Pashler; Michael C. Mozer",
       "url": "https://doi.org/10.1177/0956797613504302",
       "doi": "10.1177/0956797613504302",
       "venue": "Psychological Science",
@@ -1101,7 +1486,23 @@
       "weights": null,
       "rights": "Not cleared; article citation only",
       "audit_depth": "Author manuscript and supplement text inspected; PDF screenshot unavailable",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1177/0956797613504302",
+        "title": [
+          "Improving Students’ Long-Term Knowledge Retention Through Personalized Review"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2014,
+              1,
+              20
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "retrieval-elaboration",
@@ -1159,7 +1560,7 @@
     },
     {
       "id": "knowledge-tracing",
-      "authors": "Corbett & Anderson (1994)",
+      "authors": "Albert T. Corbett; John R. Anderson",
       "url": "https://doi.org/10.1007/BF01099821",
       "doi": "10.1007/BF01099821",
       "venue": "User Modeling and User-Adapted Interaction",
@@ -1182,11 +1583,25 @@
       "weights": null,
       "rights": "Not cleared; article citation only",
       "audit_depth": "Primary abstract or publisher metadata, not complete risk-of-bias extraction",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1007/BF01099821",
+        "title": [
+          "Knowledge tracing: Modeling the acquisition of procedural knowledge"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1995
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chess-chunking",
-      "authors": "Chase & Simon (1973)",
+      "authors": "William G. Chase; Herbert A. Simon",
       "url": "https://www.sciencedirect.com/science/article/pii/0010028573900042",
       "doi": "10.1016/0010-0285(73)90004-2",
       "venue": "Cognitive Psychology",
@@ -1209,11 +1624,26 @@
       "weights": null,
       "rights": "Not cleared; article citation only",
       "audit_depth": "Primary abstract or publisher metadata, not complete risk-of-bias extraction",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1016/0010-0285(73)90004-2",
+        "title": [
+          "Perception in chess"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1973,
+              1
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chess-chunk-revisit",
-      "authors": "Gobet & Simon (1998)",
+      "authors": "Fernand Gobet; Herbert A. Simon",
       "url": "https://pubmed.ncbi.nlm.nih.gov/9709441/",
       "doi": "10.1080/741942359",
       "venue": "Memory",
@@ -1236,7 +1666,22 @@
       "weights": null,
       "rights": "Not cleared; article citation only",
       "audit_depth": "Primary abstract or publisher metadata, not complete risk-of-bias extraction",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1080/741942359",
+        "title": [
+          "Expert Chess Memory: Revisiting the Chunking Hypothesis"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1998,
+              5
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "rl-ope",
@@ -1294,7 +1739,7 @@
     },
     {
       "id": "chess-practice-2026",
-      "authors": "2026 Not All Practice Is Created Equal authors",
+      "authors": "Daniel A. Southwick; Kyle W. Harwell; Garrett Wright; Joseph A. Olsen; Benjamin M. Ogles",
       "url": "https://doi.org/10.1177/09567976261452568",
       "doi": "10.1177/09567976261452568",
       "venue": "Psychological Science",
@@ -1305,7 +1750,7 @@
       "limitations": "Over 40k Chess.com players; retained active users only; longitudinal observation, not random assignment",
       "purpose": "Measure practice time and activity types; avoid causal interpretation",
       "version": "publication version or repository record; exact full-text extraction pending",
-      "affiliations": null,
+      "affiliations": "Crossref deposited author affiliations: Department of Management, University of Utah; Department of Psychology, Brigham Young University; Department of Psychology, University of Pennsylvania; U.S. Army Research Institute for the Behavioral and Social Sciences",
       "funding": null,
       "conflicts": null,
       "controls": null,
@@ -1317,7 +1762,23 @@
       "weights": null,
       "rights": "Not cleared; article citation only",
       "audit_depth": "Primary abstract or publisher metadata, not complete risk-of-bias extraction",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1177/09567976261452568",
+        "title": [
+          "Not All Practice Is Created Equal: Longitudinal Evidence From Over 40,000 Chess Players"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              6,
+              23
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chess-diversity",
@@ -1348,7 +1809,7 @@
     },
     {
       "id": "hlr-reanalysis-2026",
-      "authors": "Seyed-Ali Sadegh-Zadeh, Ali Akbar Jabbari, Naghmeh Ghoochani, Ali Mohammad Fazilatfar, Hamed Atashbar, Tahereh Movahhedi, Mozafar Saadat",
+      "authors": "Seyed-Ali Sadegh-Zadeh; Ali Akbar Jabbari; Naghmeh Ghoochani; Ali Mohammad Fazilatfar; Hamed Atashbar; Tahereh Movahhedi; Mozafar Saadat",
       "url": "https://doi.org/10.3389/feduc.2026.1818557",
       "doi": "10.3389/feduc.2026.1818557",
       "venue": "Frontiers in Education",
@@ -1364,18 +1825,34 @@
       "conflicts": "No commercial/financial conflicts declared",
       "controls": "Global mean, nested-tuned HLR, ridge and histogram GBM; HLR restricted two-feature model, no lexeme IDs; lag <5 min sensitivity",
       "splits": "3-fold user-grouped cross-validation, nested 10% learner-level validation in training folds",
-      "effect_uncertainty": "HLR MAE .1669 \u00b1 .0033, AUC .535 \u00b1 .007; global mean .1756 \u00b1 .0011, AUC .500; ridge AUC .601 \u00b1 .010; GBM .607 \u00b1 .009 and ECE .002; SD over folds not CI",
+      "effect_uncertainty": "HLR MAE .1669 ± .0033, AUC .535 ± .007; global mean .1756 ± .0011, AUC .500; ridge AUC .601 ± .010; GBM .607 ± .009 and ECE .002; SD over folds not CI",
       "replication": "External independent reimplementation using same source dataset, not reproduced by PlyRecall",
       "code": "https://github.com/salisadegh/Vocabulary_Retention",
       "data": "https://doi.org/10.7910/DVN/N8XJME",
       "weights": null,
       "rights": "GitHub MIT code; Dataverse API 403; raw data rights unresolved",
       "audit_depth": "Full methods, Table 1, authors, affiliations, funding and conflicts",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3389/feduc.2026.1818557",
+        "title": [
+          "What predicts second-language vocabulary retention? A common-metric comparison of behavioural learning traces and self-reported strategy use"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              8,
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "hlr-prospective",
-      "authors": "Sadegh-Zadeh et al. (2026)",
+      "authors": "Seyed-Ali Sadegh-Zadeh; Ali Akbar Jabbari; Naghmeh Ghoochani; Ali Mohammad Fazilatfar; Hamed Atashbar; Tahereh Movahhedi; Mozafar Saadat",
       "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1818557/full",
       "doi": "10.3389/feduc.2026.1818557",
       "venue": "Frontiers in Education",
@@ -1386,30 +1863,46 @@
       "limitations": "Selection on participation in both weeks; same historical corpus; no randomized action",
       "purpose": "Agent B prospective prediction design",
       "version": "version of record",
-      "affiliations": null,
+      "affiliations": "Crossref deposited author affiliations: Department of Computing, School of Digital, Technology, Innovation and Business, University of Staffordshire; Department of Foreign Languages, Shahab Danesh University; Department of Mechanical Engineering, School of Engineering, University of Birmingham; English Department, University of Yazd",
       "funding": "None declared",
       "conflicts": "None declared",
       "controls": null,
       "splits": "Week 1 vs week 2, five-fold learner CV",
-      "effect_uncertainty": "Ridge r=.195 [.165,.225] practice-only; r=.469 [.445,.493] with prior accuracy; GBM practice-only CV R\u00b2=-.100",
+      "effect_uncertainty": "Ridge r=.195 [.165,.225] practice-only; r=.469 [.445,.493] with prior accuracy; GBM practice-only CV R²=-.100",
       "replication": "No independent new population verification",
       "code": null,
       "data": null,
       "weights": null,
       "rights": "Citation only; data terms separate",
       "audit_depth": "Primary methods/results or publisher abstract, as specified",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3389/feduc.2026.1818557",
+        "title": [
+          "What predicts second-language vocabulary retention? A common-metric comparison of behavioural learning traces and self-reported strategy use"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              8,
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chess-opening-encoding",
-      "authors": "E.E. Vasyukova & O.V. Mitina (2013)",
+      "authors": "Ekaterina E. Vasyukova; Olga V. Mitina",
       "url": "https://psychologyinrussia.com/volumes/index.php?article=2889",
       "doi": "10.11621/pir.2013.0404",
-      "venue": "Psychology in Russia: State of the Art, 6(4), 47\u201364",
+      "venue": "Psychology in Russia: State of the Art, 6(4), 47–64",
       "claim": "Immediate opening sequence reproduction varies with encoding mode, age and skill.",
       "tier": "C2",
       "status": "author-reported",
-      "population": "39 chess players, 9\u201310 per age/rating cell, six 20-ply lines per condition",
+      "population": "39 chess players, 9–10 per age/rating cell, six 20-ply lines per condition",
       "limitations": "No delayed retention; no counterbalancing verified; prior familiarity differs; fixed order/line confounding; small imbalanced groups; same Russian-language publication not independent",
       "purpose": "Design modality, familiarity and immediate-vs-delayed recall controls",
       "version": "version of record",
@@ -1425,11 +1918,25 @@
       "weights": null,
       "rights": "Citation only; data terms separate",
       "audit_depth": "Full methods and results text, no raw data located",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.11621/pir.2013.0404",
+        "title": [
+          "The principle of activity specificity in episodic memory"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2013
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "mnemonic-variability",
-      "authors": "Emily T. Cowan, Yiwen Zhang, Benjamin M. Rottman, Vishnu P. Murty (2024)",
+      "authors": "Emily T. Cowan; Yiwen Zhang; Benjamin M. Rottman; Vishnu P. Murty",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10962934/",
       "doi": "10.1073/pnas.2311077121",
       "venue": "PNAS, peer-reviewed",
@@ -1452,11 +1959,27 @@
       "weights": null,
       "rights": "Article CC BY-NC-ND; OSF project license absent via API, no acquisition",
       "audit_depth": "Abstract, methods, discussion, funding and conflicts",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1073/pnas.2311077121",
+        "title": [
+          "The effects of mnemonic variability and spacing on memory over multiple timescales"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              3,
+              12
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "u-behavior",
-      "authors": "James E. Folkestad, Hannah Hausman, Marcia Moraes, Katriana Popichak, Jennifer McLean, Erica Suchman, Thomas Rausch (2026)",
+      "authors": "James E. Folkestad; Hannah Hausman; Marcia Moraes; Katriana Popichak; Jennifer McLean; Erica Suchman; Thomas Rausch",
       "url": "https://www.microbiologyresearch.org/content/journal/acmi/10.1099/acmi.0.001226.v3",
       "doi": "10.1099/acmi.0.001226.v3",
       "venue": "Access Microbiology, v3",
@@ -1467,7 +1990,7 @@
       "limitations": "Bundled coaching and incentives; post-treatment adherence association noncausal; nonsignificance not equivalence",
       "purpose": "Keep behavioral adoption distinct from learning efficacy",
       "version": "2026-08-04 v3",
-      "affiliations": null,
+      "affiliations": "Crossref deposited author affiliations: Colorado State University, Fort Collins, USA; Computer Science, Colorado State University, Fort Collins, USA; Microbiology, Immunology, and Pathology, Colorado State University, Fort Collins, USA; Psychology, University of California, Santa Cruz, Santa Cruz, USA; School of Education, Colorado State University, Fort Collins, USA",
       "funding": null,
       "conflicts": "None declared",
       "controls": "Identical quizzes, coached vs low-stakes quiz control",
@@ -1479,11 +2002,27 @@
       "weights": null,
       "rights": "Dryad metadata CC0; authorized API download 401, public file URL 403; not acquired",
       "audit_depth": "Published abstract, methods excerpts, dataset version/file metadata; full N/CI pending",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1099/acmi.0.001226.v3",
+        "title": [
+          "U-Behavior: a method to promote spaced and interleaved retrieval practice in challenging undergraduate microbiology and biomedical sciences courses"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              8,
+              1
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "sequence-strategy",
-      "authors": "Guochun Yang & Jiefeng Jiang (2025)",
+      "authors": "Guochun Yang; Jiefeng Jiang",
       "url": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3002987",
       "doi": "10.1371/journal.pbio.3002987",
       "venue": "PLOS Biology, version 2",
@@ -1506,7 +2045,23 @@
       "weights": null,
       "rights": "CC BY article and Zenodo release; only public supplement accessed; no code imported",
       "audit_depth": "Full methods/results and independent CI reanalysis",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1371/journal.pbio.3002987",
+        "title": [
+          "Cost-benefit tradeoff mediates the transition from rule-based to memory-based processing during practice"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              1,
+              23
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "sequence-slope-reanalysis",
@@ -1524,7 +2079,7 @@
       "affiliations": null,
       "funding": null,
       "conflicts": null,
-      "controls": "Paired subject-level OLS slopes, positions 1\u20134, subject-bootstrap and sign-flip; protocol committed before numeric evaluation",
+      "controls": "Paired subject-level OLS slopes, positions 1–4, subject-bootstrap and sign-flip; protocol committed before numeric evaluation",
       "splits": null,
       "effect_uncertainty": "Block 1 .5933, block 6 .3118 s/position; difference -.28146, 95% bootstrap CI [-.36391,-.20105]; error rate change -.04830; including position 5 difference -.17340 CI [-.22471,-.12352]",
       "replication": "Same-data computational reproduction with independent estimator; not independent human sample",
@@ -1543,7 +2098,7 @@
     },
     {
       "id": "chess-novice-chunks",
-      "authors": "Pertti Saariluoma & Tei Laine (2001)",
+      "authors": "Pertti Saariluoma; Tei Laine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/11321637/",
       "doi": "10.1111/1467-9450.00223",
       "venue": "Scandinavian Journal of Psychology",
@@ -1566,11 +2121,26 @@
       "weights": null,
       "rights": "Citation only; data terms separate",
       "audit_depth": "Primary abstract only",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1111/1467-9450.00223",
+        "title": [
+          "Novice construction of chess memory"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2001,
+              4
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "mcq-pacing",
-      "authors": "Gesa van den Broek, Cyril Brom, Filip Dechterenko, Tamara van Gog, Kristina Voln\u00e1 (2026)",
+      "authors": "Cyril Brom; Tamara van Gog; Filip Děchtěrenko; Kristina Volná; Gesa van den Broek",
       "url": "https://onlinelibrary.wiley.com/doi/10.1002/acp.70217",
       "doi": "10.1002/acp.70217",
       "venue": "Applied Cognitive Psychology",
@@ -1581,8 +2151,8 @@
       "limitations": "Completion and short-term quiz recall differ; no delayed chess inference; individual data prohibited for ethical reasons",
       "purpose": "Do not equate engagement with learning; avoid forced latency",
       "version": "version of record",
-      "affiliations": null,
-      "funding": null,
+      "affiliations": "Crossref deposited author affiliations: Czech Television, Program and Digital Services  Prague Czech Republic; Department of Education Utrecht University  Utrecht the Netherlands; Faculty of Mathematics and Physics Charles University  Prague Czech Republic; Institute of Psychology, Czech Academy of Sciences  Prague Czech Republic",
+      "funding": "Crossref deposited funding: Grantová Agentura České Republiky awards 22‐20771S; Ministerstvo Školství, Mládeže a Tělovýchovy awards CZ.02.01.01/00/23_025/0008715",
       "conflicts": null,
       "controls": "Standard, learner-paced stepwise and fixed 6s stepwise MCQ, all feedback",
       "splits": null,
@@ -1593,11 +2163,26 @@
       "weights": null,
       "rights": "Paper explicitly prohibits third-party child data sharing; Zenodo catalog cannot override",
       "audit_depth": "Primary abstract and data availability",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1002/acp.70217",
+        "title": [
+          "Retrieval Practice in the Wild: Comparing Different Multiple‐Choice Question Formats on a Children's\n                    <scp>TV</scp>\n                    Gaming Site"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              5
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chrest-competing-explanation",
-      "authors": "Fernand Gobet (2001)",
+      "authors": "Fernand Gobet",
       "url": "https://doi.org/10.1111/1467-9450.00225",
       "doi": "10.1111/1467-9450.00225",
       "venue": "Scandinavian Journal of Psychology",
@@ -1620,11 +2205,26 @@
       "weights": null,
       "rights": "Bibliographic citation only; no code or data acquired",
       "audit_depth": "Published abstract and bibliographic metadata",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1111/1467-9450.00225",
+        "title": [
+          "Chunk hierarchies and retrieval structures: Comments on Saariluoma and Laine"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2001,
+              4
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chrest-author-reply",
-      "authors": "Pertti Saariluoma & Tei Laine (2001)",
+      "authors": "Pertti Saariluoma; Tei Laine",
       "url": "https://doi.org/10.1111/1467-9450.00224",
       "doi": "10.1111/1467-9450.00224",
       "venue": "Scandinavian Journal of Psychology",
@@ -1647,7 +2247,22 @@
       "weights": null,
       "rights": "Bibliographic citation only; no code or data acquired",
       "audit_depth": "Published abstract and bibliographic metadata",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1111/1467-9450.00224",
+        "title": [
+          "What do computer models of cognition explain: A reply to Gobet"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2001,
+              4
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "fsrs-refit",
@@ -1711,10 +2326,10 @@
     },
     {
       "id": "reconsolidation-failed",
-      "authors": "Tom E. Hardwicke, Mahdi Taqi, David R. Shanks (2016)",
+      "authors": "Tom E. Hardwicke; Mahdi Taqi; David R. Shanks",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27114514/",
       "doi": "10.1073/pnas.1601440113",
-      "venue": "PNAS 113(19), 5206\u20135211",
+      "venue": "PNAS 113(19), 5206–5211",
       "claim": "Predicted impairment of an old sequence after reminder and new sequence learning did not reproduce.",
       "tier": "C4",
       "status": "failed-replication",
@@ -1723,7 +2338,7 @@
       "purpose": "Do not assume retrieval opens a reliable overwriting window",
       "version": "version of record",
       "affiliations": "University College London",
-      "funding": null,
+      "funding": "Crossref deposited funding: Economic and Social Research Council awards ES/J500185/1",
       "conflicts": null,
       "controls": "Reminder vs no reminder, motor and declarative sequences in three-day paradigm",
       "splits": null,
@@ -1734,11 +2349,27 @@
       "weights": null,
       "rights": "OSF project-level license absent; not acquired",
       "audit_depth": "Primary abstract and author thesis excerpt",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1073/pnas.1601440113",
+        "title": [
+          "Postretrieval new learning does not reliably induce human memory updating via reconsolidation"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2016,
+              4,
+              25
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "interference-retrieval",
-      "authors": "Justin C. Hulbert, Meredith C. Anderson, Michael C. Anderson (2020)",
+      "authors": "Justin C. Hulbert; Michael C. Anderson",
       "url": "https://www.tandfonline.com/doi/full/10.1080/09658211.2019.1710216",
       "doi": "10.1080/09658211.2019.1710216",
       "venue": "Memory 28(3)",
@@ -1761,11 +2392,27 @@
       "weights": null,
       "rights": "Citation only; data terms separate",
       "audit_depth": "Primary source or publisher metadata",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1080/09658211.2019.1710216",
+        "title": [
+          "Does retrieving a memory insulate it against memory inhibition? A retroactive interference study"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              1,
+              19
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "context-transfer",
-      "authors": "William R. Cox, S. Dobbelaar, M. Meeter, M. Kindt, V. A. van Ast (2021)",
+      "authors": "Wouter R. Cox; Simone Dobbelaar; Martijn Meeter; Merel Kindt; Vanessa A. van Ast",
       "url": "https://pubmed.ncbi.nlm.nih.gov/34819361/",
       "doi": "10.1073/pnas.2101509118",
       "venue": "PNAS 118(48)",
@@ -1776,8 +2423,8 @@
       "limitations": "Physical context and associative tasks not chess; no fixed transfer sign",
       "purpose": "Positive and negative transfer stress conditions",
       "version": "version of record",
-      "affiliations": null,
-      "funding": null,
+      "affiliations": "Crossref deposited author affiliations: Department of Clinical Psychology, University of Amsterdam, 1001 NK Amsterdam, The Netherlands;; Department of Developmental and Educational Psychology, Leiden University, 2311 EZ Leiden, The Netherlands;; Department of Psychology, Education, and Child Studies, Erasmus University Rotterdam, 3062 PA Rotterdam, The Netherlands;; LEARN! Research Institute, Vrije Universiteit Amsterdam, 1081 HV Amsterdam, The Netherlands",
+      "funding": "Crossref deposited funding: Nederlandse Organisatie voor Wetenschappelijk Onderzoek awards 406-16-557; Nederlandse Organisatie voor Wetenschappelijk Onderzoek awards 451-16-021",
       "conflicts": "None declared",
       "controls": null,
       "splits": null,
@@ -1788,14 +2435,30 @@
       "weights": null,
       "rights": "OSF project license absent; no data acquired",
       "audit_depth": "Primary source or publisher metadata",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1073/pnas.2101509118",
+        "title": [
+          "Episodic memory enhancement versus impairment is determined by contextual similarity across events"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              11,
+              24
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "list-strength",
-      "authors": "Jeremy B. Caplan, Dominic Guitard (2026)",
+      "authors": "Jeremy B. Caplan; Dominic Guitard",
       "url": "https://link.springer.com/article/10.3758/s13421-026-01875-5",
       "doi": "10.3758/s13421-026-01875-5",
-      "venue": "Memory & Cognition 54, 2699\u20132728",
+      "venue": "Memory & Cognition 54, 2699–2728",
       "claim": "Spaced repetition produced null or upright list-strength effects; massed inversion failed to reproduce in a mixed design.",
       "tier": "C4",
       "status": "author-reported",
@@ -1815,25 +2478,41 @@
       "weights": null,
       "rights": "OSF license absent; no acquisition",
       "audit_depth": "Primary source or publisher metadata",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3758/s13421-026-01875-5",
+        "title": [
+          "Spaced repetition and list-strength in recognition memory"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              9,
+              26
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "spacing-feedback-corrected",
-      "authors": "Angelo Belardi, Salome Pedrett, Nicolas Rothen, Thomas P. Reber (2021; correction 2025)",
+      "authors": "Angelo Belardi; Salome Pedrett; Nicolas Rothen; Thomas P. Reber",
       "url": "https://doi.org/10.3389/fpsyg.2025.1629682",
       "doi": "10.3389/fpsyg.2021.757262",
       "venue": "Frontiers in Psychology",
       "claim": "Spacing and feedback improved cued vocabulary recall; combined testing/feedback mattered.",
       "tier": "C4",
       "status": "author-reported",
-      "population": "79 analyzed, age 16\u201377; 8 excluded",
+      "population": "79 analyzed, age 16–77; 8 excluded",
       "limitations": "Digital vocabulary learning not chess; learning trials vary by subject; correction changes units, not original numbers",
       "purpose": "Design feedback and absolute percentage-point outcome reports",
       "version": "Original 2021 plus 2025-07-10 correction DOI 10.3389/fpsyg.2025.1629682",
       "affiliations": "UniDistance Suisse; University of Bonn",
       "funding": null,
       "conflicts": null,
-      "controls": "Mixed 3\u00d72\u00d72\u00d72 design; 1,2,4 sessions, feedback, 70/30% retrieval, modality",
+      "controls": "Mixed 3×2×2×2 design; 1,2,4 sessions, feedback, 70/30% retrieval, modality",
       "splits": null,
       "effect_uncertainty": "Corrected +24.7 percentage points spacing; +5.2 pp feedback; +5.8 pp combined testing/feedback; best-worst +29 pp",
       "replication": "No independent new population verification",
@@ -1842,11 +2521,27 @@
       "weights": null,
       "rights": "Citation only; data terms separate",
       "audit_depth": "Primary source or publisher metadata",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3389/fpsyg.2021.757262",
+        "title": [
+          "Spacing, Feedback, and Testing Boost Vocabulary Learning in a Web Application"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              11,
+              15
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "consolidation-spacing",
-      "authors": "Yifeixue Yang, Ziyi Huang, Yun Yang, Mingxia Fan, Dazhi Yin (2025)",
+      "authors": "Yifeixue Yang; Ziyi Huang; Yun Yang; Mingxia Fan; Dazhi Yin",
       "url": "https://www.nature.com/articles/s42003-025-07964-6",
       "doi": "10.1038/s42003-025-07964-6",
       "venue": "Communications Biology 8, 535",
@@ -1869,11 +2564,27 @@
       "weights": null,
       "rights": "Article CC BY-NC-ND; OSF license absent; no data acquired",
       "audit_depth": "Methods/results/funding and rights sections inspected",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1038/s42003-025-07964-6",
+        "title": [
+          "Time-dependent consolidation mechanisms of durable memory in spaced learning"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2025,
+              4,
+              1
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "reexposure-author",
-      "authors": "Caro Hautekiet, Tamara Letkov\u00e1, Christian N. L. Olivers (2026)",
+      "authors": "Caro Hautekiet, Tamara Letková, Christian N. L. Olivers (2026)",
       "url": "https://zenodo.org/records/22812671",
       "doi": "10.5281/zenodo.22812671",
       "venue": "Zenodo dataset description; peer-reviewed paper not verified",
@@ -1884,7 +2595,7 @@
       "limitations": "Dataset-only report; exact delay and exclusion protocol unverified; recognition after interruption, not long-term chess recall",
       "purpose": "Separate retrieval from corrective feedback/exposure",
       "version": "2026-10-19 dataset record",
-      "affiliations": "Vrije Universiteit Amsterdam (Hautekiet, Olivers); Letkov\u00e1 not stated",
+      "affiliations": "Vrije Universiteit Amsterdam (Hautekiet, Olivers); Letková not stated",
       "funding": null,
       "conflicts": null,
       "controls": null,
@@ -1933,7 +2644,7 @@
     },
     {
       "id": "vdvelde-2026-timescales",
-      "authors": "van der Velde, Sense, Borst, van Rijn (2026)",
+      "authors": "Maarten van der Velde; Florian Sense; Jelmer P. Borst; Hedderik van Rijn",
       "url": "https://doi.org/10.1038/s41539-026-00447-1",
       "doi": "10.1038/s41539-026-00447-1",
       "venue": "npj Science of Learning 11:64",
@@ -1956,11 +2667,27 @@
       "weights": null,
       "rights": "Article and data rights evaluated separately; see dataset inventory",
       "audit_depth": "Publisher abstract, bibliographic/COI information and OSF metadata; full version extraction incomplete",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1038/s41539-026-00447-1",
+        "title": [
+          "Explaining forgetting at different timescales requires a time-variant forgetting function"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              8,
+              19
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "select-2021-item-selection",
-      "authors": "Upadhyay, Lancashire, Moser, Gomez-Rodriguez (2021)",
+      "authors": "Utkarsh Upadhyay; Graham Lancashire; Christoph Moser; Manuel Gomez-Rodriguez",
       "url": "https://doi.org/10.1038/s41539-021-00105-8",
       "doi": "10.1038/s41539-021-00105-8",
       "venue": "npj Science of Learning 6:26",
@@ -1983,14 +2710,30 @@
       "weights": null,
       "rights": "Article CC BY; external GitHub repo at fb197043c287a3d4f76787a19c023b964e823c7d has no detected SPDX/root LICENSE; no data or code acquired",
       "audit_depth": "primary publication or abstract and available methods; no new source data unless recorded",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1038/s41539-021-00105-8",
+        "title": [
+          "Large-scale randomized experiments reveals that machine learning-based instruction helps people memorize more effectively"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2021,
+              9,
+              6
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "vdvelde-2024-coldstart",
-      "authors": "van der Velde, Sense, Borst, van Rijn (2024)",
+      "authors": "Maarten van der Velde; Florian Sense; Jelmer P. Borst; Hedderik van Rijn",
       "url": "https://doi.org/10.1007/s11257-024-09401-5",
       "doi": "10.1007/s11257-024-09401-5",
-      "venue": "User Modeling and User-Adapted Interaction 34:1467\u20131491",
+      "venue": "User Modeling and User-Adapted Interaction 34:1467–1491",
       "claim": "Item-level priors improve retrospective cold-start parameter predictions more than learner-level priors in the observed setting.",
       "tier": "C1",
       "status": "author-reported",
@@ -2008,13 +2751,29 @@
       "code": null,
       "data": "https://osf.io/379sb/",
       "weights": null,
-      "rights": "Primary paper explicitly restricts raw data under Noordhoff\u2013University of Groningen data-processing agreement; OSF 379sb analysis code separately referenced; no acquisition",
+      "rights": "Primary paper explicitly restricts raw data under Noordhoff–University of Groningen data-processing agreement; OSF 379sb analysis code separately referenced; no acquisition",
       "audit_depth": "primary publication or abstract and available methods; no new source data unless recorded",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1007/s11257-024-09401-5",
+        "title": [
+          "Large-scale evaluation of cold-start mitigation in adaptive fact learning: Knowing “what” matters more than knowing “who”"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2024,
+              6,
+              21
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "motz-2017-spacing-engagement",
-      "authors": "Motz, de Leeuw, Carvalho, Liang, Goldstone (2017)",
+      "authors": "Benjamin A. Motz; Joshua R. de Leeuw; Paulo F. Carvalho; Kaley L. Liang; Robert L. Goldstone",
       "url": "https://doi.org/10.1371/journal.pone.0181775",
       "doi": "10.1371/journal.pone.0181775",
       "venue": "PLOS ONE 12:e0181775",
@@ -2028,16 +2787,32 @@
       "affiliations": "Indiana University; Vassar College; Carnegie Mellon University",
       "funding": "IU; NSF DGE-1342962; FCT SFRH/BD/78083/2011",
       "conflicts": "Authors declare none",
-      "controls": "Between-person spacing \u00d7 enthusiasm factorial; one-week typed cued recall",
+      "controls": "Between-person spacing × enthusiasm factorial; one-week typed cued recall",
       "splits": "Experiment 2 preregistered by original authors; 27 overlapping items",
-      "effect_uncertainty": "Author-reported spacing contrasts 8.78 items (HDI 3.58\u201314.7) and 7.36 items (3.42\u201310.2)",
+      "effect_uncertainty": "Author-reported spacing contrasts 8.78 items (HDI 3.58–14.7) and 7.36 items (3.42–10.2)",
       "replication": "No new independent human cohort",
       "code": null,
       "data": "https://osf.io/j2h8y/",
       "weights": null,
       "rights": "OSF project CC BY 4.0, license API verified; exact file versions pinned",
       "audit_depth": "primary publication or abstract and available methods; no new source data unless recorded",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1371/journal.pone.0181775",
+        "title": [
+          "A dissociation between engagement and learning: Enthusiastic instructions fail to reliably improve performance on a memory task"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              7,
+              21
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "motz-spacing-reanalysis",
@@ -2078,7 +2853,7 @@
       "url": "https://github.com/forceply/plyrecall/actions/runs/48569024870",
       "doi": "10.1371/journal.pone.0181775",
       "venue": "PlyRecall GitHub CI; not peer reviewed",
-      "claim": "Item\u00d7condition priors trained in experiment 1 improve shared-item proper scores in experiment 2 relative to global priors; systematic overprediction remains.",
+      "claim": "Item×condition priors trained in experiment 1 improve shared-item proper scores in experiment 2 relative to global priors; systematic overprediction remains.",
       "tier": "C1",
       "status": "candidate",
       "population": "199 held-out experiment 2 participants, 27 shared and nine new pairs",
@@ -2090,7 +2865,7 @@
       "conflicts": null,
       "controls": null,
       "splits": null,
-      "effect_uncertainty": "Shared log loss .697801 global vs .566467 item\u00d7condition; observed .308208 vs predicted .396318. New items .169738 observed vs .514043 cell prior; no item-specific improvement when unseen.",
+      "effect_uncertainty": "Shared log loss .697801 global vs .566467 item×condition; observed .308208 vs predicted .396318. New items .169738 observed vs .514043 cell prior; no item-specific improvement when unseen.",
       "replication": "Novel exploratory cross-cohort analysis on existing experiments; not a published-result replication; successful CI artifact retained",
       "code": null,
       "data": null,
@@ -2140,7 +2915,7 @@
     },
     {
       "id": "gong-2015-chess-chunks",
-      "authors": "Yanfei Gong, K. Anders Ericsson, Jerad H. Moxley (2015)",
+      "authors": "Yanfei Gong; K. Anders Ericsson; Jerad H. Moxley",
       "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118756",
       "doi": "10.1371/journal.pone.0118756",
       "venue": "PLOS ONE 10(3):e0118756",
@@ -2163,7 +2938,23 @@
       "weights": null,
       "rights": "CC BY article and public supplementary file; source hash pinned; no raw rows committed",
       "audit_depth": "Methods, results, limitations and supporting file schema inspected",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1371/journal.pone.0118756",
+        "title": [
+          "Recall of Briefly Presented Chess Positions and Its Relation to Chess Skill"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              3,
+              16
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "chess-order-adjacency",
@@ -2233,10 +3024,10 @@
     },
     {
       "id": "lane-chang-declarative-chess",
-      "authors": "David M. Lane & Yi-Hao Chang (2018)",
+      "authors": "David M. Lane; Yu-Hsuan A. Chang",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29101550/",
       "doi": "10.3758/s13421-017-0768-2",
-      "venue": "Memory & Cognition 46:337\u2013348",
+      "venue": "Memory & Cognition 46:337–348",
       "claim": "Declarative chess knowledge predicts position-memory performance after controlling for self-reported experience.",
       "tier": "C2",
       "status": "author-reported",
@@ -2245,7 +3036,7 @@
       "purpose": "Separate declarative knowledge from exposure and move recall",
       "version": "version of record",
       "affiliations": null,
-      "funding": null,
+      "funding": "Crossref deposited funding: Rice University awards N/A",
       "conflicts": null,
       "controls": null,
       "splits": null,
@@ -2256,7 +3047,23 @@
       "weights": null,
       "rights": "Citation only; data terms separate",
       "audit_depth": "Primary abstract; full effect and rights extraction pending",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3758/s13421-017-0768-2",
+        "title": [
+          "Chess knowledge predicts chess memory even after controlling for chess experience: Evidence for the role of high-level processes"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2017,
+              11,
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "karl-content-prediction",
@@ -2314,7 +3121,7 @@
     },
     {
       "id": "walsh-session-distribution",
-      "authors": "Matthew M. Walsh, Michael A. Krusmark, Tiffany Jastrembski, Devon A. Hansen, Kimberly A. Honn, Glenn Gunzelmann (2022 online)",
+      "authors": "Matthew M. Walsh; Michael A. Krusmark; Tiffany Jastrembski; Devon A. Hansen; Kimberly A. Honn; Glenn Gunzelmann",
       "url": "https://doi.org/10.3758/s13421-022-01361-8",
       "doi": "10.3758/s13421-022-01361-8",
       "venue": "Memory & Cognition",
@@ -2322,7 +3129,7 @@
       "tier": "C4",
       "status": "author-reported",
       "population": "Multiple declarative-learning experiments; precise analyzed N pending",
-      "limitations": "Unbalanced designs, session count correlated with elapsed study time (r\u00b2=.51); no preregistration; raw data by author request; subscription body unavailable",
+      "limitations": "Unbalanced designs, session count correlated with elapsed study time (r²=.51); no preregistration; raw data by author request; subscription body unavailable",
       "purpose": "Hold repetition counts fixed and vary session distribution separately; PPE candidate",
       "version": "version of record",
       "affiliations": null,
@@ -2337,11 +3144,27 @@
       "weights": null,
       "rights": "Publisher appendix and notes public; raw materials by request only",
       "audit_depth": "Publisher abstract, appendix equations, notes and ethics; full methods/results unavailable",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3758/s13421-022-01361-8",
+        "title": [
+          "Enhancing learning and retention through the distribution of practice repetitions across multiple sessions"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              10,
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "bailes-sleep-interference",
-      "authors": "Carrie Bailes, Mary Caldwell, Erin J. Wamsley, Matthew A. Tucker (2020)",
+      "authors": "Carrie Bailes; Mary Caldwell; Erin J. Wamsley; Matthew A. Tucker",
       "url": "https://doi.org/10.1371/journal.pone.0220419",
       "doi": "10.1371/journal.pone.0220419",
       "venue": "PLOS ONE",
@@ -2357,18 +3180,34 @@
       "conflicts": "None declared",
       "controls": "12-hour sleep/wake; within-person A-B versus A-C interference; list order counterbalanced",
       "splits": null,
-      "effect_uncertainty": "Interaction F(1,95)=.38 p=.54 partial eta\u00b2=.004; sleep drop 16.9\u00b12.3 pp, wake 14.6\u00b13.0 pp; original eta\u00b2=.0985 outside reported 90% CI",
+      "effect_uncertainty": "Interaction F(1,95)=.38 p=.54 partial eta²=.004; sleep drop 16.9±2.3 pp, wake 14.6±3.0 pp; original eta²=.0985 outside reported 90% CI",
       "replication": "No independent new population verification",
       "code": null,
       "data": "https://doi.org/10.1371/journal.pone.0220419.s001",
       "weights": null,
       "rights": "CC BY article/SAV supplement; not acquired or executed",
       "audit_depth": "Full methods, results and discussion",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1371/journal.pone.0220419",
+        "title": [
+          "Does sleep protect memories against interference? A failure to replicate"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2020,
+              2,
+              13
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "holm-retrieval-satisfaction",
-      "authors": "Linus Holm, Michael Wells (2023)",
+      "authors": "Linus Holm; Michael Wells",
       "url": "https://doi.org/10.1371/journal.pone.0292866",
       "doi": "10.1371/journal.pone.0292866",
       "venue": "PLOS ONE",
@@ -2379,7 +3218,7 @@
       "limitations": "Subjective confidence and satisfaction not verified learning benefit or causal reinforcement mechanism; OSF data rights unresolved",
       "purpose": "Separate engagement, confidence, successful recall and retention",
       "version": "version of record",
-      "affiliations": "Ume\u00e5 University",
+      "affiliations": "Umeå University",
       "funding": "Swedish Research Council 2019-02997",
       "conflicts": "None declared",
       "controls": null,
@@ -2391,11 +3230,27 @@
       "weights": null,
       "rights": "Article CC BY; OSF license absent in metadata, no data acquired",
       "audit_depth": "Primary abstract, funding, rights and metadata",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1371/journal.pone.0292866",
+        "title": [
+          "Reliable retrieval is intrinsically rewarding: Recency, item difficulty, study session memory, and subjective confidence predict satisfaction in word-pair recall"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              10,
+              19
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "higham-spaced-restudy",
-      "authors": "Philip A. Higham, Greta M. Fastrich, Jade S. Pickering, Rosalind Potts, Kou Murayama, Julie A. Hadwin (2023)",
+      "authors": "Philip A. Higham; Greta M. Fastrich; Rosalind Potts; Kou Murayama; Jade S. Pickering; Julie A. Hadwin",
       "url": "https://doi.org/10.1007/s10648-023-09809-2",
       "doi": "10.1007/s10648-023-09809-2",
       "venue": "Educational Psychology Review",
@@ -2418,7 +3273,23 @@
       "weights": null,
       "rights": "Article CC BY; OSF project license absent; no data acquired",
       "audit_depth": "Primary methods and rights; exact effects pending",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1007/s10648-023-09809-2",
+        "title": [
+          "Spaced Retrieval Practice: Can Restudying Trump Retrieval?"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2023,
+              9,
+              26
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "peers-combined-prior",
@@ -2521,10 +3392,10 @@
     },
     {
       "id": "pavlik-anderson-activation-2005",
-      "authors": "Philip I. Pavlik Jr., John R. Anderson (2005)",
+      "authors": "Philip I. Pavlik; John R. Anderson",
       "url": "https://pubmed.ncbi.nlm.nih.gov/21702785/",
       "doi": "10.1207/s15516709cog0000_14",
-      "venue": "Cognitive Science 29:559\u2013586",
+      "venue": "Cognitive Science 29:559–586",
       "claim": "Activation-based memory model assigns decaying traces to practice events, with encoding-activation-dependent decay.",
       "tier": "C2",
       "status": "author-reported",
@@ -2544,14 +3415,29 @@
       "weights": null,
       "rights": "Citation only; code and data rights separate",
       "audit_depth": "Primary publisher and PubMed abstracts",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1207/s15516709cog0000_14",
+        "title": [
+          "Practice and Forgetting Effects on Vocabulary Memory: An Activation‐Based Model of the Spacing Effect"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2005,
+              7
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "ppe-evaluation-2018",
-      "authors": "Matthew M. Walsh, Kevin A. Gluck, Glenn Gunzelmann, Tiffany Jastrzembski, Michael Krusmark (2018)",
+      "authors": "Matthew M. Walsh; Kevin A. Gluck; Glenn Gunzelmann; Tiffany Jastrzembski; Michael Krusmark",
       "url": "https://doi.org/10.1111/cogs.12602",
       "doi": "10.1111/cogs.12602",
-      "venue": "Cognitive Science 42:644\u2013691",
+      "venue": "Cognitive Science 42:644–691",
       "claim": "Proposes five theoretical and five applied evaluation criteria; fitted PPE learning exponent weakly identified across tested datasets.",
       "tier": "C1",
       "status": "author-reported",
@@ -2559,23 +3445,39 @@
       "limitations": "Publisher full HTML unavailable in this pass; fitted RMSE, no policy or new-user proof; exact dataset-level scores and parameter identifiability pending",
       "purpose": "Compare model families on held-out history and horizon, not fitted error",
       "version": "version of record",
-      "affiliations": null,
+      "affiliations": "Crossref deposited author affiliations: Air Force Research Laboratory Wright‐Patterson Air Force Base; L‐3 Communications Wright‐Patterson Air Force Base; The RAND Corporation",
       "funding": null,
       "conflicts": null,
       "controls": null,
       "splits": null,
-      "effect_uncertainty": "Reported mean fitted RMSE changes <2% for learning exponent .01\u2013.20",
+      "effect_uncertainty": "Reported mean fitted RMSE changes <2% for learning exponent .01–.20",
       "replication": "No independent new population verification",
       "code": null,
       "data": null,
       "weights": null,
       "rights": "Citation only; code and data rights separate",
       "audit_depth": "Publisher abstract and indexed excerpts",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1111/cogs.12602",
+        "title": [
+          "Evaluating the Theoretic Adequacy and Applied Potential of Computational Models of the Spacing Effect"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              3,
+              2
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "kumarlumosity-models-2022",
-      "authors": "Aakriti Kumar, Aaron S. Benjamin, Andrew Heathcote, Mark Steyvers (2022)",
+      "authors": "Aakriti Kumar; Aaron S. Benjamin; Andrew Heathcote; Mark Steyvers",
       "url": "https://www.nature.com/articles/s41539-022-00142-x",
       "doi": "10.1038/s41539-022-00142-x",
       "venue": "npj Science of Learning 7:24",
@@ -2589,7 +3491,7 @@
       "affiliations": null,
       "funding": null,
       "conflicts": null,
-      "controls": "Four nested models plus PPE supplement, selected users with >50 sessions and play/session ratio >1.5; ages 1\u201320 excluded",
+      "controls": "Four nested models plus PPE supplement, selected users with >50 sessions and play/session ratio >1.5; ages 1–20 excluded",
       "splits": "80/20 within-user prediction; separate subset fitted shared interaction parameter; split ordering unverified",
       "effect_uncertainty": "Interactive best overall for flanker; close to noninteractive for task switching; simpler wins 6/8 horizon subsets; exact paired intervals unavailable",
       "replication": "No independent new population verification",
@@ -2598,11 +3500,27 @@
       "weights": null,
       "rights": "Article open access; ordinary OSF API returned 401; article view-only link does not establish reuse permission; not acquired",
       "audit_depth": "Primary methods, results and data availability; exact funding/affiliations pending",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1038/s41539-022-00142-x",
+        "title": [
+          "Comparing models of learning and relearning in large-scale cognitive training data sets"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2022,
+              10,
+              4
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "scale-invariant-2026",
-      "authors": "Martin Riopel, Patrice Potvin (2026)",
+      "authors": "Martin Riopel; Patrice Potvin",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41879416/",
       "doi": "10.1111/cogs.70200",
       "venue": "Cognitive Science 50:e70200",
@@ -2613,7 +3531,7 @@
       "limitations": "Exact split, parameter identification, independent predictive results and reuse rights pending; no chess or causal scheduling claim",
       "purpose": "Candidate alternative for distributed-practice evaluation",
       "version": "2026-03-25 published",
-      "affiliations": null,
+      "affiliations": "Crossref deposited author affiliations: Département de didactique Université du Québec à Montréal",
       "funding": null,
       "conflicts": null,
       "controls": null,
@@ -2625,14 +3543,29 @@
       "weights": null,
       "rights": "Author statement that materials are original/public and used with permission is not redistribution permission",
       "audit_depth": "Primary abstract and indexed publisher excerpts",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1111/cogs.70200",
+        "title": [
+          "A Scale‐Invariant Learning Model for Distributed Practice Effects"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "walsh-relearning-comparison",
-      "authors": "Matthew M. Walsh et al. (2018)",
+      "authors": "Matthew M. Walsh; Kevin A. Gluck; Glenn Gunzelmann; Tiffany Jastrzembski; Michael Krusmark; Jay I. Myung; Mark A. Pitt; Ran Zhou",
       "url": "https://pubmed.ncbi.nlm.nih.gov/30148385/",
       "doi": "10.1037/xge0000416",
-      "venue": "Journal of Experimental Psychology: General 147:1325\u20131348",
+      "venue": "Journal of Experimental Psychology: General 147:1325–1348",
       "claim": "Compares three spacing models using acquisition and relearning of Japanese-English pairs.",
       "tier": "C2",
       "status": "candidate",
@@ -2652,7 +3585,22 @@
       "weights": null,
       "rights": "Citation only; supplement rights pending",
       "audit_depth": "Primary abstract and APA supplemental index",
-      "admission": "pending independent review"
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1037/xge0000416",
+        "title": [
+          "Mechanisms underlying the spacing effect in learning: A comparison of three computational models."
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2018,
+              9
+            ]
+          ]
+        }
+      }
     },
     {
       "id": "beta-static-posterior",
@@ -2749,6 +3697,378 @@
       "verification": {
         "run_id": 48590797522,
         "artifact": "memory-policy-oracles.json",
+        "kind": "mathematical",
+        "independent_cohort": false
+      }
+    },
+    {
+      "id": "einstellung-2008",
+      "authors": "Merim Bilalić; Peter McLeod; Fernand Gobet",
+      "url": "https://doi.org/10.1016/j.cogpsych.2007.02.001",
+      "doi": "10.1016/j.cogpsych.2007.02.001",
+      "venue": "Cognitive Psychology",
+      "claim": "A familiar inferior solution can block a better chess solution even among experts; the more skilled experts were less susceptible in tested conditions.",
+      "tier": "C2",
+      "status": "author-reported",
+      "population": "Expert chess players across multiple problems; exact analyzed N pending",
+      "limitations": "Task-specific experimental stimuli; full effect extraction pending; not a delayed learning or opening-study intervention",
+      "purpose": "Wrong-variation lure and alternative-solution tests",
+      "version": "version of record",
+      "affiliations": null,
+      "funding": null,
+      "conflicts": null,
+      "controls": "Familiar inferior and better alternatives vs problem variants without familiar solution",
+      "splits": null,
+      "effect_uncertainty": null,
+      "replication": "No new independent population collected by PlyRecall",
+      "code": null,
+      "data": null,
+      "weights": null,
+      "rights": "Citation only; data and implementation permissions separate",
+      "audit_depth": "Primary publisher abstract and institutional repository abstract",
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1016/j.cogpsych.2007.02.001",
+        "title": [
+          "Inflexibility of experts—Reality or myth? Quantifying the Einstellung effect in chess masters"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2008,
+              3
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "einstellung-2013",
+      "authors": "Heather Sheridan; Eyal M. Reingold",
+      "url": "https://doi.org/10.1371/journal.pone.0075796",
+      "doi": "10.1371/journal.pone.0075796",
+      "venue": "PLoS ONE",
+      "claim": "Familiar advantageous-but-inferior move interferes with optimal choice; familiar blunders are more easily rejected in tested positions.",
+      "tier": "C2",
+      "status": "author-reported",
+      "population": "34 chess players, 17 experts and 17 novices; four chess problems",
+      "limitations": "Only one suboptimal problem vs three blunder problems, different position features; eye movements grouped by final choice, not causal mediation; no delayed recall or training trial",
+      "purpose": "Separate plausible wrong moves from clear errors, independent convergent evidence",
+      "version": "version of record",
+      "affiliations": "University of Toronto",
+      "funding": "NSERC grant to Eyal Reingold",
+      "conflicts": "None declared",
+      "controls": "One advantageous inferior familiar move, three familiar blunder problems; eye tracking and choose-a-move task",
+      "splits": null,
+      "effect_uncertainty": "8/17 experts and 8/17 novices chose familiar inferior move on problem 1; 9/17 experts chose optimal; all experts avoided familiar blunders on problems 2–4",
+      "replication": "Independent author group reports convergent evidence for Bilalić et al.; not exact new reproduction by PlyRecall",
+      "code": null,
+      "data": null,
+      "weights": null,
+      "rights": "CC BY article and Appendix S1; raw eye-tracking data not verified",
+      "audit_depth": "Primary PLOS methods, results, funding and discussion",
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1371/journal.pone.0075796",
+        "title": [
+          "The Mechanisms and Boundary Conditions of the Einstellung Effect in Chess: Evidence from Eye Movements"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2013,
+              10,
+              4
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "blindfold-1991",
+      "authors": "Pertti Saariluoma",
+      "url": "https://doi.org/10.1016/0001-6918(91)90065-8",
+      "doi": "10.1016/0001-6918(91)90065-8",
+      "venue": "Acta Psychologica",
+      "claim": "Seven blindfold imagery experiments report chess-specific expertise effects.",
+      "tier": "C2",
+      "status": "author-reported",
+      "population": "Seven experiments; exact participant Ns pending",
+      "limitations": "Sighted blindfold task does not establish results for blind or low-vision learners; no delayed scheduler experiment",
+      "purpose": "Nonvisual move/position cue design",
+      "version": "version of record",
+      "affiliations": "University of Helsinki",
+      "funding": null,
+      "conflicts": null,
+      "controls": null,
+      "splits": null,
+      "effect_uncertainty": null,
+      "replication": "No new independent population collected by PlyRecall",
+      "code": null,
+      "data": null,
+      "weights": null,
+      "rights": "Citation only; data and implementation permissions separate",
+      "audit_depth": "Publisher and PubMed abstracts",
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1016/0001-6918(91)90065-8",
+        "title": [
+          "Aspects of skilled imagery in blindfold chess"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1991,
+              8
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "auditory-chess-1989",
+      "authors": "Pertti Saariluoma",
+      "url": "https://doi.org/10.1080/09541448908403091",
+      "doi": "10.1080/09541448908403091",
+      "venue": "European Journal of Cognitive Psychology",
+      "claim": "Auditory position recall is a direct candidate task for nonvisual chess memory research.",
+      "tier": "C2",
+      "status": "candidate",
+      "population": "Auditory chess position study; exact N pending",
+      "limitations": "Bibliographic discovery only; results and cross-modality comparisons not verified",
+      "purpose": "Retrieve full study before using modality effect",
+      "version": "version of record",
+      "affiliations": "University of Helsinki",
+      "funding": null,
+      "conflicts": null,
+      "controls": null,
+      "splits": null,
+      "effect_uncertainty": null,
+      "replication": "No new independent population collected by PlyRecall",
+      "code": null,
+      "data": null,
+      "weights": null,
+      "rights": "Citation only; data and implementation permissions separate",
+      "audit_depth": "Publisher bibliographic record only",
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1080/09541448908403091",
+        "title": [
+          "Chess players' recall of auditorily presented chess positions"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1989,
+              12
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "functional-figure-1998",
+      "authors": "Pertti Saariluoma Virpi Kalakoski",
+      "url": "https://doi.org/10.1080/741941600",
+      "doi": "10.1080/741941600",
+      "venue": "Memory",
+      "claim": "Blindfold players recall functionally significant areas of chess positions better than insignificant areas in the reported experiments.",
+      "tier": "C2",
+      "status": "author-reported",
+      "population": "Five experiments; participant counts pending",
+      "limitations": "No direct move-recall or blind/low-vision participant validation; exact effects pending",
+      "purpose": "Functionally related position features rather than arbitrary piece counts",
+      "version": "version of record",
+      "affiliations": null,
+      "funding": null,
+      "conflicts": null,
+      "controls": null,
+      "splits": null,
+      "effect_uncertainty": null,
+      "replication": "No new independent population collected by PlyRecall",
+      "code": null,
+      "data": null,
+      "weights": null,
+      "rights": "Citation only; data and implementation permissions separate",
+      "audit_depth": "Publisher and PubMed abstracts",
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1080/741941600",
+        "title": [
+          "Apperception and Imagery in Blindfold Chess"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              1998,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "blindfold-distractors-2005",
+      "authors": "Guillermo Campitelli; Fernand Gobet",
+      "url": "https://doi.org/10.1080/09541440340000349",
+      "doi": "10.1080/09541440340000349",
+      "venue": "European Journal of Cognitive Psychology",
+      "claim": "Changing irrelevant visual information during presentation interferes with chess masters more than static irrelevant information in the tested task.",
+      "tier": "C2",
+      "status": "author-reported",
+      "population": "Chess masters; exact N pending",
+      "limitations": "Visual distractors in blindfold task are not interference between learned opening variants; no claim for accessibility equivalence",
+      "purpose": "Separate concurrent distraction and memory interference",
+      "version": "version of record",
+      "affiliations": null,
+      "funding": null,
+      "conflicts": null,
+      "controls": null,
+      "splits": null,
+      "effect_uncertainty": null,
+      "replication": "No new independent population collected by PlyRecall",
+      "code": null,
+      "data": null,
+      "weights": null,
+      "rights": "Citation only; data and implementation permissions separate",
+      "audit_depth": "Publisher and institutional repository abstract",
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1080/09541440340000349",
+        "title": [
+          "The mind's eye in blindfold chess"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2005,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "chrest-review-2015",
+      "authors": "Fernand Gobet; Peter C. R. Lane; Martyn Lloyd-Kelly",
+      "url": "https://doi.org/10.3389/fpsyg.2015.01785",
+      "doi": "10.3389/fpsyg.2015.01785",
+      "venue": "Frontiers in Psychology",
+      "claim": "CHREST integrates chunk, schema and retrieval-structure mechanisms and has simulated expertise effects on random-material recall.",
+      "tier": "C2",
+      "status": "author-reported",
+      "population": "Computational architecture review, not independent human trial",
+      "limitations": "Model-author review; competing architectures and fit underdetermination; no direct opening learning qualification",
+      "purpose": "Use discriminative tests and independent controls",
+      "version": "version of record",
+      "affiliations": null,
+      "funding": "Crossref deposited funding: Economic and Social Research Council awards ES/L008955/1",
+      "conflicts": null,
+      "controls": null,
+      "splits": null,
+      "effect_uncertainty": null,
+      "replication": "No new independent population collected by PlyRecall",
+      "code": null,
+      "data": null,
+      "weights": null,
+      "rights": "Citation only; data and implementation permissions separate",
+      "audit_depth": "Publisher review excerpts; official project documentation",
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.3389/fpsyg.2015.01785",
+        "title": [
+          "Chunks, Schemata, and Retrieval Structures: Past and Current Computational Models"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2015,
+              11,
+              24
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "novice-cognitive-2026",
+      "authors": "Isidoro Astudillo-Sandoval; Javier Sanchez-Lopez; Marika Berchicci; Alma Janeth Moreno-Aguirre; Bernarda Tellez-Alanis; Gerardo Maldonado-Paz",
+      "url": "https://doi.org/10.1080/02640414.2026.2632505",
+      "doi": "10.1080/02640414.2026.2632505",
+      "venue": "Journal of Sports Sciences",
+      "claim": "Cross-sectional novice study associates chess pattern recognition and visuospatial working memory with skill.",
+      "tier": "C2",
+      "status": "candidate",
+      "population": "51 actively practicing amateur players aged 18–23, 6–24 months basic training",
+      "limitations": "Correlational convenience sample, no randomized training; full regression and uncertainty pending; no nonvisual sample",
+      "purpose": "Avoid generalizing expert-only evidence to beginners",
+      "version": "version of record",
+      "affiliations": "Crossref deposited author affiliations: Universidad Autónoma Del Estado de Morelos; Universidad Nacional Autonoma de Mexico; University “G. d’Annunzio” Of Chieti-Pescara",
+      "funding": null,
+      "conflicts": null,
+      "controls": "20 game and 20 random positions plus cognitive battery",
+      "splits": null,
+      "effect_uncertainty": null,
+      "replication": "No new independent population collected by PlyRecall",
+      "code": null,
+      "data": null,
+      "weights": null,
+      "rights": "Citation only; data and implementation permissions separate",
+      "audit_depth": "Publisher methods and abstract excerpts",
+      "admission": "pending independent review",
+      "bibliographic_metadata": {
+        "source": "Crossref deposit",
+        "doi": "10.1080/02640414.2026.2632505",
+        "title": [
+          "Cognitive foundations of chess performance in novice players"
+        ],
+        "published": {
+          "date-parts": [
+            [
+              2026,
+              2,
+              19
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "specialization-arithmetic",
+      "authors": "PlyRecall Agent A",
+      "url": "https://github.com/forceply/plyrecall/actions/runs/48679666779",
+      "doi": "10.1111/j.1551-6709.2009.01030.x",
+      "venue": "Original mathematical verification",
+      "claim": "Balanced aggregate interaction and reported partial eta-squared identities can be independently recomputed from printed tables and F statistics.",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "population": "Published summaries from 24 participants; no raw observations",
+      "limitations": "Arithmetic only; transformed recall units not percentages; no mixed-model re-estimation, new cohort or causal conclusion",
+      "purpose": "Reference for correct construct/scoring interpretation",
+      "version": "c55d9f9bd954b2e813f499be91c37f4a0c9545f6",
+      "affiliations": null,
+      "funding": null,
+      "conflicts": null,
+      "controls": "Compute balanced own-other contrast and eta² from F and degrees of freedom",
+      "splits": null,
+      "effect_uncertainty": "Transformed recall +7.5 units; solution error -0.415 pawns; partial eta² .231376/.178117",
+      "replication": "No new independent population collected by PlyRecall",
+      "code": null,
+      "data": null,
+      "weights": null,
+      "rights": "Original aggregate arithmetic; citation of printed numerical summaries only",
+      "audit_depth": "Primary abstract or full-text sections as specified",
+      "admission": "pending independent review",
+      "verification": {
+        "run_id": 48679666779,
+        "artifact": "chess-specialization-controls.json",
         "kind": "mathematical",
         "independent_cohort": false
       }

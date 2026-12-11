@@ -22,3 +22,6 @@ PEERS: 96 sessions, 16 learners, disjoint population training and held-out learn
 
 ### Seventh-round evidence
 Alternative memory-family source audit and three C0 mathematical verification records: static Beta moments/posterior, documented PPE history/time-unit sensitivity, exact finite-horizon policy diagnostics. Synthetic models are not calibrated and cannot establish C3, C4 or C5; no exact Ebisu/PPE upstream parity. All mathematical cases passed CI 48590797522. The erroneous earlier MEMORIZE correction classification was corrected: 10.1073/pnas.1900370116 is a related commentary. Lumosity corpus reuse rights remain unverified.
+
+### Eighth-round evidence
+Chess-specific source extraction, accessibility/transfer study proposal, independent aggregate arithmetic and hypothetical paired-study sizing. No causal opening intervention, independent human cohort, or approved recruitment. Two Crossref metadata batches cover 71 lookups (69 responses, including supporting-object responses with no title/authors, and two errors); deposits do not establish scientific validity, and title/author normalization is separate from source content verification. Explicitly inspect correction log, unknown funding/conflict fields and pinned license endpoints. No legal clearance.

@@ -1,0 +1,350 @@
+{
+  "scope": "Author strings and ordering normalized to deposited metadata for source-authored journal/conference records; not proof of claim content. Prior strings retained; null fields not inferred.",
+  "changes": [
+    {
+      "id": "spacing-meta",
+      "previous_authors": "Cepeda, Pashler, Vul, Wixted, Rohrer (2006)",
+      "verified_deposit_authors": "Nicholas J. Cepeda; Harold Pashler; Edward Vul; John T. Wixted; Doug Rohrer"
+    },
+    {
+      "id": "spacing-ridge",
+      "previous_authors": "Cepeda et al. (2008)",
+      "verified_deposit_authors": "Nicholas J. Cepeda; Edward Vul; Doug Rohrer; John T. Wixted; Harold Pashler"
+    },
+    {
+      "id": "forgetting",
+      "previous_authors": "Murre & Dros (2015)",
+      "verified_deposit_authors": "Jaap M. J. Murre; Joeri Dros"
+    },
+    {
+      "id": "retrieval",
+      "previous_authors": "Rowland (2014)",
+      "verified_deposit_authors": "Christopher A. Rowland"
+    },
+    {
+      "id": "transfer",
+      "previous_authors": "Pan & Rickard (2018)",
+      "verified_deposit_authors": "Steven C. Pan; Timothy C. Rickard"
+    },
+    {
+      "id": "interleave",
+      "previous_authors": "Brunmair & Richter (2019)",
+      "verified_deposit_authors": "Matthias Brunmair; Tobias Richter"
+    },
+    {
+      "id": "expanding",
+      "previous_authors": "Karpicke & Roediger (2007)",
+      "verified_deposit_authors": "Jeffrey D. Karpicke; Henry L. Roediger"
+    },
+    {
+      "id": "classroom",
+      "previous_authors": "2026 classroom meta-analysis",
+      "verified_deposit_authors": "Sterre K. Ruitenburg; Mieke Goos; Guus Lambert; Paul A. Kirschner; Halszka Jarodzka; Gino Camp"
+    },
+    {
+      "id": "actr",
+      "previous_authors": "Pavlik & Anderson (2008)",
+      "verified_deposit_authors": "Philip I. Pavlik; John R. Anderson"
+    },
+    {
+      "id": "item-time",
+      "previous_authors": "Eglington & Pavlik (2020)",
+      "verified_deposit_authors": "Luke G. Eglington; Philip I. Pavlik Jr"
+    },
+    {
+      "id": "hlr",
+      "previous_authors": "Settles & Meeder (2016)",
+      "verified_deposit_authors": "Burr Settles; Brendan Meeder"
+    },
+    {
+      "id": "ssp",
+      "previous_authors": "Ye, Su, Cao (2022)",
+      "verified_deposit_authors": "Junyao Ye; Jingyong Su; Yilong Cao"
+    },
+    {
+      "id": "memo",
+      "previous_authors": "Tabibian, Upadhyaya, De, Zarezade, Schölkopf, Gomez-Rodriguez (2019)",
+      "verified_deposit_authors": "Behzad Tabibian; Utkarsh Upadhyay; Abir De; Ali Zarezade; Bernhard Schölkopf; Manuel Gomez-Rodriguez"
+    },
+    {
+      "id": "templates",
+      "previous_authors": "Gobet & Simon (1996)",
+      "verified_deposit_authors": "Fernand Gobet; Herbert A. Simon"
+    },
+    {
+      "id": "random-chess",
+      "previous_authors": "Gobet et al. (2016/2017)",
+      "verified_deposit_authors": "Giovanni Sala; Fernand Gobet"
+    },
+    {
+      "id": "specialization",
+      "previous_authors": "Bilalic, McLeod & Gobet (2009)",
+      "verified_deposit_authors": "Merim Bilalić; Peter McLeod; Fernand Gobet"
+    },
+    {
+      "id": "opening-depth",
+      "previous_authors": "Chassy & Gobet (2011)",
+      "verified_deposit_authors": "Philippe Chassy; Fernand Gobet"
+    },
+    {
+      "id": "opening-count",
+      "previous_authors": "Chassy & Gobet (2011)",
+      "verified_deposit_authors": "Philippe Chassy; Fernand Gobet"
+    },
+    {
+      "id": "chess-habits",
+      "previous_authors": "2023 Quantifying human performance in chess authors",
+      "verified_deposit_authors": "Sandeep Chowdhary; Iacopo Iacopini; Federico Battiston"
+    },
+    {
+      "id": "sequence",
+      "previous_authors": "2021 interleaving motor sequence study authors",
+      "verified_deposit_authors": "Julia M. Schorn; Barbara J. Knowlton"
+    },
+    {
+      "id": "curriculum",
+      "previous_authors": "Bengio et al. (2009)",
+      "verified_deposit_authors": "Yoshua Bengio; Jérôme Louradour; Ronan Collobert; Jason Weston"
+    },
+    {
+      "id": "chess-transfer",
+      "previous_authors": "Sala & Gobet (2016)",
+      "verified_deposit_authors": "Giovanni Sala; Fernand Gobet"
+    },
+    {
+      "id": "maia1",
+      "previous_authors": "McIlroy-Young, Sen, Kleinberg, Anderson (2020)",
+      "verified_deposit_authors": "Reid McIlroy-Young; Siddhartha Sen; Jon Kleinberg; Ashton Anderson"
+    },
+    {
+      "id": "rubin-wenzel",
+      "previous_authors": "Rubin & Wenzel (1996)",
+      "verified_deposit_authors": "David C. Rubin; Amy E. Wenzel"
+    },
+    {
+      "id": "forgetting-survey",
+      "previous_authors": "2024 Memory from nonsense syllables to novels authors",
+      "verified_deposit_authors": "Gabriel A. Radvansky; Dani Parra; Abigail C. Doolen"
+    },
+    {
+      "id": "personalized-review",
+      "previous_authors": "Lindsey, Shroyer, Pashler, Mozer (2014)",
+      "verified_deposit_authors": "Robert V. Lindsey; Jeffery D. Shroyer; Harold Pashler; Michael C. Mozer"
+    },
+    {
+      "id": "knowledge-tracing",
+      "previous_authors": "Corbett & Anderson (1994)",
+      "verified_deposit_authors": "Albert T. Corbett; John R. Anderson"
+    },
+    {
+      "id": "chess-chunking",
+      "previous_authors": "Chase & Simon (1973)",
+      "verified_deposit_authors": "William G. Chase; Herbert A. Simon"
+    },
+    {
+      "id": "chess-chunk-revisit",
+      "previous_authors": "Gobet & Simon (1998)",
+      "verified_deposit_authors": "Fernand Gobet; Herbert A. Simon"
+    },
+    {
+      "id": "chess-practice-2026",
+      "previous_authors": "2026 Not All Practice Is Created Equal authors",
+      "verified_deposit_authors": "Daniel A. Southwick; Kyle W. Harwell; Garrett Wright; Joseph A. Olsen; Benjamin M. Ogles"
+    },
+    {
+      "id": "hlr-reanalysis-2026",
+      "previous_authors": "Seyed-Ali Sadegh-Zadeh, Ali Akbar Jabbari, Naghmeh Ghoochani, Ali Mohammad Fazilatfar, Hamed Atashbar, Tahereh Movahhedi, Mozafar Saadat",
+      "verified_deposit_authors": "Seyed-Ali Sadegh-Zadeh; Ali Akbar Jabbari; Naghmeh Ghoochani; Ali Mohammad Fazilatfar; Hamed Atashbar; Tahereh Movahhedi; Mozafar Saadat"
+    },
+    {
+      "id": "hlr-prospective",
+      "previous_authors": "Sadegh-Zadeh et al. (2026)",
+      "verified_deposit_authors": "Seyed-Ali Sadegh-Zadeh; Ali Akbar Jabbari; Naghmeh Ghoochani; Ali Mohammad Fazilatfar; Hamed Atashbar; Tahereh Movahhedi; Mozafar Saadat"
+    },
+    {
+      "id": "chess-opening-encoding",
+      "previous_authors": "E.E. Vasyukova & O.V. Mitina (2013)",
+      "verified_deposit_authors": "Ekaterina E. Vasyukova; Olga V. Mitina"
+    },
+    {
+      "id": "mnemonic-variability",
+      "previous_authors": "Emily T. Cowan, Yiwen Zhang, Benjamin M. Rottman, Vishnu P. Murty (2024)",
+      "verified_deposit_authors": "Emily T. Cowan; Yiwen Zhang; Benjamin M. Rottman; Vishnu P. Murty"
+    },
+    {
+      "id": "u-behavior",
+      "previous_authors": "James E. Folkestad, Hannah Hausman, Marcia Moraes, Katriana Popichak, Jennifer McLean, Erica Suchman, Thomas Rausch (2026)",
+      "verified_deposit_authors": "James E. Folkestad; Hannah Hausman; Marcia Moraes; Katriana Popichak; Jennifer McLean; Erica Suchman; Thomas Rausch"
+    },
+    {
+      "id": "sequence-strategy",
+      "previous_authors": "Guochun Yang & Jiefeng Jiang (2025)",
+      "verified_deposit_authors": "Guochun Yang; Jiefeng Jiang"
+    },
+    {
+      "id": "chess-novice-chunks",
+      "previous_authors": "Pertti Saariluoma & Tei Laine (2001)",
+      "verified_deposit_authors": "Pertti Saariluoma; Tei Laine"
+    },
+    {
+      "id": "mcq-pacing",
+      "previous_authors": "Gesa van den Broek, Cyril Brom, Filip Dechterenko, Tamara van Gog, Kristina Volná (2026)",
+      "verified_deposit_authors": "Cyril Brom; Tamara van Gog; Filip Děchtěrenko; Kristina Volná; Gesa van den Broek"
+    },
+    {
+      "id": "chrest-competing-explanation",
+      "previous_authors": "Fernand Gobet (2001)",
+      "verified_deposit_authors": "Fernand Gobet"
+    },
+    {
+      "id": "chrest-author-reply",
+      "previous_authors": "Pertti Saariluoma & Tei Laine (2001)",
+      "verified_deposit_authors": "Pertti Saariluoma; Tei Laine"
+    },
+    {
+      "id": "reconsolidation-failed",
+      "previous_authors": "Tom E. Hardwicke, Mahdi Taqi, David R. Shanks (2016)",
+      "verified_deposit_authors": "Tom E. Hardwicke; Mahdi Taqi; David R. Shanks"
+    },
+    {
+      "id": "interference-retrieval",
+      "previous_authors": "Justin C. Hulbert, Meredith C. Anderson, Michael C. Anderson (2020)",
+      "verified_deposit_authors": "Justin C. Hulbert; Michael C. Anderson"
+    },
+    {
+      "id": "context-transfer",
+      "previous_authors": "William R. Cox, S. Dobbelaar, M. Meeter, M. Kindt, V. A. van Ast (2021)",
+      "verified_deposit_authors": "Wouter R. Cox; Simone Dobbelaar; Martijn Meeter; Merel Kindt; Vanessa A. van Ast"
+    },
+    {
+      "id": "list-strength",
+      "previous_authors": "Jeremy B. Caplan, Dominic Guitard (2026)",
+      "verified_deposit_authors": "Jeremy B. Caplan; Dominic Guitard"
+    },
+    {
+      "id": "spacing-feedback-corrected",
+      "previous_authors": "Angelo Belardi, Salome Pedrett, Nicolas Rothen, Thomas P. Reber (2021; correction 2025)",
+      "verified_deposit_authors": "Angelo Belardi; Salome Pedrett; Nicolas Rothen; Thomas P. Reber"
+    },
+    {
+      "id": "consolidation-spacing",
+      "previous_authors": "Yifeixue Yang, Ziyi Huang, Yun Yang, Mingxia Fan, Dazhi Yin (2025)",
+      "verified_deposit_authors": "Yifeixue Yang; Ziyi Huang; Yun Yang; Mingxia Fan; Dazhi Yin"
+    },
+    {
+      "id": "vdvelde-2026-timescales",
+      "previous_authors": "van der Velde, Sense, Borst, van Rijn (2026)",
+      "verified_deposit_authors": "Maarten van der Velde; Florian Sense; Jelmer P. Borst; Hedderik van Rijn"
+    },
+    {
+      "id": "select-2021-item-selection",
+      "previous_authors": "Upadhyay, Lancashire, Moser, Gomez-Rodriguez (2021)",
+      "verified_deposit_authors": "Utkarsh Upadhyay; Graham Lancashire; Christoph Moser; Manuel Gomez-Rodriguez"
+    },
+    {
+      "id": "vdvelde-2024-coldstart",
+      "previous_authors": "van der Velde, Sense, Borst, van Rijn (2024)",
+      "verified_deposit_authors": "Maarten van der Velde; Florian Sense; Jelmer P. Borst; Hedderik van Rijn"
+    },
+    {
+      "id": "motz-2017-spacing-engagement",
+      "previous_authors": "Motz, de Leeuw, Carvalho, Liang, Goldstone (2017)",
+      "verified_deposit_authors": "Benjamin A. Motz; Joshua R. de Leeuw; Paulo F. Carvalho; Kaley L. Liang; Robert L. Goldstone"
+    },
+    {
+      "id": "gong-2015-chess-chunks",
+      "previous_authors": "Yanfei Gong, K. Anders Ericsson, Jerad H. Moxley (2015)",
+      "verified_deposit_authors": "Yanfei Gong; K. Anders Ericsson; Jerad H. Moxley"
+    },
+    {
+      "id": "lane-chang-declarative-chess",
+      "previous_authors": "David M. Lane & Yi-Hao Chang (2018)",
+      "verified_deposit_authors": "David M. Lane; Yu-Hsuan A. Chang"
+    },
+    {
+      "id": "walsh-session-distribution",
+      "previous_authors": "Matthew M. Walsh, Michael A. Krusmark, Tiffany Jastrembski, Devon A. Hansen, Kimberly A. Honn, Glenn Gunzelmann (2022 online)",
+      "verified_deposit_authors": "Matthew M. Walsh; Michael A. Krusmark; Tiffany Jastrembski; Devon A. Hansen; Kimberly A. Honn; Glenn Gunzelmann"
+    },
+    {
+      "id": "bailes-sleep-interference",
+      "previous_authors": "Carrie Bailes, Mary Caldwell, Erin J. Wamsley, Matthew A. Tucker (2020)",
+      "verified_deposit_authors": "Carrie Bailes; Mary Caldwell; Erin J. Wamsley; Matthew A. Tucker"
+    },
+    {
+      "id": "holm-retrieval-satisfaction",
+      "previous_authors": "Linus Holm, Michael Wells (2023)",
+      "verified_deposit_authors": "Linus Holm; Michael Wells"
+    },
+    {
+      "id": "higham-spaced-restudy",
+      "previous_authors": "Philip A. Higham, Greta M. Fastrich, Jade S. Pickering, Rosalind Potts, Kou Murayama, Julie A. Hadwin (2023)",
+      "verified_deposit_authors": "Philip A. Higham; Greta M. Fastrich; Rosalind Potts; Kou Murayama; Jade S. Pickering; Julie A. Hadwin"
+    },
+    {
+      "id": "pavlik-anderson-activation-2005",
+      "previous_authors": "Philip I. Pavlik Jr., John R. Anderson (2005)",
+      "verified_deposit_authors": "Philip I. Pavlik; John R. Anderson"
+    },
+    {
+      "id": "ppe-evaluation-2018",
+      "previous_authors": "Matthew M. Walsh, Kevin A. Gluck, Glenn Gunzelmann, Tiffany Jastrzembski, Michael Krusmark (2018)",
+      "verified_deposit_authors": "Matthew M. Walsh; Kevin A. Gluck; Glenn Gunzelmann; Tiffany Jastrzembski; Michael Krusmark"
+    },
+    {
+      "id": "kumarlumosity-models-2022",
+      "previous_authors": "Aakriti Kumar, Aaron S. Benjamin, Andrew Heathcote, Mark Steyvers (2022)",
+      "verified_deposit_authors": "Aakriti Kumar; Aaron S. Benjamin; Andrew Heathcote; Mark Steyvers"
+    },
+    {
+      "id": "scale-invariant-2026",
+      "previous_authors": "Martin Riopel, Patrice Potvin (2026)",
+      "verified_deposit_authors": "Martin Riopel; Patrice Potvin"
+    },
+    {
+      "id": "walsh-relearning-comparison",
+      "previous_authors": "Matthew M. Walsh et al. (2018)",
+      "verified_deposit_authors": "Matthew M. Walsh; Kevin A. Gluck; Glenn Gunzelmann; Tiffany Jastrzembski; Michael Krusmark; Jay I. Myung; Mark A. Pitt; Ran Zhou"
+    },
+    {
+      "id": "einstellung-2008",
+      "previous_authors": null,
+      "verified_deposit_authors": "Merim Bilalić; Peter McLeod; Fernand Gobet"
+    },
+    {
+      "id": "einstellung-2013",
+      "previous_authors": null,
+      "verified_deposit_authors": "Heather Sheridan; Eyal M. Reingold"
+    },
+    {
+      "id": "blindfold-1991",
+      "previous_authors": null,
+      "verified_deposit_authors": "Pertti Saariluoma"
+    },
+    {
+      "id": "auditory-chess-1989",
+      "previous_authors": null,
+      "verified_deposit_authors": "Pertti Saariluoma"
+    },
+    {
+      "id": "functional-figure-1998",
+      "previous_authors": null,
+      "verified_deposit_authors": "Pertti Saariluoma Virpi Kalakoski"
+    },
+    {
+      "id": "blindfold-distractors-2005",
+      "previous_authors": null,
+      "verified_deposit_authors": "Guillermo Campitelli; Fernand Gobet"
+    },
+    {
+      "id": "chrest-review-2015",
+      "previous_authors": null,
+      "verified_deposit_authors": "Fernand Gobet; Peter C. R. Lane; Martyn Lloyd-Kelly"
+    },
+    {
+      "id": "novice-cognitive-2026",
+      "previous_authors": null,
+      "verified_deposit_authors": "Isidoro Astudillo-Sandoval; Javier Sanchez-Lopez; Marika Berchicci; Alma Janeth Moreno-Aguirre; Bernarda Tellez-Alanis; Gerardo Maldonado-Paz"
+    }
+  ]
+}

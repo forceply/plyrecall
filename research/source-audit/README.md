@@ -35,3 +35,6 @@ PEERS public CC0 repeated-session exploratory prediction and exact 96-file manif
 
 ## Seventh-pass evidence
 model-family-audit.md and memory-policy-oracles.py add ACT-R/PPE, Bayesian uncertainty and alternative policy assumptions. CI 48590797522 passed; artifact and checksum manifest retained. Mathematical counterexamples only, not calibrated human simulation or algorithm admission. Corrected MEMORIZE commentary citation and verified Pavlik/Anderson DOI.
+
+## Eighth-pass evidence
+chess-transfer-audit.md, chess_specialization_controls.py, two Crossref bibliographic batches, bibliographic correction log and pinned-license-audit.json. CI 48679666779 passed; mathematical evidence preserved. Source screenshot unavailable; extracted text used. Proposed human study awaits owner/reviewer approval; no participant enrollment. All claims remain pending independent review.
