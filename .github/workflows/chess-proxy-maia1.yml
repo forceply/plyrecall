@@ -24,6 +24,11 @@ jobs:
           git -C /tmp/lc0 remote add origin https://github.com/LeelaChessZero/lc0.git
           git -C /tmp/lc0 fetch --depth=1 origin 33195d50e90e78d1cf8e4e6587d9bf39d1a1a5d0
           git -C /tmp/lc0 checkout --detach FETCH_HEAD
+          # Upstream Python-only target omitted common_files (including net.pb.h)
+          # and python_chess.cc uses an undeclared namespace alias.
+          # These two build-only corrections leave model/encoder/policy code unchanged.
+          python3 research/chess-proxies/patch-lc0-bindings.py /tmp/lc0
+          git -C /tmp/lc0 diff
           python3 -m pip install --no-build-isolation /tmp/lc0 --config-settings=setup-args=-Dlc0=false --config-settings=setup-args=-Dgtest=false --config-settings=setup-args=-Dispc=false --config-settings=setup-args=-Dplain_cuda=false --config-settings=setup-args=-Donnx=false --config-settings=setup-args=-Ddag_classic=false --config-settings=compile-args=-j2
       - run: python3 research/chess-proxies/maia1.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
