@@ -1,0 +1,40 @@
+name: Chess proxy cross-language integration
+on:
+  workflow_dispatch:
+  push:
+    branches: [openspec/qualify-chess-behavior-proxies]
+    paths: [.github/workflows/chess-proxy-cross-language.yml]
+permissions:
+  contents: read
+jobs:
+  rust-python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: d2b2269641514d4335c4f6a63cecdd50fba8c6a1
+          path: agent-d-fixture
+          persist-credentials: false
+      - run: python3 -m pip install chess==1.11.2
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: |
+          python3 research/chess-proxies/cross_language_fixture.py /tmp/plyrecall-chess-requests.json
+          mkdir -p agent-d-fixture/crates/plyrecall-lab/examples
+          cp research/chess-proxies/cross_language_smoke.rs agent-d-fixture/crates/plyrecall-lab/examples/agent_c_cross_language.rs
+          cd agent-d-fixture
+          cargo +1.97.1 run --locked -p plyrecall-lab --example agent_c_cross_language -- "$GITHUB_WORKSPACE/research/chess-proxies/behavior_adapter.py" /tmp/plyrecall-chess-requests.json
+  neural-wire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install chess==1.11.2 zstandard==0.23.0
+      - run: python3 -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python3 -m pip install 'git+https://github.com/CSSLab/maia3.git@1e13597c42d4858b7cfd7cfdae01e297263364b2'
+      - run: python3 research/chess-proxies/live_adapter_smoke.py
