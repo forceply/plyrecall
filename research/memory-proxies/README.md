@@ -18,6 +18,7 @@ The canonical reproducible procedures are the branch GitHub workflows, each pins
 | 6 | post-pilot personalized readouts and generative replay | phase6-review.md | 48571119054 |
 | 7 | CC BY Wilschut et al. adaptive speech/typing cued recall | phase7-review.md | 48584935778, 48585825741 |
 | 8 | trained GRU/LSTM recognition prediction | phase8-review.md | 48584714987 |
+| 9 | teacher-forced versus generated trajectory diagnosis | phase9-review.md | 48679520252 |
 
 The phase-specific evidence files in evidence/ are checksum-addressed. The original review-dossier.md describes phase 1 only; later conclusions supersede its then-current scope/status. Reproduction of every package transitive dependency is not fully hash-locked (explicitly documented); evidence artifacts themselves are checksummed.
 
@@ -25,7 +26,7 @@ The phase-specific evidence files in evidence/ are checksum-addressed. The origi
 
 C0: CI engineering and integrity tests passed for listed runs, independent reviewer acceptance pending. C1: exploratory held-out prediction across short-term free recall, multi-day free recall, category recall, adaptive recognition and cued recall; actual released FSRS6/7/Ebisu default library comparisons, calibrated heuristic readouts, original compact GRU/LSTM. Source and locally fitted models do not consistently dominate all holdouts. No independent confirmatory superiority claim.
 
-C2: limited protocol-specific categorical surrogates match marginal effects in Ye et al., but fixed-path adaptive recognition replay failed qualification; both fitted learners underestimate final recognition by about 12pp and substantially miss recovery, while constant control can match final marginal. No admitted general-purpose human memory environment. Context, active retrieval and speaking/typing treatment effects are protocol-specific; precise duration, broad interference/fatigue, transfer and chess constructs not validated. Do not equate recognition, free recall, cued recall, category accuracy, self-rating and actual move recall.
+C2: limited protocol-specific categorical surrogates match marginal effects in Ye et al., but fixed-path adaptive recognition replay failed qualification; both fitted learners underestimate final recognition by about 12pp and substantially miss recovery, while constant control can match final marginal. Phase9 protocol-aware personalized logistic matches 10/11 conditional targets, but every model fails recovery; full-protocol fits use other learners' final data and cannot imply novel-schedule validity. No admitted general-purpose human memory environment. Context, active retrieval and speaking/typing treatment effects are protocol-specific; precise duration, broad interference/fatigue, transfer and chess constructs not validated. Do not equate recognition, free recall, cued recall, category accuracy, self-rating and actual move recall.
 
 C3: stress tests conditional; no scheduler contest or policy winner. C4/C5: no general human causal scheduler or chess benefit established. Logged actions depend on observed outcomes, so fixed logged-path simulation is not on-policy; no counterfactual inference without overlap and credible design. Equal trials are not equal time. Median duration often beats fitted regression; no validated duration generator.
 
