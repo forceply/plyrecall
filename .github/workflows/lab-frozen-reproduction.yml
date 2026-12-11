@@ -1,0 +1,17 @@
+name: Research lab frozen reproduction
+on:
+  push:
+    branches: [openspec/establish-research-ci-lab]
+    paths: [.github/workflows/lab-frozen-reproduction.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    uses: ./.github/workflows/lab-experiments.yml
+    with:
+      revision: 70e3ee2bde4a5682c273377dae745d9817b7390b
+      protocol_sha256: e31ac672f8f51ba427db0a38595fdc0bf942c6c879106a1b0436237b0994da89
+      canonical_sha256: 5800f703393a11455603d987a386360c45d37f700d2d63c3c7afe15c11048e06
+      profile: scale
+      seeds_per_shard: '32'

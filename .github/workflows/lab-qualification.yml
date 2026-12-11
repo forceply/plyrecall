@@ -30,6 +30,7 @@ jobs:
       - run: python3 scripts/test_paired_clusters.py
       - run: cargo +1.97.1 build -p plyrecall-lab --locked
       - run: python3 scripts/check_lab_oracles.py target/debug/plyrecall-lab
+      - run: target/debug/plyrecall-lab bridge-contract python3
       - run: target/debug/plyrecall-lab external-smoke research/lab/smoke.json python3 research/lab/external_fixture.py
       - run: python3 scripts/check_sources.py
       - run: npx --yes @fission-ai/openspec@1.13.0 validate --all --strict

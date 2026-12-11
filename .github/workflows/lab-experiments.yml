@@ -11,7 +11,7 @@ on:
         required: true
         options: ['8', '32', '128']
       revision:
-        description: Exact source SHA to reproduce (must match dispatch ref)
+        description: Exact source SHA to check out and reproduce
         type: string
         required: true
       protocol_sha256:
@@ -22,10 +22,27 @@ on:
         description: Expected canonical output SHA-256 for independent reproduction (empty for new development experiment)
         type: string
         required: false
+  workflow_call:
+    inputs:
+      profile:
+        type: string
+        required: true
+      seeds_per_shard:
+        type: string
+        required: true
+      revision:
+        type: string
+        required: true
+      protocol_sha256:
+        type: string
+        required: true
+      canonical_sha256:
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
-  group: lab-experiment-${{ github.ref }}-${{ inputs.profile }}
+  group: lab-experiment-${{ inputs.revision }}-${{ inputs.profile }}
   cancel-in-progress: false
 jobs:
   experiment:
@@ -39,12 +56,14 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ inputs.revision }}
           persist-credentials: false
       - name: Verify requested immutable revision
         env:
           EXPECTED: ${{ inputs.revision }}
           PROTOCOL: ${{ inputs.protocol_sha256 }}
         run: |
+          [[ "$EXPECTED" =~ ^[0-9a-f]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$EXPECTED"
           python3 scripts/research_lab.py check --expected-protocol-sha256 "$PROTOCOL"
       - run: rustup toolchain install 1.97.1 --profile minimal
@@ -74,6 +93,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ inputs.revision }}
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -87,6 +107,7 @@ jobs:
           PROTOCOL: ${{ inputs.protocol_sha256 }}
           CANONICAL: ${{ inputs.canonical_sha256 }}
         run: |
+          [[ "$EXPECTED" =~ ^[0-9a-f]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$EXPECTED"
           python3 scripts/research_lab.py check --expected-protocol-sha256 "$PROTOCOL"
           extra=()

@@ -83,6 +83,107 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         println!("External fixture matched native observations and probes");
         return Ok(());
     }
+    if args.len() == 3 && args[1] == "bridge-contract" {
+        use plyrecall_lab::external::Bridge;
+        use serde_json::json;
+        use std::time::Duration;
+        let script = "import sys,json,time\nfor line in sys.stdin:\n m=json.loads(line)\n if m['operation']=='slow': time.sleep(0.15)\n if m['operation']=='bad': m['request_id']+=1\n print(json.dumps({'schema_version':1,'request_id':m['request_id'],'payload':None}),flush=True)";
+        let mut b = Bridge::launch_with_initial_timeout(
+            &args[2],
+            &["-u", "-c", script],
+            Duration::from_millis(1),
+        )?;
+        if b.request("slow", json!(null)).is_ok()
+            || !matches!(b.request("fast", json!(null)), Err(e) if e == "bridge is no longer usable")
+        {
+            return Err("timeout did not poison bridge".into());
+        }
+        let mut b = Bridge::launch_with_initial_timeout(
+            &args[2],
+            &["-u", "-c", script],
+            Duration::from_secs(2),
+        )?;
+        if b.request("slow", json!(null))? != serde_json::Value::Null
+            || b.request("fast", json!(null))? != serde_json::Value::Null
+            || b.request("bad", json!(null)).is_ok()
+            || !matches!(b.request("fast", json!(null)), Err(e) if e == "bridge is no longer usable")
+        {
+            return Err("bridge response validation mismatch".into());
+        }
+        println!("Cold timeout, valid exchanges and failure-closed response contract passed");
+        return Ok(());
+    }
+    if args.len() == 5 && args[1] == "neural-interop" {
+        use plyrecall_lab::chess_behavior::{
+            ChessRequest, ChessResponse, CozyLegalOracle, ExternalChessBehavior, Variant, evaluate,
+        };
+        use plyrecall_lab::external::Bridge;
+        use std::time::{Duration, Instant};
+        const REVISION: &str =
+            "maia3-5m-ba14208b2992d85502f5fb501934abf6aaaeb355e9f3fdf90e326911f562524f";
+        let fixtures: Vec<ChessRequest> =
+            serde_json::from_str(&std::fs::read_to_string(&args[2])?)?;
+        if fixtures.len() < 6
+            || fixtures[0].variant != Variant::Standard
+            || fixtures[1].variant != Variant::Standard
+            || fixtures[5].variant != Variant::Chess960
+        {
+            return Err("incorrect neural fixtures".into());
+        }
+        let cold = Instant::now();
+        let mut predictor = ExternalChessBehavior(Bridge::launch_with_initial_timeout(
+            &args[3],
+            &[&args[4], "maia3"],
+            Duration::from_secs(120),
+        )?);
+        let mut reversed = fixtures[1].clone();
+        reversed.legal_moves.reverse();
+        let mut missing = fixtures[0].clone();
+        missing.mover_rating = None;
+        let requests = [
+            &fixtures[0],
+            &fixtures[1],
+            &reversed,
+            &fixtures[5],
+            &missing,
+        ];
+        let mut vectors = Vec::new();
+        let mut timings = Vec::new();
+        let mut unsupported = 0;
+        for (i, request) in requests.iter().enumerate() {
+            let start = if i == 0 { cold } else { Instant::now() };
+            let response = evaluate(&CozyLegalOracle, &mut predictor, request, REVISION, 1e-6)?;
+            timings.push(start.elapsed().as_secs_f64());
+            match response {
+                ChessResponse::Supported { probabilities, .. } if i < 3 => {
+                    if !probabilities
+                        .iter()
+                        .any(|p| (*p - probabilities[0]).abs() > 1e-8)
+                    {
+                        return Err("unexpected uniform neural distribution".into());
+                    }
+                    vectors.push(probabilities);
+                }
+                ChessResponse::Unsupported { .. } if i >= 3 => unsupported += 1,
+                _ => return Err("neural support scope mismatch".into()),
+            }
+        }
+        if vectors[1]
+            .iter()
+            .zip(vectors[2].iter().rev())
+            .any(|(a, b)| (a - b).abs() > 1e-10)
+        {
+            return Err("neural legal-order probability mismatch".into());
+        }
+        println!(
+            "{}",
+            serde_json::json!({"status":"passed","scope":"engineering interoperability only","model_revision":REVISION,
+            "supported":vectors.len(),"unsupported":unsupported,"permutation_parity":true,
+            "cold_first_exchange_seconds":timings[0],"subsequent_exchange_seconds":&timings[1..],
+            "cold_timeout_seconds":120,"subsequent_timeout_seconds":5})
+        );
+        return Ok(());
+    }
     if args.len() == 5 && args[1] == "chess-interop" {
         use plyrecall_lab::chess_behavior::{
             ChessRequest, ChessResponse, CozyLegalOracle, ExternalChessBehavior, Variant, evaluate,

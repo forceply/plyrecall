@@ -15,9 +15,23 @@ pub struct Bridge {
     rx: Receiver<Result<Value, String>>,
     sequence: u64,
     failed: bool,
+    initial_timeout: Duration,
 }
 impl Bridge {
     pub fn launch(program: &str, args: &[&str]) -> Result<Self, String> {
+        Self::launch_with_initial_timeout(program, args, TIMEOUT)
+    }
+
+    /// First exchange may include trusted model initialization. Every later
+    /// exchange retains the ordinary five-second bound.
+    pub fn launch_with_initial_timeout(
+        program: &str,
+        args: &[&str],
+        initial_timeout: Duration,
+    ) -> Result<Self, String> {
+        if initial_timeout.is_zero() || initial_timeout > Duration::from_secs(120) {
+            return Err("invalid initial response timeout".into());
+        }
         let mut child = Command::new(program)
             .args(args)
             .stdin(Stdio::piped())
@@ -66,6 +80,7 @@ impl Bridge {
             rx,
             sequence: 0,
             failed: false,
+            initial_timeout,
         })
     }
     pub fn request(&mut self, operation: &str, payload: Value) -> Result<Value, String> {
@@ -97,7 +112,12 @@ impl Bridge {
             return Err("external request too large".into());
         }
         self.tx.send(data).map_err(|e| e.to_string())?;
-        let response = self.rx.recv_timeout(TIMEOUT).map_err(|e| e.to_string())??;
+        let timeout = if self.sequence == 1 {
+            self.initial_timeout
+        } else {
+            TIMEOUT
+        };
+        let response = self.rx.recv_timeout(timeout).map_err(|e| e.to_string())??;
         if response.get("schema_version").and_then(Value::as_u64) != Some(1)
             || response.get("request_id") != Some(&id)
         {
@@ -178,5 +198,20 @@ impl Learner for ExternalLearner {
             return Err("observe must acknowledge null".into());
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn initial_timeout_bounds_reject_without_spawning() {
+        for timeout in [Duration::ZERO, Duration::from_secs(121)] {
+            assert!(
+                matches!(Bridge::launch_with_initial_timeout("not-a-real-program", &[], timeout),
+                Err(e) if e == "invalid initial response timeout")
+            );
+        }
     }
 }

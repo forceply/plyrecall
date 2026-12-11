@@ -7,12 +7,12 @@
 
 - [x] 2.1 Implement tiny exact graph oracles and synthetic baseline smoke fixtures, not human validation. Independent reference and cross-platform flat qualification passed in 48679710791.
 - [x] 2.2 Implement explicit virtual clock, waiting, cost accounting, paired seeds, null control and native/trusted external interfaces. GitHub qualification passed in 48679710791.
-- [ ] 2.3 Integrate admitted graph, move, opponent and transfer adapters and richer B/C learner contracts. Synthetic graph and replaceable evaluator interfaces implemented; B/C engineering interoperability passed. Graph engineering qualification passed in 48682818239; actual proxy admission remains open.
+- [ ] 2.3 Integrate admitted graph, move, opponent and transfer adapters and richer B/C learner contracts. Synthetic graph and replaceable evaluator interfaces implemented; B/C engineering interoperability passed. Graph engineering qualification passed in 48682818239; timed actual neural interoperability implemented, CI pending; actual proxy admission remains open.
 - [ ] 2.4 Establish independently held final evaluation manifests, isolation and split/admission safeguards. Split verifier passed CI; final holdout custody and independently enforced isolation remain reviewer-owned.
 
 ## 3. Qualification
 
-- [ ] 3.1 Build manually dispatched sharded GitHub-hosted CI and aggregation; test failure paths and reproducibility. Qualification passed on all three platforms; manual dispatch registration on default branch and frozen reproduction execution remain open.
+- [ ] 3.1 Build manually dispatched sharded GitHub-hosted CI and aggregation; test failure paths and reproducibility. Qualification passed on all three platforms; dedicated pinned workflow-call reproduction implemented; CI pending, general manual dispatch registration on default branch remains open.
 - [ ] 3.2 Qualify statistical inference, sensitivity, equal-budget estimand, and larger resource workloads under a reviewed protocol. Synthetic sensitivity and 768-run scale job passed; paired cluster/subgroup and graph follow-up passed in 48682818239; reviewer acceptance pending.
 
 ## 4. Review
