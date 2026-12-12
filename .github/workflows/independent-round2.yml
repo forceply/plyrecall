@@ -1,0 +1,35 @@
+name: Independent correction qualification
+on:
+  push:
+    branches: [openspec/freeze-proxy-admission-gate]
+    paths: ['research/independent-review/round2*', '.github/workflows/independent-round2.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          git worktree add --detach "$RUNNER_TEMP/lab" 8791282a30944825294d7e16b224897af7671054
+          mkdir -p "$RUNNER_TEMP/lab/crates/plyrecall-lab/tests"
+          cp research/independent-review/round2_budget.rs "$RUNNER_TEMP/lab/crates/plyrecall-lab/tests/reviewer_round2.rs"
+          rustup toolchain install 1.97.1 --profile minimal
+          cargo +1.97.1 build --manifest-path "$RUNNER_TEMP/lab/Cargo.toml" -p plyrecall-lab --locked
+      - run: |
+          mkdir -p evidence
+          set -o pipefail
+          python3 research/independent-review/round2.py "$RUNNER_TEMP/lab/target/debug/plyrecall-lab" | tee evidence/round2.json
+          cargo +1.97.1 test --manifest-path "$RUNNER_TEMP/lab/Cargo.toml" -p plyrecall-lab --locked --test reviewer_round2 2>&1 | tee evidence/budget.txt
+          (cd evidence && sha256sum round2.json budget.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-round2
+          path: evidence/
+          retention-days: 30
+
