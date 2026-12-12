@@ -6,7 +6,12 @@ use plyrecall::{
 use std::{hint::black_box, time::Instant};
 fn main() {
     let n: usize = std::env::args().nth(1).unwrap().parse().unwrap();
-    let mut model = OpponentIndex::new(30.).unwrap();
+    let selected = std::env::args().nth(2).as_deref() == Some("selected");
+    let mut model = if selected {
+        OpponentIndex::for_players(30., [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]).unwrap()
+    } else {
+        OpponentIndex::new(30.).unwrap()
+    };
     let mut x = 17u64;
     let mut next = || {
         x = x.wrapping_mul(6364136223846793005).wrapping_add(1);
@@ -37,7 +42,11 @@ fn main() {
     let mut lat = Vec::new();
     for _ in 0..10000 {
         let pos = next() % 1000;
-        let player = next() % 500;
+        let player = if selected {
+            next() % 10 + 1
+        } else {
+            next() % 500
+        };
         let q = Query {
             position: pos,
             player: Some(player),
@@ -80,7 +89,7 @@ fn main() {
     black_box(reach::compute(&nodes, 0, 40).unwrap());
     let reach = t.elapsed().as_secs_f64();
     println!(
-        "{{\"observations\":{n},\"build_seconds\":{build},\"prediction_p50_ns\":{},\"prediction_p95_ns\":{},\"prediction_p99_ns\":{},\"updates_1000_seconds\":{updates},\"dag_5000_h40_seconds\":{reach}}}",
+        "{{\"observations\":{n},\"selected_ten_players\":{selected},\"build_seconds\":{build},\"prediction_p50_ns\":{},\"prediction_p95_ns\":{},\"prediction_p99_ns\":{},\"updates_1000_seconds\":{updates},\"dag_5000_h40_seconds\":{reach}}}",
         lat[5000], lat[9500], lat[9900]
     );
 }

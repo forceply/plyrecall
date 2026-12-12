@@ -66,3 +66,15 @@ pub fn population(stats: &OpeningStatistics, legal: &[Move]) -> Result<NativePop
         terminal_records,
     })
 }
+
+/// Resolve canonical chess identity and legal native move words from a valid
+/// board whose check caches are current. No hash-only equivalence.
+pub fn board_query(
+    registry: &mut PositionRegistry,
+    board: &gigachess::Board,
+) -> (Position, Vec<Move>) {
+    let position = registry.intern(&ExactPosition::from_board(board));
+    let mut legal: Vec<_> = board.legal_moves().iter().map(|m| m.word()).collect();
+    legal.sort_unstable();
+    (position, legal)
+}

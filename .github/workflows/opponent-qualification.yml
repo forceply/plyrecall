@@ -2,7 +2,7 @@ name: Agent I opponent model qualification
 on:
   push:
     branches: [openspec/implement-opponent-aware-repertoire-models]
-    paths: ['crates/plyrecall/**', 'Cargo.lock', 'research/opponents/**', '.github/workflows/opponent-qualification.yml']
+    paths: ['crates/plyrecall/**', 'crates/plyrecall-lab/src/opponents.rs', 'Cargo.lock', 'research/opponents/**', '.github/workflows/opponent-qualification.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -65,6 +65,7 @@ jobs:
           for n in 25000 100000 1000000; do
             /usr/bin/time -v -o evidence/rss-$n.txt target/release/examples/opponent_perf "$n" > evidence/perf-$n.json
           done
+          /usr/bin/time -v -o evidence/rss-1000000-selected.txt target/release/examples/opponent_perf 1000000 selected > evidence/perf-1000000-selected.json
           (cd evidence && sha256sum *.txt *.json > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -73,3 +74,46 @@ jobs:
           path: evidence/
           retention-days: 30
 
+  phase2-adapter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal --component clippy
+      - run: |
+          git worktree add --detach /tmp/agent-e 6472fdb468b176fe17aeb614b3793f51b413d685
+          cp crates/plyrecall/src/{opponent,reach}.rs /tmp/agent-e/crates/plyrecall/src/
+          cp crates/plyrecall-lab/src/opponents.rs /tmp/agent-e/crates/plyrecall-lab/src/
+          printf '\npub mod opponent;\npub mod reach;\n' >> /tmp/agent-e/crates/plyrecall/src/lib.rs
+          printf '\npub mod opponents;\n' >> /tmp/agent-e/crates/plyrecall-lab/src/lib.rs
+          cd /tmp/agent-e
+          cargo +1.97.1 test -p plyrecall-lab --locked opponents::tests
+          cargo +1.97.1 clippy -p plyrecall-lab --lib --locked -- -D warnings
+  behavioral-development:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach /tmp/agent-c e76878430ecb22a25520b4700995acca31ef1f95
+      - run: python3 -m pip install chess==1.11.2 zstandard==0.23.0
+      - run: python3 -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python3 -m pip install 'git+https://github.com/CSSLab/maia3.git@1e13597c42d4858b7cfd7cfdae01e297263364b2'
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: cargo +1.97.1 build --release --locked --example opponent_probe
+      - run: |
+          mkdir -p evidence
+          set -o pipefail
+          python3 research/opponents/development.py /tmp/agent-c | tee evidence/behavioral-development.json
+          (cd evidence && sha256sum behavioral-development.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: agent-i-behavioral-development
+          path: evidence/
+          retention-days: 30

@@ -10,6 +10,6 @@
 
 ## 3. Native integration and qualification
 - [x] Implement optional ChessDB exact-key and native aggregate adapter.
-- [ ] Verify historical Rust parity and synthetic scale CI; retain immutable receipts.
+- [x] Verify historical Rust parity and synthetic scale CI; retain immutable receipts.
 - [ ] Qualify native driver retrieval, selective indexing and optional real neural adapter costs/rights.
 - [ ] Provide final independent-review dossier and Agent E integrated acceptance.

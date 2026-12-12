@@ -10,6 +10,7 @@ pub type Result<T> = std::result::Result<T, &'static str>;
 pub struct Context {
     pub rating_band: Option<u16>,
     pub time_control: Option<u16>,
+    /// Family must be known at the decision, not a final game ECO label.
     pub opening_family: Option<u32>,
 }
 #[derive(Clone, Copy, Debug)]
@@ -86,6 +87,8 @@ pub struct Prediction {
     pub probabilities: Vec<f64>,
     pub population_observations: u64,
     pub personal_observations: u64,
+    /// False when this player was not tracked; zero counts then do not mean known cold-start.
+    pub personal_history_tracked: bool,
     pub context_observations: u64,
     /// Kish effective support of the selected evidence, excluding prior mass.
     pub effective_support: f64,
@@ -111,6 +114,7 @@ pub struct OpponentIndex {
     latest: Option<u64>,
     half_life: f64,
     observations: u64,
+    tracked_players: Option<HashSet<Player>>,
 }
 #[derive(Debug)]
 struct Sample {
@@ -184,8 +188,23 @@ impl OpponentIndex {
             latest: None,
             half_life,
             observations: 0,
+            tracked_players: None,
         })
     }
+    /// Track only known requested opponents, while maintaining full population counts.
+    /// The set is fixed before ingestion: adding an opponent later requires
+    /// a fresh index or an independently queried historical source.
+    pub fn for_players(half_life: f64, players: impl IntoIterator<Item = Player>) -> Result<Self> {
+        let mut result = Self::new(half_life)?;
+        result.tracked_players = Some(players.into_iter().collect());
+        Ok(result)
+    }
+    fn tracks(&self, player: Player) -> bool {
+        self.tracked_players
+            .as_ref()
+            .is_none_or(|set| set.contains(&player))
+    }
+
     /// Caller validates canonical chess legality. Historical rows must be ordered;
     /// identical ticks are a batch, unavailable to forecasts at that tick.
     pub fn observe(&mut self, o: Observation) -> Result<()> {
@@ -203,6 +222,7 @@ impl OpponentIndex {
         if self.latest.is_some_and(|t| o.tick < t) {
             return Err("out-of-order observation");
         }
+        let track = self.tracks(o.player);
         for scope in scopes(o.context) {
             self.population
                 .entry((o.position, scope))
@@ -210,12 +230,14 @@ impl OpponentIndex {
                 .entry(o.action)
                 .or_default()
                 .add(o.tick, self.half_life, n);
-            self.personal
-                .entry((o.position, o.player, scope))
-                .or_default()
-                .entry(o.action)
-                .or_default()
-                .add(o.tick, self.half_life, n);
+            if track {
+                self.personal
+                    .entry((o.position, o.player, scope))
+                    .or_default()
+                    .entry(o.action)
+                    .or_default()
+                    .add(o.tick, self.half_life, n);
+            }
         }
         self.latest = Some(o.tick);
         self.observations += n;
@@ -248,6 +270,11 @@ impl OpponentIndex {
     }
     pub fn predict(&self, q: Query<'_>) -> Result<Prediction> {
         validate_legal(q.legal)?;
+        if matches!(q.model, Model::LeavePersonOut | Model::LeaveRatingOut)
+            && q.player.is_some_and(|player| !self.tracks(player))
+        {
+            return Err("leave-person-out requires tracked history");
+        }
         if self.latest.is_some_and(|t| q.as_of <= t) {
             return Err("forecast must follow all indexed observations");
         }
@@ -347,6 +374,7 @@ impl OpponentIndex {
             probabilities: p,
             population_observations: all.raw,
             personal_observations: personal.raw,
+            personal_history_tracked: q.player.is_some_and(|player| self.tracks(player)),
             context_observations: contextual.raw,
             effective_support: support,
             conditional_sd: sd,

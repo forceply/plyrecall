@@ -234,3 +234,115 @@ pub fn variation_probability(nodes: &[Node], root: usize, edges: &[usize]) -> Re
     }
     Ok(mass)
 }
+/// An event can be any union of edges (e.g. one canonical required response
+/// appearing on multiple paths). Output is first occurrence and expected count.
+/// Shared credit is not counted twice in first-hit probability.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct EventExposure {
+    pub first_hit: f64,
+    pub expected_count: f64,
+}
+pub fn event_exposure(
+    nodes: &[Node],
+    root: usize,
+    horizon: usize,
+    events: &[Vec<(usize, usize)>],
+) -> Result<Vec<EventExposure>> {
+    validate(nodes, root)?;
+    use std::collections::HashSet;
+    let mut indegree = vec![0usize; nodes.len()];
+    let edge_count = nodes.iter().map(|n| n.edges.len()).sum::<usize>();
+    for node in nodes {
+        for edge in &node.edges {
+            if let Some(j) = edge.to
+                && edge.probability > 0.
+            {
+                indegree[j] += 1;
+            }
+        }
+    }
+    let mut ready: Vec<_> = (0..nodes.len()).filter(|&i| indegree[i] == 0).collect();
+    let mut seen = 0;
+    while let Some(i) = ready.pop() {
+        seen += 1;
+        for edge in &nodes[i].edges {
+            if let Some(j) = edge.to
+                && edge.probability > 0.
+            {
+                indegree[j] -= 1;
+                if indegree[j] == 0 {
+                    ready.push(j);
+                }
+            }
+        }
+    }
+    let dag = seen == nodes.len();
+    let mut sets = Vec::with_capacity(events.len());
+    for event in events {
+        let mut set = HashSet::new();
+        for &(i, e) in event {
+            if nodes.get(i).and_then(|n| n.edges.get(e)).is_none() || !set.insert((i, e)) {
+                return Err("invalid or duplicate event edge");
+            }
+        }
+        sets.push(set);
+    }
+    let expensive = sets
+        .iter()
+        .filter(|s| !s.is_empty() && (!dag || s.len() > 1))
+        .count();
+    let work = expensive
+        .saturating_add(1)
+        .saturating_mul(nodes.len().saturating_add(edge_count))
+        .saturating_mul(horizon.saturating_add(1));
+    if work > 100_000_000 {
+        return Err("exact event reach work limit exceeded");
+    }
+    let mut current = vec![0.; nodes.len()];
+    let mut next = vec![0.; nodes.len()];
+    let mut sources = vec![0.; nodes.len()];
+    current[root] = 1.;
+    for _ in 0..horizon {
+        for (a, p) in sources.iter_mut().zip(&current) {
+            *a += p;
+        }
+        advance(nodes, &current, &mut next, None);
+        std::mem::swap(&mut current, &mut next);
+    }
+    let mut result = Vec::with_capacity(sets.len());
+    for (event, set) in events.iter().zip(&sets) {
+        let count = event
+            .iter()
+            .map(|&(i, e)| sources[i] * nodes[i].edges[e].probability)
+            .sum::<f64>();
+        let mut hit = 0.;
+        if dag && event.len() == 1 {
+            hit = count;
+        } else if !event.is_empty() && count > 0. {
+            current.fill(0.);
+            current[root] = 1.;
+            for _ in 0..horizon {
+                next.fill(0.);
+                for (i, node) in nodes.iter().enumerate() {
+                    if current[i] == 0. {
+                        continue;
+                    }
+                    for (e, edge) in node.edges.iter().enumerate() {
+                        let mass = current[i] * edge.probability;
+                        if set.contains(&(i, e)) {
+                            hit += mass;
+                        } else if let Some(j) = edge.to {
+                            next[j] += mass;
+                        }
+                    }
+                }
+                std::mem::swap(&mut current, &mut next);
+            }
+        }
+        result.push(EventExposure {
+            first_hit: hit.clamp(0., 1.),
+            expected_count: count,
+        });
+    }
+    Ok(result)
+}
