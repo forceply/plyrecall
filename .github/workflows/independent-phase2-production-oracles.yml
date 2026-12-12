@@ -1,0 +1,34 @@
+name: Independent production oracle parity
+on:
+  push:
+    branches: [openspec/qualify-exploratory-scheduler-candidates]
+    paths: ['research/independent-review/phase2/production_oracles.rs','.github/workflows/independent-phase2-production-oracles.yml']
+permissions:
+  contents: read
+jobs:
+  parity:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          git worktree add --detach ../production a784d740bd95805177b2c22b21c2b00fa6756e26
+          cp research/independent-review/phase2/production_oracles.rs ../production/crates/plyrecall/tests/reviewer_production.rs
+          (cd ../production && python scripts/phase2_verify_final.py && cargo +1.97.1 test --locked -p plyrecall --test reviewer_production --release -- --nocapture) 2>&1 | tee evidence/parity.txt
+          (cd evidence && sha256sum parity.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reviewer-production-${{ matrix.os }}
+          path: evidence/
