@@ -1,0 +1,155 @@
+name: Independent Phase 2 scored qualification
+on:
+  push:
+    branches: [openspec/qualify-exploratory-scheduler-candidates]
+    paths: ['research/independent-review/phase2/SCORED-AUTHORIZATION.json']
+permissions:
+  contents: read
+concurrency:
+  group: plyrecall-r2-one-shot
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+  CANDIDATE: 4d521bd882285cc6107fa4cd6b4619ea45f658a1
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      shards: ${{ steps.matrix.outputs.shards }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: matrix
+        run: python3 -c 'import json; print("shards="+json.dumps(list(range(192))))' >> "$GITHUB_OUTPUT"
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - shell: bash
+        run: |
+          set -euo pipefail
+          git worktree add --detach ../score-candidate "$CANDIDATE"
+          cd ../score-candidate
+          python3 scripts/phase2_verify_final.py
+          cargo +1.97.1 build --locked --release -p plyrecall-lab --bin phase2-trial
+          mkdir -p ../plyrecall/build
+          cp target/release/phase2-trial ../plyrecall/build/
+          cd ../plyrecall/build
+          sha256sum phase2-trial > SHA256SUMS
+          rustc +1.97.1 -Vv > rust.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: r2-exact-binary
+          path: build/
+          retention-days: 90
+  score:
+    needs: build
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: ${{ fromJSON(needs.build.outputs.shards) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.13.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: r2-exact-binary
+          path: build
+      - shell: bash
+        env:
+          R2_ROOT_HEX: ${{ secrets.PLYRECALL_R2_REVIEW_ROOT_V1 }}
+          SHARD: ${{ matrix.shard }}
+          REVIEW: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          evidence="$PWD/evidence"
+          (cd build && sha256sum -c SHA256SUMS && chmod +x phase2-trial)
+          binary="$PWD/build/phase2-trial"
+          git worktree add --detach ../score-candidate "$CANDIDATE"
+          cd ../score-candidate
+          (cd research/baselines && npm ci --ignore-scripts --no-audit --no-fund)
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r research/baselines/requirements.txt
+          key=$(mktemp)
+          chmod 600 "$key"
+          printf '%s' "$R2_ROOT_HEX" | python -c 'import sys; x=bytes.fromhex(sys.stdin.read()); assert len(x)==32; sys.stdout.buffer.write(x)' > "$key"
+          unset R2_ROOT_HEX
+          cg=/sys/fs/cgroup/plyrecall-score
+          trap 'rm -f "$key"; sudo rmdir "$cg" 2>/dev/null || true' EXIT
+          sudo mkdir "$cg"
+          echo +memory | sudo tee "$cg/cgroup.subtree_control" >/dev/null
+          sudo git config --global --add safe.directory "$PWD"
+          set +e
+          sudo env PATH="$PATH" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONHASHSEED=0 "$(command -v python)" scripts/phase2_final.py execute --binary "$binary" --out "$evidence/rows.jsonl" --review "$REVIEW" --root "$key" --cgroup "$cg" --shard "$SHARD"
+          status=$?
+          set -e
+          rm -f "$key"
+          if [ -f "$evidence/rows.jsonl" ]; then
+            sudo chown "$(id -u):$(id -g)" "$evidence/rows.jsonl"
+            gzip -n "$evidence/rows.jsonl"
+          fi
+          cd "$evidence"
+          printf '{"shard":%s,"exit":%s,"candidate":"%s","review":"%s"}\n' "$SHARD" "$status" "$CANDIDATE" "$REVIEW" > receipt.json
+          sha256sum *.json *.gz > SHA256SUMS
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r2-shard-${{ matrix.shard }}
+          path: evidence/
+          retention-days: 90
+  aggregate:
+    if: always() && needs.build.result == 'success'
+    needs: [build, score]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: r2-shard-*
+          path: shards
+      - shell: bash
+        env:
+          R2_ROOT_HEX: ${{ secrets.PLYRECALL_R2_REVIEW_ROOT_V1 }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence
+          git worktree add --detach ../score-candidate "$CANDIDATE"
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r ../score-candidate/research/baselines/requirements.txt
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          chmod 600 "$key"
+          printf '%s' "$R2_ROOT_HEX" | python -c 'import sys; x=bytes.fromhex(sys.stdin.read()); assert len(x)==32; sys.stdout.buffer.write(x)' > "$key"
+          unset R2_ROOT_HEX
+          for d in shards/r2-shard-*; do (cd "$d" && sha256sum -c SHA256SUMS); done
+          find shards -name rows.jsonl.gz | sort > evidence/shard-files.txt
+          python research/independent-review/phase2/scored_analysis.py --candidate-dir ../score-candidate --candidate "$CANDIDATE" --root "$key" --out evidence/secondary.json $(cat evidence/shard-files.txt) | tee evidence/secondary-receipt.json
+          rm -f "$key"
+          python ../score-candidate/scripts/phase2_aggregate.py --candidate "$CANDIDATE" --out evidence/primary.json $(cat evidence/shard-files.txt)
+          (cd evidence && sha256sum *.json shard-files.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: r2-independent-analysis
+          path: evidence/
+          retention-days: 90
