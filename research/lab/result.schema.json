@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlyRecall synthetic result v3",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "protocol",
+    "seed",
+    "learner",
+    "policy",
+    "config",
+    "study_time",
+    "elapsed_time",
+    "review_count",
+    "probe_successes",
+    "probe_total",
+    "expected_recall_sum",
+    "observations",
+    "unused_budget",
+    "wait_time",
+    "interruption_time",
+    "stop_reason"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 3
+    },
+    "protocol": {
+      "const": "synthetic-v3"
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "learner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "config": {
+      "type": "object",
+      "required": [
+        "items",
+        "horizon",
+        "budget",
+        "navigation",
+        "entry",
+        "feedback",
+        "accessibility",
+        "interruption_every",
+        "interruption_duration"
+      ],
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "study_time": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "elapsed_time": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "review_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "probe_successes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "probe_total": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "expected_recall_sum": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "item",
+          "at",
+          "recalled",
+          "duration"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "at": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "recalled": {
+            "type": "boolean"
+          },
+          "duration": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "unused_budget": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "wait_time": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "interruption_time": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stop_reason": {
+      "enum": [
+        "budget_exhausted",
+        "horizon_reached",
+        "policy_stop"
+      ]
+    }
+  }
+}

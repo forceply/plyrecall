@@ -1,0 +1,240 @@
+name: Research lab qualification
+on:
+  push:
+    branches: [openspec/establish-research-ci-lab]
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', 'scripts/check_chess_interop.py', 'scripts/check_rng_lab.py', 'scripts/check_isolation_lab.py', 'scripts/run_isolated_policy.py', 'scripts/*review_bundle.py', 'scripts/*canonical_chess_position.py', 'scripts/*paired_clusters.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
+  pull_request:
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', 'scripts/check_chess_interop.py', 'scripts/check_rng_lab.py', 'scripts/check_isolation_lab.py', 'scripts/run_isolated_policy.py', 'scripts/*review_bundle.py', 'scripts/*canonical_chess_position.py', 'scripts/*paired_clusters.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab-qualification-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  correctness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.97.1 fmt --all --check
+      - run: cargo +1.97.1 clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo +1.97.1 test --workspace --locked
+      - run: "cargo +1.97.1 test -p plyrecall-lab oracle:: --locked"
+      - run: python3 scripts/research_lab.py check
+      - run: python3 scripts/test_research_lab.py
+      - run: python3 scripts/test_evaluation_split.py
+      - run: python3 scripts/test_review_bundle.py
+      - run: python3 scripts/test_paired_clusters.py
+      - run: cargo +1.97.1 build -p plyrecall-lab --locked
+      - run: python3 scripts/check_lab_oracles.py target/debug/plyrecall-lab
+      - run: target/debug/plyrecall-lab bridge-contract python3
+      - run: target/debug/plyrecall-lab external-smoke research/lab/smoke.json python3 research/lab/external_fixture.py
+      - run: python3 scripts/check_sources.py
+      - run: npx --yes @fission-ai/openspec@1.13.0 validate --all --strict
+  smoke:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --release --locked
+      - shell: bash
+        run: |
+          mkdir -p evidence
+          binary=target/release/plyrecall-lab
+          if [ "$RUNNER_OS" = Windows ]; then binary="$binary.exe"; fi
+          python scripts/research_lab.py check > evidence/preflight.txt 2>&1 || { cat evidence/preflight.txt; exit 1; }
+          for shard in 0 1; do
+            python scripts/research_lab.py run --profile smoke --binary "$binary" --shard "$shard" --shards 2 --count 8 --output "evidence/shard-$shard" || exit 1
+          done
+          python scripts/check_rng_lab.py --binary "$binary" --output evidence/rng-audit.json
+          "$binary" graph-run research/lab/graph-smoke.json 200000 16 > evidence/graph-replay.jsonl
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lab-${{ matrix.os }}
+          path: evidence/
+          retention-days: 14
+  resources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --release --locked
+      - run: |
+          mkdir -p resource-evidence
+          for shard in 0 1 2 3; do
+            /usr/bin/time -v -o "resource-evidence/time-$shard.txt" python3 scripts/research_lab.py run --profile scale --binary target/release/plyrecall-lab --shard "$shard" --shards 4 --count 32 --output "resource-evidence/scale-$shard" || exit 1
+          done
+          python3 scripts/research_lab.py aggregate --input resource-evidence --output resource-evidence/summary.json --expected-profile scale --expected-shards 4 --expected-count 32 --expected-os Linux
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: scale-resources
+          path: resource-evidence/
+          retention-days: 14
+  robustness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --release --locked
+      - run: |
+          for profile in smoke sensitivity; do
+            python3 scripts/research_lab.py run --profile "$profile" --binary target/release/plyrecall-lab --shard 0 --shards 1 --count 16 --output "robustness/$profile/shard" || exit 1
+          done
+          python3 scripts/research_lab.py sensitivity --input robustness --output robustness/comparison.json --count 16
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sensitivity-evidence
+          path: robustness/
+          retention-days: 30
+  rich-interop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fc55c65ec8933cf2f3250be9f68f2e9ed887b104
+          path: agent-b
+          sparse-checkout: |
+            research/memory-proxies/adapter.py
+            research/memory-proxies/learners.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --locked
+      - shell: bash
+        run: |
+          mkdir -p interop
+          git -C agent-b rev-parse HEAD > interop/agent-b-revision.txt
+          sha256sum agent-b/research/memory-proxies/{adapter,learners}.py > interop/agent-b-sha256.txt
+          set -o pipefail
+          target/debug/plyrecall-lab rich-smoke python3 agent-b/research/memory-proxies/adapter.py 2>&1 | tee interop/rich-smoke.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rich-interop
+          path: interop/
+          retention-days: 30
+  chess-interop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: da9376364faf28aa3c1de01437695d23eeb30419
+          path: agent-c
+          sparse-checkout: research/chess-proxies/behavior_adapter.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 -m pip install chess==1.11.2
+      - run: python3 scripts/test_canonical_chess_position.py
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --locked
+      - run: |
+          mkdir -p chess-interop
+          git -C agent-c rev-parse HEAD > chess-interop/agent-c-revision.txt
+          sha256sum agent-c/research/chess-proxies/behavior_adapter.py > chess-interop/adapter-sha256.txt
+          python3 scripts/check_chess_interop.py --binary target/debug/plyrecall-lab --adapter agent-c/research/chess-proxies/behavior_adapter.py --output chess-interop
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chess-interop
+          path: chess-interop/
+          retention-days: 30
+  graph-qualification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --release --locked
+      - run: python3 scripts/check_graph_lab.py --binary target/release/plyrecall-lab --output graph-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: graph-evidence
+          path: graph-evidence/
+          retention-days: 30
+  isolation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --release --locked
+      - run: python3 scripts/check_isolation_lab.py --binary target/release/plyrecall-lab --output isolation-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolation-evidence
+          path: isolation-evidence/
+          retention-days: 30
+  aggregate:
+    if: always()
+    needs: [correctness, smoke, resources, robustness, rich-interop, chess-interop, graph-qualification, isolation]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: lab-*
+          path: evidence
+      - if: always()
+        run: python3 scripts/research_lab.py aggregate --input evidence --output summary.json --expected-profile smoke --expected-shards 2 --expected-count 8 --expected-os Linux,Windows,Darwin
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: always()
+        with:
+          name: graph-evidence
+          path: graph-reference
+      - if: always()
+        run: python3 scripts/check_graph_lab.py --replay-root evidence --reference graph-reference/graph-summary.json --output graph-repro-summary.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: qualification-summary
+          path: |
+            summary.json
+            graph-repro-summary.json
+          retention-days: 30
+      - if: needs.correctness.result != 'success' || needs.smoke.result != 'success' || needs.resources.result != 'success' || needs.robustness.result != 'success' || needs.rich-interop.result != 'success' || needs.chess-interop.result != 'success' || needs.graph-qualification.result != 'success' || needs.isolation.result != 'success'
+        run: exit 1

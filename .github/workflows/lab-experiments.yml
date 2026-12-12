@@ -1,0 +1,123 @@
+name: Research lab bounded experiments
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        type: choice
+        required: true
+        options: [smoke, sensitivity, scale]
+      seeds_per_shard:
+        type: choice
+        required: true
+        options: ['8', '32', '128']
+      revision:
+        description: Exact source SHA to check out and reproduce
+        type: string
+        required: true
+      protocol_sha256:
+        description: Independently retained protocol SHA-256
+        type: string
+        required: true
+      canonical_sha256:
+        description: Expected canonical output SHA-256 for independent reproduction (empty for new development experiment)
+        type: string
+        required: false
+  workflow_call:
+    inputs:
+      profile:
+        type: string
+        required: true
+      seeds_per_shard:
+        type: string
+        required: true
+      revision:
+        type: string
+        required: true
+      protocol_sha256:
+        type: string
+        required: true
+      canonical_sha256:
+        type: string
+        required: false
+permissions:
+  contents: read
+concurrency:
+  group: lab-experiment-${{ inputs.revision }}-${{ inputs.profile }}
+  cancel-in-progress: false
+jobs:
+  experiment:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - name: Verify requested immutable revision
+        env:
+          EXPECTED: ${{ inputs.revision }}
+          PROTOCOL: ${{ inputs.protocol_sha256 }}
+        run: |
+          [[ "$EXPECTED" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          python3 scripts/research_lab.py check --expected-protocol-sha256 "$PROTOCOL"
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --release --locked
+      - name: Execute bounded synthetic experiment
+        env:
+          PROFILE: ${{ inputs.profile }}
+          COUNT: ${{ inputs.seeds_per_shard }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p resources
+          /usr/bin/time -v -o resources/time.txt python3 scripts/research_lab.py run --profile "$PROFILE" --binary target/release/plyrecall-lab --shard "$SHARD" --shards 4 --count "$COUNT" --output evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: experiment-${{ matrix.shard }}
+          path: |
+            evidence/
+            resources/
+          retention-days: 30
+  aggregate:
+    if: always()
+    needs: experiment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ inputs.revision }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: experiment-*
+          path: artifacts
+      - if: always()
+        env:
+          PROFILE: ${{ inputs.profile }}
+          COUNT: ${{ inputs.seeds_per_shard }}
+          EXPECTED: ${{ inputs.revision }}
+          PROTOCOL: ${{ inputs.protocol_sha256 }}
+          CANONICAL: ${{ inputs.canonical_sha256 }}
+        run: |
+          [[ "$EXPECTED" =~ ^[0-9a-f]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          python3 scripts/research_lab.py check --expected-protocol-sha256 "$PROTOCOL"
+          extra=()
+          if [ -n "$CANONICAL" ]; then extra+=(--expected-canonical-sha256 "$CANONICAL"); fi
+          python3 scripts/research_lab.py aggregate --input artifacts --output summary.json --expected-profile "$PROFILE" --expected-shards 4 --expected-count "$COUNT" --expected-os Linux "${extra[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: experiment-summary
+          path: summary.json
+          retention-days: 30
+      - if: needs.experiment.result != 'success'
+        run: exit 1

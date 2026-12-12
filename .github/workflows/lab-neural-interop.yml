@@ -1,0 +1,73 @@
+name: Research lab timed neural interoperability
+on:
+  push:
+    branches: [openspec/establish-research-ci-lab]
+    paths: [.github/workflows/lab-neural-interop.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lab-neural-interop-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  neural-interop:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ed294da59a5011119aa0dc65ef373018a59ae792
+          path: agent-c
+          sparse-checkout: |
+            research/chess-proxies/behavior_adapter.py
+            research/chess-proxies/compare.py
+            research/chess-proxies/pilot.py
+            research/chess-proxies/pilot-manifest.json
+            research/chess-proxies/cross_language_fixture.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: |
+          mkdir -p neural-evidence
+          git rev-parse HEAD > neural-evidence/lab-revision.txt
+          git -C agent-c rev-parse HEAD > neural-evidence/adapter-revision.txt
+          sha256sum agent-c/research/chess-proxies/* > neural-evidence/adapter-sha256.txt
+          python3 --version > neural-evidence/python-version.txt
+      - run: python3 -m pip install chess==1.11.2 zstandard==0.23.0
+      - run: python3 -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python3 -m pip install 'git+https://github.com/CSSLab/maia3.git@1e13597c42d4858b7cfd7cfdae01e297263364b2'
+      - run: |
+          python3 -m pip freeze > neural-evidence/python-packages.txt
+          python3 - <<'PY' > neural-evidence/weight-provenance.json
+          import hashlib, json, pathlib, time
+          from huggingface_hub import hf_hub_download
+          start=time.monotonic()
+          repo="UofTCSSLab/Maia3-5M"
+          rev="b6559de2398d7140b985f28fd2c19fb5e47ddabe"
+          path=pathlib.Path(hf_hub_download(repo,"maia3-5m.pt",revision=rev))
+          digest=hashlib.sha256(path.read_bytes()).hexdigest()
+          assert digest=="ba14208b2992d85502f5fb501934abf6aaaeb355e9f3fdf90e326911f562524f"
+          print(json.dumps(dict(repo=repo,revision=rev,sha256=digest,size=path.stat().st_size,
+                                acquisition_seconds=time.monotonic()-start,license="AGPL-3.0")))
+          PY
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: |
+          rustc --version > neural-evidence/rustc-version.txt
+          cargo build -p plyrecall-lab --release --locked
+      - name: Execute actual neural process through Rust, offline from model hub
+        env:
+          HF_HUB_OFFLINE: '1'
+        run: |
+          python3 agent-c/research/chess-proxies/cross_language_fixture.py "$GITHUB_WORKSPACE/neural-evidence/requests.json"
+          cd agent-c
+          "$GITHUB_WORKSPACE/target/release/plyrecall-lab" neural-interop "$GITHUB_WORKSPACE/neural-evidence/requests.json" python3 research/chess-proxies/behavior_adapter.py > "$GITHUB_WORKSPACE/neural-evidence/result.json" 2> "$GITHUB_WORKSPACE/neural-evidence/stderr.txt"
+          cat "$GITHUB_WORKSPACE/neural-evidence/result.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: neural-interop-evidence
+          path: neural-evidence/
+          retention-days: 30
