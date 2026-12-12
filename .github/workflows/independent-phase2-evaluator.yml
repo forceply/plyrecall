@@ -1,0 +1,33 @@
+name: Independent Phase 2 evaluator diagnostics
+on:
+  push:
+    branches: [openspec/qualify-exploratory-scheduler-candidates]
+    paths: ['.github/workflows/independent-phase2-evaluator.yml','research/independent-review/phase2/evaluator_diagnostics.rs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          git worktree add --detach "$RUNNER_TEMP/evaluator" 6472fdb468b176fe17aeb614b3793f51b413d685
+          mkdir -p "$RUNNER_TEMP/evaluator/crates/plyrecall-lab/tests"
+          cp research/independent-review/phase2/evaluator_diagnostics.rs "$RUNNER_TEMP/evaluator/crates/plyrecall-lab/tests/reviewer_phase2.rs"
+          rustup toolchain install 1.97.1 --profile minimal
+      - run: |
+          mkdir -p phase2-evidence
+          set -o pipefail
+          cargo +1.97.1 test --manifest-path "$RUNNER_TEMP/evaluator/Cargo.toml" --locked -p plyrecall-lab --test reviewer_phase2 -- --nocapture 2>&1 | tee phase2-evidence/diagnostics.txt
+          (cd phase2-evidence && sha256sum diagnostics.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reviewer-evaluator-diagnostics
+          path: phase2-evidence/
+          retention-days: 30
