@@ -1,0 +1,62 @@
+name: Agent B reviewer round 1 corrections
+on:
+  push:
+    branches: [openspec/qualify-human-memory-proxies]
+    paths: ['research/memory-proxies/review_r1_*.py','.github/workflows/memory-proxies-review-r1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  motz:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 -m venv /tmp/b
+          /tmp/b/bin/pip install numpy==2.2.6 scipy==1.15.3
+      - working-directory: research/memory-proxies
+        run: /tmp/b/bin/python review_r1_motz.py --output /tmp/b-motz
+      - working-directory: /tmp/b-motz
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: review-r1-motz
+          path: /tmp/b-motz/
+  fsrs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      RAYON_NUM_THREADS: '2'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          cp -r research/memory-proxies/fsrs_fit /tmp/fsrs-fit
+          cd /tmp/fsrs-fit
+          python3 -c 'import tomllib; p=next(x for x in tomllib.load(open("Cargo.lock","rb"))["package"] if x["name"]=="fsrs"); assert p["version"]=="7.0.0" and p["checksum"]=="5cfbc88edd1cc96cec10317192b57cc5a5c50bd48f3144d3920b9bf5da87fa69"'
+          cargo test --locked --release
+          cargo build --locked --release
+      - run: |
+          python3 -m venv /tmp/b
+          /tmp/b/bin/pip install numpy==2.2.6 scipy==1.15.3
+          printf '%s\n' 'ebisu==2.2.0 --hash=sha256:ee333ed0de20595f2bb68dba83b07778158db3d63ad3a68c2ba370c72b6644a9' >/tmp/requirements.txt
+          /tmp/b/bin/pip install --no-deps --require-hashes -r /tmp/requirements.txt
+      - working-directory: research/memory-proxies
+        run: /tmp/b/bin/python review_r1_fsrs.py --binary /tmp/fsrs-fit/target/release/plyrecall-fsrs-fit-research --output /tmp/b-fsrs
+      - working-directory: /tmp/b-fsrs
+        run: sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: review-r1-fsrs
+          path: /tmp/b-fsrs/
