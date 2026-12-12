@@ -8,3 +8,9 @@ pub mod simulation;
 pub mod statistics;
 
 pub mod phase2;
+
+pub mod opponents;
+pub mod optimization_graph;
+pub mod reference;
+pub mod reference_environments;
+pub mod reference_external;

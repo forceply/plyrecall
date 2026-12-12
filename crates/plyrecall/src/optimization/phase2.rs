@@ -21,12 +21,12 @@ pub struct PublicPlan {
 /// Initial credit means observable prior practice, not successful recall.
 pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'static str> {
     let r = view.repertoire;
-    if goal_values.len() != r.goals.len() || view.now > view.horizon {
+    if goal_values.len() != r.goals.len() || view.now > view.study_window_end {
         return Err("invalid public planning input");
     }
     let budget = view
         .remaining_budget
-        .min(view.horizon - view.now)
+        .min(view.study_window_end - view.now)
         .min(view.session_remaining);
     let path = |i: usize| {
         r.paths
@@ -35,14 +35,17 @@ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'
             .ok_or("unknown public path")
     };
     let initial = unique_path_credit(
-        view.history
-            .iter()
-            .flat_map(|o| o.answers.iter().map(|a| a.knowledge.0)),
+        view.initial_practiced.iter().map(|k| k.0).chain(
+            view.history
+                .iter()
+                .flat_map(|o| o.answers.iter().map(|a| a.knowledge.0)),
+        ),
     );
     let actions = r
         .actions
         .iter()
-        .map(|a| {
+        .enumerate()
+        .map(|(i, a)| {
             if !a.cost.valid() {
                 return Err("invalid public cost bounds");
             }
@@ -50,7 +53,7 @@ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'
                 credits: path(a.path.index())?,
                 prerequisites: unique_path_credit(a.prerequisites.iter().map(|k| k.0)),
                 cost: a.cost.maximum.total().ok_or("invalid cost total")?,
-                deadline: None,
+                deadline: view.action_deadlines[i].map(|d| d.saturating_sub(view.now)),
             })
         })
         .collect::<Result<Vec<_>, _>>()?;
@@ -87,6 +90,7 @@ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'
     }
     for (i, a) in problem.actions.iter().enumerate() {
         let expected = a.cost <= budget
+            && a.deadline.is_none_or(|d| a.cost <= d)
             && a.prerequisites
                 .iter()
                 .all(|c| problem.initial.binary_search(c).is_ok());
@@ -122,7 +126,7 @@ pub fn plan(
         Decision::Practice(id)
     } else if view.remaining_budget > 0
         && view.session_remaining > 0
-        && view.session_remaining < view.horizon - view.now
+        && view.session_remaining < view.study_window_end - view.now
     {
         Decision::Wait(view.session_remaining)
     } else {
@@ -197,6 +201,15 @@ mod tests {
             remaining_budget: 6,
             horizon: 9,
             session_remaining: 6,
+            study_window_end: 9,
+            forecast_horizon: 9,
+            opportunity_total: 9,
+            opportunity_elapsed: 0,
+            study_interruptions: &[],
+            public_goal_weights: &[],
+            secondary_horizons: &[],
+            action_deadlines: &[None, None],
+            initial_practiced: &[],
         };
         let x = plan(&view, &[20], Strategy::Exact { state_limit: 100 }).unwrap();
         assert_eq!(x.plan.order, vec![0, 1]);

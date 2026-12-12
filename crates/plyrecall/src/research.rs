@@ -1,5 +1,5 @@
 //! Versioned exploratory scheduler API. No evaluator-owned state in policy views.
-pub const API_VERSION: &str = "1.1.0";
+pub const API_VERSION: &str = "1.2.0";
 pub const PROBABILITY_SCALE: u32 = 1_000_000;
 
 macro_rules! id {
@@ -161,11 +161,30 @@ pub struct PublicView<'a> {
     pub session_remaining: u32,
     /// Primary assessment remains horizon; training must finish by this time.
     pub study_window_end: u32,
+    /// Cumulative seconds in declared study opportunities, excluding interruptions.
+    pub opportunity_elapsed: u32,
+    pub opportunity_total: u32,
+    /// Policy forecast target; assessment horizon is never overwritten.
+    pub forecast_horizon: u32,
+    /// Declared study gaps are public, not future learner responses.
+    pub study_interruptions: &'a [(u32, u32)],
+    /// Same public goal estimates for every policy; empty means unavailable.
+    pub public_goal_weights: &'a [u32],
     pub secondary_horizons: &'a [u32],
     /// Inclusive completion deadlines, indexed by action ID.
     pub action_deadlines: &'a [Option<u32>],
     /// Observable practice at initial time, not latent mastery.
     pub initial_practiced: &'a [KnowledgeId],
+}
+impl PublicView<'_> {
+    pub fn opportunity_at(&self, t: u32) -> u32 {
+        let end = t.min(self.study_window_end);
+        end - self
+            .study_interruptions
+            .iter()
+            .map(|&(a, b)| end.min(b).saturating_sub(a))
+            .sum::<u32>()
+    }
 }
 pub trait Policy {
     fn identity(&self) -> Version;

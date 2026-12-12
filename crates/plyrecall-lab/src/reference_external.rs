@@ -17,6 +17,8 @@ struct Snapshot {
     retention: f64,
     items: Vec<Item>,
     consumed: usize,
+    #[serde(default)]
+    due_or_fill: bool,
 }
 pub struct ModelReference {
     snapshot: Snapshot,
@@ -67,9 +69,14 @@ impl ModelReference {
                     n as usize
                 ],
                 consumed: 0,
+                due_or_fill: false,
             },
             bridge: Self::launch(name, p, python)?,
         })
+    }
+    pub fn with_due_or_fill(mut self) -> Self {
+        self.snapshot.due_or_fill = true;
+        self
     }
     pub fn update(&mut self, i: u32, start: u32, end: u32, recalled: bool) -> Result<(), String> {
         let s = self
@@ -135,7 +142,7 @@ impl ModelReference {
             return Ok(Choice::Stop);
         };
         let d = self.snapshot.items[i as usize].due;
-        Ok(if d > now {
+        Ok(if d > now && !self.snapshot.due_or_fill {
             Choice::Wait(d - now)
         } else {
             Choice::Review(i)
@@ -151,7 +158,11 @@ impl plyrecall::research::Policy for ModelReference {
                 "fsrs6-round" => "fsrs6-round-due-v1",
                 _ => "fsrs7-fractional-due-v1",
             },
-            version: "1.0.0",
+            version: if self.snapshot.due_or_fill {
+                "1.1.0-due-or-fill"
+            } else {
+                "1.1.0"
+            },
         }
     }
     fn capabilities(&self) -> Capabilities {
@@ -198,7 +209,7 @@ impl plyrecall::research::Policy for ModelReference {
         actions.dedup_by_key(|x| x.0);
         let ids: Vec<_> = actions.iter().map(|x| x.0).collect();
         if ids.is_empty() {
-            return Ok(if v.session_remaining < v.horizon - v.now {
+            return Ok(if v.session_remaining < v.study_window_end - v.now {
                 Decision::Wait(v.session_remaining)
             } else {
                 Decision::Stop

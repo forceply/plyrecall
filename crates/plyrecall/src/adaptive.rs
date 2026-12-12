@@ -378,7 +378,7 @@ impl Scheduler {
                         v.repertoire.actions[a].kind,
                         start,
                         end,
-                        v.horizon,
+                        v.forecast_horizon,
                         model,
                         self.config.time_unit_seconds,
                     ),
@@ -399,7 +399,7 @@ impl Policy for Scheduler {
     fn identity(&self) -> Version {
         Version {
             id: self.config.family.id(),
-            version: "2.0.0",
+            version: "2.1.0",
         }
     }
     fn capabilities(&self) -> Capabilities {
@@ -412,12 +412,12 @@ impl Policy for Scheduler {
             // there is remaining time and any action could fit the remaining budget.
             let after = v.now.saturating_add(v.session_remaining);
             if v.session_remaining > 0
-                && after < v.horizon
+                && after < v.study_window_end
                 && v.repertoire.actions.iter().any(|a| {
                     a.cost
                         .maximum
                         .total()
-                        .is_some_and(|c| c <= v.remaining_budget && c <= v.horizon - after)
+                        .is_some_and(|c| c <= v.remaining_budget && c <= v.study_window_end - after)
                 })
             {
                 return Ok(Decision::Wait(v.session_remaining));
@@ -428,7 +428,10 @@ impl Policy for Scheduler {
         let family = self.config.family;
         if family == Family::Paced {
             let reserve = v.remaining_budget.saturating_mul(2);
-            let slack = v.horizon.saturating_sub(v.now).saturating_sub(reserve);
+            let slack = v
+                .study_window_end
+                .saturating_sub(v.now)
+                .saturating_sub(reserve);
             // Require two completed observations before considering a later session.
             if slack > 0 && self.state.consumed >= 2 && v.session_remaining > reserve {
                 let delay = slack.min(v.session_remaining - reserve);
@@ -454,7 +457,7 @@ impl Policy for Scheduler {
                 self.state
                     .items
                     .iter()
-                    .map(|&x| predict(x, v.horizon, m, self.config.time_unit_seconds))
+                    .map(|&x| predict(x, v.forecast_horizon, m, self.config.time_unit_seconds))
                     .collect()
             })
             .collect();
@@ -465,7 +468,7 @@ impl Policy for Scheduler {
             let cost = Self::cost(&v, a)?;
             if cost > v.remaining_budget
                 || cost > v.session_remaining
-                || v.now.saturating_add(cost) > v.horizon
+                || v.now.saturating_add(cost) > v.study_window_end
             {
                 return Err("infeasible public action".into());
             }
@@ -557,7 +560,7 @@ impl Policy for Scheduler {
                     let c = ca.saturating_add(cb);
                     if c > v.remaining_budget
                         || c > v.session_remaining
-                        || v.now.saturating_add(c) > v.horizon
+                        || v.now.saturating_add(c) > v.study_window_end
                     {
                         continue;
                     }

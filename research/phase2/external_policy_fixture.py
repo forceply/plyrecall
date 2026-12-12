@@ -13,11 +13,11 @@ if hasattr(os,"getuid") and os.getuid()==65534:
         pass
     else:
         raise AssertionError("writable root")
-fields={"api_version","now","remaining_budget","horizon","session_remaining","study_window_end","secondary_horizons","action_deadlines","initial_practiced","available","repertoire","history"}
+fields={"api_version","now","remaining_budget","horizon","session_remaining","study_window_end","opportunity_elapsed","opportunity_total","forecast_horizon","study_interruptions","public_goal_weights","secondary_horizons","action_deadlines","initial_practiced","available","repertoire","history"}
 for line in sys.stdin:
     msg=json.loads(line)
     p=msg["payload"]
-    assert p["api_version"]=="1.1.0"
+    assert p["api_version"]=="1.2.0"
     if msg["operation"]=="phase2_policy_init":
         assert set(p)=={"api_version","id","version","capabilities"}
         result=p

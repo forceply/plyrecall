@@ -24,3 +24,12 @@ mod tests {
 }
 
 pub mod research;
+
+pub mod adaptive;
+pub mod adaptive_temporal;
+#[cfg(feature = "chessdb")]
+pub mod chessdb_adapter;
+pub mod opponent;
+pub mod optimization;
+pub mod reach;
+pub mod reference;

@@ -24,7 +24,7 @@ pub fn public_payload(v: &PublicView<'_>) -> Value {
     json!({"api_version":API_VERSION,
         "now":v.now,"remaining_budget":v.remaining_budget,"horizon":v.horizon,
         "session_remaining":v.session_remaining,"study_window_end":v.study_window_end,
-        "secondary_horizons":v.secondary_horizons,"action_deadlines":v.action_deadlines,
+        "opportunity_elapsed":v.opportunity_elapsed,"opportunity_total":v.opportunity_total,"forecast_horizon":v.forecast_horizon,"study_interruptions":v.study_interruptions,"public_goal_weights":v.public_goal_weights,"secondary_horizons":v.secondary_horizons,"action_deadlines":v.action_deadlines,
         "initial_practiced":ids(v.initial_practiced),
         "available":v.available.iter().map(|a|a.0).collect::<Vec<_>>(),
         "repertoire":{"nodes":r.nodes,"root":r.root,"knowledge_count":r.knowledge_count,

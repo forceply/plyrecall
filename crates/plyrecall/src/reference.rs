@@ -74,6 +74,8 @@ pub struct Reference {
     last_item: Option<u32>,
     items: Vec<Item>,
     weights: [f64; 3],
+    #[serde(default)]
+    due_or_fill: bool,
 }
 impl Reference {
     pub fn new(kind: Kind, items: u32, parameter: f64, policy_seed: u64) -> Result<Self, String> {
@@ -88,7 +90,12 @@ impl Reference {
             last_item: None,
             items: vec![Item::default(); items as usize],
             weights: [0., 0.55, -0.3],
+            due_or_fill: false,
         })
+    }
+    pub fn with_due_or_fill(mut self) -> Self {
+        self.due_or_fill = true;
+        self
     }
     pub fn state_bytes(&self) -> usize {
         std::mem::size_of::<Self>() + self.items.capacity() * std::mem::size_of::<Item>()
@@ -249,6 +256,15 @@ impl Reference {
                     .min()
                     .unwrap();
                 if earliest > now {
+                    if self.due_or_fill {
+                        return Ok(Choice::Review(
+                            available
+                                .iter()
+                                .map(|&(i, _)| i)
+                                .min_by_key(|&i| (self.items[i as usize].due, i))
+                                .unwrap(),
+                        ));
+                    }
                     return Ok(Choice::Wait(earliest - now));
                 }
                 let score = |(i, c): (u32, u32)| {
@@ -276,7 +292,7 @@ impl Reference {
                     .min_by_key(|&i| (self.items[i as usize].due, i))
                     .unwrap();
                 let due = self.items[i as usize].due;
-                if due > now {
+                if due > now && !self.due_or_fill {
                     return Ok(Choice::Wait(due - now));
                 }
                 i
@@ -311,7 +327,11 @@ impl crate::research::Policy for Reference {
     fn identity(&self) -> Version {
         Version {
             id: self.id(),
-            version: "1.0.0",
+            version: if self.due_or_fill {
+                "1.1.0-due-or-fill"
+            } else {
+                "1.1.0"
+            },
         }
     }
     fn capabilities(&self) -> Capabilities {
@@ -365,7 +385,7 @@ impl crate::research::Policy for Reference {
         choices.sort_unstable();
         choices.dedup_by_key(|x| x.0);
         if choices.is_empty() {
-            return Ok(if v.session_remaining < v.horizon - v.now {
+            return Ok(if v.session_remaining < v.study_window_end - v.now {
                 Decision::Wait(v.session_remaining)
             } else {
                 Decision::Stop
@@ -391,14 +411,17 @@ impl crate::research::Policy for Reference {
             if remaining == 0 && self.kind == Kind::Sequential {
                 return Ok(Decision::Stop);
             }
-            let gap = (f64::from(v.horizon.saturating_sub(last.completed))
+            let last_opportunity = v.opportunity_at(last.completed);
+            let gap = (f64::from(v.opportunity_total.saturating_sub(last_opportunity))
                 / (capacity.min(remaining).max(1) + 1) as f64
                 * (self.parameter * 2.))
                 .round()
                 .max(1.) as u32;
-            let next = last.completed.saturating_add(gap);
-            if next > v.now {
-                return Ok(Decision::Wait((next - v.now).min(v.session_remaining)));
+            let next = last_opportunity.saturating_add(gap);
+            if next > v.opportunity_elapsed {
+                return Ok(Decision::Wait(
+                    (next - v.opportunity_elapsed).min(v.session_remaining),
+                ));
             }
         }
         Ok(match self.select(v.now, &choices)? {
@@ -427,7 +450,7 @@ impl crate::research::Policy for GraphGreedy {
             } else {
                 "graph-oblivious-age-cost-v1"
             },
-            version: "1.0.0",
+            version: "1.1.0",
         }
     }
     fn capabilities(&self) -> Capabilities {
@@ -435,7 +458,7 @@ impl crate::research::Policy for GraphGreedy {
     }
     fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
         if v.available.is_empty() {
-            return Ok(if v.session_remaining < v.horizon - v.now {
+            return Ok(if v.session_remaining < v.study_window_end - v.now {
                 Decision::Wait(v.session_remaining)
             } else {
                 Decision::Stop
@@ -447,9 +470,15 @@ impl crate::research::Policy for GraphGreedy {
         let mut action_last = vec![None; v.repertoire.actions.len()];
         let mut importance = vec![1.; n];
         if self.0 {
-            for &goal in &v.repertoire.goals {
+            let sum: f64 = v.public_goal_weights.iter().map(|&x| f64::from(x)).sum();
+            for (i, &goal) in v.repertoire.goals.iter().enumerate() {
+                let weight = if sum > 0. {
+                    f64::from(v.public_goal_weights[i]) * v.repertoire.goals.len() as f64 / sum
+                } else {
+                    1.
+                };
                 for k in &v.repertoire.paths[goal.index()].knowledge {
-                    importance[k.index()] += 1.;
+                    importance[k.index()] += weight;
                 }
             }
         }
@@ -462,7 +491,7 @@ impl crate::research::Policy for GraphGreedy {
         }
         let mut best = None;
         let mut earliest = u32::MAX;
-        let spacing = (v.horizon / 10).clamp(1, 86400);
+        let spacing = (v.opportunity_total / 10).clamp(1, 86400);
         for &id in v.available {
             let a = &v.repertoire.actions[id.index()];
             let p = &v.repertoire.paths[a.path.index()];

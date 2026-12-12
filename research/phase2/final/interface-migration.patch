@@ -1,0 +1,779 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 0e53287..c21f962 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2,6 +2,12 @@
+ # It is not intended for manual editing.
+ version = 4
+ 
++[[package]]
++name = "arrayvec"
++version = "0.7.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
++
+ [[package]]
+ name = "block-buffer"
+ version = "0.10.4"
+@@ -17,6 +23,16 @@ version = "1.0.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+ 
++[[package]]
++name = "chessdb"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8dc8570d6766b9c954cf18e99d34c6880c100d51e196e4866048b5ee8562e5b1"
++dependencies = [
++ "gigachess",
++ "unicode-normalization",
++]
++
+ [[package]]
+ name = "cozy-chess"
+ version = "0.3.4"
+@@ -71,6 +87,15 @@ dependencies = [
+  "version_check",
+ ]
+ 
++[[package]]
++name = "gigachess"
++version = "0.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "22c969da2e614fc4d78290ac210ccd406aa9c7d739896bdca9e9d16819118c5c"
++dependencies = [
++ "arrayvec",
++]
++
+ [[package]]
+ name = "itoa"
+ version = "1.0.19"
+@@ -92,6 +117,12 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+ [[package]]
+ name = "plyrecall"
+ version = "0.0.1"
++dependencies = [
++ "chessdb",
++ "gigachess",
++ "serde",
++ "serde_json",
++]
+ 
+ [[package]]
+ name = "plyrecall-lab"
+@@ -187,6 +218,12 @@ dependencies = [
+  "unicode-ident",
+ ]
+ 
++[[package]]
++name = "tinyvec"
++version = "1.13.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
++
+ [[package]]
+ name = "typenum"
+ version = "1.20.1"
+@@ -199,6 +236,15 @@ version = "1.0.27"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+ 
++[[package]]
++name = "unicode-normalization"
++version = "0.1.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d"
++dependencies = [
++ "tinyvec",
++]
++
+ [[package]]
+ name = "version_check"
+ version = "0.9.5"
+diff --git a/crates/plyrecall-lab/Cargo.toml b/crates/plyrecall-lab/Cargo.toml
+index d6dc87e..09fb26a 100644
+--- a/crates/plyrecall-lab/Cargo.toml
++++ b/crates/plyrecall-lab/Cargo.toml
+@@ -9,7 +9,7 @@ default-run = "plyrecall-lab"
+ [dependencies]
+ cozy-chess = "=0.3.4"
+ serde = { version = "1.0", features = ["derive"] }
+-serde_json = "1.0"
++serde_json = { version = "1.0", features = ["float_roundtrip"] }
+ sha2 = "=0.10.9"
+ 
+ plyrecall = { path = "../plyrecall" }
+diff --git a/crates/plyrecall-lab/src/lib.rs b/crates/plyrecall-lab/src/lib.rs
+index a8b902f..c7b9de6 100644
+--- a/crates/plyrecall-lab/src/lib.rs
++++ b/crates/plyrecall-lab/src/lib.rs
+@@ -8,3 +8,9 @@ pub mod simulation;
+ pub mod statistics;
+ 
+ pub mod phase2;
++
++pub mod opponents;
++pub mod optimization_graph;
++pub mod reference;
++pub mod reference_environments;
++pub mod reference_external;
+diff --git a/crates/plyrecall-lab/src/phase2.rs b/crates/plyrecall-lab/src/phase2.rs
+index cec017a..759c0e2 100644
+--- a/crates/plyrecall-lab/src/phase2.rs
++++ b/crates/plyrecall-lab/src/phase2.rs
+@@ -197,6 +197,7 @@ impl Scenario {
+ #[derive(Clone, Debug)]
+ pub struct ExperimentOptions {
+     pub study_window_end: u32,
++    pub public_goal_weights: Vec<u32>,
+     pub secondary_horizons: Vec<u32>,
+     pub action_deadlines: Vec<Option<u32>>,
+     pub initial_practiced: Vec<KnowledgeId>,
+@@ -208,6 +209,7 @@ impl ExperimentOptions {
+     pub fn for_scenario(s: &Scenario) -> Self {
+         Self {
+             study_window_end: s.horizon,
++            public_goal_weights: vec![],
+             secondary_horizons: vec![],
+             action_deadlines: vec![None; s.repertoire.actions.len()],
+             initial_practiced: vec![],
+@@ -218,6 +220,9 @@ impl ExperimentOptions {
+     fn validate(&self, s: &Scenario) -> Result<(), String> {
+         if self.study_window_end < s.budget
+             || self.study_window_end > s.horizon
++            || (!self.public_goal_weights.is_empty()
++                && (self.public_goal_weights.len() != s.repertoire.goals.len()
++                    || self.public_goal_weights.iter().all(|&w| w == 0)))
+             || self.max_decisions == 0
+             || self.policy_wall_limit.is_some_and(|d| d.is_zero())
+             || s.interruptions
+@@ -382,6 +387,8 @@ pub fn run_with_options(
+         initialization_ns: wall.elapsed().as_nanos(),
+         ..Timing::default()
+     };
++    let opportunity_total =
++        options.study_window_end - s.interruptions.iter().map(|(a, b)| b - a).sum::<u32>();
+     let mut interval = 0;
+     let mut decision_samples = Vec::new();
+     let mut stopped = false;
+@@ -427,6 +434,11 @@ pub fn run_with_options(
+             horizon: s.horizon,
+             session_remaining: session_end - now,
+             study_window_end: options.study_window_end,
++            opportunity_elapsed: now - interrupted,
++            opportunity_total,
++            forecast_horizon: s.horizon,
++            study_interruptions: &s.interruptions,
++            public_goal_weights: &options.public_goal_weights,
+             secondary_horizons: &options.secondary_horizons,
+             action_deadlines: &options.action_deadlines,
+             initial_practiced: &options.initial_practiced,
+diff --git a/crates/plyrecall-lab/src/phase2/wire.rs b/crates/plyrecall-lab/src/phase2/wire.rs
+index bb6f851..b68272e 100644
+--- a/crates/plyrecall-lab/src/phase2/wire.rs
++++ b/crates/plyrecall-lab/src/phase2/wire.rs
+@@ -24,7 +24,7 @@ pub fn public_payload(v: &PublicView<'_>) -> Value {
+     json!({"api_version":API_VERSION,
+         "now":v.now,"remaining_budget":v.remaining_budget,"horizon":v.horizon,
+         "session_remaining":v.session_remaining,"study_window_end":v.study_window_end,
+-        "secondary_horizons":v.secondary_horizons,"action_deadlines":v.action_deadlines,
++        "opportunity_elapsed":v.opportunity_elapsed,"opportunity_total":v.opportunity_total,"forecast_horizon":v.forecast_horizon,"study_interruptions":v.study_interruptions,"public_goal_weights":v.public_goal_weights,"secondary_horizons":v.secondary_horizons,"action_deadlines":v.action_deadlines,
+         "initial_practiced":ids(v.initial_practiced),
+         "available":v.available.iter().map(|a|a.0).collect::<Vec<_>>(),
+         "repertoire":{"nodes":r.nodes,"root":r.root,"knowledge_count":r.knowledge_count,
+diff --git a/crates/plyrecall-lab/src/reference_external.rs b/crates/plyrecall-lab/src/reference_external.rs
+index db4f9f9..c333e30 100644
+--- a/crates/plyrecall-lab/src/reference_external.rs
++++ b/crates/plyrecall-lab/src/reference_external.rs
+@@ -17,6 +17,8 @@ struct Snapshot {
+     retention: f64,
+     items: Vec<Item>,
+     consumed: usize,
++    #[serde(default)]
++    due_or_fill: bool,
+ }
+ pub struct ModelReference {
+     snapshot: Snapshot,
+@@ -67,10 +69,15 @@ impl ModelReference {
+                     n as usize
+                 ],
+                 consumed: 0,
++                due_or_fill: false,
+             },
+             bridge: Self::launch(name, p, python)?,
+         })
+     }
++    pub fn with_due_or_fill(mut self) -> Self {
++        self.snapshot.due_or_fill = true;
++        self
++    }
+     pub fn update(&mut self, i: u32, start: u32, end: u32, recalled: bool) -> Result<(), String> {
+         let s = self
+             .snapshot
+@@ -135,7 +142,7 @@ impl ModelReference {
+             return Ok(Choice::Stop);
+         };
+         let d = self.snapshot.items[i as usize].due;
+-        Ok(if d > now {
++        Ok(if d > now && !self.snapshot.due_or_fill {
+             Choice::Wait(d - now)
+         } else {
+             Choice::Review(i)
+@@ -151,7 +158,11 @@ impl plyrecall::research::Policy for ModelReference {
+                 "fsrs6-round" => "fsrs6-round-due-v1",
+                 _ => "fsrs7-fractional-due-v1",
+             },
+-            version: "1.0.0",
++            version: if self.snapshot.due_or_fill {
++                "1.1.0-due-or-fill"
++            } else {
++                "1.1.0"
++            },
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -198,7 +209,7 @@ impl plyrecall::research::Policy for ModelReference {
+         actions.dedup_by_key(|x| x.0);
+         let ids: Vec<_> = actions.iter().map(|x| x.0).collect();
+         if ids.is_empty() {
+-            return Ok(if v.session_remaining < v.horizon - v.now {
++            return Ok(if v.session_remaining < v.study_window_end - v.now {
+                 Decision::Wait(v.session_remaining)
+             } else {
+                 Decision::Stop
+diff --git a/crates/plyrecall-lab/tests/h_adaptive.rs b/crates/plyrecall-lab/tests/h_adaptive.rs
+index 4941525..0878163 100644
+--- a/crates/plyrecall-lab/tests/h_adaptive.rs
++++ b/crates/plyrecall-lab/tests/h_adaptive.rs
+@@ -87,6 +87,15 @@ fn replay_verified_checkpoint_and_exposure_without_fabricating_retrieval() {
+         remaining_budget: 24,
+         horizon: 60,
+         session_remaining: 54,
++        study_window_end: 60,
++        forecast_horizon: 60,
++        opportunity_total: 60,
++        opportunity_elapsed: 0,
++        study_interruptions: &[],
++        public_goal_weights: &[],
++        secondary_horizons: &[],
++        action_deadlines: &[],
++        initial_practiced: &[],
+     };
+     let c = Config::new(Family::RobustRegret);
+     let mut a = Scheduler::new(c, None);
+@@ -122,6 +131,15 @@ fn candidate_limit_preserves_feasibility_at_scale() {
+             remaining_budget: 30,
+             horizon: 80,
+             session_remaining: 80,
++            study_window_end: 80,
++            forecast_horizon: 80,
++            opportunity_total: 80,
++            opportunity_elapsed: 0,
++            study_interruptions: &[],
++            public_goal_weights: &[],
++            secondary_horizons: &[],
++            action_deadlines: &[],
++            initial_practiced: &[],
+         })
+         .unwrap();
+     assert!(matches!(d,Decision::Practice(a) if available[..2].contains(&a)));
+diff --git a/crates/plyrecall-lab/tests/h_temporal.rs b/crates/plyrecall-lab/tests/h_temporal.rs
+index 27c667b..6deed0c 100644
+--- a/crates/plyrecall-lab/tests/h_temporal.rs
++++ b/crates/plyrecall-lab/tests/h_temporal.rs
+@@ -40,6 +40,15 @@ fn cadence_restore_replays_after_wait_and_at_session_boundary() {
+                 remaining_budget: 30,
+                 horizon: 86_400,
+                 session_remaining: 86_400,
++                study_window_end: 86_400,
++                forecast_horizon: 86_400,
++                opportunity_total: 86_400,
++                opportunity_elapsed: 0,
++                study_interruptions: &[],
++                public_goal_weights: &[],
++                secondary_horizons: &[],
++                action_deadlines: &[],
++                initial_practiced: &[],
+             })
+             .unwrap();
+         assert!(matches!(first, Decision::Practice(_)));
+@@ -52,6 +61,15 @@ fn cadence_restore_replays_after_wait_and_at_session_boundary() {
+             remaining_budget: 30 - end,
+             horizon: 86_400,
+             session_remaining: 10,
++            study_window_end: 86_400,
++            forecast_horizon: 86_400,
++            opportunity_total: 86_400,
++            opportunity_elapsed: now,
++            study_interruptions: &[],
++            public_goal_weights: &[],
++            secondary_horizons: &[],
++            action_deadlines: &[],
++            initial_practiced: &[],
+         };
+         assert_eq!(p.choose(view()).unwrap(), Decision::Wait(10));
+         let bytes = p.checkpoint();
+@@ -66,6 +84,15 @@ fn cadence_restore_replays_after_wait_and_at_session_boundary() {
+             remaining_budget: 30 - end,
+             horizon: 86_400,
+             session_remaining: 86_400 - later,
++            study_window_end: 86_400,
++            forecast_horizon: 86_400,
++            opportunity_total: 86_400,
++            opportunity_elapsed: later,
++            study_interruptions: &[],
++            public_goal_weights: &[],
++            secondary_horizons: &[],
++            action_deadlines: &[],
++            initial_practiced: &[],
+         };
+         assert_eq!(p.choose(view()).unwrap(), restored.choose(view()).unwrap());
+         assert_eq!(p.checkpoint(), restored.checkpoint());
+diff --git a/crates/plyrecall/Cargo.toml b/crates/plyrecall/Cargo.toml
+index ddacb1c..609a7de 100644
+--- a/crates/plyrecall/Cargo.toml
++++ b/crates/plyrecall/Cargo.toml
+@@ -4,3 +4,14 @@ version = "0.0.1"
+ edition = "2024"
+ rust-version = "1.97.1"
+ publish = false
++
++[features]
++chessdb = ["dep:chessdb", "dep:gigachess"]
++
++[dependencies]
++chessdb = {version = "=0.3.0", optional = true, default-features = false}
++gigachess = {version = "=0.5.1", optional = true, default-features = false}
++serde = { version = "1.0", features = ["derive"] }
++
++[dev-dependencies]
++serde_json = { version = "1.0", features = ["float_roundtrip"] }
+diff --git a/crates/plyrecall/src/adaptive.rs b/crates/plyrecall/src/adaptive.rs
+index ff686e7..bf93b4f 100644
+--- a/crates/plyrecall/src/adaptive.rs
++++ b/crates/plyrecall/src/adaptive.rs
+@@ -378,7 +378,7 @@ impl Scheduler {
+                         v.repertoire.actions[a].kind,
+                         start,
+                         end,
+-                        v.horizon,
++                        v.forecast_horizon,
+                         model,
+                         self.config.time_unit_seconds,
+                     ),
+@@ -399,7 +399,7 @@ impl Policy for Scheduler {
+     fn identity(&self) -> Version {
+         Version {
+             id: self.config.family.id(),
+-            version: "2.0.0",
++            version: "2.1.0",
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -412,12 +412,12 @@ impl Policy for Scheduler {
+             // there is remaining time and any action could fit the remaining budget.
+             let after = v.now.saturating_add(v.session_remaining);
+             if v.session_remaining > 0
+-                && after < v.horizon
++                && after < v.study_window_end
+                 && v.repertoire.actions.iter().any(|a| {
+                     a.cost
+                         .maximum
+                         .total()
+-                        .is_some_and(|c| c <= v.remaining_budget && c <= v.horizon - after)
++                        .is_some_and(|c| c <= v.remaining_budget && c <= v.study_window_end - after)
+                 })
+             {
+                 return Ok(Decision::Wait(v.session_remaining));
+@@ -428,7 +428,10 @@ impl Policy for Scheduler {
+         let family = self.config.family;
+         if family == Family::Paced {
+             let reserve = v.remaining_budget.saturating_mul(2);
+-            let slack = v.horizon.saturating_sub(v.now).saturating_sub(reserve);
++            let slack = v
++                .study_window_end
++                .saturating_sub(v.now)
++                .saturating_sub(reserve);
+             // Require two completed observations before considering a later session.
+             if slack > 0 && self.state.consumed >= 2 && v.session_remaining > reserve {
+                 let delay = slack.min(v.session_remaining - reserve);
+@@ -454,7 +457,7 @@ impl Policy for Scheduler {
+                 self.state
+                     .items
+                     .iter()
+-                    .map(|&x| predict(x, v.horizon, m, self.config.time_unit_seconds))
++                    .map(|&x| predict(x, v.forecast_horizon, m, self.config.time_unit_seconds))
+                     .collect()
+             })
+             .collect();
+@@ -465,7 +468,7 @@ impl Policy for Scheduler {
+             let cost = Self::cost(&v, a)?;
+             if cost > v.remaining_budget
+                 || cost > v.session_remaining
+-                || v.now.saturating_add(cost) > v.horizon
++                || v.now.saturating_add(cost) > v.study_window_end
+             {
+                 return Err("infeasible public action".into());
+             }
+@@ -557,7 +560,7 @@ impl Policy for Scheduler {
+                     let c = ca.saturating_add(cb);
+                     if c > v.remaining_budget
+                         || c > v.session_remaining
+-                        || v.now.saturating_add(c) > v.horizon
++                        || v.now.saturating_add(c) > v.study_window_end
+                     {
+                         continue;
+                     }
+diff --git a/crates/plyrecall/src/adaptive_temporal.rs b/crates/plyrecall/src/adaptive_temporal.rs
+index 67ee8b1..65a5907 100644
+--- a/crates/plyrecall/src/adaptive_temporal.rs
++++ b/crates/plyrecall/src/adaptive_temporal.rs
+@@ -63,7 +63,7 @@ impl Policy for TemporalScheduler {
+     fn identity(&self) -> Version {
+         Version {
+             id: self.family.id(),
+-            version: "3.0.0",
++            version: "3.1.0",
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -81,11 +81,11 @@ impl Policy for TemporalScheduler {
+                 if budget == 0 {
+                     return Ok(Decision::Stop);
+                 }
+-                self.allocation = Some((budget, v.horizon));
+-                (budget, v.horizon)
++                self.allocation = Some((budget, v.opportunity_total));
++                (budget, v.opportunity_total)
+             }
+         };
+-        if v.horizon != horizon || v.remaining_budget > budget {
++        if v.opportunity_total != horizon || v.remaining_budget > budget {
+             return Err("cadence allocation changed".into());
+         }
+         if v.available.is_empty() {
+@@ -94,8 +94,8 @@ impl Policy for TemporalScheduler {
+         let spent = budget - v.remaining_budget;
+         let slack = horizon.saturating_sub(budget);
+         let due = (u64::from(spent) * u64::from(horizon) / u64::from(budget)) as u32;
+-        if v.now < due {
+-            let wait = (due - v.now).min(v.session_remaining);
++        if v.opportunity_elapsed < due {
++            let wait = (due - v.opportunity_elapsed).min(v.session_remaining);
+             if wait > 0 {
+                 return Ok(Decision::Wait(wait));
+             }
+@@ -112,9 +112,9 @@ impl Policy for TemporalScheduler {
+         let probe = v
+             .now
+             .saturating_add(max_cost.max(interval.saturating_mul(2)))
+-            .min(horizon);
++            .min(v.study_window_end);
+         self.inner.choose(PublicView {
+-            horizon: probe,
++            forecast_horizon: probe,
+             ..v
+         })
+     }
+diff --git a/crates/plyrecall/src/lib.rs b/crates/plyrecall/src/lib.rs
+index 4ed21e7..3b7228f 100644
+--- a/crates/plyrecall/src/lib.rs
++++ b/crates/plyrecall/src/lib.rs
+@@ -24,3 +24,12 @@ mod tests {
+ }
+ 
+ pub mod research;
++
++pub mod adaptive;
++pub mod adaptive_temporal;
++#[cfg(feature = "chessdb")]
++pub mod chessdb_adapter;
++pub mod opponent;
++pub mod optimization;
++pub mod reach;
++pub mod reference;
+diff --git a/crates/plyrecall/src/optimization/phase2.rs b/crates/plyrecall/src/optimization/phase2.rs
+index 9fb3523..f2f7d10 100644
+--- a/crates/plyrecall/src/optimization/phase2.rs
++++ b/crates/plyrecall/src/optimization/phase2.rs
+@@ -21,12 +21,12 @@ pub struct PublicPlan {
+ /// Initial credit means observable prior practice, not successful recall.
+ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'static str> {
+     let r = view.repertoire;
+-    if goal_values.len() != r.goals.len() || view.now > view.horizon {
++    if goal_values.len() != r.goals.len() || view.now > view.study_window_end {
+         return Err("invalid public planning input");
+     }
+     let budget = view
+         .remaining_budget
+-        .min(view.horizon - view.now)
++        .min(view.study_window_end - view.now)
+         .min(view.session_remaining);
+     let path = |i: usize| {
+         r.paths
+@@ -35,14 +35,17 @@ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'
+             .ok_or("unknown public path")
+     };
+     let initial = unique_path_credit(
+-        view.history
+-            .iter()
+-            .flat_map(|o| o.answers.iter().map(|a| a.knowledge.0)),
++        view.initial_practiced.iter().map(|k| k.0).chain(
++            view.history
++                .iter()
++                .flat_map(|o| o.answers.iter().map(|a| a.knowledge.0)),
++        ),
+     );
+     let actions = r
+         .actions
+         .iter()
+-        .map(|a| {
++        .enumerate()
++        .map(|(i, a)| {
+             if !a.cost.valid() {
+                 return Err("invalid public cost bounds");
+             }
+@@ -50,7 +53,7 @@ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'
+                 credits: path(a.path.index())?,
+                 prerequisites: unique_path_credit(a.prerequisites.iter().map(|k| k.0)),
+                 cost: a.cost.maximum.total().ok_or("invalid cost total")?,
+-                deadline: None,
++                deadline: view.action_deadlines[i].map(|d| d.saturating_sub(view.now)),
+             })
+         })
+         .collect::<Result<Vec<_>, _>>()?;
+@@ -87,6 +90,7 @@ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'
+     }
+     for (i, a) in problem.actions.iter().enumerate() {
+         let expected = a.cost <= budget
++            && a.deadline.is_none_or(|d| a.cost <= d)
+             && a.prerequisites
+                 .iter()
+                 .all(|c| problem.initial.binary_search(c).is_ok());
+@@ -122,7 +126,7 @@ pub fn plan(
+         Decision::Practice(id)
+     } else if view.remaining_budget > 0
+         && view.session_remaining > 0
+-        && view.session_remaining < view.horizon - view.now
++        && view.session_remaining < view.study_window_end - view.now
+     {
+         Decision::Wait(view.session_remaining)
+     } else {
+@@ -197,6 +201,15 @@ mod tests {
+             remaining_budget: 6,
+             horizon: 9,
+             session_remaining: 6,
++            study_window_end: 9,
++            forecast_horizon: 9,
++            opportunity_total: 9,
++            opportunity_elapsed: 0,
++            study_interruptions: &[],
++            public_goal_weights: &[],
++            secondary_horizons: &[],
++            action_deadlines: &[None, None],
++            initial_practiced: &[],
+         };
+         let x = plan(&view, &[20], Strategy::Exact { state_limit: 100 }).unwrap();
+         assert_eq!(x.plan.order, vec![0, 1]);
+diff --git a/crates/plyrecall/src/reference.rs b/crates/plyrecall/src/reference.rs
+index 95224e2..7706ef6 100644
+--- a/crates/plyrecall/src/reference.rs
++++ b/crates/plyrecall/src/reference.rs
+@@ -74,6 +74,8 @@ pub struct Reference {
+     last_item: Option<u32>,
+     items: Vec<Item>,
+     weights: [f64; 3],
++    #[serde(default)]
++    due_or_fill: bool,
+ }
+ impl Reference {
+     pub fn new(kind: Kind, items: u32, parameter: f64, policy_seed: u64) -> Result<Self, String> {
+@@ -88,8 +90,13 @@ impl Reference {
+             last_item: None,
+             items: vec![Item::default(); items as usize],
+             weights: [0., 0.55, -0.3],
++            due_or_fill: false,
+         })
+     }
++    pub fn with_due_or_fill(mut self) -> Self {
++        self.due_or_fill = true;
++        self
++    }
+     pub fn state_bytes(&self) -> usize {
+         std::mem::size_of::<Self>() + self.items.capacity() * std::mem::size_of::<Item>()
+     }
+@@ -249,6 +256,15 @@ impl Reference {
+                     .min()
+                     .unwrap();
+                 if earliest > now {
++                    if self.due_or_fill {
++                        return Ok(Choice::Review(
++                            available
++                                .iter()
++                                .map(|&(i, _)| i)
++                                .min_by_key(|&i| (self.items[i as usize].due, i))
++                                .unwrap(),
++                        ));
++                    }
+                     return Ok(Choice::Wait(earliest - now));
+                 }
+                 let score = |(i, c): (u32, u32)| {
+@@ -276,7 +292,7 @@ impl Reference {
+                     .min_by_key(|&i| (self.items[i as usize].due, i))
+                     .unwrap();
+                 let due = self.items[i as usize].due;
+-                if due > now {
++                if due > now && !self.due_or_fill {
+                     return Ok(Choice::Wait(due - now));
+                 }
+                 i
+@@ -311,7 +327,11 @@ impl crate::research::Policy for Reference {
+     fn identity(&self) -> Version {
+         Version {
+             id: self.id(),
+-            version: "1.0.0",
++            version: if self.due_or_fill {
++                "1.1.0-due-or-fill"
++            } else {
++                "1.1.0"
++            },
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -365,7 +385,7 @@ impl crate::research::Policy for Reference {
+         choices.sort_unstable();
+         choices.dedup_by_key(|x| x.0);
+         if choices.is_empty() {
+-            return Ok(if v.session_remaining < v.horizon - v.now {
++            return Ok(if v.session_remaining < v.study_window_end - v.now {
+                 Decision::Wait(v.session_remaining)
+             } else {
+                 Decision::Stop
+@@ -391,14 +411,17 @@ impl crate::research::Policy for Reference {
+             if remaining == 0 && self.kind == Kind::Sequential {
+                 return Ok(Decision::Stop);
+             }
+-            let gap = (f64::from(v.horizon.saturating_sub(last.completed))
++            let last_opportunity = v.opportunity_at(last.completed);
++            let gap = (f64::from(v.opportunity_total.saturating_sub(last_opportunity))
+                 / (capacity.min(remaining).max(1) + 1) as f64
+                 * (self.parameter * 2.))
+                 .round()
+                 .max(1.) as u32;
+-            let next = last.completed.saturating_add(gap);
+-            if next > v.now {
+-                return Ok(Decision::Wait((next - v.now).min(v.session_remaining)));
++            let next = last_opportunity.saturating_add(gap);
++            if next > v.opportunity_elapsed {
++                return Ok(Decision::Wait(
++                    (next - v.opportunity_elapsed).min(v.session_remaining),
++                ));
+             }
+         }
+         Ok(match self.select(v.now, &choices)? {
+@@ -427,7 +450,7 @@ impl crate::research::Policy for GraphGreedy {
+             } else {
+                 "graph-oblivious-age-cost-v1"
+             },
+-            version: "1.0.0",
++            version: "1.1.0",
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -435,7 +458,7 @@ impl crate::research::Policy for GraphGreedy {
+     }
+     fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
+         if v.available.is_empty() {
+-            return Ok(if v.session_remaining < v.horizon - v.now {
++            return Ok(if v.session_remaining < v.study_window_end - v.now {
+                 Decision::Wait(v.session_remaining)
+             } else {
+                 Decision::Stop
+@@ -447,9 +470,15 @@ impl crate::research::Policy for GraphGreedy {
+         let mut action_last = vec![None; v.repertoire.actions.len()];
+         let mut importance = vec![1.; n];
+         if self.0 {
+-            for &goal in &v.repertoire.goals {
++            let sum: f64 = v.public_goal_weights.iter().map(|&x| f64::from(x)).sum();
++            for (i, &goal) in v.repertoire.goals.iter().enumerate() {
++                let weight = if sum > 0. {
++                    f64::from(v.public_goal_weights[i]) * v.repertoire.goals.len() as f64 / sum
++                } else {
++                    1.
++                };
+                 for k in &v.repertoire.paths[goal.index()].knowledge {
+-                    importance[k.index()] += 1.;
++                    importance[k.index()] += weight;
+                 }
+             }
+         }
+@@ -462,7 +491,7 @@ impl crate::research::Policy for GraphGreedy {
+         }
+         let mut best = None;
+         let mut earliest = u32::MAX;
+-        let spacing = (v.horizon / 10).clamp(1, 86400);
++        let spacing = (v.opportunity_total / 10).clamp(1, 86400);
+         for &id in v.available {
+             let a = &v.repertoire.actions[id.index()];
+             let p = &v.repertoire.paths[a.path.index()];
+diff --git a/crates/plyrecall/src/research.rs b/crates/plyrecall/src/research.rs
+index ee3940c..ecf39d8 100644
+--- a/crates/plyrecall/src/research.rs
++++ b/crates/plyrecall/src/research.rs
+@@ -1,5 +1,5 @@
+ //! Versioned exploratory scheduler API. No evaluator-owned state in policy views.
+-pub const API_VERSION: &str = "1.1.0";
++pub const API_VERSION: &str = "1.2.0";
+ pub const PROBABILITY_SCALE: u32 = 1_000_000;
+ 
+ macro_rules! id {
+@@ -161,12 +161,31 @@ pub struct PublicView<'a> {
+     pub session_remaining: u32,
+     /// Primary assessment remains horizon; training must finish by this time.
+     pub study_window_end: u32,
++    /// Cumulative seconds in declared study opportunities, excluding interruptions.
++    pub opportunity_elapsed: u32,
++    pub opportunity_total: u32,
++    /// Policy forecast target; assessment horizon is never overwritten.
++    pub forecast_horizon: u32,
++    /// Declared study gaps are public, not future learner responses.
++    pub study_interruptions: &'a [(u32, u32)],
++    /// Same public goal estimates for every policy; empty means unavailable.
++    pub public_goal_weights: &'a [u32],
+     pub secondary_horizons: &'a [u32],
+     /// Inclusive completion deadlines, indexed by action ID.
+     pub action_deadlines: &'a [Option<u32>],
+     /// Observable practice at initial time, not latent mastery.
+     pub initial_practiced: &'a [KnowledgeId],
+ }
++impl PublicView<'_> {
++    pub fn opportunity_at(&self, t: u32) -> u32 {
++        let end = t.min(self.study_window_end);
++        end - self
++            .study_interruptions
++            .iter()
++            .map(|&(a, b)| end.min(b).saturating_sub(a))
++            .sum::<u32>()
++    }
++}
+ pub trait Policy {
+     fn identity(&self) -> Version;
+     fn capabilities(&self) -> Capabilities;
+diff --git a/research/phase2/external_policy_fixture.py b/research/phase2/external_policy_fixture.py
+index 35f91a5..3f0a2ae 100644
+--- a/research/phase2/external_policy_fixture.py
++++ b/research/phase2/external_policy_fixture.py
+@@ -13,11 +13,11 @@ if hasattr(os,"getuid") and os.getuid()==65534:
+         pass
+     else:
+         raise AssertionError("writable root")
+-fields={"api_version","now","remaining_budget","horizon","session_remaining","study_window_end","secondary_horizons","action_deadlines","initial_practiced","available","repertoire","history"}
++fields={"api_version","now","remaining_budget","horizon","session_remaining","study_window_end","opportunity_elapsed","opportunity_total","forecast_horizon","study_interruptions","public_goal_weights","secondary_horizons","action_deadlines","initial_practiced","available","repertoire","history"}
+ for line in sys.stdin:
+     msg=json.loads(line)
+     p=msg["payload"]
+-    assert p["api_version"]=="1.1.0"
++    assert p["api_version"]=="1.2.0"
+     if msg["operation"]=="phase2_policy_init":
+         assert set(p)=={"api_version","id","version","capabilities"}
+         result=p

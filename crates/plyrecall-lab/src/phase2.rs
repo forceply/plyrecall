@@ -197,6 +197,7 @@ impl Scenario {
 #[derive(Clone, Debug)]
 pub struct ExperimentOptions {
     pub study_window_end: u32,
+    pub public_goal_weights: Vec<u32>,
     pub secondary_horizons: Vec<u32>,
     pub action_deadlines: Vec<Option<u32>>,
     pub initial_practiced: Vec<KnowledgeId>,
@@ -208,6 +209,7 @@ impl ExperimentOptions {
     pub fn for_scenario(s: &Scenario) -> Self {
         Self {
             study_window_end: s.horizon,
+            public_goal_weights: vec![],
             secondary_horizons: vec![],
             action_deadlines: vec![None; s.repertoire.actions.len()],
             initial_practiced: vec![],
@@ -218,6 +220,9 @@ impl ExperimentOptions {
     fn validate(&self, s: &Scenario) -> Result<(), String> {
         if self.study_window_end < s.budget
             || self.study_window_end > s.horizon
+            || (!self.public_goal_weights.is_empty()
+                && (self.public_goal_weights.len() != s.repertoire.goals.len()
+                    || self.public_goal_weights.iter().all(|&w| w == 0)))
             || self.max_decisions == 0
             || self.policy_wall_limit.is_some_and(|d| d.is_zero())
             || s.interruptions
@@ -382,6 +387,8 @@ pub fn run_with_options(
         initialization_ns: wall.elapsed().as_nanos(),
         ..Timing::default()
     };
+    let opportunity_total =
+        options.study_window_end - s.interruptions.iter().map(|(a, b)| b - a).sum::<u32>();
     let mut interval = 0;
     let mut decision_samples = Vec::new();
     let mut stopped = false;
@@ -427,6 +434,11 @@ pub fn run_with_options(
             horizon: s.horizon,
             session_remaining: session_end - now,
             study_window_end: options.study_window_end,
+            opportunity_elapsed: now - interrupted,
+            opportunity_total,
+            forecast_horizon: s.horizon,
+            study_interruptions: &s.interruptions,
+            public_goal_weights: &options.public_goal_weights,
             secondary_horizons: &options.secondary_horizons,
             action_deadlines: &options.action_deadlines,
             initial_practiced: &options.initial_practiced,

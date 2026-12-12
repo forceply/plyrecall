@@ -87,6 +87,15 @@ fn replay_verified_checkpoint_and_exposure_without_fabricating_retrieval() {
         remaining_budget: 24,
         horizon: 60,
         session_remaining: 54,
+        study_window_end: 60,
+        forecast_horizon: 60,
+        opportunity_total: 60,
+        opportunity_elapsed: 0,
+        study_interruptions: &[],
+        public_goal_weights: &[],
+        secondary_horizons: &[],
+        action_deadlines: &[],
+        initial_practiced: &[],
     };
     let c = Config::new(Family::RobustRegret);
     let mut a = Scheduler::new(c, None);
@@ -122,6 +131,15 @@ fn candidate_limit_preserves_feasibility_at_scale() {
             remaining_budget: 30,
             horizon: 80,
             session_remaining: 80,
+            study_window_end: 80,
+            forecast_horizon: 80,
+            opportunity_total: 80,
+            opportunity_elapsed: 0,
+            study_interruptions: &[],
+            public_goal_weights: &[],
+            secondary_horizons: &[],
+            action_deadlines: &[],
+            initial_practiced: &[],
         })
         .unwrap();
     assert!(matches!(d,Decision::Practice(a) if available[..2].contains(&a)));

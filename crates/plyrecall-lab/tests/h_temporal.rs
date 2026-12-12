@@ -40,6 +40,15 @@ fn cadence_restore_replays_after_wait_and_at_session_boundary() {
                 remaining_budget: 30,
                 horizon: 86_400,
                 session_remaining: 86_400,
+                study_window_end: 86_400,
+                forecast_horizon: 86_400,
+                opportunity_total: 86_400,
+                opportunity_elapsed: 0,
+                study_interruptions: &[],
+                public_goal_weights: &[],
+                secondary_horizons: &[],
+                action_deadlines: &[],
+                initial_practiced: &[],
             })
             .unwrap();
         assert!(matches!(first, Decision::Practice(_)));
@@ -52,6 +61,15 @@ fn cadence_restore_replays_after_wait_and_at_session_boundary() {
             remaining_budget: 30 - end,
             horizon: 86_400,
             session_remaining: 10,
+            study_window_end: 86_400,
+            forecast_horizon: 86_400,
+            opportunity_total: 86_400,
+            opportunity_elapsed: now,
+            study_interruptions: &[],
+            public_goal_weights: &[],
+            secondary_horizons: &[],
+            action_deadlines: &[],
+            initial_practiced: &[],
         };
         assert_eq!(p.choose(view()).unwrap(), Decision::Wait(10));
         let bytes = p.checkpoint();
@@ -66,6 +84,15 @@ fn cadence_restore_replays_after_wait_and_at_session_boundary() {
             remaining_budget: 30 - end,
             horizon: 86_400,
             session_remaining: 86_400 - later,
+            study_window_end: 86_400,
+            forecast_horizon: 86_400,
+            opportunity_total: 86_400,
+            opportunity_elapsed: later,
+            study_interruptions: &[],
+            public_goal_weights: &[],
+            secondary_horizons: &[],
+            action_deadlines: &[],
+            initial_practiced: &[],
         };
         assert_eq!(p.choose(view()).unwrap(), restored.choose(view()).unwrap());
         assert_eq!(p.checkpoint(), restored.checkpoint());

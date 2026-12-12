@@ -63,7 +63,7 @@ impl Policy for TemporalScheduler {
     fn identity(&self) -> Version {
         Version {
             id: self.family.id(),
-            version: "3.0.0",
+            version: "3.1.0",
         }
     }
     fn capabilities(&self) -> Capabilities {
@@ -81,11 +81,11 @@ impl Policy for TemporalScheduler {
                 if budget == 0 {
                     return Ok(Decision::Stop);
                 }
-                self.allocation = Some((budget, v.horizon));
-                (budget, v.horizon)
+                self.allocation = Some((budget, v.opportunity_total));
+                (budget, v.opportunity_total)
             }
         };
-        if v.horizon != horizon || v.remaining_budget > budget {
+        if v.opportunity_total != horizon || v.remaining_budget > budget {
             return Err("cadence allocation changed".into());
         }
         if v.available.is_empty() {
@@ -94,8 +94,8 @@ impl Policy for TemporalScheduler {
         let spent = budget - v.remaining_budget;
         let slack = horizon.saturating_sub(budget);
         let due = (u64::from(spent) * u64::from(horizon) / u64::from(budget)) as u32;
-        if v.now < due {
-            let wait = (due - v.now).min(v.session_remaining);
+        if v.opportunity_elapsed < due {
+            let wait = (due - v.opportunity_elapsed).min(v.session_remaining);
             if wait > 0 {
                 return Ok(Decision::Wait(wait));
             }
@@ -112,9 +112,9 @@ impl Policy for TemporalScheduler {
         let probe = v
             .now
             .saturating_add(max_cost.max(interval.saturating_mul(2)))
-            .min(horizon);
+            .min(v.study_window_end);
         self.inner.choose(PublicView {
-            horizon: probe,
+            forecast_horizon: probe,
             ..v
         })
     }
