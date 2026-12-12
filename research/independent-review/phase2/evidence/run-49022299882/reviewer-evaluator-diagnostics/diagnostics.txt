@@ -1,0 +1,63 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded cpufeatures v0.2.17
+  Downloaded serde v1.0.230
+  Downloaded cfg-if v1.0.5
+  Downloaded block-buffer v0.10.4
+  Downloaded cozy-chess-types v0.2.2
+  Downloaded generic-array v0.14.7
+  Downloaded memchr v2.8.4
+  Downloaded zmij v1.0.23
+  Downloaded digest v0.10.7
+  Downloaded itoa v1.0.19
+  Downloaded proc-macro2 v1.0.107
+  Downloaded serde_derive v1.0.230
+  Downloaded quote v1.0.47
+  Downloaded sha2 v0.10.9
+  Downloaded version_check v0.9.5
+  Downloaded typenum v1.20.1
+  Downloaded serde_json v1.0.157
+  Downloaded crypto-common v0.1.7
+  Downloaded serde_core v1.0.230
+  Downloaded unicode-ident v1.0.27
+  Downloaded syn v3.0.10
+  Downloaded cozy-chess v0.3.4
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling serde_core v1.0.230
+   Compiling generic-array v0.14.7
+   Compiling cozy-chess-types v0.2.2
+   Compiling zmij v1.0.23
+   Compiling cozy-chess v0.3.4
+   Compiling serde_json v1.0.157
+   Compiling syn v3.0.10
+   Compiling serde v1.0.230
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling itoa v1.0.19
+   Compiling cpufeatures v0.2.17
+   Compiling memchr v2.8.4
+   Compiling cfg-if v1.0.5
+   Compiling sha2 v0.10.9
+   Compiling plyrecall v0.0.1 (/home/runner/work/_temp/evaluator/crates/plyrecall)
+   Compiling serde_derive v1.0.230
+   Compiling plyrecall-lab v0.0.1 (/home/runner/work/_temp/evaluator/crates/plyrecall-lab)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.86s
+     Running tests/reviewer_phase2.rs (/home/runner/work/_temp/evaluator/target/debug/deps/reviewer_phase2-4d44e335a85813b7)
+
+running 4 tests
+Reproduced: passive exposure unlocks practice prerequisite; not a demonstrated mastery gate.
+Reproduced: deadlocked prerequisite graph passes structural validation. Require declared stress fixture or reachability check.
+Reproduced: probe at study horizon; non-goal knowledge included in raw final_recall; scorer must explicitly deduplicate required goal IDs.
+Reproduced: prerequisite means attempted practice, not successful retrieval or mastery. This is valid only under explicitly named semantics.
+test passive_exposure_unlocks_prerequisite ... ok
+test structurally_valid_self_prerequisite_is_unreachable ... ok
+test probe_uses_study_horizon_and_all_allocated_knowledge ... ok
+test unsuccessful_retrieval_unlocks_prerequisite ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

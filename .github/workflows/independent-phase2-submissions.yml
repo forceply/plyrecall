@@ -1,0 +1,26 @@
+name: Independent Phase 2 submission audit
+on:
+  push:
+    branches: [openspec/qualify-exploratory-scheduler-candidates]
+    paths: ['.github/workflows/independent-phase2-submissions.yml','research/independent-review/phase2/submission_audit.py']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          mkdir -p evidence
+          python3 research/independent-review/phase2/submission_audit.py > evidence/audit.json
+          (cd evidence && sha256sum audit.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-submission-audit
+          path: evidence/
+          retention-days: 30
