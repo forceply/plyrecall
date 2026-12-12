@@ -327,7 +327,12 @@ impl crate::research::Policy for Reference {
     fn identity(&self) -> Version {
         Version {
             id: self.id(),
-            version: if self.due_or_fill {
+            version: if matches!(
+                self.kind,
+                Kind::Random | Kind::RoundRobin | Kind::Sequential
+            ) {
+                "1.1.1"
+            } else if self.due_or_fill {
                 "1.1.0-due-or-fill"
             } else {
                 "1.1.0"
@@ -412,11 +417,27 @@ impl crate::research::Policy for Reference {
                 return Ok(Decision::Stop);
             }
             let last_opportunity = v.opportunity_at(last.completed);
-            let gap = (f64::from(v.opportunity_total.saturating_sub(last_opportunity))
+            let remaining_opportunity = v.opportunity_total.saturating_sub(last_opportunity);
+            let requested_gap = (f64::from(remaining_opportunity)
                 / (capacity.min(remaining).max(1) + 1) as f64
                 * (self.parameter * 2.))
                 .round()
                 .max(1.) as u32;
+            // Reserve active allocation before intentionally waiting. For one-pass
+            // sequential, reserve at most the conservative cost of unseen credits.
+            // Anchor slack to the same completed observation as the requested gap:
+            // repeated choose calls after waiting must not move the target.
+            let reserve = if self.kind == Kind::Sequential {
+                let unseen_cost = choices
+                    .iter()
+                    .filter(|&&(i, _)| !self.items[i as usize].seen())
+                    .map(|&(_, c)| u64::from(c))
+                    .sum::<u64>();
+                unseen_cost.min(u64::from(v.remaining_budget)) as u32
+            } else {
+                v.remaining_budget
+            };
+            let gap = requested_gap.min(remaining_opportunity.saturating_sub(reserve));
             let next = last_opportunity.saturating_add(gap);
             if next > v.opportunity_elapsed {
                 return Ok(Decision::Wait(
@@ -491,6 +512,8 @@ impl crate::research::Policy for GraphGreedy {
         }
         let mut best = None;
         let mut earliest = u32::MAX;
+        // Opportunity length sets the cadence scale. Due timestamps and age
+        // remain wall time: overnight gaps count toward forgetting and retries.
         let spacing = (v.opportunity_total / 10).clamp(1, 86400);
         for &id in v.available {
             let a = &v.repertoire.actions[id.index()];
