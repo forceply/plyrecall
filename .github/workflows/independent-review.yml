@@ -1,0 +1,31 @@
+name: Independent reviewer qualification
+on:
+  push:
+    branches: [openspec/freeze-proxy-admission-gate]
+    paths: ['research/independent-review/*.py', 'research/independent-review/checkpoints.json', '.github/workflows/independent-review.yml']
+permissions:
+  contents: read
+jobs:
+  independent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach "$RUNNER_TEMP/lab" 3a6364752559f94d2742c3c2a64333a5dbc01222
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: cargo +1.97.1 build --manifest-path "$RUNNER_TEMP/lab/Cargo.toml" -p plyrecall-lab --locked
+      - run: |
+          mkdir -p evidence
+          set -o pipefail
+          python3 research/independent-review/audit.py "$RUNNER_TEMP/lab/target/debug/plyrecall-lab" | tee evidence/independent.json
+          (cd evidence && sha256sum independent.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-review-evidence
+          path: evidence/
+          retention-days: 30
+
