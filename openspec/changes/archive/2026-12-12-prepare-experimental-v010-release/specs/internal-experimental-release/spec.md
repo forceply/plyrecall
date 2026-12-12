@@ -5,7 +5,7 @@ The library and laboratory SHALL remain nonpublishable and shall not grant outbo
 
 #### Scenario: Internal consumer
 - **WHEN** an authorized consumer integrates the library
-- **THEN** it uses a qualified immutable private Git or workspace dependency and explicit experimental scheduler selection.
+- **THEN** it uses a qualified immutable authorized Git or workspace dependency and explicit experimental scheduler selection.
 
 ### Requirement: Evidence preservation
 The release SHALL preserve accepted source behavior, original research, negative outcomes, and separately identifiable scored evidence.
@@ -14,9 +14,9 @@ The release SHALL preserve accepted source behavior, original research, negative
 - **WHEN** release packaging and documentation change
 - **THEN** qualification verifies accepted source parity and does not repeat the scored evaluation or claim human efficacy.
 
-### Requirement: Private qualification
-The release SHALL execute hosted qualification only in an authorized private repository.
+### Requirement: Authorized hosted qualification
+The release SHALL execute hosted qualification in the owner-authorized repository configuration without enabling registry publication or disclosing unapproved raw research data.
 
 #### Scenario: Public repository
-- **WHEN** the current repository is public
-- **THEN** the candidate remains local and private qualification is held until owner authorization.
+- **WHEN** the owner authorizes the public repository for hosted CI
+- **THEN** qualification runs on the authorized release branch, crates remain nonpublishable, and no outbound license is granted.

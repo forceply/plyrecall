@@ -17,3 +17,7 @@ OpenSpec: locally archived four accepted bounded exploratory changes (reference,
 Raw evidence: 384 reviewer-pinned files and 192 shard manifests verified. Complete 576-file manifest; separate tar in /home/debian/.local/state/plyrecall-permanent-evidence. Verify tar SHA256 and compare all files on restore. Off-server backup still needed. This archive is scientific evidence, not regenerable cache. Do not delete originals.
 
 See licensing-and-exposure.md, integration.md, api-inventory.txt, product-roadmap.md, release-notes.md and research/publication-readiness for the complete dossier. No publication, main merge, remote tag, visibility change or external artifact disclosure. Final readiness: HOLD private CI and rights/owner gates.
+
+
+## Final owner-authorized closure
+The preceding paragraphs record the historical local handoff. Public CI was subsequently explicitly authorized, as were branch push, main consolidation and the internal tag. Candidate b03cd3d21c3246e821102909576a0b7badf06765 passed all four final CI jobs in run 49040825463. The seven remaining bounded research assignments were archived with historical unmet scope retained verbatim as non-pass dispositions, and deferred gates recorded separately. No positive human-learning or commercial rights clearance is implied. Final release closure is documentation/specification-only. See qualification-receipt.json and deferred-gates.md.

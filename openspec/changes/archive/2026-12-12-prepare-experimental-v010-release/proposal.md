@@ -2,7 +2,7 @@
 Prepare an internal nonpublishable proprietary experimental candidate without altering accepted policy behavior.
 
 ## What Changes
-Preserve evidence, document experimental interfaces and license boundaries, prepare private hosted qualification and future product gates. No publication, default adoption or human efficacy claim.
+Preserve evidence, document experimental interfaces and license boundaries, prepare authorized hosted qualification and future product gates. No publication, default adoption or human efficacy claim.
 
 ## Impact
 - Affected specs: internal-experimental-release

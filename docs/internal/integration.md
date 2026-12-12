@@ -1,11 +1,11 @@
 # Internal integration — experimental v0.1.0
 
-Use an authorized private Git URL with an immutable qualified revision, or a local workspace path. Cargo supports Git/path dependencies with publish=false. Do not reference a public branch for the proprietary candidate. No BlindBase modification is part of this release.
+Use an authorized Git URL with an immutable qualified revision, or a local workspace path. Cargo supports Git/path dependencies with publish=false. Pin the exact qualified revision; repository visibility is public by owner decision, not an outbound license. No BlindBase modification is part of this release.
 
 ```toml
 [dependencies]
 plyrecall = { path = "../plyrecall-release/crates/plyrecall" }
-# After private migration and qualification:
+# After qualification:
 # plyrecall = { git = "https://github.com/forceply/plyrecall.git", rev = "<qualified candidate SHA>" }
 ```
 
@@ -24,4 +24,4 @@ Optional feature `chessdb` adds pinned ChessDB 0.3.0 and GigaChess 0.5.1, both w
 
 GraphGreedy(false) is conservative experimental fallback only if needed; GraphGreedy(true) is explicit public weighted objective alternative. Both report version 1.1.0. H3 item and graph (TemporalScheduler, 3.1.0) opt-in only; qualification config in lab phase2/matrix.rs (time_unit_seconds=3600, public goal weights). H3 opponent and robust retained as research-only; existing low-level APIs remain accessible to preserve exact source, not endorsed or enforced via access control. See final acceptance for adverse results. Flat Reference Kind supports random/sequential/round-robin/fixed/Leitner/SM2/HLR/Bayesian/greedy; preserve due-only vs with_due_or_fill separately. FSRS6/7 and Ebisu are pinned Linux lab external references, not runtime dependencies. No universal default or superiority claim.
 
-Run `cargo run -p plyrecall --example internal_portfolio --locked` on qualified toolchain. For complete API inventory see api-inventory.txt and rustdoc. Do not expose internal docs publicly.
+Run `cargo run -p plyrecall --example internal_portfolio --locked` on qualified toolchain. For complete API inventory see api-inventory.txt and rustdoc. Do not redistribute proprietary source or unapproved research artifacts.

@@ -6,5 +6,5 @@
 ## 2. Owner and qualification gates
 - [x] 2.1 Owner authorized public hosted CI, release branch push, main consolidation and internal tag; off-host backup deferred separately.
 - [x] 2.2 Complete locked dependency and notices inventory for internal experimental use; commercial rights clearance remains deferred and is not established.
-- [ ] 2.3 Execute one hosted cross-platform qualification batch against exact candidate.
-- [ ] 2.4 Final owner acceptance and archive scoped changes; no human or product gate closure implied.
+- [x] 2.3 Hosted cross-platform qualification passed 4/4 (49040825463, b03cd3d21c3246e821102909576a0b7badf06765).
+- [x] 2.4 Owner authorized closure after CI; archive scoped changes with no human or product gate closure implied.
