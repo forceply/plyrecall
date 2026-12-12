@@ -1,16 +1,16 @@
 {
-  "planned": 1241344,
-  "eligible": 266880,
+  "planned": 1281280,
+  "eligible": 306816,
   "unsupported": 974464,
-  "cell_count": 205,
+  "cell_count": 217,
   "candidate_count": 52,
-  "clusters": 23872,
+  "clusters": 24640,
   "shards": 192,
   "shard_seconds": 1200,
   "total_runner_seconds": 230400,
-  "min_shard": 5200,
-  "max_shard": 8372,
-  "max_eligible_shard": 2006,
+  "min_shard": 5304,
+  "max_shard": 8684,
+  "max_eligible_shard": 2266,
   "eligibility": "Linux external packages only; flat references disconnected retrieval only; all six graph/H policies native",
   "warning": "Bounded allocation, not a guarantee of completion. Any unexecuted or failed eligible row blocks full qualification."
 }

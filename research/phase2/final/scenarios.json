@@ -1,6 +1,6 @@
 {
-  "version": "R2-executable-v1",
-  "status": "proposed freeze; no score authorization",
+  "version": "R2-executable-v1-review-amendment3",
+  "status": "pre-score reviewer overlay; no score authorization in this branch",
   "cells": [
     {
       "id": "exponential/negative/stable/chain/120",
@@ -4195,6 +4195,726 @@
       "core_clusters": 0,
       "size": 100,
       "exposure": true
+    },
+    {
+      "id": "exponential/negative/stable/disconnected/600/multiday/flat-sensitivity",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/disconnected/600/multiday/flat-sensitivity",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/disconnected/600/multiday/flat-sensitivity",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/disconnected/600/multiday/flat-sensitivity",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/disconnected/600/multiday/flat-sensitivity",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/disconnected/600/multiday/flat-sensitivity",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/disconnected/600/multiday/flat-sensitivity",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/disconnected/600/multiday/flat-sensitivity",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/disconnected/600/multiday/flat-sensitivity",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/disconnected/600/multiday/flat-sensitivity",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/disconnected/600/multiday/flat-sensitivity",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/disconnected/600/multiday/flat-sensitivity",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
     }
   ]
 }

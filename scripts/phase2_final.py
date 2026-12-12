@@ -23,9 +23,9 @@ def schedule():
             for p in PO if i%2==0 else reversed(PO):
                 yield c,i,p
 def plan():
-    assert len(SC)==205 and len(PO)==52
+    assert len(SC)==217 and len(PO)==52
     assert len({x["id"] for x in SC})==len(SC) and len({x["id"] for x in PO})==len(PO)
-    assert sum(c["stress_clusters"]>0 and not c["id"].startswith("control/") for c in SC)==180
+    assert sum(c["stress_clusters"]>0 and not c["id"].startswith("control/") and not c.get("sessions") for c in SC)==180
     assert sum(c["core_clusters"]>0 for c in SC)==24
     rows=collections.Counter(); by_shard=[0]*SHARDS; eligible_shard=[0]*SHARDS
     for c in SC:
