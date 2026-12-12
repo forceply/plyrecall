@@ -1,0 +1,10 @@
+{
+  "canonical_sha256": "beead7af0e7bd7de1fdde5c352ccd9c3d052e14a17ec9c57859a02b398e20175",
+  "platforms": {
+    "macos-latest": "beead7af0e7bd7de1fdde5c352ccd9c3d052e14a17ec9c57859a02b398e20175",
+    "ubuntu-24.04": "beead7af0e7bd7de1fdde5c352ccd9c3d052e14a17ec9c57859a02b398e20175",
+    "windows-latest": "beead7af0e7bd7de1fdde5c352ccd9c3d052e14a17ec9c57859a02b398e20175"
+  },
+  "rows_per_platform": 192,
+  "status": "passed"
+}

@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "host file absent",
+    "private environment absent",
+    "no host workspace or Docker socket",
+    "no network route",
+    "nonroot/read-only root",
+    "public-only wire shape",
+    "valid policy parity",
+    "invalid action rejected"
+  ],
+  "fixture_sha256": "607e2b6cad9fa0b307f69740dda97853f1eadb1d18331d7d64f23fd459c0b00e",
+  "image": "docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+  "scope": "synthetic disposable runner isolation only",
+  "status": "passed"
+}

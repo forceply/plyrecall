@@ -1,0 +1,47 @@
+{
+  "baseline_profile": "smoke",
+  "comparisons": [
+    {
+      "best_seed_change": 0.08333333333333333,
+      "bonferroni_95_family_interval": [
+        -0.057291666666666664,
+        0.026041666666666664
+      ],
+      "bootstrap_replicates": 4000,
+      "change_in_paired_policy_effect": -0.015625,
+      "family": "synthetic-decay-v1",
+      "seed_clusters": 16,
+      "worst_seed_change": -0.16666666666666666
+    },
+    {
+      "best_seed_change": 0.08333333333333333,
+      "bonferroni_95_family_interval": [
+        -0.041666666666666664,
+        0.015625
+      ],
+      "bootstrap_replicates": 4000,
+      "change_in_paired_policy_effect": -0.010416666666666666,
+      "family": "synthetic-steeper-v1",
+      "seed_clusters": 16,
+      "worst_seed_change": -0.16666666666666666
+    },
+    {
+      "best_seed_change": 0.0,
+      "bonferroni_95_family_interval": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_replicates": 4000,
+      "change_in_paired_policy_effect": 0.0,
+      "family": "synthetic-null-v1",
+      "seed_clusters": 16,
+      "worst_seed_change": 0.0
+    }
+  ],
+  "interpretation": "joint cost and interruption perturbation, not causal human evidence",
+  "perturbed_profile": "sensitivity",
+  "protocol": "synthetic-v3",
+  "schema_version": 1,
+  "scientific_status": "synthetic/provisional",
+  "status": "passed"
+}

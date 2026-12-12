@@ -1,0 +1,138 @@
+{
+  "comparisons": [
+    {
+      "best_seed_difference": 0.003,
+      "bonferroni_95_family_interval": [
+        3.125e-05,
+        0.0004765625
+      ],
+      "bootstrap_replicates": 4000,
+      "canonical_sha256": "1264ee3159e138fe8ea6fdce3821cb38dde8f6a07cd18ba12b546866b546b6b6",
+      "compute_seconds_total": 0.7926816199999891,
+      "equivalence_margin": null,
+      "family": "synthetic-decay-v1",
+      "interval_inside_margin": null,
+      "mean_elapsed_time_by_policy": [
+        4730.78125,
+        4731.71875
+      ],
+      "mean_interruption_time_by_policy": [
+        735.0,
+        736.171875
+      ],
+      "mean_review_count_by_policy": [
+        499.359375,
+        499.6796875
+      ],
+      "mean_study_time_by_policy": [
+        3995.78125,
+        3995.546875
+      ],
+      "mean_unused_budget_by_policy": [
+        4.21875,
+        4.453125
+      ],
+      "os": "Linux",
+      "paired_expected_recall_difference": 0.00020474590625,
+      "paired_expected_recall_interval": [
+        0.0002036066171875,
+        0.000205934578125
+      ],
+      "paired_recall_fraction_difference": 0.00025,
+      "profile": "scale",
+      "seeds": 128,
+      "worst_seed_difference": -0.001
+    },
+    {
+      "best_seed_difference": 0.003,
+      "bonferroni_95_family_interval": [
+        -0.0002890625,
+        3.125e-05
+      ],
+      "bootstrap_replicates": 4000,
+      "canonical_sha256": "1264ee3159e138fe8ea6fdce3821cb38dde8f6a07cd18ba12b546866b546b6b6",
+      "compute_seconds_total": 0.7926816199999891,
+      "equivalence_margin": null,
+      "family": "synthetic-steeper-v1",
+      "interval_inside_margin": null,
+      "mean_elapsed_time_by_policy": [
+        4730.78125,
+        4731.71875
+      ],
+      "mean_interruption_time_by_policy": [
+        735.0,
+        736.171875
+      ],
+      "mean_review_count_by_policy": [
+        499.359375,
+        499.6796875
+      ],
+      "mean_study_time_by_policy": [
+        3995.78125,
+        3995.546875
+      ],
+      "mean_unused_budget_by_policy": [
+        4.21875,
+        4.453125
+      ],
+      "os": "Linux",
+      "paired_expected_recall_difference": -0.0001015223515625,
+      "paired_expected_recall_interval": [
+        -0.0001019922890625,
+        -0.0001010493671875
+      ],
+      "paired_recall_fraction_difference": -0.0001328125,
+      "profile": "scale",
+      "seeds": 128,
+      "worst_seed_difference": -0.001
+    },
+    {
+      "best_seed_difference": 0.0,
+      "bonferroni_95_family_interval": [
+        0.0,
+        0.0
+      ],
+      "bootstrap_replicates": 4000,
+      "canonical_sha256": "1264ee3159e138fe8ea6fdce3821cb38dde8f6a07cd18ba12b546866b546b6b6",
+      "compute_seconds_total": 0.7926816199999891,
+      "equivalence_margin": null,
+      "family": "synthetic-null-v1",
+      "interval_inside_margin": null,
+      "mean_elapsed_time_by_policy": [
+        4730.78125,
+        4731.71875
+      ],
+      "mean_interruption_time_by_policy": [
+        735.0,
+        736.171875
+      ],
+      "mean_review_count_by_policy": [
+        499.359375,
+        499.6796875
+      ],
+      "mean_study_time_by_policy": [
+        3995.78125,
+        3995.546875
+      ],
+      "mean_unused_budget_by_policy": [
+        4.21875,
+        4.453125
+      ],
+      "os": "Linux",
+      "paired_expected_recall_difference": 0.0,
+      "paired_expected_recall_interval": [
+        0.0,
+        0.0
+      ],
+      "paired_recall_fraction_difference": 0.0,
+      "profile": "scale",
+      "seeds": 128,
+      "worst_seed_difference": 0.0
+    }
+  ],
+  "estimand": "equal allocated study-time cap and common probe horizon; not equal realized time",
+  "protocol": "synthetic-v3",
+  "schema_version": 2,
+  "scientific_status": "synthetic/provisional",
+  "status": "passed"
+}

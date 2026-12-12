@@ -17,11 +17,11 @@
 
 ## 4. Review
 
-- [x] 4.1 Run final implementation revision CI qualification and submit evidence without promoting proxy validity. 70e3ee2 / 48682818239 passed all ten jobs; historical stochastic inference superseded by round-1 correction. New v3 qualification required.
+- [x] 4.1 Run final implementation revision CI qualification and submit evidence without promoting proxy validity. 70e3ee2 / 48682818239 passed all ten jobs; historical stochastic inference superseded by round-1 correction. New v3 qualification passed 8791282 / 49018088991; exact evidence preserved.
 - [ ] 4.2 Independent R review, including protocol/admission decision. Do not archive before acceptance.
 
 ## 5. Independent review round 1 (issue #2)
 
-- [ ] R-D1 Correct tuple RNG aliases, verify reviewer counterexamples, rerun all stochastic uncertainty cross-platform on v3.
-- [ ] R-D2 Public feasible actions, positive reserved actual costs, explicit allocated-time/wait/interrupt/stop accounting; requalify.
-- [ ] R-D3 Synthetic adversarial separation, private custody/rights and canonical identity integrity, uncertainty and failure manifests; real holdout custody and admission jointly owned with R.
+- [ ] R-D1 Correct tuple RNG aliases, verify reviewer counterexamples, rerun all stochastic uncertainty cross-platform on v3. Engineering CI passed 49018088991; independent acceptance requested.
+- [ ] R-D2 Public feasible actions, positive reserved actual costs, explicit allocated-time/wait/interrupt/stop accounting; engineering CI passed 49018088991; independent acceptance requested.
+- [ ] R-D3 Synthetic adversarial separation, private custody/rights and canonical identity integrity, uncertainty and failure manifests passed 49018088991; real holdout custody and admission jointly owned with R.
