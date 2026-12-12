@@ -1,0 +1,50 @@
+name: Independent pre-score matrix qualification
+on:
+  push:
+    branches: [openspec/qualify-exploratory-scheduler-candidates]
+    paths: ['research/independent-review/phase2/preflight.py','.github/workflows/independent-phase2-prescore.yml']
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.13.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.12'
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - shell: bash
+        run: |
+          set -euxo pipefail
+          mkdir -p evidence
+          git worktree add --detach ../score-candidate 4d521bd882285cc6107fa4cd6b4619ea45f658a1
+          cd ../score-candidate
+          python scripts/phase2_verify_final.py
+          (cd research/baselines && npm ci --ignore-scripts --no-audit --no-fund)
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r research/baselines/requirements.txt
+          cargo +1.97.1 build --release --locked -p plyrecall-lab --bin phase2-trial
+          sudo "$(command -v python)" scripts/phase2_resource_controls.py > ../plyrecall/evidence/resource-controls.json
+          cd ../plyrecall
+          cg=/sys/fs/cgroup/plyrecall-reviewer-preflight
+          sudo mkdir "$cg"
+          trap 'sudo rmdir "$cg"' EXIT
+          echo +memory | sudo tee "$cg/cgroup.subtree_control"
+          sudo env PATH="$PATH" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONHASHSEED=0 "$(command -v python)" research/independent-review/phase2/preflight.py ../score-candidate "$cg" > evidence/preflight.json
+          (cd evidence && sha256sum *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reviewer-preflight
+          path: evidence/
