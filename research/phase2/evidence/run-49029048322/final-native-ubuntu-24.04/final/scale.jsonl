@@ -1,0 +1,12 @@
+{"checkpoint_bytes":2024,"decision_ns":141150,"decisions":8,"family":"h3-cadence-item","items":100,"max_decision_ns":73476,"observations":3,"topology":"independent","total_ns":193710}
+{"checkpoint_bytes":2024,"decision_ns":87412,"decisions":8,"family":"h3-cadence-opponent","items":100,"max_decision_ns":36067,"observations":3,"topology":"independent","total_ns":133278}
+{"checkpoint_bytes":2024,"decision_ns":256650,"decisions":8,"family":"h3-cadence-robust","items":100,"max_decision_ns":89828,"observations":3,"topology":"independent","total_ns":301372}
+{"checkpoint_bytes":20024,"decision_ns":1311592,"decisions":8,"family":"h3-cadence-item","items":1000,"max_decision_ns":557438,"observations":3,"topology":"independent","total_ns":1672785}
+{"checkpoint_bytes":20024,"decision_ns":921536,"decisions":8,"family":"h3-cadence-opponent","items":1000,"max_decision_ns":358858,"observations":3,"topology":"independent","total_ns":1274684}
+{"checkpoint_bytes":20024,"decision_ns":2360162,"decisions":8,"family":"h3-cadence-robust","items":1000,"max_decision_ns":814546,"observations":3,"topology":"independent","total_ns":2714003}
+{"checkpoint_bytes":200024,"decision_ns":3176043,"decisions":8,"family":"h3-cadence-item","items":10000,"max_decision_ns":2062260,"observations":3,"topology":"independent","total_ns":6977431}
+{"checkpoint_bytes":200024,"decision_ns":2256501,"decisions":8,"family":"h3-cadence-opponent","items":10000,"max_decision_ns":1293198,"observations":3,"topology":"independent","total_ns":5846265}
+{"checkpoint_bytes":200024,"decision_ns":4018270,"decisions":8,"family":"h3-cadence-robust","items":10000,"max_decision_ns":2033796,"observations":3,"topology":"independent","total_ns":7605100}
+{"checkpoint_bytes":20024,"decision_ns":95853118,"decisions":8,"family":"h3-cadence-item","items":1000,"max_decision_ns":33619486,"observations":3,"topology":"transposed","total_ns":96340967}
+{"checkpoint_bytes":20024,"decision_ns":91170820,"decisions":8,"family":"h3-cadence-opponent","items":1000,"max_decision_ns":30518734,"observations":3,"topology":"transposed","total_ns":91654842}
+{"checkpoint_bytes":20024,"decision_ns":271155639,"decisions":8,"family":"h3-cadence-robust","items":1000,"max_decision_ns":90507775,"observations":3,"topology":"transposed","total_ns":271643117}

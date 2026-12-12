@@ -1,0 +1,377 @@
+﻿2026-12-12T21:33:53.2287949Z Current runner version: '2.338.2'
+2026-12-12T21:33:53.2313653Z ##[group]Runner Image Provisioner
+2026-12-12T21:33:53.2314504Z Hosted Compute Agent
+2026-12-12T21:33:53.2315188Z Version: 20261111.635
+2026-12-12T21:33:53.2315868Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T21:33:53.2316630Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T21:33:53.2317375Z Worker ID: {d35d4bf7-f26f-432c-bea2-04908e61a9c4}
+2026-12-12T21:33:53.2318090Z Region: northcentralus
+2026-12-12T21:33:53.2318725Z Cloud: Azure
+2026-12-12T21:33:53.2319264Z ##[endgroup]
+2026-12-12T21:33:53.2321232Z ##[group]Operating System
+2026-12-12T21:33:53.2322068Z Ubuntu
+2026-12-12T21:33:53.2322605Z 24.04.5
+2026-12-12T21:33:53.2323154Z LTS
+2026-12-12T21:33:53.2323689Z ##[endgroup]
+2026-12-12T21:33:53.2324282Z ##[group]Runner Image
+2026-12-12T21:33:53.2324982Z Image: ubuntu-24.04
+2026-12-12T21:33:53.2325558Z Version: 20261129.29.1
+2026-12-12T21:33:53.2327246Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T21:33:53.2328815Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T21:33:53.2329899Z ##[endgroup]
+2026-12-12T21:33:53.2331313Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T21:33:53.2333574Z Contents: read
+2026-12-12T21:33:53.2334194Z Metadata: read
+2026-12-12T21:33:53.2334860Z ##[endgroup]
+2026-12-12T21:33:53.2337404Z Secret source: Actions
+2026-12-12T21:33:53.2338476Z Cache mode: write
+2026-12-12T21:33:53.2339428Z Prepare workflow directory
+2026-12-12T21:33:53.2742552Z Prepare all required actions
+2026-12-12T21:33:53.2790824Z Getting action download info
+2026-12-12T21:33:53.6877755Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-12T21:33:53.8511714Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-12T21:33:54.0064040Z Download action repository 'actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-12T21:33:54.1036873Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T21:33:54.4238716Z Complete job name: external
+2026-12-12T21:33:54.5267093Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-12T21:33:54.5268983Z with:
+2026-12-12T21:33:54.5269826Z   persist-credentials: false
+2026-12-12T21:33:54.5271126Z   repository: forceply/plyrecall
+2026-12-12T21:33:54.5280972Z   token: ***
+2026-12-12T21:33:54.5281841Z   ssh-strict: true
+2026-12-12T21:33:54.5282696Z   ssh-user: git
+2026-12-12T21:33:54.5283546Z   clean: true
+2026-12-12T21:33:54.5284419Z   sparse-checkout-cone-mode: true
+2026-12-12T21:33:54.5285453Z   fetch-depth: 1
+2026-12-12T21:33:54.5286311Z   fetch-tags: false
+2026-12-12T21:33:54.5287190Z   show-progress: true
+2026-12-12T21:33:54.5288110Z   lfs: false
+2026-12-12T21:33:54.5288936Z   submodules: false
+2026-12-12T21:33:54.5289834Z   set-safe-directory: true
+2026-12-12T21:33:54.5291294Z env:
+2026-12-12T21:33:54.5292131Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:33:54.5293072Z   OMP_NUM_THREADS: 1
+2026-12-12T21:33:54.5293968Z   PYTHONHASHSEED: 0
+2026-12-12T21:33:54.5294817Z ##[endgroup]
+2026-12-12T21:33:54.8010278Z Syncing repository: forceply/plyrecall
+2026-12-12T21:33:54.8014691Z ##[group]Getting Git version info
+2026-12-12T21:33:54.8017025Z Working directory is '/home/runner/work/plyrecall/plyrecall'
+2026-12-12T21:33:54.8020484Z [command]/usr/bin/git version
+2026-12-12T21:33:54.8095833Z git version 2.56.1
+2026-12-12T21:33:54.8122321Z ##[endgroup]
+2026-12-12T21:33:54.8138959Z Temporarily overriding HOME='/home/runner/work/_temp/0d9974ec-9f19-411b-856d-004b71d8accc' before making global git config changes
+2026-12-12T21:33:54.8144576Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T21:33:54.8149261Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/plyrecall/plyrecall
+2026-12-12T21:33:54.8203309Z Deleting the contents of '/home/runner/work/plyrecall/plyrecall'
+2026-12-12T21:33:54.8211051Z ##[group]Initializing the repository
+2026-12-12T21:33:54.8215837Z [command]/usr/bin/git init /home/runner/work/plyrecall/plyrecall
+2026-12-12T21:33:54.8358055Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T21:33:54.8361615Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T21:33:54.8364764Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T21:33:54.8367442Z hint: call:
+2026-12-12T21:33:54.8368985Z hint:
+2026-12-12T21:33:54.8370571Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T21:33:54.8372708Z hint:
+2026-12-12T21:33:54.8374589Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T21:33:54.8377712Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T21:33:54.8380216Z hint:
+2026-12-12T21:33:54.8384087Z hint: 	git branch -m <name>
+2026-12-12T21:33:54.8385245Z hint:
+2026-12-12T21:33:54.8386491Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T21:33:54.8389549Z Initialized empty Git repository in /home/runner/work/plyrecall/plyrecall/.git/
+2026-12-12T21:33:54.8395190Z [command]/usr/bin/git remote add origin https://github.com/forceply/plyrecall
+2026-12-12T21:33:54.8441580Z ##[endgroup]
+2026-12-12T21:33:54.8444097Z ##[group]Disabling automatic garbage collection
+2026-12-12T21:33:54.8446974Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T21:33:54.8498921Z ##[endgroup]
+2026-12-12T21:33:54.8501717Z ##[group]Setting up auth
+2026-12-12T21:33:54.8504541Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T21:33:54.8545173Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T21:33:54.9103138Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T21:33:54.9149553Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T21:33:54.9389204Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T21:33:54.9438256Z ##[endgroup]
+2026-12-12T21:33:54.9439724Z ##[group]Fetching the repository
+2026-12-12T21:33:54.9452082Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a784d740bd95805177b2c22b21c2b00fa6756e26:refs/remotes/origin/openspec/establish-scheduler-research-platform
+2026-12-12T21:33:55.4412032Z From https://github.com/forceply/plyrecall
+2026-12-12T21:33:55.4414315Z  * [new ref]         a784d740bd95805177b2c22b21c2b00fa6756e26 -> origin/openspec/establish-scheduler-research-platform
+2026-12-12T21:33:55.4419626Z ##[endgroup]
+2026-12-12T21:33:55.4421756Z ##[group]Determining the checkout info
+2026-12-12T21:33:55.4423765Z ##[endgroup]
+2026-12-12T21:33:55.4425752Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T21:33:55.4498194Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T21:33:55.4538945Z ##[group]Checking out the ref
+2026-12-12T21:33:55.4546268Z [command]/usr/bin/git checkout --progress --force -B openspec/establish-scheduler-research-platform refs/remotes/origin/openspec/establish-scheduler-research-platform
+2026-12-12T21:33:55.5008323Z Switched to a new branch 'openspec/establish-scheduler-research-platform'
+2026-12-12T21:33:55.5014814Z branch 'openspec/establish-scheduler-research-platform' set up to track 'origin/openspec/establish-scheduler-research-platform'.
+2026-12-12T21:33:55.5023379Z ##[endgroup]
+2026-12-12T21:33:55.5085379Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T21:33:55.5120537Z a784d740bd95805177b2c22b21c2b00fa6756e26
+2026-12-12T21:33:55.5131570Z ##[group]Removing auth
+2026-12-12T21:33:55.5136405Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T21:33:55.5180527Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T21:33:55.5421455Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T21:33:55.5456259Z http.https://github.com/.extraheader
+2026-12-12T21:33:55.5465172Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T21:33:55.5508622Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T21:33:55.5740157Z ##[endgroup]
+2026-12-12T21:33:55.6160465Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+2026-12-12T21:33:55.6162099Z with:
+2026-12-12T21:33:55.6162856Z   node-version: 24.13.0
+2026-12-12T21:33:55.6163940Z   always-auth: false
+2026-12-12T21:33:55.6164806Z   check-latest: false
+2026-12-12T21:33:55.6174126Z   token: ***
+2026-12-12T21:33:55.6174907Z env:
+2026-12-12T21:33:55.6175667Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:33:55.6176575Z   OMP_NUM_THREADS: 1
+2026-12-12T21:33:55.6177423Z   PYTHONHASHSEED: 0
+2026-12-12T21:33:55.6178234Z ##[endgroup]
+2026-12-12T21:33:55.7619789Z Attempting to download 24.13.0...
+2026-12-12T21:33:55.7768904Z (node:2356) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T21:33:55.7771877Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T21:33:56.4685350Z Acquiring 24.13.0 - x64 from https://github.com/actions/node-versions/releases/download/24.13.0-20981653924/node-24.13.0-linux-x64.tar.gz
+2026-12-12T21:33:56.8987346Z Extracting ...
+2026-12-12T21:33:56.9150947Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/4b9d8c0a-469e-40e4-908e-74cb6449de84 -f /home/runner/work/_temp/28c14a86-5a90-46df-86a4-b07c20fc471d
+2026-12-12T21:33:58.1939461Z Adding to the cache ...
+2026-12-12T21:34:00.0260822Z ##[group]Environment details
+2026-12-12T21:34:00.2856063Z node: v24.13.0
+2026-12-12T21:34:00.2856651Z npm: 11.6.2
+2026-12-12T21:34:00.2856970Z yarn: 1.22.22
+2026-12-12T21:34:00.2857740Z ##[endgroup]
+2026-12-12T21:34:00.3109023Z ##[group]Run actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+2026-12-12T21:34:00.3109447Z with:
+2026-12-12T21:34:00.3109661Z   python-version: 3.12.12
+2026-12-12T21:34:00.3109908Z   check-latest: false
+2026-12-12T21:34:00.3112928Z   token: ***
+2026-12-12T21:34:00.3113193Z   update-environment: true
+2026-12-12T21:34:00.3113496Z   allow-prereleases: false
+2026-12-12T21:34:00.3113737Z   freethreaded: false
+2026-12-12T21:34:00.3113951Z env:
+2026-12-12T21:34:00.3114150Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:34:00.3114395Z   OMP_NUM_THREADS: 1
+2026-12-12T21:34:00.3114612Z   PYTHONHASHSEED: 0
+2026-12-12T21:34:00.3114826Z ##[endgroup]
+2026-12-12T21:34:00.4500836Z ##[group]Installed versions
+2026-12-12T21:34:00.4527426Z Version 3.12.12 was not found in the local cache
+2026-12-12T21:34:00.4654153Z (node:2402) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T21:34:00.4655604Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T21:34:01.1607396Z Version 3.12.12 is available for downloading
+2026-12-12T21:34:01.1609314Z Download from "https://github.com/actions/python-versions/releases/download/3.12.12-18393146713/python-3.12.12-linux-24.04-x64.tar.gz"
+2026-12-12T21:34:01.8339034Z Extract downloaded archive
+2026-12-12T21:34:01.8490942Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/4113fea8-68ac-4336-b24b-add616d3ccb9 -f /home/runner/work/_temp/d8a0190d-f4ef-407c-8393-63e3c392f182
+2026-12-12T21:34:03.8721708Z Execute installation script
+2026-12-12T21:34:03.8845329Z Check if Python hostedtoolcache folder exist...
+2026-12-12T21:34:03.8846218Z Create Python 3.12.12 folder
+2026-12-12T21:34:03.8858250Z Copy Python binaries to hostedtoolcache folder
+2026-12-12T21:34:04.3696422Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-12T21:34:04.3739464Z Upgrading pip...
+2026-12-12T21:34:06.4938919Z Looking in links: /tmp/tmpd0g3zmhx
+2026-12-12T21:34:06.4944207Z Requirement already satisfied: pip in /opt/hostedtoolcache/Python/3.12.12/x64/lib/python3.12/site-packages (25.0.1)
+2026-12-12T21:34:07.5409505Z Collecting pip
+2026-12-12T21:34:07.5713623Z Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+2026-12-12T21:34:07.5797249Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+2026-12-12T21:34:07.6095140Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 117.5 MB/s eta 0:00:00
+2026-12-12T21:34:07.6095610Z 
+2026-12-12T21:34:07.6264068Z Installing collected packages: pip
+2026-12-12T21:34:07.6265531Z Attempting uninstall: pip
+2026-12-12T21:34:07.6286822Z Found existing installation: pip 25.0.1
+2026-12-12T21:34:07.6642591Z Uninstalling pip-25.0.1:
+2026-12-12T21:34:07.6697838Z Successfully uninstalled pip-25.0.1
+2026-12-12T21:34:08.6871441Z Successfully installed pip-26.3.1
+2026-12-12T21:34:08.7619290Z Create complete file
+2026-12-12T21:34:08.7681507Z Successfully set up CPython (3.12.12)
+2026-12-12T21:34:08.7682944Z ##[endgroup]
+2026-12-12T21:34:08.7900405Z ##[group]Run rustup toolchain install 1.97.1 --profile minimal
+2026-12-12T21:34:08.7901323Z [36;1mrustup toolchain install 1.97.1 --profile minimal[0m
+2026-12-12T21:34:08.7948566Z shell: /usr/bin/bash -e {0}
+2026-12-12T21:34:08.7948846Z env:
+2026-12-12T21:34:08.7949049Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:34:08.7949285Z   OMP_NUM_THREADS: 1
+2026-12-12T21:34:08.7949502Z   PYTHONHASHSEED: 0
+2026-12-12T21:34:08.7949783Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:34:08.7950230Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.12/x64/lib/pkgconfig
+2026-12-12T21:34:08.7950922Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:34:08.7951407Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:34:08.7951800Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:34:08.7952188Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.12/x64/lib
+2026-12-12T21:34:08.7952511Z ##[endgroup]
+2026-12-12T21:34:08.8138433Z info: syncing channel updates for 1.97.1-x86_64-unknown-linux-gnu
+2026-12-12T21:34:08.9650459Z info: latest update on 2026-07-16 for version 1.97.1 (8bab26f4f 2026-07-14)
+2026-12-12T21:34:08.9651360Z info: downloading 3 components
+2026-12-12T21:34:16.7732674Z 
+2026-12-12T21:34:16.7806882Z   1.97.1-x86_64-unknown-linux-gnu installed - rustc 1.97.1 (8bab26f4f 2026-07-14)
+2026-12-12T21:34:16.7807319Z 
+2026-12-12T21:34:16.7942168Z ##[group]Run mkdir -p evidence
+2026-12-12T21:34:16.7942522Z [36;1mmkdir -p evidence[0m
+2026-12-12T21:34:16.7942899Z [36;1m(cd research/baselines && npm ci --ignore-scripts --no-audit --no-fund)[0m
+2026-12-12T21:34:16.7943551Z [36;1mpython -m pip install --only-binary=:all: --no-deps --require-hashes -r research/baselines/requirements.txt[0m
+2026-12-12T21:34:16.7944350Z [36;1m(cd research/baselines && for m in 6-floor 6-round 7; do node fsrs.mjs "$m" .9 test; done) > evidence/fsrs-fixtures.jsonl[0m
+2026-12-12T21:34:16.7945005Z [36;1m(cd research/baselines && node verify_fsrs.mjs) > evidence/fsrs-parity.jsonl[0m
+2026-12-12T21:34:16.7945580Z [36;1mpython research/baselines/ebisu_policy.py .9 test > evidence/ebisu-fixtures.jsonl[0m
+2026-12-12T21:34:16.7946153Z [36;1mpython research/baselines/verify_ebisu.py > evidence/ebisu-parity.jsonl[0m
+2026-12-12T21:34:16.7946890Z [36;1mcargo +1.97.1 build --locked --release -p plyrecall-lab --bin phase2-trial[0m
+2026-12-12T21:34:16.7947555Z [36;1mpython scripts/phase2_final.py smoke --binary target/release/phase2-trial --out evidence/final --external[0m
+2026-12-12T21:34:16.7948451Z [36;1mF_REFERENCE_PYTHON="$(command -v python)" cargo +1.97.1 test --locked -p plyrecall-lab --test f_reference_v12 external_horizon_due_and_restore -- --ignored[0m
+2026-12-12T21:34:16.7949264Z [36;1mpython scripts/phase2_aggregate.py --self-test > evidence/aggregation-controls.txt[0m
+2026-12-12T21:34:16.7949724Z [36;1mnode -v > evidence/runtime.txt[0m
+2026-12-12T21:34:16.7950018Z [36;1mpython -V >> evidence/runtime.txt[0m
+2026-12-12T21:34:16.7950328Z [36;1mrustc +1.97.1 -Vv >> evidence/runtime.txt[0m
+2026-12-12T21:34:16.7992929Z shell: /usr/bin/bash -e {0}
+2026-12-12T21:34:16.7993179Z env:
+2026-12-12T21:34:16.7993377Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:34:16.7993607Z   OMP_NUM_THREADS: 1
+2026-12-12T21:34:16.7993834Z   PYTHONHASHSEED: 0
+2026-12-12T21:34:16.7994114Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:34:16.7994550Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.12/x64/lib/pkgconfig
+2026-12-12T21:34:16.7994974Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:34:16.7995351Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:34:16.7995735Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:34:16.7996114Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.12/x64/lib
+2026-12-12T21:34:16.7996432Z ##[endgroup]
+2026-12-12T21:34:17.2777679Z 
+2026-12-12T21:34:17.2778430Z added 2 packages in 421ms
+2026-12-12T21:34:17.9162574Z Collecting numpy==2.2.6 (from -r research/baselines/requirements.txt (line 1))
+2026-12-12T21:34:17.9618497Z   Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+2026-12-12T21:34:18.0677190Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.5/16.5 MB 217.6 MB/s  0:00:00
+2026-12-12T21:34:18.2037038Z Collecting scipy==1.15.3 (from -r research/baselines/requirements.txt (line 2))
+2026-12-12T21:34:18.2071672Z   Downloading scipy-1.15.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.3 MB)
+2026-12-12T21:34:18.3077302Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.3/37.3 MB 378.7 MB/s  0:00:00
+2026-12-12T21:34:18.3793254Z Collecting ebisu==2.2.0 (from -r research/baselines/requirements.txt (line 3))
+2026-12-12T21:34:18.3834695Z   Downloading ebisu-2.2.0-py3-none-any.whl (8.8 kB)
+2026-12-12T21:34:18.4148204Z Installing collected packages: ebisu, scipy, numpy
+2026-12-12T21:34:24.2182535Z 
+2026-12-12T21:34:24.2194901Z Successfully installed ebisu-2.2.0 numpy-2.2.6 scipy-1.15.3
+2026-12-12T21:34:28.7465138Z     Updating crates.io index
+2026-12-12T21:34:28.8697889Z  Downloading crates ...
+2026-12-12T21:34:28.9107165Z   Downloaded proc-macro2 v1.0.107
+2026-12-12T21:34:28.9140943Z   Downloaded cfg-if v1.0.5
+2026-12-12T21:34:28.9157106Z   Downloaded block-buffer v0.10.4
+2026-12-12T21:34:28.9167220Z   Downloaded crypto-common v0.1.7
+2026-12-12T21:34:28.9180306Z   Downloaded cpufeatures v0.2.17
+2026-12-12T21:34:28.9200460Z   Downloaded itoa v1.0.19
+2026-12-12T21:34:28.9233349Z   Downloaded version_check v0.9.5
+2026-12-12T21:34:28.9233930Z   Downloaded digest v0.10.7
+2026-12-12T21:34:28.9246315Z   Downloaded generic-array v0.14.7
+2026-12-12T21:34:28.9259955Z   Downloaded sha2 v0.10.9
+2026-12-12T21:34:28.9292449Z   Downloaded quote v1.0.47
+2026-12-12T21:34:28.9319537Z   Downloaded cozy-chess-types v0.2.2
+2026-12-12T21:34:28.9334137Z   Downloaded serde_core v1.0.230
+2026-12-12T21:34:28.9360944Z   Downloaded unicode-ident v1.0.27
+2026-12-12T21:34:28.9388451Z   Downloaded zmij v1.0.23
+2026-12-12T21:34:28.9406168Z   Downloaded serde_derive v1.0.230
+2026-12-12T21:34:28.9436642Z   Downloaded serde v1.0.230
+2026-12-12T21:34:28.9470368Z   Downloaded typenum v1.20.1
+2026-12-12T21:34:28.9506166Z   Downloaded serde_json v1.0.157
+2026-12-12T21:34:28.9588679Z   Downloaded memchr v2.8.4
+2026-12-12T21:34:28.9642879Z   Downloaded syn v3.0.10
+2026-12-12T21:34:28.9755174Z   Downloaded cozy-chess v0.3.4
+2026-12-12T21:34:28.9998406Z    Compiling version_check v0.9.5
+2026-12-12T21:34:28.9999042Z    Compiling proc-macro2 v1.0.107
+2026-12-12T21:34:28.9999678Z    Compiling quote v1.0.47
+2026-12-12T21:34:29.0000261Z    Compiling unicode-ident v1.0.27
+2026-12-12T21:34:29.0705422Z    Compiling serde_core v1.0.230
+2026-12-12T21:34:29.1562965Z    Compiling typenum v1.20.1
+2026-12-12T21:34:29.2199976Z    Compiling generic-array v0.14.7
+2026-12-12T21:34:29.3161951Z    Compiling cozy-chess-types v0.2.2
+2026-12-12T21:34:29.8981929Z    Compiling zmij v1.0.23
+2026-12-12T21:34:30.0176505Z    Compiling syn v3.0.10
+2026-12-12T21:34:30.0492118Z    Compiling serde v1.0.230
+2026-12-12T21:34:30.2201849Z    Compiling cozy-chess v0.3.4
+2026-12-12T21:34:30.3521912Z    Compiling serde_json v1.0.157
+2026-12-12T21:34:30.6360086Z    Compiling block-buffer v0.10.4
+2026-12-12T21:34:30.7291969Z    Compiling crypto-common v0.1.7
+2026-12-12T21:34:30.7950204Z    Compiling digest v0.10.7
+2026-12-12T21:34:30.9081304Z    Compiling cpufeatures v0.2.17
+2026-12-12T21:34:30.9433217Z    Compiling itoa v1.0.19
+2026-12-12T21:34:30.9612258Z    Compiling memchr v2.8.4
+2026-12-12T21:34:31.8403569Z    Compiling cfg-if v1.0.5
+2026-12-12T21:34:31.8665622Z    Compiling sha2 v0.10.9
+2026-12-12T21:34:32.4622561Z    Compiling serde_derive v1.0.230
+2026-12-12T21:34:35.4701501Z    Compiling plyrecall v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall)
+2026-12-12T21:34:36.4031729Z    Compiling plyrecall-lab v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall-lab)
+2026-12-12T21:34:45.2160190Z     Finished `release` profile [optimized] target(s) in 16.49s
+2026-12-12T21:34:52.6121371Z engineering smoke: 205 validated cells, 94 null/control runs; no scored comparison
+2026-12-12T21:34:52.6537045Z    Compiling version_check v0.9.5
+2026-12-12T21:34:52.6537995Z    Compiling proc-macro2 v1.0.107
+2026-12-12T21:34:52.6539854Z    Compiling unicode-ident v1.0.27
+2026-12-12T21:34:52.6540457Z    Compiling quote v1.0.47
+2026-12-12T21:34:52.7197827Z    Compiling serde_core v1.0.230
+2026-12-12T21:34:52.8158175Z    Compiling typenum v1.20.1
+2026-12-12T21:34:52.8782097Z    Compiling generic-array v0.14.7
+2026-12-12T21:34:52.9742652Z    Compiling serde v1.0.230
+2026-12-12T21:34:53.1715011Z    Compiling zmij v1.0.23
+2026-12-12T21:34:53.3201844Z    Compiling cozy-chess-types v0.2.2
+2026-12-12T21:34:53.7991525Z    Compiling syn v3.0.10
+2026-12-12T21:34:53.9449410Z    Compiling cozy-chess v0.3.4
+2026-12-12T21:34:54.1111109Z    Compiling serde_json v1.0.157
+2026-12-12T21:34:54.1702013Z    Compiling crypto-common v0.1.7
+2026-12-12T21:34:54.2331965Z    Compiling block-buffer v0.10.4
+2026-12-12T21:34:54.3142727Z    Compiling digest v0.10.7
+2026-12-12T21:34:54.5312896Z    Compiling cpufeatures v0.2.17
+2026-12-12T21:34:54.5671756Z    Compiling itoa v1.0.19
+2026-12-12T21:34:54.5851924Z    Compiling memchr v2.8.4
+2026-12-12T21:34:54.6941887Z    Compiling cfg-if v1.0.5
+2026-12-12T21:34:54.7175322Z    Compiling sha2 v0.10.9
+2026-12-12T21:34:55.9403284Z    Compiling serde_derive v1.0.230
+2026-12-12T21:34:57.9905039Z    Compiling plyrecall v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall)
+2026-12-12T21:34:58.9303208Z    Compiling plyrecall-lab v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall-lab)
+2026-12-12T21:35:03.8897191Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 11.26s
+2026-12-12T21:35:03.8912227Z      Running tests/f_reference_v12.rs (target/debug/deps/f_reference_v12-df09acef61ed3904)
+2026-12-12T21:35:03.8925645Z 
+2026-12-12T21:35:03.8925801Z running 1 test
+2026-12-12T21:35:09.3245095Z test external_horizon_due_and_restore ... ok
+2026-12-12T21:35:09.3245375Z 
+2026-12-12T21:35:09.3245747Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 5.43s
+2026-12-12T21:35:09.3246094Z 
+2026-12-12T21:35:09.4739624Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T21:35:09.4740229Z with:
+2026-12-12T21:35:09.4740448Z   name: final-external-linux
+2026-12-12T21:35:09.4740848Z   path: evidence/
+2026-12-12T21:35:09.4741070Z   retention-days: 30
+2026-12-12T21:35:09.4741306Z   if-no-files-found: warn
+2026-12-12T21:35:09.4741548Z   compression-level: 6
+2026-12-12T21:35:09.4741774Z   overwrite: false
+2026-12-12T21:35:09.4741998Z   include-hidden-files: false
+2026-12-12T21:35:09.4742239Z env:
+2026-12-12T21:35:09.4742435Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:35:09.4742663Z   OMP_NUM_THREADS: 1
+2026-12-12T21:35:09.4742875Z   PYTHONHASHSEED: 0
+2026-12-12T21:35:09.4743151Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:35:09.4743590Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.12/x64/lib/pkgconfig
+2026-12-12T21:35:09.4744016Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:35:09.4744429Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:35:09.4744817Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.12/x64
+2026-12-12T21:35:09.4745212Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.12/x64/lib
+2026-12-12T21:35:09.4745540Z ##[endgroup]
+2026-12-12T21:35:09.6437948Z (node:5427) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T21:35:09.6438762Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T21:35:09.6526837Z With the provided path, there will be 9 files uploaded
+2026-12-12T21:35:09.6532532Z Artifact name is valid!
+2026-12-12T21:35:09.6533397Z Root directory input is valid!
+2026-12-12T21:35:09.9036806Z Beginning upload of artifact content to blob storage
+2026-12-12T21:35:09.9430153Z (node:5427) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T21:35:10.0631438Z Uploaded bytes 26739
+2026-12-12T21:35:10.0949871Z Finished uploading artifact content to blob storage!
+2026-12-12T21:35:10.0951080Z SHA256 digest of uploaded artifact zip is fe9ebce68ccf4353ffcaad8121b174d9ff705819269d44893978fabeb62c2c7b
+2026-12-12T21:35:10.0953341Z Finalizing artifact upload
+2026-12-12T21:35:10.4148859Z Artifact final-external-linux.zip successfully finalized. Artifact ID 16639164478
+2026-12-12T21:35:10.4149925Z Artifact final-external-linux has been successfully uploaded! Final size is 26739 bytes. Artifact ID is 16639164478
+2026-12-12T21:35:10.4156765Z Artifact download URL: https://github.com/forceply/plyrecall/actions/runs/49029048322/artifacts/16639164478
+2026-12-12T21:35:10.4352305Z Post job cleanup.
+2026-12-12T21:35:10.5608075Z (node:5439) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T21:35:10.5609161Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T21:35:10.5804132Z Post job cleanup.
+2026-12-12T21:35:10.7184123Z (node:5447) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T21:35:10.7185550Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T21:35:10.7339184Z Post job cleanup.
+2026-12-12T21:35:10.8415407Z [command]/usr/bin/git version
+2026-12-12T21:35:10.8464581Z git version 2.56.1
+2026-12-12T21:35:10.8509713Z Temporarily overriding HOME='/home/runner/work/_temp/b26f8e4f-a379-4fe9-833d-9a8e8990bb8c' before making global git config changes
+2026-12-12T21:35:10.8511702Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T21:35:10.8516193Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/plyrecall/plyrecall
+2026-12-12T21:35:10.8558292Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T21:35:10.8597703Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T21:35:10.8879777Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T21:35:10.8974731Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T21:35:10.9381066Z Cleaning up orphan processes
+2026-12-12T21:35:10.9900453Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

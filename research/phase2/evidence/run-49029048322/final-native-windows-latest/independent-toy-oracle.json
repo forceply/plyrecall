@@ -1,0 +1,645 @@
+{
+  "scope": "toy rational finite partially observed oracle; not candidate parity",
+  "cases": 91,
+  "hand_cases": 11,
+  "random_cases": 80,
+  "results": [
+    {
+      "name": "repeat",
+      "posterior": "3/4",
+      "tree": "3/4",
+      "privileged_upper_bound": "3/4",
+      "hand_expected": "3/4"
+    },
+    {
+      "name": "wait-improves",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": "1"
+    },
+    {
+      "name": "deadline-inclusive",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": "1"
+    },
+    {
+      "name": "interruption-misses-deadline",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": "0"
+    },
+    {
+      "name": "interruption-not-active",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": "1"
+    },
+    {
+      "name": "prerequisite-complement",
+      "posterior": "5",
+      "tree": "5",
+      "privileged_upper_bound": "5",
+      "hand_expected": "5"
+    },
+    {
+      "name": "duplicate-credit",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": "1"
+    },
+    {
+      "name": "hidden-type-gap",
+      "posterior": "1/2",
+      "tree": "1/2",
+      "privileged_upper_bound": "1",
+      "hand_expected": "1/2"
+    },
+    {
+      "name": "observation-adaptation",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": "1"
+    },
+    {
+      "name": "initial-credit",
+      "posterior": "3",
+      "tree": "3",
+      "privileged_upper_bound": "3",
+      "hand_expected": "3"
+    },
+    {
+      "name": "null",
+      "posterior": "3",
+      "tree": "3",
+      "privileged_upper_bound": "3",
+      "hand_expected": "3"
+    },
+    {
+      "name": "generated-0",
+      "posterior": "13/16",
+      "tree": "13/16",
+      "privileged_upper_bound": "13/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-1",
+      "posterior": "7/8",
+      "tree": "7/8",
+      "privileged_upper_bound": "7/8",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-2",
+      "posterior": "27/8",
+      "tree": "27/8",
+      "privileged_upper_bound": "27/8",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-3",
+      "posterior": "1/2",
+      "tree": "1/2",
+      "privileged_upper_bound": "1/2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-4",
+      "posterior": "5/16",
+      "tree": "5/16",
+      "privileged_upper_bound": "5/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-5",
+      "posterior": "6",
+      "tree": "6",
+      "privileged_upper_bound": "6",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-6",
+      "posterior": "21/4",
+      "tree": "21/4",
+      "privileged_upper_bound": "21/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-7",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-8",
+      "posterior": "7/4",
+      "tree": "7/4",
+      "privileged_upper_bound": "7/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-9",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-10",
+      "posterior": "35/8",
+      "tree": "35/8",
+      "privileged_upper_bound": "35/8",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-11",
+      "posterior": "3",
+      "tree": "3",
+      "privileged_upper_bound": "3",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-12",
+      "posterior": "3/2",
+      "tree": "3/2",
+      "privileged_upper_bound": "3/2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-13",
+      "posterior": "7/4",
+      "tree": "7/4",
+      "privileged_upper_bound": "7/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-14",
+      "posterior": "2",
+      "tree": "2",
+      "privileged_upper_bound": "2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-15",
+      "posterior": "6",
+      "tree": "6",
+      "privileged_upper_bound": "6",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-16",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-17",
+      "posterior": "6",
+      "tree": "6",
+      "privileged_upper_bound": "6",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-18",
+      "posterior": "21/4",
+      "tree": "21/4",
+      "privileged_upper_bound": "21/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-19",
+      "posterior": "1/16",
+      "tree": "1/16",
+      "privileged_upper_bound": "1/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-20",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-21",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-22",
+      "posterior": "55/16",
+      "tree": "55/16",
+      "privileged_upper_bound": "55/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-23",
+      "posterior": "5/4",
+      "tree": "5/4",
+      "privileged_upper_bound": "5/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-24",
+      "posterior": "5/4",
+      "tree": "5/4",
+      "privileged_upper_bound": "5/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-25",
+      "posterior": "5/16",
+      "tree": "5/16",
+      "privileged_upper_bound": "5/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-26",
+      "posterior": "2",
+      "tree": "2",
+      "privileged_upper_bound": "2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-27",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-28",
+      "posterior": "5/4",
+      "tree": "5/4",
+      "privileged_upper_bound": "5/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-29",
+      "posterior": "31/8",
+      "tree": "31/8",
+      "privileged_upper_bound": "31/8",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-30",
+      "posterior": "55/16",
+      "tree": "55/16",
+      "privileged_upper_bound": "55/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-31",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-32",
+      "posterior": "7/16",
+      "tree": "7/16",
+      "privileged_upper_bound": "7/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-33",
+      "posterior": "7/2",
+      "tree": "7/2",
+      "privileged_upper_bound": "7/2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-34",
+      "posterior": "3/2",
+      "tree": "3/2",
+      "privileged_upper_bound": "3/2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-35",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-36",
+      "posterior": "2",
+      "tree": "2",
+      "privileged_upper_bound": "2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-37",
+      "posterior": "3/2",
+      "tree": "3/2",
+      "privileged_upper_bound": "3/2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-38",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-39",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-40",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-41",
+      "posterior": "6",
+      "tree": "6",
+      "privileged_upper_bound": "6",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-42",
+      "posterior": "3/2",
+      "tree": "3/2",
+      "privileged_upper_bound": "3/2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-43",
+      "posterior": "3/2",
+      "tree": "3/2",
+      "privileged_upper_bound": "3/2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-44",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-45",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-46",
+      "posterior": "7/4",
+      "tree": "7/4",
+      "privileged_upper_bound": "7/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-47",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-48",
+      "posterior": "45/8",
+      "tree": "45/8",
+      "privileged_upper_bound": "45/8",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-49",
+      "posterior": "5/4",
+      "tree": "5/4",
+      "privileged_upper_bound": "5/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-50",
+      "posterior": "2",
+      "tree": "2",
+      "privileged_upper_bound": "2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-51",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-52",
+      "posterior": "21/4",
+      "tree": "21/4",
+      "privileged_upper_bound": "21/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-53",
+      "posterior": "5",
+      "tree": "5",
+      "privileged_upper_bound": "5",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-54",
+      "posterior": "9/8",
+      "tree": "9/8",
+      "privileged_upper_bound": "9/8",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-55",
+      "posterior": "2",
+      "tree": "2",
+      "privileged_upper_bound": "2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-56",
+      "posterior": "15/16",
+      "tree": "15/16",
+      "privileged_upper_bound": "15/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-57",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-58",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-59",
+      "posterior": "19/4",
+      "tree": "19/4",
+      "privileged_upper_bound": "19/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-60",
+      "posterior": "7/4",
+      "tree": "7/4",
+      "privileged_upper_bound": "7/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-61",
+      "posterior": "35/32",
+      "tree": "35/32",
+      "privileged_upper_bound": "35/32",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-62",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-63",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-64",
+      "posterior": "11/8",
+      "tree": "11/8",
+      "privileged_upper_bound": "11/8",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-65",
+      "posterior": "3/2",
+      "tree": "3/2",
+      "privileged_upper_bound": "3/2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-66",
+      "posterior": "11/16",
+      "tree": "11/16",
+      "privileged_upper_bound": "11/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-67",
+      "posterior": "39/8",
+      "tree": "39/8",
+      "privileged_upper_bound": "39/8",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-68",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-69",
+      "posterior": "3/4",
+      "tree": "3/4",
+      "privileged_upper_bound": "3/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-70",
+      "posterior": "15/4",
+      "tree": "15/4",
+      "privileged_upper_bound": "15/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-71",
+      "posterior": "2",
+      "tree": "2",
+      "privileged_upper_bound": "2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-72",
+      "posterior": "1",
+      "tree": "1",
+      "privileged_upper_bound": "1",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-73",
+      "posterior": "21/4",
+      "tree": "21/4",
+      "privileged_upper_bound": "21/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-74",
+      "posterior": "3/2",
+      "tree": "3/2",
+      "privileged_upper_bound": "3/2",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-75",
+      "posterior": "11/16",
+      "tree": "11/16",
+      "privileged_upper_bound": "11/16",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-76",
+      "posterior": "13/4",
+      "tree": "13/4",
+      "privileged_upper_bound": "13/4",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-77",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-78",
+      "posterior": "0",
+      "tree": "0",
+      "privileged_upper_bound": "0",
+      "hand_expected": null
+    },
+    {
+      "name": "generated-79",
+      "posterior": "2",
+      "tree": "2",
+      "privileged_upper_bound": "2",
+      "hand_expected": null
+    }
+  ]
+}

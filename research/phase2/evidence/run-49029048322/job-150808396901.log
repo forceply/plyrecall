@@ -1,0 +1,807 @@
+﻿2026-12-12T21:33:52.8444021Z Current runner version: '2.338.2'
+2026-12-12T21:33:52.8480900Z ##[group]Runner Image Provisioner
+2026-12-12T21:33:52.8482913Z Hosted Compute Agent
+2026-12-12T21:33:52.8483993Z Version: 20261111.635
+2026-12-12T21:33:52.8485346Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T21:33:52.8486802Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T21:33:52.8488087Z Worker ID: {e8274d36-ec8e-468b-a233-679852957eda}
+2026-12-12T21:33:52.8489467Z Region: eastus
+2026-12-12T21:33:52.8490652Z Cloud: Azure
+2026-12-12T21:33:52.8491729Z ##[endgroup]
+2026-12-12T21:33:52.8494127Z ##[group]Operating System
+2026-12-12T21:33:52.8495368Z Ubuntu
+2026-12-12T21:33:52.8496395Z 24.04.5
+2026-12-12T21:33:52.8497409Z LTS
+2026-12-12T21:33:52.8498504Z ##[endgroup]
+2026-12-12T21:33:52.8499460Z ##[group]Runner Image
+2026-12-12T21:33:52.8500857Z Image: ubuntu-24.04
+2026-12-12T21:33:52.8502039Z Version: 20261129.29.1
+2026-12-12T21:33:52.8504404Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T21:33:52.8507278Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T21:33:52.8509308Z ##[endgroup]
+2026-12-12T21:33:52.8511335Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T21:33:52.8514325Z Contents: read
+2026-12-12T21:33:52.8515304Z Metadata: read
+2026-12-12T21:33:52.8516317Z ##[endgroup]
+2026-12-12T21:33:52.8519206Z Secret source: Actions
+2026-12-12T21:33:52.8521046Z Cache mode: write
+2026-12-12T21:33:52.8522513Z Prepare workflow directory
+2026-12-12T21:33:52.9105542Z Prepare all required actions
+2026-12-12T21:33:52.9176994Z Getting action download info
+2026-12-12T21:33:53.1958049Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-12T21:33:53.3601671Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T21:33:53.5654892Z Complete job name: native (ubuntu-24.04)
+2026-12-12T21:33:53.6523107Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-12T21:33:53.6524186Z with:
+2026-12-12T21:33:53.6524618Z   fetch-depth: 0
+2026-12-12T21:33:53.6525095Z   persist-credentials: false
+2026-12-12T21:33:53.6525647Z   repository: forceply/plyrecall
+2026-12-12T21:33:53.6529403Z   token: ***
+2026-12-12T21:33:53.6529842Z   ssh-strict: true
+2026-12-12T21:33:53.6530572Z   ssh-user: git
+2026-12-12T21:33:53.6531004Z   clean: true
+2026-12-12T21:33:53.6531457Z   sparse-checkout-cone-mode: true
+2026-12-12T21:33:53.6532005Z   fetch-tags: false
+2026-12-12T21:33:53.6532457Z   show-progress: true
+2026-12-12T21:33:53.6532914Z   lfs: false
+2026-12-12T21:33:53.6533341Z   submodules: false
+2026-12-12T21:33:53.6533795Z   set-safe-directory: true
+2026-12-12T21:33:53.6534554Z env:
+2026-12-12T21:33:53.6534992Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:33:53.6535484Z   OMP_NUM_THREADS: 1
+2026-12-12T21:33:53.6535938Z   PYTHONHASHSEED: 0
+2026-12-12T21:33:53.6536402Z ##[endgroup]
+2026-12-12T21:33:53.9284084Z Syncing repository: forceply/plyrecall
+2026-12-12T21:33:53.9287292Z ##[group]Getting Git version info
+2026-12-12T21:33:53.9288633Z Working directory is '/home/runner/work/plyrecall/plyrecall'
+2026-12-12T21:33:53.9290813Z [command]/usr/bin/git version
+2026-12-12T21:33:54.0008030Z git version 2.56.1
+2026-12-12T21:33:54.0036039Z ##[endgroup]
+2026-12-12T21:33:54.0053243Z Temporarily overriding HOME='/home/runner/work/_temp/6232955e-2dd5-41a6-862a-0ba813585870' before making global git config changes
+2026-12-12T21:33:54.0055988Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T21:33:54.0059794Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/plyrecall/plyrecall
+2026-12-12T21:33:54.0493665Z Deleting the contents of '/home/runner/work/plyrecall/plyrecall'
+2026-12-12T21:33:54.0499720Z ##[group]Initializing the repository
+2026-12-12T21:33:54.0505150Z [command]/usr/bin/git init /home/runner/work/plyrecall/plyrecall
+2026-12-12T21:33:54.0657261Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T21:33:54.0658690Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T21:33:54.0660230Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T21:33:54.0661366Z hint: call:
+2026-12-12T21:33:54.0661950Z hint:
+2026-12-12T21:33:54.0663127Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T21:33:54.0664247Z hint:
+2026-12-12T21:33:54.0665379Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T21:33:54.0666873Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T21:33:54.0667787Z hint:
+2026-12-12T21:33:54.0668280Z hint: 	git branch -m <name>
+2026-12-12T21:33:54.0668891Z hint:
+2026-12-12T21:33:54.0670283Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T21:33:54.0671609Z Initialized empty Git repository in /home/runner/work/plyrecall/plyrecall/.git/
+2026-12-12T21:33:54.0681651Z [command]/usr/bin/git remote add origin https://github.com/forceply/plyrecall
+2026-12-12T21:33:54.0747966Z ##[endgroup]
+2026-12-12T21:33:54.0749420Z ##[group]Disabling automatic garbage collection
+2026-12-12T21:33:54.0751081Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T21:33:54.0792333Z ##[endgroup]
+2026-12-12T21:33:54.0793669Z ##[group]Setting up auth
+2026-12-12T21:33:54.0799075Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T21:33:54.0844291Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T21:33:54.1226985Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T21:33:54.1271496Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T21:33:54.1514579Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T21:33:54.1565292Z ##[endgroup]
+2026-12-12T21:33:54.1566740Z ##[group]Fetching the repository
+2026-12-12T21:33:54.1577455Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-12T21:33:54.9481738Z From https://github.com/forceply/plyrecall
+2026-12-12T21:33:54.9483597Z  * [new branch]      main       -> origin/main
+2026-12-12T21:33:54.9484767Z  * [new branch]      openspec/audit-scientific-sources -> origin/openspec/audit-scientific-sources
+2026-12-12T21:33:54.9486371Z  * [new branch]      openspec/develop-robust-adaptive-schedulers -> origin/openspec/develop-robust-adaptive-schedulers
+2026-12-12T21:33:54.9488182Z  * [new branch]      openspec/establish-research-ci-lab -> origin/openspec/establish-research-ci-lab
+2026-12-12T21:33:54.9490265Z  * [new branch]      openspec/establish-scheduler-research-platform -> origin/openspec/establish-scheduler-research-platform
+2026-12-12T21:33:54.9492212Z  * [new branch]      openspec/freeze-proxy-admission-gate -> origin/openspec/freeze-proxy-admission-gate
+2026-12-12T21:33:54.9494230Z  * [new branch]      openspec/implement-opponent-aware-repertoire-models -> origin/openspec/implement-opponent-aware-repertoire-models
+2026-12-12T21:33:54.9496688Z  * [new branch]      openspec/implement-reference-scheduling-algorithms -> origin/openspec/implement-reference-scheduling-algorithms
+2026-12-12T21:33:54.9499148Z  * [new branch]      openspec/implement-repertoire-graph-optimization -> origin/openspec/implement-repertoire-graph-optimization
+2026-12-12T21:33:54.9502047Z  * [new branch]      openspec/qualify-chess-behavior-proxies -> origin/openspec/qualify-chess-behavior-proxies
+2026-12-12T21:33:54.9504890Z  * [new branch]      openspec/qualify-exploratory-scheduler-candidates -> origin/openspec/qualify-exploratory-scheduler-candidates
+2026-12-12T21:33:54.9506868Z  * [new branch]      openspec/qualify-human-memory-proxies -> origin/openspec/qualify-human-memory-proxies
+2026-12-12T21:33:54.9508457Z  * [new branch]      review/f-reference-cadence-v12 -> origin/review/f-reference-cadence-v12
+2026-12-12T21:33:54.9511644Z [command]/usr/bin/git branch --list --remote origin/openspec/establish-scheduler-research-platform
+2026-12-12T21:33:54.9550579Z   origin/openspec/establish-scheduler-research-platform
+2026-12-12T21:33:54.9562005Z [command]/usr/bin/git rev-parse refs/remotes/origin/openspec/establish-scheduler-research-platform
+2026-12-12T21:33:54.9595218Z a784d740bd95805177b2c22b21c2b00fa6756e26
+2026-12-12T21:33:54.9600423Z ##[endgroup]
+2026-12-12T21:33:54.9601112Z ##[group]Determining the checkout info
+2026-12-12T21:33:54.9602298Z ##[endgroup]
+2026-12-12T21:33:54.9606942Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T21:33:54.9673909Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T21:33:54.9713920Z ##[group]Checking out the ref
+2026-12-12T21:33:54.9720294Z [command]/usr/bin/git checkout --progress --force -B openspec/establish-scheduler-research-platform refs/remotes/origin/openspec/establish-scheduler-research-platform
+2026-12-12T21:33:55.0188610Z Switched to a new branch 'openspec/establish-scheduler-research-platform'
+2026-12-12T21:33:55.0194687Z branch 'openspec/establish-scheduler-research-platform' set up to track 'origin/openspec/establish-scheduler-research-platform'.
+2026-12-12T21:33:55.0202362Z ##[endgroup]
+2026-12-12T21:33:55.0253396Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T21:33:55.0287033Z a784d740bd95805177b2c22b21c2b00fa6756e26
+2026-12-12T21:33:55.0296337Z ##[group]Removing auth
+2026-12-12T21:33:55.0300358Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T21:33:55.0341913Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T21:33:55.0583084Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T21:33:55.0618218Z http.https://github.com/.extraheader
+2026-12-12T21:33:55.0627057Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T21:33:55.0668734Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T21:33:55.0901672Z ##[endgroup]
+2026-12-12T21:33:55.1115738Z ##[group]Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy
+2026-12-12T21:33:55.1116727Z [36;1mrustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy[0m
+2026-12-12T21:33:55.1164020Z shell: /usr/bin/bash -e {0}
+2026-12-12T21:33:55.1164388Z env:
+2026-12-12T21:33:55.1164679Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:33:55.1165010Z   OMP_NUM_THREADS: 1
+2026-12-12T21:33:55.1165324Z   PYTHONHASHSEED: 0
+2026-12-12T21:33:55.1165621Z ##[endgroup]
+2026-12-12T21:33:55.1736028Z info: syncing channel updates for 1.97.1-x86_64-unknown-linux-gnu
+2026-12-12T21:33:55.2807445Z info: latest update on 2026-07-16 for version 1.97.1 (8bab26f4f 2026-07-14)
+2026-12-12T21:33:55.2808230Z info: downloading 5 components
+2026-12-12T21:34:03.5270187Z 
+2026-12-12T21:34:03.5343231Z   1.97.1-x86_64-unknown-linux-gnu installed - rustc 1.97.1 (8bab26f4f 2026-07-14)
+2026-12-12T21:34:03.5343642Z 
+2026-12-12T21:34:03.5619900Z ##[group]Run cargo +1.97.1 fmt --all --check
+2026-12-12T21:34:03.5620533Z [36;1mcargo +1.97.1 fmt --all --check[0m
+2026-12-12T21:34:03.5663905Z shell: /usr/bin/bash -e {0}
+2026-12-12T21:34:03.5664151Z env:
+2026-12-12T21:34:03.5664342Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:34:03.5664756Z   OMP_NUM_THREADS: 1
+2026-12-12T21:34:03.5664969Z   PYTHONHASHSEED: 0
+2026-12-12T21:34:03.5665175Z ##[endgroup]
+2026-12-12T21:34:03.7931998Z ##[group]Run cargo +1.97.1 clippy --workspace --all-features --all-targets --locked -- -D warnings
+2026-12-12T21:34:03.7932674Z [36;1mcargo +1.97.1 clippy --workspace --all-features --all-targets --locked -- -D warnings[0m
+2026-12-12T21:34:03.7974482Z shell: /usr/bin/bash -e {0}
+2026-12-12T21:34:03.7974724Z env:
+2026-12-12T21:34:03.7974912Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:34:03.7975137Z   OMP_NUM_THREADS: 1
+2026-12-12T21:34:03.7975349Z   PYTHONHASHSEED: 0
+2026-12-12T21:34:03.7975554Z ##[endgroup]
+2026-12-12T21:34:03.8561195Z     Updating crates.io index
+2026-12-12T21:34:03.9430244Z  Downloading crates ...
+2026-12-12T21:34:03.9943361Z   Downloaded cozy-chess-types v0.2.2
+2026-12-12T21:34:03.9967268Z   Downloaded block-buffer v0.10.4
+2026-12-12T21:34:03.9982819Z   Downloaded chessdb v0.3.0
+2026-12-12T21:34:04.0031367Z   Downloaded cfg-if v1.0.5
+2026-12-12T21:34:04.0043968Z   Downloaded cozy-chess v0.3.4
+2026-12-12T21:34:04.0124345Z   Downloaded proc-macro2 v1.0.107
+2026-12-12T21:34:04.0165686Z   Downloaded version_check v0.9.5
+2026-12-12T21:34:04.0186479Z   Downloaded zmij v1.0.23
+2026-12-12T21:34:04.0209901Z   Downloaded typenum v1.20.1
+2026-12-12T21:34:04.0251087Z   Downloaded serde v1.0.230
+2026-12-12T21:34:04.0285684Z   Downloaded generic-array v0.14.7
+2026-12-12T21:34:04.0299335Z   Downloaded serde_core v1.0.230
+2026-12-12T21:34:04.0326354Z   Downloaded crypto-common v0.1.7
+2026-12-12T21:34:04.0335640Z   Downloaded cpufeatures v0.2.17
+2026-12-12T21:34:04.0349053Z   Downloaded tinyvec v1.13.3
+2026-12-12T21:34:04.0383338Z   Downloaded itoa v1.0.19
+2026-12-12T21:34:04.0397605Z   Downloaded serde_json v1.0.157
+2026-12-12T21:34:04.0470712Z   Downloaded memchr v2.8.4
+2026-12-12T21:34:04.0524562Z   Downloaded sha2 v0.10.9
+2026-12-12T21:34:04.0549131Z   Downloaded unicode-ident v1.0.27
+2026-12-12T21:34:04.0576673Z   Downloaded quote v1.0.47
+2026-12-12T21:34:04.0603486Z   Downloaded syn v3.0.10
+2026-12-12T21:34:04.0709561Z   Downloaded gigachess v0.5.1
+2026-12-12T21:34:04.0829821Z   Downloaded digest v0.10.7
+2026-12-12T21:34:04.0847688Z   Downloaded serde_derive v1.0.230
+2026-12-12T21:34:04.0877467Z   Downloaded arrayvec v0.7.9
+2026-12-12T21:34:04.0900082Z   Downloaded unicode-normalization v0.1.26
+2026-12-12T21:34:04.1156829Z    Compiling proc-macro2 v1.0.107
+2026-12-12T21:34:04.1157361Z    Compiling unicode-ident v1.0.27
+2026-12-12T21:34:04.1157982Z    Compiling quote v1.0.47
+2026-12-12T21:34:04.1158932Z    Compiling serde_core v1.0.230
+2026-12-12T21:34:04.1778848Z    Compiling gigachess v0.5.1
+2026-12-12T21:34:04.3210909Z    Compiling serde v1.0.230
+2026-12-12T21:34:04.4192223Z    Compiling zmij v1.0.23
+2026-12-12T21:34:04.4848126Z     Checking tinyvec v1.13.3
+2026-12-12T21:34:04.5960893Z     Checking arrayvec v0.7.9
+2026-12-12T21:34:04.8029481Z     Checking unicode-normalization v0.1.26
+2026-12-12T21:34:05.2031025Z    Compiling serde_json v1.0.157
+2026-12-12T21:34:05.3414646Z    Compiling syn v3.0.10
+2026-12-12T21:34:05.5881793Z    Compiling version_check v0.9.5
+2026-12-12T21:34:05.8271821Z     Checking itoa v1.0.19
+2026-12-12T21:34:05.9200976Z     Checking memchr v2.8.4
+2026-12-12T21:34:06.2939720Z     Checking chessdb v0.3.0
+2026-12-12T21:34:06.2990652Z    Compiling generic-array v0.14.7
+2026-12-12T21:34:06.4020885Z     Checking typenum v1.20.1
+2026-12-12T21:34:06.9981028Z    Compiling cozy-chess-types v0.2.2
+2026-12-12T21:34:07.5970971Z    Compiling cozy-chess v0.3.4
+2026-12-12T21:34:07.6571067Z     Checking block-buffer v0.10.4
+2026-12-12T21:34:07.7206668Z     Checking crypto-common v0.1.7
+2026-12-12T21:34:07.7761031Z     Checking digest v0.10.7
+2026-12-12T21:34:07.7910646Z     Checking cpufeatures v0.2.17
+2026-12-12T21:34:07.7962865Z     Checking cfg-if v1.0.5
+2026-12-12T21:34:07.8575321Z    Compiling serde_derive v1.0.230
+2026-12-12T21:34:07.8816071Z     Checking sha2 v0.10.9
+2026-12-12T21:34:09.6247349Z     Checking plyrecall v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall)
+2026-12-12T21:34:10.5565008Z     Checking plyrecall-lab v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall-lab)
+2026-12-12T21:34:12.8517126Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.02s
+2026-12-12T21:34:12.8678409Z ##[group]Run cargo +1.97.1 test --workspace --all-features --locked
+2026-12-12T21:34:12.8678923Z [36;1mcargo +1.97.1 test --workspace --all-features --locked[0m
+2026-12-12T21:34:12.8721038Z shell: /usr/bin/bash -e {0}
+2026-12-12T21:34:12.8721306Z env:
+2026-12-12T21:34:12.8721502Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:34:12.8721740Z   OMP_NUM_THREADS: 1
+2026-12-12T21:34:12.8721954Z   PYTHONHASHSEED: 0
+2026-12-12T21:34:12.8722156Z ##[endgroup]
+2026-12-12T21:34:12.9381352Z    Compiling arrayvec v0.7.9
+2026-12-12T21:34:12.9382346Z    Compiling serde_core v1.0.230
+2026-12-12T21:34:12.9410785Z    Compiling tinyvec v1.13.3
+2026-12-12T21:34:12.9414105Z    Compiling zmij v1.0.23
+2026-12-12T21:34:13.0929771Z    Compiling gigachess v0.5.1
+2026-12-12T21:34:13.2720905Z    Compiling memchr v2.8.4
+2026-12-12T21:34:13.2961042Z    Compiling unicode-normalization v0.1.26
+2026-12-12T21:34:13.7391901Z    Compiling itoa v1.0.19
+2026-12-12T21:34:13.8980830Z    Compiling typenum v1.20.1
+2026-12-12T21:34:14.0431245Z    Compiling cozy-chess-types v0.2.2
+2026-12-12T21:34:14.6541180Z    Compiling generic-array v0.14.7
+2026-12-12T21:34:14.7182023Z    Compiling cozy-chess v0.3.4
+2026-12-12T21:34:14.9351105Z    Compiling cpufeatures v0.2.17
+2026-12-12T21:34:14.9631021Z    Compiling cfg-if v1.0.5
+2026-12-12T21:34:15.1951046Z    Compiling chessdb v0.3.0
+2026-12-12T21:34:15.3832671Z    Compiling serde v1.0.230
+2026-12-12T21:34:15.9801425Z    Compiling serde_json v1.0.157
+2026-12-12T21:34:16.9721425Z    Compiling plyrecall v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall)
+2026-12-12T21:34:17.3602892Z    Compiling crypto-common v0.1.7
+2026-12-12T21:34:17.4157288Z    Compiling block-buffer v0.10.4
+2026-12-12T21:34:17.4921479Z    Compiling digest v0.10.7
+2026-12-12T21:34:17.6254306Z    Compiling sha2 v0.10.9
+2026-12-12T21:34:18.4516750Z    Compiling plyrecall-lab v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall-lab)
+2026-12-12T21:34:27.3859821Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 14.50s
+2026-12-12T21:34:27.3894379Z      Running unittests src/lib.rs (target/debug/deps/plyrecall-1c653f85545d2057)
+2026-12-12T21:34:27.3907941Z 
+2026-12-12T21:34:27.3908097Z running 5 tests
+2026-12-12T21:34:27.3916856Z test optimization::phase2::tests::reserved_cost_and_observable_practice ... ok
+2026-12-12T21:34:27.3917703Z test reference::tests::sm2_exact_intervals ... ok
+2026-12-12T21:34:27.3918457Z test tests::author_claim_is_not_independent_replication ... ok
+2026-12-12T21:34:27.3919234Z test reference::tests::leitner_and_bayesian ... ok
+2026-12-12T21:34:27.3921952Z test reference::tests::replay_and_restore ... ok
+2026-12-12T21:34:27.3922316Z 
+2026-12-12T21:34:27.3922580Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.3923123Z 
+2026-12-12T21:34:27.3925167Z      Running tests/g_phase2_migration.rs (target/debug/deps/g_phase2_migration-9658c6a1638bc4c3)
+2026-12-12T21:34:27.3934490Z 
+2026-12-12T21:34:27.3934645Z running 5 tests
+2026-12-12T21:34:27.3940306Z test assessment_and_forecast_do_not_extend_the_study_window ... ok
+2026-12-12T21:34:27.3941230Z test attempted_practice_is_not_recall_and_exposure_is_not_free ... ok
+2026-12-12T21:34:27.3942062Z test coverage_strategy_rejects_precedence_and_deadlines ... ok
+2026-12-12T21:34:27.3943001Z test initial_practice_unlocks_and_deadline_is_inclusive_with_reserved_cost ... ok
+2026-12-12T21:34:27.3943717Z test partial_sessions_wait_only_within_study_opportunity ... ok
+2026-12-12T21:34:27.3944072Z 
+2026-12-12T21:34:27.3944318Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.3944947Z 
+2026-12-12T21:34:27.3945340Z      Running tests/opponents.rs (target/debug/deps/opponents-74e7f2f150c457e2)
+2026-12-12T21:34:27.3954381Z 
+2026-12-12T21:34:27.3954543Z running 9 tests
+2026-12-12T21:34:27.3958510Z test exact_variation_is_not_transposition_union ... ok
+2026-12-12T21:34:27.3959599Z test chronological_decay_and_batch_equivalence ... ok
+2026-12-12T21:34:27.3963168Z test cyclic_first_hit_matches_independent_path_enumeration ... ok
+2026-12-12T21:34:27.3963916Z test native_chessdb_position_and_population ... ok
+2026-12-12T21:34:27.3966076Z test historical_baselines_and_context ... ok
+2026-12-12T21:34:27.3966591Z test scores_and_blends ... ok
+2026-12-12T21:34:27.3967208Z test selective_history_preserves_population_and_tracked_predictions ... ok
+2026-12-12T21:34:27.3967693Z test transposition_diamond_and_exit ... ok
+2026-12-12T21:34:27.3968059Z test union_of_credited_edges_not_sum_of_repeated_exposures ... ok
+2026-12-12T21:34:27.3968327Z 
+2026-12-12T21:34:27.3968591Z test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.3968935Z 
+2026-12-12T21:34:27.3969173Z      Running unittests src/lib.rs (target/debug/deps/plyrecall_lab-a04f401ed8d1feef)
+2026-12-12T21:34:27.3977456Z 
+2026-12-12T21:34:27.3977625Z running 36 tests
+2026-12-12T21:34:27.3982819Z test chess_behavior::tests::accepts_aligned_vector_and_rejects_bad_mass ... ok
+2026-12-12T21:34:27.3987438Z test chess_behavior::tests::real_oracle_ep_promotion_and_mismatched_history ... ok
+2026-12-12T21:34:27.3988574Z test chess_behavior::tests::rejects_duplicate_moves_before_predictor_and_preserves_unsupported ... ok
+2026-12-12T21:34:27.3989215Z test chess_behavior::tests::normalizes_irrelevant_en_passant_only ... ok
+2026-12-12T21:34:27.3989716Z test chess_behavior::tests::real_oracle_standard_and_chess960_castling ... ok
+2026-12-12T21:34:27.3990427Z test external::tests::initial_timeout_bounds_reject_without_spawning ... ok
+2026-12-12T21:34:27.3991848Z test graph::tests::deduplicates_direct_and_indirect_updates_and_never_grants_practice_credit_for_transfer ... ok
+2026-12-12T21:34:27.3997028Z test graph::tests::rejects_policy_attempt_to_bypass_prerequisite ... ok
+2026-12-12T21:34:27.3997949Z test graph::tests::static_graph_adapter_unifies_transpositions ... ok
+2026-12-12T21:34:27.3998862Z test graph::tests::deterministic_null_and_paired_opponent_route ... ok
+2026-12-12T21:34:27.3999703Z test opponents::tests::overlapping_routes_rejected ... ok
+2026-12-12T21:34:27.4003568Z test opponents::tests::route_laws_shift_without_changing_public_relevance ... ok
+2026-12-12T21:34:27.4004823Z test optimization_graph::edit_tests::stale_handle_fails_on_revision_replacement ... ok
+2026-12-12T21:34:27.4007920Z test graph::tests::graph_cycles_unreachable_and_duplicate_goals_fail_closed ... ok
+2026-12-12T21:34:27.4008961Z test graph::tests::evaluator_opponent_can_differ_without_changing_policy_history ... ok
+2026-12-12T21:34:27.4009582Z test optimization_graph::relation_tests::conditional_reach_and_explicit_relations ... ok
+2026-12-12T21:34:27.4011525Z test optimization_graph::relation_tests::position_identity_legal_ep_and_variant ... ok
+2026-12-12T21:34:27.4012648Z test oracle::tests::shared_credit_complementarity_prerequisites_and_deadline ... ok
+2026-12-12T21:34:27.4015494Z test optimization_graph::tests::diamond_and_context_are_separate ... ok
+2026-12-12T21:34:27.4017590Z test oracle::tests::deadline_requires_order_not_subset_only ... ok
+2026-12-12T21:34:27.4018460Z test optimization_graph::tests::repetition_and_family ... ok
+2026-12-12T21:34:27.4019298Z test phase2::fixtures::tests::delayed_probe_and_inclusive_deadline ... ok
+2026-12-12T21:34:27.4020353Z test phase2::fixtures::tests::reject_bad_graph_and_cost ... ok
+2026-12-12T21:34:27.4034117Z test phase2::fixtures::tests::paired_replay_and_accounting ... ok
+2026-12-12T21:34:27.4035105Z test phase2::identity::tests::same_position_different_response_and_path ... ok
+2026-12-12T21:34:27.4035981Z test simulation::tests::feasible_cost_reservation_and_actual_accounting ... ok
+2026-12-12T21:34:27.4036491Z test simulation::tests::no_free_action_and_stop_wait_accounting ... ok
+2026-12-12T21:34:27.4039300Z test phase2::identity::tests::legal_ep_and_variant_are_distinct ... ok
+2026-12-12T21:34:27.4040521Z test phase2::fixtures::tests::null_and_invalid_policy ... ok
+2026-12-12T21:34:27.4041517Z test simulation::tests::null_environment_has_identical_probe_outcomes ... ok
+2026-12-12T21:34:27.4042652Z test reference_environments::tests::math_and_transfer ... ok
+2026-12-12T21:34:27.4043490Z test statistics::tests::known_values_and_rejection ... ok
+2026-12-12T21:34:27.4044628Z test simulation::tests::repeatable_and_bounded ... ok
+2026-12-12T21:34:27.4045381Z test statistics::tests::multiclass_exact_uniform_and_bad_mass ... ok
+2026-12-12T21:34:27.4046271Z test simulation::tests::waiting_advances_virtual_time_not_study_time ... ok
+2026-12-12T21:34:27.4606315Z test simulation::tests::reviewer_adjacent_seed_alias_regression ... ok
+2026-12-12T21:34:27.4606844Z 
+2026-12-12T21:34:27.4607172Z test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+2026-12-12T21:34:27.4607549Z 
+2026-12-12T21:34:27.4610663Z      Running unittests src/bin/adaptive-candidate-scale.rs (target/debug/deps/adaptive_candidate_scale-2cebd404ee9a0c27)
+2026-12-12T21:34:27.4620645Z 
+2026-12-12T21:34:27.4621272Z running 0 tests
+2026-12-12T21:34:27.4621433Z 
+2026-12-12T21:34:27.4621690Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.4622038Z 
+2026-12-12T21:34:27.4623696Z      Running unittests src/bin/phase2.rs (target/debug/deps/phase2-6c0b1da0ad00eccc)
+2026-12-12T21:34:27.4632463Z 
+2026-12-12T21:34:27.4632599Z running 0 tests
+2026-12-12T21:34:27.4632846Z 
+2026-12-12T21:34:27.4633100Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.4633446Z 
+2026-12-12T21:34:27.4635655Z      Running unittests src/bin/phase2-external.rs (target/debug/deps/phase2_external-d7d90332c3c0538c)
+2026-12-12T21:34:27.4644187Z 
+2026-12-12T21:34:27.4644329Z running 0 tests
+2026-12-12T21:34:27.4644586Z 
+2026-12-12T21:34:27.4644840Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.4645185Z 
+2026-12-12T21:34:27.4647260Z      Running unittests src/bin/phase2-trial.rs (target/debug/deps/phase2_trial-643cd17765a3a98c)
+2026-12-12T21:34:27.4655652Z 
+2026-12-12T21:34:27.4655871Z running 0 tests
+2026-12-12T21:34:27.4656061Z 
+2026-12-12T21:34:27.4656305Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.4656648Z 
+2026-12-12T21:34:27.4658610Z      Running unittests src/main.rs (target/debug/deps/plyrecall_lab-742df71446011afb)
+2026-12-12T21:34:27.4666965Z 
+2026-12-12T21:34:27.4667088Z running 0 tests
+2026-12-12T21:34:27.4667313Z 
+2026-12-12T21:34:27.4667567Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.4667909Z 
+2026-12-12T21:34:27.4670145Z      Running tests/f_reference_v12.rs (target/debug/deps/f_reference_v12-82822a8d757afb75)
+2026-12-12T21:34:27.4679831Z 
+2026-12-12T21:34:27.4680148Z running 7 tests
+2026-12-12T21:34:27.4682542Z test external_horizon_due_and_restore ... ignored, requires the pinned Node/Python model packages
+2026-12-12T21:34:27.4685776Z test exact_paced_wait_and_checkpoint ... ok
+2026-12-12T21:34:27.4700700Z test graph_public_weights_and_wall_time_cadence ... ok
+2026-12-12T21:34:27.4731031Z test empty_feasible_set_waits_only_to_current_session_or_stops ... ok
+2026-12-12T21:34:27.4760750Z test due_only_and_fill_are_distinct_and_respect_deadlines ... ok
+2026-12-12T21:34:27.4780182Z test full_opportunity_allocation_has_no_artificial_pacing_wait ... ok
+2026-12-12T21:34:27.5288209Z test native_horizon_invariance_and_legal_sessions ... ok
+2026-12-12T21:34:27.5288652Z 
+2026-12-12T21:34:27.5289046Z test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.06s
+2026-12-12T21:34:27.5289448Z 
+2026-12-12T21:34:27.5291171Z      Running tests/final_phase2.rs (target/debug/deps/final_phase2-8b5c2ce07e9e5df2)
+2026-12-12T21:34:27.5301475Z 
+2026-12-12T21:34:27.5301643Z running 3 tests
+2026-12-12T21:34:27.5305618Z test due_only_and_fill_are_distinct ... ok
+2026-12-12T21:34:27.5308212Z test cadence_uses_opportunity_not_delayed_assessment ... ok
+2026-12-12T21:34:27.5310619Z test reject_duplicate_free_exposure_invalid_wait_and_hidden_state ... ok
+2026-12-12T21:34:27.5311186Z 
+2026-12-12T21:34:27.5311642Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.5312361Z 
+2026-12-12T21:34:27.5313350Z      Running tests/h_adaptive.rs (target/debug/deps/h_adaptive-ad6e807dc39a60e3)
+2026-12-12T21:34:27.5323472Z 
+2026-12-12T21:34:27.5323633Z running 3 tests
+2026-12-12T21:34:27.5329465Z test replay_verified_checkpoint_and_exposure_without_fabricating_retrieval ... ok
+2026-12-12T21:34:27.5769115Z test candidate_limit_preserves_feasibility_at_scale ... ok
+2026-12-12T21:34:27.6000870Z test all_families_replay_under_shared_contract_and_null_control ... ok
+2026-12-12T21:34:27.6001318Z 
+2026-12-12T21:34:27.6001660Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+2026-12-12T21:34:27.6002190Z 
+2026-12-12T21:34:27.6004013Z      Running tests/h_opportunity.rs (target/debug/deps/h_opportunity-07f268180605991b)
+2026-12-12T21:34:27.6013618Z 
+2026-12-12T21:34:27.6013760Z running 3 tests
+2026-12-12T21:34:27.6025232Z test checkpoint_after_first_wait_from_existing_history_is_restorable ... ok
+2026-12-12T21:34:27.6127046Z test all_h3_variants_use_each_of_ten_sixty_second_sessions ... ok
+2026-12-12T21:34:27.6241937Z test all_h3_variants_spend_full_budget_and_ignore_delayed_assessment_in_allocation ... ok
+2026-12-12T21:34:27.6242624Z 
+2026-12-12T21:34:27.6243106Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+2026-12-12T21:34:27.6243716Z 
+2026-12-12T21:34:27.6244669Z      Running tests/h_temporal.rs (target/debug/deps/h_temporal-a2b00e5f8db4ef8f)
+2026-12-12T21:34:27.6254782Z 
+2026-12-12T21:34:27.6255228Z running 1 test
+2026-12-12T21:34:27.6260829Z test cadence_restore_replays_after_wait_and_at_session_boundary ... ok
+2026-12-12T21:34:27.6261394Z 
+2026-12-12T21:34:27.6261883Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.6262499Z 
+2026-12-12T21:34:27.6263547Z      Running tests/optimization_parity.rs (target/debug/deps/optimization_parity-099198af37a090fd)
+2026-12-12T21:34:27.6273348Z 
+2026-12-12T21:34:27.6273678Z running 12 tests
+2026-12-12T21:34:27.6279820Z test complementarity_deadlines_duplicate_credit_and_rare_branch ... ok
+2026-12-12T21:34:27.6281065Z test conditional_adaptive_history_and_multicredit ... ok
+2026-12-12T21:34:27.6320916Z test explicit_greedy_failure_and_incremental_unlock ... ok
+2026-12-12T21:34:27.6490638Z test exact_pareto_and_maximin_independent_ordered_oracle ... ok
+2026-12-12T21:34:27.6881236Z test forest_and_component_decompositions_match_independent_oracle ... ok
+2026-12-12T21:34:27.7081040Z test independent_knapsack_matches_ordered_oracle ... ok
+2026-12-12T21:34:27.7081858Z test maximin_is_not_average ... ok
+2026-12-12T21:34:27.7084166Z test privileged_information_bound_is_strict ... ok
+2026-12-12T21:34:27.7085954Z test waiting_can_be_optimal_and_unknown_state_has_value ... ok
+2026-12-12T21:34:27.7151614Z test hidden_markov_learning_and_forgetting_independent_parity ... ok
+2026-12-12T21:34:27.7536717Z test independent_dynamic_belief_tree_parity ... ok
+2026-12-12T21:34:27.8983482Z test independently_ordered_static_parity ... ok
+2026-12-12T21:34:27.8983918Z 
+2026-12-12T21:34:27.8984369Z test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+2026-12-12T21:34:27.8985050Z 
+2026-12-12T21:34:27.8986473Z    Doc-tests plyrecall
+2026-12-12T21:34:27.9681365Z 
+2026-12-12T21:34:27.9681839Z running 0 tests
+2026-12-12T21:34:27.9682104Z 
+2026-12-12T21:34:27.9682557Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:27.9683265Z 
+2026-12-12T21:34:27.9695753Z    Doc-tests plyrecall_lab
+2026-12-12T21:34:28.1165909Z 
+2026-12-12T21:34:28.1166329Z running 0 tests
+2026-12-12T21:34:28.1166593Z 
+2026-12-12T21:34:28.1167356Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-12T21:34:28.1167750Z 
+2026-12-12T21:34:28.1232852Z ##[group]Run cargo +1.97.1 build --locked --release -p plyrecall-lab --bins
+2026-12-12T21:34:28.1233390Z [36;1mcargo +1.97.1 build --locked --release -p plyrecall-lab --bins[0m
+2026-12-12T21:34:28.1275106Z shell: /usr/bin/bash -e {0}
+2026-12-12T21:34:28.1275353Z env:
+2026-12-12T21:34:28.1275546Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:34:28.1275774Z   OMP_NUM_THREADS: 1
+2026-12-12T21:34:28.1275979Z   PYTHONHASHSEED: 0
+2026-12-12T21:34:28.1276177Z ##[endgroup]
+2026-12-12T21:34:28.1657324Z    Compiling version_check v0.9.5
+2026-12-12T21:34:28.1657913Z    Compiling proc-macro2 v1.0.107
+2026-12-12T21:34:28.1660855Z    Compiling unicode-ident v1.0.27
+2026-12-12T21:34:28.1661375Z    Compiling quote v1.0.47
+2026-12-12T21:34:28.2381337Z    Compiling typenum v1.20.1
+2026-12-12T21:34:28.3241008Z    Compiling serde_core v1.0.230
+2026-12-12T21:34:28.3975644Z    Compiling generic-array v0.14.7
+2026-12-12T21:34:28.4824797Z    Compiling zmij v1.0.23
+2026-12-12T21:34:28.6421542Z    Compiling cozy-chess-types v0.2.2
+2026-12-12T21:34:29.2521315Z    Compiling syn v3.0.10
+2026-12-12T21:34:29.2541755Z    Compiling serde v1.0.230
+2026-12-12T21:34:29.4256386Z    Compiling cozy-chess v0.3.4
+2026-12-12T21:34:29.5713019Z    Compiling serde_json v1.0.157
+2026-12-12T21:34:29.6422391Z    Compiling block-buffer v0.10.4
+2026-12-12T21:34:29.6931130Z    Compiling crypto-common v0.1.7
+2026-12-12T21:34:29.7671068Z    Compiling digest v0.10.7
+2026-12-12T21:34:30.1103033Z    Compiling cpufeatures v0.2.17
+2026-12-12T21:34:30.1421377Z    Compiling itoa v1.0.19
+2026-12-12T21:34:30.3261327Z    Compiling cfg-if v1.0.5
+2026-12-12T21:34:30.3550949Z    Compiling memchr v2.8.4
+2026-12-12T21:34:31.6739857Z    Compiling sha2 v0.10.9
+2026-12-12T21:34:31.7222894Z    Compiling serde_derive v1.0.230
+2026-12-12T21:34:34.9222313Z    Compiling plyrecall v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall)
+2026-12-12T21:34:35.9519109Z    Compiling plyrecall-lab v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall-lab)
+2026-12-12T21:34:46.4597034Z     Finished `release` profile [optimized] target(s) in 18.31s
+2026-12-12T21:34:46.4677497Z ##[group]Run mkdir -p evidence/dev evidence/eval evidence/replay evidence/final
+2026-12-12T21:34:46.4678117Z [36;1mmkdir -p evidence/dev evidence/eval evidence/replay evidence/final[0m
+2026-12-12T21:34:46.4678514Z [36;1mbinary=target/release/phase2[0m
+2026-12-12T21:34:46.4678804Z [36;1moracle=target/release/plyrecall-lab[0m
+2026-12-12T21:34:46.4679121Z [36;1mexternal=target/release/phase2-external[0m
+2026-12-12T21:34:46.4679439Z [36;1mtrial=target/release/phase2-trial[0m
+2026-12-12T21:34:46.4679769Z [36;1mscale=target/release/adaptive-candidate-scale[0m
+2026-12-12T21:34:46.4680725Z [36;1mif [ "$RUNNER_OS" = Windows ]; then binary="$binary.exe"; oracle="$oracle.exe"; external="$external.exe"; trial="$trial.exe"; scale="$scale.exe"; fi[0m
+2026-12-12T21:34:46.4681374Z [36;1mpython scripts/phase2_verify_final.py[0m
+2026-12-12T21:34:46.4681752Z [36;1m"$binary" research/phase2/development-v2.json evidence/dev[0m
+2026-12-12T21:34:46.4682209Z [36;1m"$binary" research/phase2/evaluation-v2.json evidence/eval[0m
+2026-12-12T21:34:46.4682635Z [36;1m"$binary" research/phase2/evaluation-v2.json evidence/replay[0m
+2026-12-12T21:34:46.4683098Z [36;1mcmp evidence/eval/canonical.jsonl evidence/replay/canonical.jsonl[0m
+2026-12-12T21:34:46.4683639Z [36;1mpython scripts/phase2_check.py research/phase2/development-v2.json evidence/dev[0m
+2026-12-12T21:34:46.4684218Z [36;1mpython scripts/phase2_check.py research/phase2/evaluation-v2.json evidence/eval[0m
+2026-12-12T21:34:46.4684782Z [36;1mpython scripts/check_lab_oracles.py "$oracle" > evidence/static-oracle.txt[0m
+2026-12-12T21:34:46.4685551Z [36;1mpython scripts/check_rng_lab.py --binary "$oracle" --output evidence/rng.json[0m
+2026-12-12T21:34:46.4686147Z [36;1m"$external" python research/phase2/external_policy_fixture.py > evidence/external.txt[0m
+2026-12-12T21:34:46.4686704Z [36;1mpython scripts/phase2_final.py plan > evidence/final/plan.json[0m
+2026-12-12T21:34:46.4687219Z [36;1mpython scripts/phase2_final.py smoke --binary "$trial" --out evidence/final[0m
+2026-12-12T21:34:46.4687658Z [36;1m"$scale" > evidence/final/scale.jsonl[0m
+2026-12-12T21:34:46.4688290Z [36;1mgit show f111d1857767d3aad79275ce7229a7408e5c76ea:research/independent-review/phase2/dynamic_oracle.py > evidence/dynamic_oracle.py[0m
+2026-12-12T21:34:46.4689056Z [36;1mpython evidence/dynamic_oracle.py > evidence/independent-toy-oracle.json[0m
+2026-12-12T21:34:46.4689478Z [36;1mif [ "$RUNNER_OS" = Linux ]; then[0m
+2026-12-12T21:34:46.4690184Z [36;1m  sudo python3 scripts/phase2_resource_controls.py > evidence/final/resource-controls.json[0m
+2026-12-12T21:34:46.4690935Z [36;1m  docker pull docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217[0m
+2026-12-12T21:34:46.4691563Z [36;1m  echo synthetic-canary > /tmp/plyrecall-reviewer-canary[0m
+2026-12-12T21:34:46.4692338Z [36;1m  PLYRECALL_PRIVATE_SEED=42 "$external" python3 scripts/run_isolated_policy.py research/phase2/external_policy_fixture.py > evidence/isolated-external.txt[0m
+2026-12-12T21:34:46.4693049Z [36;1m  rm /tmp/plyrecall-reviewer-canary[0m
+2026-12-12T21:34:46.4711584Z [36;1mfi[0m
+2026-12-12T21:34:46.4754342Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-12T21:34:46.4754686Z env:
+2026-12-12T21:34:46.4754883Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:34:46.4755109Z   OMP_NUM_THREADS: 1
+2026-12-12T21:34:46.4755312Z   PYTHONHASHSEED: 0
+2026-12-12T21:34:46.4755516Z ##[endgroup]
+2026-12-12T21:34:46.7139508Z immutable author imports and integrated candidate source hashes verified
+2026-12-12T21:34:47.1366220Z {
+2026-12-12T21:34:47.1366677Z   "status": "passed",
+2026-12-12T21:34:47.1367417Z   "scope": "synthetic engineering only; unadjusted descriptive intervals",
+2026-12-12T21:34:47.1368210Z   "manifest_sha256": "9c3d304dc9f7e4cc2d9580d4225ac587f1eda23b6f98e762ee2f7487015def70",
+2026-12-12T21:34:47.1369012Z   "canonical_sha256": "65d5f688ea0d6a0417d60742bbc29e6e095962478c0305438fda85552fdfda92",
+2026-12-12T21:34:47.1370416Z   "timing_sha256": "7492cba9e9a50be1f69e271b2152d20d2b1f5ffeca448953c623c6fdc923f117",
+2026-12-12T21:34:47.1371043Z   "rows": 48,
+2026-12-12T21:34:47.1371299Z   "profiles": {
+2026-12-12T21:34:47.1371551Z     "dev-small": {
+2026-12-12T21:34:47.1371806Z       "clusters": 8,
+2026-12-12T21:34:47.1372088Z       "unique_recall_delta": 0.025,
+2026-12-12T21:34:47.1372432Z       "descriptive_95_interval": [
+2026-12-12T21:34:47.1372757Z         -0.07500000000000001,
+2026-12-12T21:34:47.1373077Z         0.125
+2026-12-12T21:34:47.1373304Z       ],
+2026-12-12T21:34:47.1373583Z       "weighted_full_delta": 0.024999999999999988,
+2026-12-12T21:34:47.1373962Z       "worst_seed_delta": -0.2,
+2026-12-12T21:34:47.1374272Z       "best_seed_delta": 0.2,
+2026-12-12T21:34:47.1374584Z       "mean_actual_time_delta": 0.375
+2026-12-12T21:34:47.1374898Z     },
+2026-12-12T21:34:47.1375122Z     "dev-linear": {
+2026-12-12T21:34:47.1375373Z       "clusters": 8,
+2026-12-12T21:34:47.1375645Z       "unique_recall_delta": 0.296875,
+2026-12-12T21:34:47.1375991Z       "descriptive_95_interval": [
+2026-12-12T21:34:47.1376298Z         0.15625,
+2026-12-12T21:34:47.1376537Z         0.453125
+2026-12-12T21:34:47.1376725Z       ],
+2026-12-12T21:34:47.1376932Z       "weighted_full_delta": 0.27083333333333337,
+2026-12-12T21:34:47.1377225Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:47.1377468Z       "best_seed_delta": 0.75,
+2026-12-12T21:34:47.1377716Z       "mean_actual_time_delta": 0
+2026-12-12T21:34:47.1377953Z     },
+2026-12-12T21:34:47.1378128Z     "dev-null": {
+2026-12-12T21:34:47.1378325Z       "clusters": 8,
+2026-12-12T21:34:47.1378699Z       "unique_recall_delta": 0.0,
+2026-12-12T21:34:47.1378964Z       "descriptive_95_interval": [
+2026-12-12T21:34:47.1379212Z         0.0,
+2026-12-12T21:34:47.1379394Z         0.0
+2026-12-12T21:34:47.1379571Z       ],
+2026-12-12T21:34:47.1379761Z       "weighted_full_delta": 0.0,
+2026-12-12T21:34:47.1380138Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:47.1380383Z       "best_seed_delta": 0.0,
+2026-12-12T21:34:47.1380635Z       "mean_actual_time_delta": 0.25
+2026-12-12T21:34:47.1380888Z     }
+2026-12-12T21:34:47.1381058Z   },
+2026-12-12T21:34:47.1381235Z   "performance": {
+2026-12-12T21:34:47.1381449Z     "max_decision_ns": 61,
+2026-12-12T21:34:47.1381700Z     "median_p95_decision_ns": 51.0,
+2026-12-12T21:34:47.1381966Z     "median_full_ns": 6592.0,
+2026-12-12T21:34:47.1382202Z     "max_full_ns": 31840
+2026-12-12T21:34:47.1382422Z   }
+2026-12-12T21:34:47.1382592Z }
+2026-12-12T21:34:48.1266221Z {
+2026-12-12T21:34:48.1267001Z   "status": "passed",
+2026-12-12T21:34:48.1267853Z   "scope": "synthetic engineering only; unadjusted descriptive intervals",
+2026-12-12T21:34:48.1268781Z   "manifest_sha256": "731d091401484cf61b31df62c0fa2e1f8968270b78054c553071766fc5d5d1f1",
+2026-12-12T21:34:48.1269774Z   "canonical_sha256": "54583fdffe6f086db882afc4e5f19f16380e52144fbd9a83aeeb4ccddbc741d9",
+2026-12-12T21:34:48.1270910Z   "timing_sha256": "03957906c45e832567021e1afcc93065834ef3e058e214d17ab65f3488c08479",
+2026-12-12T21:34:48.1271569Z   "rows": 352,
+2026-12-12T21:34:48.1271861Z   "profiles": {
+2026-12-12T21:34:48.1272159Z     "small-independent": {
+2026-12-12T21:34:48.1272507Z       "clusters": 16,
+2026-12-12T21:34:48.1272864Z       "unique_recall_delta": 0.041666666666666664,
+2026-12-12T21:34:48.1273314Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1273677Z         -0.03125,
+2026-12-12T21:34:48.1273955Z         0.11458333333333333
+2026-12-12T21:34:48.1274274Z       ],
+2026-12-12T21:34:48.1274570Z       "weighted_full_delta": 0.04166666666666667,
+2026-12-12T21:34:48.1275040Z       "worst_seed_delta": -0.16666666666666666,
+2026-12-12T21:34:48.1275471Z       "best_seed_delta": 0.3333333333333333,
+2026-12-12T21:34:48.1275930Z       "mean_actual_time_delta": 0
+2026-12-12T21:34:48.1276333Z     },
+2026-12-12T21:34:48.1276660Z     "linear-complementary": {
+2026-12-12T21:34:48.1277077Z       "clusters": 16,
+2026-12-12T21:34:48.1277474Z       "unique_recall_delta": 0.11979166666666666,
+2026-12-12T21:34:48.1278392Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1278838Z         0.078125,
+2026-12-12T21:34:48.1279166Z         0.16145833333333331
+2026-12-12T21:34:48.1279530Z       ],
+2026-12-12T21:34:48.1279872Z       "weighted_full_delta": 0.05288461538461538,
+2026-12-12T21:34:48.1280500Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:48.1280952Z       "best_seed_delta": 0.25,
+2026-12-12T21:34:48.1281347Z       "mean_actual_time_delta": -0.4375
+2026-12-12T21:34:48.1281750Z     },
+2026-12-12T21:34:48.1282021Z     "branch-confusable": {
+2026-12-12T21:34:48.1282334Z       "clusters": 16,
+2026-12-12T21:34:48.1282711Z       "unique_recall_delta": 0.010416666666666666,
+2026-12-12T21:34:48.1283187Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1283604Z         -0.005208333333333333,
+2026-12-12T21:34:48.1283978Z         0.026041666666666664
+2026-12-12T21:34:48.1284314Z       ],
+2026-12-12T21:34:48.1284644Z       "weighted_full_delta": 0.004528985507246378,
+2026-12-12T21:34:48.1285166Z       "worst_seed_delta": -0.041666666666666664,
+2026-12-12T21:34:48.1285632Z       "best_seed_delta": 0.041666666666666664,
+2026-12-12T21:34:48.1286125Z       "mean_actual_time_delta": 1.625
+2026-12-12T21:34:48.1286560Z     },
+2026-12-12T21:34:48.1286887Z     "transposed-positive": {
+2026-12-12T21:34:48.1287307Z       "clusters": 16,
+2026-12-12T21:34:48.1287689Z       "unique_recall_delta": 0.01953125,
+2026-12-12T21:34:48.1288168Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1288598Z         0.001953125,
+2026-12-12T21:34:48.1288934Z         0.037109375
+2026-12-12T21:34:48.1289251Z       ],
+2026-12-12T21:34:48.1290252Z       "weighted_full_delta": 0.01764112903225807,
+2026-12-12T21:34:48.1290745Z       "worst_seed_delta": -0.03125,
+2026-12-12T21:34:48.1291167Z       "best_seed_delta": 0.09375,
+2026-12-12T21:34:48.1291603Z       "mean_actual_time_delta": -0.3125
+2026-12-12T21:34:48.1292048Z     },
+2026-12-12T21:34:48.1292370Z     "transposed-shift": {
+2026-12-12T21:34:48.1292750Z       "clusters": 16,
+2026-12-12T21:34:48.1293108Z       "unique_recall_delta": 0.01953125,
+2026-12-12T21:34:48.1293552Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1293903Z         0.001953125,
+2026-12-12T21:34:48.1294170Z         0.037109375
+2026-12-12T21:34:48.1294442Z       ],
+2026-12-12T21:34:48.1294786Z       "weighted_full_delta": 0.006552419354838707,
+2026-12-12T21:34:48.1295295Z       "worst_seed_delta": -0.03125,
+2026-12-12T21:34:48.1295691Z       "best_seed_delta": 0.09375,
+2026-12-12T21:34:48.1296133Z       "mean_actual_time_delta": -0.3125
+2026-12-12T21:34:48.1296578Z     },
+2026-12-12T21:34:48.1296880Z     "null": {
+2026-12-12T21:34:48.1297202Z       "clusters": 16,
+2026-12-12T21:34:48.1297550Z       "unique_recall_delta": 0.0,
+2026-12-12T21:34:48.1297925Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1298276Z         0.0,
+2026-12-12T21:34:48.1298566Z         0.0
+2026-12-12T21:34:48.1298840Z       ],
+2026-12-12T21:34:48.1299135Z       "weighted_full_delta": 0.0,
+2026-12-12T21:34:48.1299539Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:48.1300084Z       "best_seed_delta": 0.0,
+2026-12-12T21:34:48.1300511Z       "mean_actual_time_delta": -0.6875
+2026-12-12T21:34:48.1300940Z     },
+2026-12-12T21:34:48.1301217Z     "adversarial": {
+2026-12-12T21:34:48.1301549Z       "clusters": 16,
+2026-12-12T21:34:48.1301908Z       "unique_recall_delta": -0.078125,
+2026-12-12T21:34:48.1302361Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1302765Z         -0.10416666666666666,
+2026-12-12T21:34:48.1303130Z         -0.05208333333333333
+2026-12-12T21:34:48.1303480Z       ],
+2026-12-12T21:34:48.1303796Z       "weighted_full_delta": 0.0,
+2026-12-12T21:34:48.1304229Z       "worst_seed_delta": -0.16666666666666666,
+2026-12-12T21:34:48.1304691Z       "best_seed_delta": 0.0,
+2026-12-12T21:34:48.1305100Z       "mean_actual_time_delta": -0.375
+2026-12-12T21:34:48.1305503Z     },
+2026-12-12T21:34:48.1305795Z     "sparse-scale": {
+2026-12-12T21:34:48.1306138Z       "clusters": 8,
+2026-12-12T21:34:48.1306478Z       "unique_recall_delta": 0.0003625,
+2026-12-12T21:34:48.1307090Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1307496Z         0.0001875,
+2026-12-12T21:34:48.1307807Z         0.00055
+2026-12-12T21:34:48.1308101Z       ],
+2026-12-12T21:34:48.1308428Z       "weighted_full_delta": 0.0003625000000000017,
+2026-12-12T21:34:48.1308902Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:48.1309298Z       "best_seed_delta": 0.0009,
+2026-12-12T21:34:48.1309713Z       "mean_actual_time_delta": 0.5
+2026-12-12T21:34:48.1310333Z     },
+2026-12-12T21:34:48.1310622Z     "dense-medium": {
+2026-12-12T21:34:48.1310992Z       "clusters": 8,
+2026-12-12T21:34:48.1311371Z       "unique_recall_delta": -0.000125,
+2026-12-12T21:34:48.1311847Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1312277Z         -0.000625,
+2026-12-12T21:34:48.1312591Z         0.0005
+2026-12-12T21:34:48.1312886Z       ],
+2026-12-12T21:34:48.1313242Z       "weighted_full_delta": 1.7517517517540854e-06,
+2026-12-12T21:34:48.1313753Z       "worst_seed_delta": -0.001,
+2026-12-12T21:34:48.1314183Z       "best_seed_delta": 0.002,
+2026-12-12T21:34:48.1314579Z       "mean_actual_time_delta": 0
+2026-12-12T21:34:48.1314940Z     },
+2026-12-12T21:34:48.1315201Z     "long-retention": {
+2026-12-12T21:34:48.1315561Z       "clusters": 16,
+2026-12-12T21:34:48.1315944Z       "unique_recall_delta": 0.06770833333333333,
+2026-12-12T21:34:48.1316447Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1316857Z         0.03645833333333333,
+2026-12-12T21:34:48.1317213Z         0.10416666666666666
+2026-12-12T21:34:48.1317576Z       ],
+2026-12-12T21:34:48.1317899Z       "weighted_full_delta": 0.0,
+2026-12-12T21:34:48.1318569Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:48.1318982Z       "best_seed_delta": 0.25,
+2026-12-12T21:34:48.1319393Z       "mean_actual_time_delta": 0
+2026-12-12T21:34:48.1319783Z     },
+2026-12-12T21:34:48.1320268Z     "delayed-law-0": {
+2026-12-12T21:34:48.1320689Z       "clusters": 8,
+2026-12-12T21:34:48.1321053Z       "unique_recall_delta": 0.0,
+2026-12-12T21:34:48.1321494Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1321896Z         0.0,
+2026-12-12T21:34:48.1322195Z         0.0
+2026-12-12T21:34:48.1322473Z       ],
+2026-12-12T21:34:48.1322776Z       "weighted_full_delta": 0.0,
+2026-12-12T21:34:48.1323195Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:48.1323579Z       "best_seed_delta": 0.0,
+2026-12-12T21:34:48.1323960Z       "mean_actual_time_delta": 0.25
+2026-12-12T21:34:48.1324347Z     },
+2026-12-12T21:34:48.1324620Z     "delayed-law-1": {
+2026-12-12T21:34:48.1324949Z       "clusters": 8,
+2026-12-12T21:34:48.1325284Z       "unique_recall_delta": 0.0,
+2026-12-12T21:34:48.1325696Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1326073Z         0.0,
+2026-12-12T21:34:48.1326345Z         0.0
+2026-12-12T21:34:48.1326623Z       ],
+2026-12-12T21:34:48.1326935Z       "weighted_full_delta": 0.0,
+2026-12-12T21:34:48.1327353Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:48.1327763Z       "best_seed_delta": 0.0,
+2026-12-12T21:34:48.1328143Z       "mean_actual_time_delta": 0.375
+2026-12-12T21:34:48.1328497Z     },
+2026-12-12T21:34:48.1328756Z     "delayed-law-2": {
+2026-12-12T21:34:48.1329089Z       "clusters": 8,
+2026-12-12T21:34:48.1329441Z       "unique_recall_delta": 0.0,
+2026-12-12T21:34:48.1329854Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1330412Z         0.0,
+2026-12-12T21:34:48.1330665Z         0.0
+2026-12-12T21:34:48.1330926Z       ],
+2026-12-12T21:34:48.1331228Z       "weighted_full_delta": 0.0,
+2026-12-12T21:34:48.1331591Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:48.1331936Z       "best_seed_delta": 0.0,
+2026-12-12T21:34:48.1332315Z       "mean_actual_time_delta": -0.25
+2026-12-12T21:34:48.1332695Z     },
+2026-12-12T21:34:48.1332973Z     "delayed-law-3": {
+2026-12-12T21:34:48.1333301Z       "clusters": 8,
+2026-12-12T21:34:48.1333626Z       "unique_recall_delta": 0.0,
+2026-12-12T21:34:48.1334035Z       "descriptive_95_interval": [
+2026-12-12T21:34:48.1334405Z         0.0,
+2026-12-12T21:34:48.1334667Z         0.0
+2026-12-12T21:34:48.1334929Z       ],
+2026-12-12T21:34:48.1335405Z       "weighted_full_delta": 0.0,
+2026-12-12T21:34:48.1335803Z       "worst_seed_delta": 0.0,
+2026-12-12T21:34:48.1336169Z       "best_seed_delta": 0.0,
+2026-12-12T21:34:48.1336543Z       "mean_actual_time_delta": -0.5
+2026-12-12T21:34:48.1336917Z     }
+2026-12-12T21:34:48.1337174Z   },
+2026-12-12T21:34:48.1337439Z   "performance": {
+2026-12-12T21:34:48.1337756Z     "max_decision_ns": 150,
+2026-12-12T21:34:48.1338120Z     "median_p95_decision_ns": 41.0,
+2026-12-12T21:34:48.1338509Z     "median_full_ns": 25277.0,
+2026-12-12T21:34:48.1338876Z     "max_full_ns": 4313716
+2026-12-12T21:34:48.1339206Z   }
+2026-12-12T21:34:48.1339454Z }
+2026-12-12T21:34:48.4448138Z {"canonical_sha256": "e188ae04f176e7de274c871b5d3f90cf0db4bcbfeb37ad4ab793b272720b27b1", "distinct_outputs": 24827, "old_domain_alias_pairs": 180, "protocol": "sha256-tuple-v3", "reviewer_seed_alias_pairs": 6144, "scope": "finite regression, not mathematical proof of collision-free 64-bit outputs", "status": "passed", "tuples": 24827}
+2026-12-12T21:34:53.7722760Z engineering smoke: 205 validated cells, 78 null/control runs; no scored comparison
+2026-12-12T21:34:55.2527118Z docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217: Pulling from library/python
+2026-12-12T21:34:55.2533505Z 40748add9f4f: Pulling fs layer
+2026-12-12T21:34:55.2535144Z 30cf67d7101c: Pulling fs layer
+2026-12-12T21:34:55.2535948Z e3e428093f5e: Pulling fs layer
+2026-12-12T21:34:55.2536803Z 286d8c291daa: Pulling fs layer
+2026-12-12T21:34:55.2537455Z 286d8c291daa: Waiting
+2026-12-12T21:34:55.2936310Z 30cf67d7101c: Verifying Checksum
+2026-12-12T21:34:55.2936852Z 30cf67d7101c: Download complete
+2026-12-12T21:34:55.3220285Z 286d8c291daa: Verifying Checksum
+2026-12-12T21:34:55.3220825Z 286d8c291daa: Download complete
+2026-12-12T21:34:55.3290297Z e3e428093f5e: Verifying Checksum
+2026-12-12T21:34:55.3290763Z e3e428093f5e: Download complete
+2026-12-12T21:34:55.3847388Z 40748add9f4f: Verifying Checksum
+2026-12-12T21:34:55.3847906Z 40748add9f4f: Download complete
+2026-12-12T21:34:56.3078082Z 40748add9f4f: Pull complete
+2026-12-12T21:34:57.2502712Z 30cf67d7101c: Pull complete
+2026-12-12T21:34:57.8487674Z e3e428093f5e: Pull complete
+2026-12-12T21:34:57.8582385Z 286d8c291daa: Pull complete
+2026-12-12T21:34:57.8626030Z Digest: sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+2026-12-12T21:34:57.8632096Z Status: Downloaded newer image for python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+2026-12-12T21:34:57.8641254Z docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+2026-12-12T21:34:58.1776230Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-12T21:34:58.1776716Z with:
+2026-12-12T21:34:58.1776982Z   name: final-native-ubuntu-24.04
+2026-12-12T21:34:58.1777327Z   path: evidence/
+2026-12-12T21:34:58.1777529Z   retention-days: 30
+2026-12-12T21:34:58.1777762Z   if-no-files-found: warn
+2026-12-12T21:34:58.1778101Z   compression-level: 6
+2026-12-12T21:34:58.1778319Z   overwrite: false
+2026-12-12T21:34:58.1778537Z   include-hidden-files: false
+2026-12-12T21:34:58.1778874Z env:
+2026-12-12T21:34:58.1779064Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:34:58.1779287Z   OMP_NUM_THREADS: 1
+2026-12-12T21:34:58.1779582Z   PYTHONHASHSEED: 0
+2026-12-12T21:34:58.1779794Z ##[endgroup]
+2026-12-12T21:34:58.3561374Z (node:6610) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T21:34:58.3562706Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T21:34:58.3697939Z With the provided path, there will be 20 files uploaded
+2026-12-12T21:34:58.3703977Z Artifact name is valid!
+2026-12-12T21:34:58.3705029Z Root directory input is valid!
+2026-12-12T21:34:58.5687831Z Beginning upload of artifact content to blob storage
+2026-12-12T21:34:58.7269204Z (node:6610) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T21:34:58.8237140Z Uploaded bytes 1016297
+2026-12-12T21:34:58.8413885Z Finished uploading artifact content to blob storage!
+2026-12-12T21:34:58.8414582Z SHA256 digest of uploaded artifact zip is cbb7bd110b7e60c6e9240f45345ed2600f0e07791879ebf351ac4a0107725edf
+2026-12-12T21:34:58.8416623Z Finalizing artifact upload
+2026-12-12T21:34:59.1390485Z Artifact final-native-ubuntu-24.04.zip successfully finalized. Artifact ID 16640017219
+2026-12-12T21:34:59.1392158Z Artifact final-native-ubuntu-24.04 has been successfully uploaded! Final size is 1016297 bytes. Artifact ID is 16640017219
+2026-12-12T21:34:59.1398169Z Artifact download URL: https://github.com/forceply/plyrecall/actions/runs/49029048322/artifacts/16640017219
+2026-12-12T21:34:59.1630958Z Post job cleanup.
+2026-12-12T21:34:59.2509362Z [command]/usr/bin/git version
+2026-12-12T21:34:59.2555212Z git version 2.56.1
+2026-12-12T21:34:59.2594628Z Temporarily overriding HOME='/home/runner/work/_temp/64240fd2-c67b-48a3-8787-b8d67d527b69' before making global git config changes
+2026-12-12T21:34:59.2596309Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T21:34:59.2600681Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/plyrecall/plyrecall
+2026-12-12T21:34:59.2644067Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T21:34:59.2699785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T21:34:59.2978620Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T21:34:59.3032230Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T21:34:59.3517974Z Cleaning up orphan processes
+2026-12-12T21:34:59.3968334Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

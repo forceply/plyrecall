@@ -1,0 +1,56 @@
+{
+  "wall_timeout": {
+    "status": "resource_limit",
+    "error": "wall_limit",
+    "resources": {
+      "wall_seconds": 0.219039046000006,
+      "process_tree_peak_rss_bytes": 11046912,
+      "process_tree_cpu_seconds": 0.01,
+      "cgroup_charged_peak_bytes": null,
+      "measurement": "sampled process-group RSS on Linux; unavailable on other OS"
+    }
+  },
+  "rss_timeout": {
+    "status": "resource_limit",
+    "error": "rss_limit",
+    "resources": {
+      "wall_seconds": 0.03824309299999129,
+      "process_tree_peak_rss_bytes": 42643456,
+      "process_tree_cpu_seconds": 0.03,
+      "cgroup_charged_peak_bytes": null,
+      "measurement": "sampled process-group RSS on Linux; unavailable on other OS"
+    }
+  },
+  "cgroup_normal": {
+    "status": "ok",
+    "resources": {
+      "wall_seconds": 0.03245030499999757,
+      "process_tree_peak_rss_bytes": 10256384,
+      "process_tree_cpu_seconds": 0.022317,
+      "cgroup_charged_peak_bytes": 4718592,
+      "measurement": "cgroup-v2 charged process-tree memory peak"
+    }
+  },
+  "cgroup_memory": {
+    "status": "resource_limit",
+    "error": "cgroup_memory_limit",
+    "resources": {
+      "wall_seconds": 0.05661797599999829,
+      "process_tree_peak_rss_bytes": 10379264,
+      "process_tree_cpu_seconds": 0.040138,
+      "cgroup_charged_peak_bytes": 33554432,
+      "measurement": "cgroup-v2 charged process-tree memory peak"
+    }
+  },
+  "cgroup_wall": {
+    "status": "resource_limit",
+    "error": "wall_limit",
+    "resources": {
+      "wall_seconds": 0.21266354399999443,
+      "process_tree_peak_rss_bytes": 11055104,
+      "process_tree_cpu_seconds": 0.026034,
+      "cgroup_charged_peak_bytes": 4718592,
+      "measurement": "cgroup-v2 charged process-tree memory peak"
+    }
+  }
+}
