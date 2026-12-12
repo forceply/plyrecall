@@ -27,3 +27,4 @@ mod tests {
 pub mod research;
 
 pub mod adaptive;
+pub mod reference;

@@ -1,0 +1,141 @@
+name: Agent F reference qualification
+on:
+  push:
+    branches: [openspec/implement-reference-scheduling-algorithms]
+    paths: ['crates/plyrecall/src/reference.rs','crates/plyrecall-lab/src/reference*.rs','crates/plyrecall-lab/src/bin/reference-study.rs','research/baselines/**','.github/workflows/reference-qualification.yml','openspec/changes/implement-reference-scheduling-algorithms/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: reference-qualification-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  PYTHONHASHSEED: '0'
+jobs:
+  correctness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal --component clippy --component rustfmt
+      - run: cargo +1.97.1 fmt --all --check
+      - run: cargo +1.97.1 clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo +1.97.1 test --workspace --locked
+      - run: npx --yes @fission-ai/openspec@1.13.0 validate implement-reference-scheduling-algorithms --strict
+  matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - group: native
+            policies: random sequential round-robin fixed leitner sm2 hlr bayesian greedy
+          - group: fsrs6
+            policies: fsrs6-floor fsrs6-round
+          - group: fsrs7
+            policies: fsrs7
+          - group: ebisu
+            policies: ebisu
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.13.0'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.12'
+      - run: |
+          mkdir -p evidence
+          rustup toolchain install 1.97.1 --profile minimal
+          cargo +1.97.1 build -p plyrecall-lab --bin reference-study --release --locked
+          rustc +1.97.1 --version > evidence/runtime.txt
+          node -v >> evidence/runtime.txt
+          python -V >> evidence/runtime.txt
+          uname -a >> evidence/runtime.txt
+          git rev-parse HEAD >> evidence/runtime.txt
+          sha256sum research/baselines/{package-lock.json,requirements.txt,protocol.json} >> evidence/runtime.txt
+      - if: matrix.group == 'fsrs6' || matrix.group == 'fsrs7'
+        working-directory: research/baselines
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          for m in 6-floor 6-round 7; do node fsrs.mjs "$m" .9 test; done | tee ../../evidence/upstream-fixtures.jsonl
+          node verify_fsrs.mjs > ../../evidence/transport-parity.jsonl
+      - if: matrix.group == 'ebisu'
+        run: |
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r research/baselines/requirements.txt
+          python research/baselines/ebisu_policy.py .9 test > evidence/upstream-fixtures.jsonl
+          python research/baselines/verify_ebisu.py > evidence/transport-parity.jsonl
+      - name: Frozen development and evaluation grid
+        run: |
+          /usr/bin/time -v -o evidence/grid-resource.txt target/release/reference-study matrix "$(command -v python)" ${{ matrix.policies }} > evidence/matrix.jsonl
+      - name: Resource benchmark and restoration
+        if: always()
+        run: |
+          for p in ${{ matrix.policies }}; do
+            for n in 1000 10000 100000; do
+              /usr/bin/time -v -o "evidence/time-${p}-${n}.txt" target/release/reference-study bench "$(command -v python)" "$p" "$n" >> evidence/resources.jsonl || exit 1
+            done
+          done
+      - if: always()
+        run: |
+          cd evidence
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reference-${{ matrix.group }}
+          path: evidence/
+          retention-days: 90
+  graphs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir -p evidence
+          rustup toolchain install 1.97.1 --profile minimal
+          cargo +1.97.1 build -p plyrecall-lab --bin reference-study --release --locked
+          /usr/bin/time -v -o evidence/graph-resource.txt target/release/reference-study graph > evidence/graphs.jsonl
+          cd evidence
+          sha256sum graphs.jsonl graph-resource.txt > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reference-graphs
+          path: evidence/
+          retention-days: 90
+  aggregate:
+    needs: [correctness, matrix, graphs]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: reference-*
+          path: input
+      - run: |
+          mkdir -p summary
+          python3 research/baselines/summarize.py input summary
+          cd summary
+          sha256sum *.json > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: reference-summary
+          path: summary/
+          retention-days: 90
+      - run: test '${{ needs.correctness.result }}' = success && test '${{ needs.matrix.result }}' = success && test '${{ needs.graphs.result }}' = success
+
