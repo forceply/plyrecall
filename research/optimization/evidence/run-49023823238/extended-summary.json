@@ -1,0 +1,170 @@
+{
+  "indexed": [
+    {
+      "n": 1000,
+      "sparse": false,
+      "scan_us": 464,
+      "index_total_us": 277,
+      "index_select_us": 149,
+      "speedup": 1.6750902527075813
+    },
+    {
+      "n": 1000,
+      "sparse": true,
+      "scan_us": 323,
+      "index_total_us": 132,
+      "index_select_us": 67,
+      "speedup": 2.446969696969697
+    },
+    {
+      "n": 10000,
+      "sparse": false,
+      "scan_us": 4375,
+      "index_total_us": 1542,
+      "index_select_us": 198,
+      "speedup": 2.837224383916991
+    },
+    {
+      "n": 10000,
+      "sparse": true,
+      "scan_us": 2996,
+      "index_total_us": 618,
+      "index_select_us": 76,
+      "speedup": 4.84789644012945
+    },
+    {
+      "n": 100000,
+      "sparse": false,
+      "scan_us": 62485,
+      "index_total_us": 23981,
+      "index_select_us": 875,
+      "speedup": 2.6056044368458364
+    },
+    {
+      "n": 100000,
+      "sparse": true,
+      "scan_us": 34759,
+      "index_total_us": 10349,
+      "index_select_us": 227,
+      "speedup": 3.3586819982607015
+    },
+    {
+      "n": 1000000,
+      "sparse": false,
+      "scan_us": 3031924,
+      "index_total_us": 525435,
+      "index_select_us": 9934,
+      "speedup": 5.770312217495979
+    },
+    {
+      "n": 1000000,
+      "sparse": true,
+      "scan_us": 1711758,
+      "index_total_us": 262848,
+      "index_select_us": 6194,
+      "speedup": 6.512349342585829
+    }
+  ],
+  "robust": {
+    "cases": 12,
+    "mean_gap": 0.01984857978279031,
+    "worst_gap": 0.1600877192982456
+  },
+  "decomposition": [
+    {
+      "component_us": 248,
+      "component_work": 3880,
+      "cost": 64,
+      "forest_us": 235,
+      "forest_work": 3960,
+      "kind": "decomposition",
+      "n": 80,
+      "value": 2526
+    },
+    {
+      "component_us": 2634,
+      "component_work": 30280,
+      "cost": 64,
+      "forest_us": 2511,
+      "forest_work": 30680,
+      "kind": "decomposition",
+      "n": 400,
+      "value": 4160
+    },
+    {
+      "component_us": 16112,
+      "component_work": 162280,
+      "cost": 64,
+      "forest_us": 16049,
+      "forest_work": 164280,
+      "kind": "decomposition",
+      "n": 2000,
+      "value": 4481
+    }
+  ],
+  "dynamic": [
+    {
+      "denominator": "32",
+      "horizon": 4,
+      "kind": "dynamic",
+      "numerator": "288",
+      "states": 41,
+      "status": "exact",
+      "us": 42
+    },
+    {
+      "denominator": "128",
+      "horizon": 6,
+      "kind": "dynamic",
+      "numerator": "1152",
+      "states": 188,
+      "status": "exact",
+      "us": 72
+    },
+    {
+      "denominator": "512",
+      "horizon": 8,
+      "kind": "dynamic",
+      "numerator": "4608",
+      "states": 644,
+      "status": "exact",
+      "us": 302
+    },
+    {
+      "denominator": "2048",
+      "horizon": 10,
+      "kind": "dynamic",
+      "numerator": "30720",
+      "states": 2130,
+      "status": "exact",
+      "us": 1061
+    },
+    {
+      "denominator": "12288",
+      "horizon": 3,
+      "kind": "markov",
+      "numerator": "131072",
+      "states": 30,
+      "status": "exact",
+      "us": 28
+    },
+    {
+      "denominator": "3145728",
+      "horizon": 5,
+      "kind": "markov",
+      "numerator": "31981568",
+      "states": 158,
+      "status": "exact",
+      "us": 133
+    },
+    {
+      "denominator": "805306368",
+      "horizon": 7,
+      "kind": "markov",
+      "numerator": "9730785280",
+      "states": 761,
+      "status": "exact",
+      "us": 668
+    }
+  ]
+}
