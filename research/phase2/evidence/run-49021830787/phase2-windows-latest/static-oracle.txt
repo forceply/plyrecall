@@ -1,0 +1,1 @@
+32 independently enumerated exact oracle fixtures passed
