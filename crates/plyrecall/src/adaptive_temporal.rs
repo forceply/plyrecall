@@ -1,0 +1,121 @@
+//! Cadence-aware H3 experiment: distribute a finite study budget, score near-term
+//! retention rather than concentrating all work immediately or at the terminal probe.
+use crate::adaptive::{Config, Family, Scheduler};
+use crate::research::{Capabilities, Decision, Policy, PublicView, Version};
+#[derive(Clone, Copy, Debug)]
+pub enum TemporalFamily {
+    Item,
+    Graph,
+    Opponent,
+    Robust,
+}
+impl TemporalFamily {
+    pub fn id(self) -> &'static str {
+        match self {
+            Self::Item => "h3-cadence-item",
+            Self::Graph => "h3-cadence-graph",
+            Self::Opponent => "h3-cadence-opponent",
+            Self::Robust => "h3-cadence-robust",
+        }
+    }
+    fn inner(self) -> Family {
+        match self {
+            Self::Item => Family::ItemGain,
+            Self::Graph => Family::GraphGain,
+            Self::Opponent => Family::OpponentGain,
+            Self::Robust => Family::RobustRegret,
+        }
+    }
+}
+pub struct TemporalScheduler {
+    family: TemporalFamily,
+    inner: Scheduler,
+    allocation: Option<(u32, u32)>,
+}
+impl TemporalScheduler {
+    pub fn new(family: TemporalFamily, mut config: Config, relevance: Option<Vec<u32>>) -> Self {
+        config.family = family.inner();
+        Self {
+            family,
+            inner: Scheduler::new(config, relevance),
+            allocation: None,
+        }
+    }
+    /// Inner sufficient statistics; budget is reconstructed from the public history on restore.
+    pub fn checkpoint(&self) -> Vec<u8> {
+        self.inner.checkpoint()
+    }
+    pub fn restore(
+        family: TemporalFamily,
+        mut config: Config,
+        relevance: Option<Vec<u32>>,
+        checkpoint: Vec<u8>,
+    ) -> Result<Self, String> {
+        config.family = family.inner();
+        Ok(Self {
+            family,
+            inner: Scheduler::restore(config, relevance, checkpoint)?,
+            allocation: None,
+        })
+    }
+}
+impl Policy for TemporalScheduler {
+    fn identity(&self) -> Version {
+        Version {
+            id: self.family.id(),
+            version: "3.0.0",
+        }
+    }
+    fn capabilities(&self) -> Capabilities {
+        Capabilities::ALL
+    }
+    fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
+        let (budget, horizon) = match self.allocation {
+            Some(x) => x,
+            None => {
+                let budget = v
+                    .history
+                    .iter()
+                    .try_fold(v.remaining_budget, |a, o| a.checked_add(o.cost.total()?))
+                    .ok_or("cadence budget overflow")?;
+                if budget == 0 {
+                    return Ok(Decision::Stop);
+                }
+                self.allocation = Some((budget, v.horizon));
+                (budget, v.horizon)
+            }
+        };
+        if v.horizon != horizon || v.remaining_budget > budget {
+            return Err("cadence allocation changed".into());
+        }
+        if v.available.is_empty() {
+            return self.inner.choose(v);
+        }
+        let spent = budget - v.remaining_budget;
+        let slack = horizon.saturating_sub(budget);
+        let due = (u64::from(spent) * u64::from(horizon) / u64::from(budget)) as u32;
+        if v.now < due {
+            let wait = (due - v.now).min(v.session_remaining);
+            if wait > 0 {
+                return Ok(Decision::Wait(wait));
+            }
+        }
+        let max_cost = v
+            .available
+            .iter()
+            .filter_map(|a| v.repertoire.actions.get(a.index())?.cost.maximum.total())
+            .max()
+            .ok_or("cadence costs")?;
+        // Two mean-action intervals of free time; bounded by the public real horizon.
+        let interval = (u64::from(slack) * u64::from(max_cost) / u64::from(budget))
+            .min(u64::from(u32::MAX)) as u32;
+        let probe = v
+            .now
+            .saturating_add(max_cost.max(interval.saturating_mul(2)))
+            .min(horizon);
+        self.inner.choose(PublicView {
+            horizon: probe,
+            ..v
+        })
+    }
+}

@@ -28,3 +28,5 @@ pub mod research;
 
 pub mod adaptive;
 pub mod reference;
+
+pub mod adaptive_temporal;
