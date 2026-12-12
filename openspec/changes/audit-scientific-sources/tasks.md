@@ -37,3 +37,5 @@
 - Eighth pass: direct chess specialization, negative transfer and nonvisual recall audit; mathematical printed-summary and hypothetical study sizing controls passed CI 48679666779; bibliographic metadata correction and pinned license checks. Explicit human protocol proposal only; no authorization, data collection or independent admission.
 
 - Ninth pass: controlled relatedness and outcome-defined subgroup source audit; archive mismatch recorded; two original mathematical checks passed CI 48721078239 and preserved. Dataset acquisition and scientific admission remain open.
+
+- R-A1 (P1), independent review issue #2: finite protocol-specific methodology, uncertainty, cohort and rights dossier submitted in R-A1-response.md; r-a1-rights-manifest.json pins actual development inputs/peer evidence, r-a1-provider-metadata.json records direct provider checks. Inapplicable, inaccessible and unknown fields distinguished. No new cohort or final admission, no obligation to exhaustively fill the historical registry. Reviewer approval required.

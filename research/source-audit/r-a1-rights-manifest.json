@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "review_issue": "https://github.com/forceply/plyrecall/issues/2",
+  "review_finding": "R-A1 P1",
+  "disposition": "submitted for independent review, no final admission",
+  "checkpoints": {
+    "A": "6fc06db9cec18df4118bf8899344e2b54e6696e0",
+    "B": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+    "C": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+    "R": "022cbc158712ac143ff0112cb7c9d6a91e014506"
+  },
+  "datasets": [
+    {
+      "id": "motz-2017",
+      "source": "https://doi.org/10.1371/journal.pone.0181775",
+      "archive": "https://osf.io/j2h8y/",
+      "rights": "CC BY 4.0",
+      "rights_status": "verified project license via provider API",
+      "scope": "same-data development; 2 cohorts in original study, not fresh A/B/R cohorts",
+      "files": [
+        {
+          "url": "https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/5915d8809ad5a1024fbbe112",
+          "sha256": "83769be7bc7c0aeebbcd7e4016ad2f3f99de5f18de7403d08a7701406070c782",
+          "role": "exp1 study",
+          "hash_origin": "B/R verified"
+        },
+        {
+          "url": "https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/5915d87db83f69024d0ddfa9",
+          "sha256": "2206d0352e6ccf165b65874676b0b1fa66aa0646eec1d840c59009112bb6aba9",
+          "role": "exp1 test",
+          "hash_origin": "A/B/R verified"
+        },
+        {
+          "url": "https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/59160bd2b83f69024f1a6fdd",
+          "sha256": "e030923cb58a7cb3467599c34aa1ff05fb412619c51d5b5b27cd68eba0eec629",
+          "role": "exp2 study",
+          "hash_origin": "B/R verified"
+        },
+        {
+          "url": "https://files.osf.io/v1/resources/j2h8y/providers/osfstorage/59160bd4594d90024ec21d88",
+          "sha256": "36c04228bc7fb88871342a6b9427f7a5494e08f5c15c09f9dc986425079fd423",
+          "role": "exp2 test",
+          "hash_origin": "A/B/R verified"
+        }
+      ]
+    },
+    {
+      "id": "nioche-2021",
+      "source": "https://doi.org/10.1145/3397481.3450696",
+      "archive": "https://doi.org/10.5281/zenodo.5536917",
+      "rights": "CC BY 4.0 dataset; ACM article copyright separate",
+      "rights_status": "verified Zenodo version metadata",
+      "scope": "same-data development recognition; not fresh confirmation",
+      "files": [
+        {
+          "url": "https://zenodo.org/api/records/5536917/files/data.csv/content",
+          "sha256": "9930d9b6b4defd544a450bce22bc99994b85ec88ec693a05d5406c5cf5b8e86c",
+          "bytes": 9611576,
+          "md5": "f8ce8a120b1e7d0886fa8e4bbd7d3c10",
+          "hash_origin": "B CI verified"
+        }
+      ]
+    },
+    {
+      "id": "wilschut-2024",
+      "source": "https://doi.org/10.1016/j.csl.2023.101578",
+      "archive": "https://osf.io/cpfsq/",
+      "rights": "CC BY 4.0",
+      "rights_status": "verified project license via provider API; article CC BY 4.0",
+      "scope": "same-data development cued recall, exact delayed gap unavailable",
+      "files": [
+        {
+          "url": "https://osf.io/download/jf62w/",
+          "sha256": "26bc3aa4015143a9e2f3eab2862970a19cecb866f9b5040999e066d7419538d5",
+          "role": "main RDS",
+          "hash_origin": "B CI verified"
+        },
+        {
+          "url": "https://osf.io/download/723vt/",
+          "sha256": "6d8494f1e5f567b00c925e79ea5e551b8a77feb93a9b284677b2b5a5eabbcde8",
+          "role": "followup RDS",
+          "hash_origin": "B CI verified"
+        }
+      ]
+    },
+    {
+      "id": "gong-2015",
+      "source": "https://doi.org/10.1371/journal.pone.0118756",
+      "archive": "https://doi.org/10.1371/journal.pone.0118756.s001",
+      "rights": "CC BY",
+      "rights_status": "verified article supplement",
+      "scope": "exploratory same-data board reconstruction; not move recall",
+      "files": [
+        {
+          "url": "https://journals.plos.org/plosone/article/file?id=10.1371%2Fjournal.pone.0118756.s001&type=supplementary",
+          "sha256": "4afc40e31be27864b455a2a6a1f1c610ce6156872f774357623d058d8eb4e5d4",
+          "bytes": 135369,
+          "hash_origin": "A CI verified"
+        }
+      ]
+    },
+    {
+      "id": "lichess",
+      "source": "https://database.lichess.org/",
+      "archive": "https://database.lichess.org/",
+      "rights": "CC0-1.0 exports; code license distinct",
+      "rights_status": "provider terms; hashes from pinned C artifacts; full dump hashes not claimed",
+      "scope": "observed human move choice only; no recall labels or strict neural training overlap guarantee",
+      "files": [
+        {
+          "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-08.pgn.zst",
+          "sha256": "019bd0e73104474070cc2be0b252bc04aea103373b2f9dd5ca8e2631a5d95589",
+          "bytes": 8388608,
+          "role": "compressed prefix only",
+          "hash_origin": "C CI evidence"
+        },
+        {
+          "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-09.pgn.zst",
+          "sha256": "2076b1bbec446117675918a5a4718927d6a18a2b162aff51aff85e4f85c35a82",
+          "bytes": 8388608,
+          "role": "compressed prefix only",
+          "hash_origin": "C CI evidence"
+        },
+        {
+          "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-10.pgn.zst",
+          "sha256": "f7236c318c93508ce2093a2e3cd4714a4e6237150947b97bc0f3d28406ac8a81",
+          "bytes": 8388608,
+          "role": "compressed prefix only",
+          "hash_origin": "C CI evidence"
+        },
+        {
+          "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-11.pgn.zst",
+          "sha256": "34547b36f0874bf8953945344289b02552080dfc3f69e41a57e70cc43d816c91",
+          "bytes": 8388608,
+          "role": "compressed prefix only",
+          "hash_origin": "C CI evidence"
+        },
+        {
+          "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2025-12.pgn.zst",
+          "sha256": "7675f1fe42db83466e5ddf095c0de4d1e0351ef6c7d3e4202def5c65109abb7a",
+          "bytes": 8388608,
+          "role": "compressed prefix only",
+          "hash_origin": "C CI evidence"
+        },
+        {
+          "url": "https://database.lichess.org/chess960/lichess_db_chess960_rated_2025-10.pgn.zst",
+          "sha256": "6372314bdf255cffc9db77b5e4dd055a503d822b109e22bb107b18190ae20775",
+          "bytes": 8388608,
+          "role": "compressed prefix only",
+          "hash_origin": "C CI evidence"
+        }
+      ],
+      "samples": [
+        {
+          "artifact": "maia2.json",
+          "sample_sha256": "102f92a78939cc19794401ef496ab231d37f2bc0383fe5a908c7660bc199fcb4",
+          "status": "development sample, not final holdout"
+        },
+        {
+          "artifact": "opening-v2-frequency.json",
+          "sample_sha256": "2bb407d3f670455fcb1ec509bf03757617c1cd97104781a3afc379faa058c726",
+          "status": "development sample, not final holdout"
+        },
+        {
+          "artifact": "ood-5m.json",
+          "sample_sha256": "ec3eac6f887c6d1ebcaf18206ddf2e3ac352b2331d44645386710638e6dae2d8",
+          "status": "development sample, not final holdout"
+        },
+        {
+          "artifact": "ood-23m.json",
+          "sample_sha256": "ec3eac6f887c6d1ebcaf18206ddf2e3ac352b2331d44645386710638e6dae2d8",
+          "status": "development sample, not final holdout"
+        },
+        {
+          "artifact": "ood-79m.json",
+          "sample_sha256": "ec3eac6f887c6d1ebcaf18206ddf2e3ac352b2331d44645386710638e6dae2d8",
+          "status": "development sample, not final holdout"
+        }
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "ts-fsrs",
+      "version": "6.0.1",
+      "url": "https://www.npmjs.com/package/ts-fsrs/v/6.0.1",
+      "license": "MIT",
+      "integrity": "sha512-0p24HPUDf1THvanl/pyq2p0jfst111BKl9lB9p7NiByHhwkEPtNOkBUd6YV2jxiucI8cD/X9DnrQs1PbcrOFmQ==",
+      "scope": "B phase5 CI; FSRS6 and FSRS7 formula modes, bundled defaults; no final candidate approval"
+    },
+    {
+      "id": "srs-kit",
+      "version": "1.0.1",
+      "url": "https://www.npmjs.com/package/@open-spaced-repetition/srs-kit/v/1.0.1",
+      "license": "BSD-3-Clause",
+      "integrity": "sha512-3lByXcLQjnsfoovEQabKLrGQVmjEDjbJMF7f8/d8Zeak/kqCSLtPBKrmYdT8ZxDTqBIZ37lYBbKRcStse57a5Q==",
+      "scope": "B pinned package; dependency obligations separate"
+    },
+    {
+      "id": "ebisu",
+      "version": "2.2.0",
+      "url": "https://pypi.org/project/ebisu/2.2.0/",
+      "license": "Unlicense",
+      "sha256": "ee333ed0de20595f2bb68dba83b07778158db3d63ad3a68c2ba370c72b6644a9",
+      "scope": "B external package, fixed prior; not empirical admission"
+    },
+    {
+      "id": "fsrs-rust",
+      "version": "7.0.0",
+      "url": "https://crates.io/crates/fsrs/7.0.0",
+      "revision": "47b8a16fd7c670ba25c5a06dfd46609d8d212046",
+      "license": "BSD-3-Clause",
+      "sha256": "5cfbc88edd1cc96cec10317192b57cc5a5c50bd48f3144d3920b9bf5da87fa69",
+      "scope": "B actual crate; Cargo.lock pinned by peer evidence hash; fitted weights not exported, effective counts unknown"
+    },
+    {
+      "id": "maia1",
+      "url": "https://github.com/CSSLab/maia-chess",
+      "revision": "749204cf5979ce7f8b0412e804a4ee7c83c49ff8",
+      "license": "GPL-3.0 code",
+      "weights_status": "maintainer issue 76 GPL release statement; exact weight obligations and successful artifact hashes pending R-C1; no redistribution clearance",
+      "lc0_revision": "33195d50e90e78d1cf8e4e6587d9bf39d1a1a5d0",
+      "scope": "no confirmed full cutoff/early training exclusion"
+    },
+    {
+      "id": "maia2",
+      "url": "https://github.com/CSSLab/maia2",
+      "revision": "f2a55e6d616907c092aad73cde7db9fbcb863515",
+      "license": "MIT code; maintainer explicit MIT weights grant per pinned C dossier",
+      "weights": [
+        {
+          "name": "rapid",
+          "sha256": "65aae8465eed5e65df66a24ea7370715579f9e5435098d06fe18bdb1e267e997"
+        },
+        {
+          "name": "blitz",
+          "sha256": "5090d5d0d49dc29787c08d13febbed5b2da81a18c2ddcd8a90070cd3b43c44b2"
+        }
+      ],
+      "scope": "rapid published training cutoff Nov 2023, blitz artifact cutoff unknown; no player/position disjointness"
+    },
+    {
+      "id": "maia3",
+      "url": "https://github.com/CSSLab/maia3",
+      "revision": "1e13597c42d4858b7cfd7cfdae01e297263364b2",
+      "license": "AGPL-3.0 code and maintainer-stated weights grant per pinned C dossier; no downstream clearance",
+      "weights": [
+        {
+          "name": "5m",
+          "revision": "b6559de2398d7140b985f28fd2c19fb5e47ddabe",
+          "sha256": "ba14208b2992d85502f5fb501934abf6aaaeb355e9f3fdf90e326911f562524f"
+        },
+        {
+          "name": "23m",
+          "revision": "51a0145a8178046f7de23119160b136672deeb2b",
+          "sha256": "bce6cd1af5f0399ac7eed33fabb7a6a2ef6193662c2740f262bf93af7bfb3569"
+        },
+        {
+          "name": "79m",
+          "revision": "a107d6ceb7b298cb04ae1da4edffe2939858b894",
+          "sha256": "3fc6181d5db789b45a15305732148757ae74efa3e0028e81ba335b462dac45c2"
+        }
+      ],
+      "scope": "published training Jan 2023–July 2025; Allie 2022 overlap unknown; no strict neural training inventory"
+    }
+  ],
+  "citation_only": [
+    {
+      "id": "pan-rickard-2018",
+      "url": "https://doi.org/10.1037/bul0000151",
+      "source_data_hash_status": "not applicable: no raw bytes used for this citation",
+      "data_rights_status": "not applicable to citation-only use; no reuse authorization inferred",
+      "scope": "directional design input only"
+    },
+    {
+      "id": "bilalic-2009",
+      "url": "https://doi.org/10.1111/j.1551-6709.2009.01030.x",
+      "source_data_hash_status": "not applicable: no raw bytes used for this citation",
+      "data_rights_status": "not applicable to citation-only use; no reuse authorization inferred",
+      "scope": "directional design input only"
+    },
+    {
+      "id": "sheridan-reingold-2013",
+      "url": "https://doi.org/10.1371/journal.pone.0075796",
+      "source_data_hash_status": "not applicable: no raw bytes used for this citation",
+      "data_rights_status": "not applicable to citation-only use; no reuse authorization inferred",
+      "scope": "directional design input only"
+    },
+    {
+      "id": "chess-accessibility",
+      "url": "https://doi.org/10.1016/0001-6918(91)90065-8",
+      "source_data_hash_status": "not applicable: no raw bytes used for this citation",
+      "data_rights_status": "not applicable to citation-only use; no reuse authorization inferred",
+      "scope": "directional design input only"
+    }
+  ],
+  "peer_evidence": [
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/phase5.py",
+      "sha256": "24c480d146fd632b8cf62ffb635e5729d39276a73ab6fb4848544c98a37fbeb3",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/phase5.py"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/phase5-review.md",
+      "sha256": "0411bb85d3521694baf3ef90da7ec3af38a3e0c9976e0108fa442bf442b7190f",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/phase5-review.md"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/phase7.py",
+      "sha256": "f77e162a2f1ff1aea4dcf30cab81fc5bbcab9897ef814b6f9b1c78674c03352d",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/phase7.py"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/phase7-review.md",
+      "sha256": "7abdd5dc62dc258017f2b4238c4c75f78a9ae5c8b32a2b9187af9a8e5675c739",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/phase7-review.md"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/phase10-review.md",
+      "sha256": "b4a6c6d7c134d8a411ae93d43e449f65b3049684a06ea56305f35d9d5d15eb2e",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/phase10-review.md"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/phase13-review.md",
+      "sha256": "d36d732ce96afb25605f8aee375d3b2d5eccd723e19e7e29294eeda109977933",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/phase13-review.md"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/phase14.py",
+      "sha256": "2d009b3b89dda55acb52081a255d7aa0c707f0009bd3bfe2c6e971d142d30bac",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/phase14.py"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/phase14-protocol.md",
+      "sha256": "d71bf464716728532155eeb6b294aaac0b18dc6937d06a86f2a67379ed6d54f9",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/phase14-protocol.md"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/fsrs_fit/Cargo.lock",
+      "sha256": "b4fdb703333b7d19a77b00d3280f21253076c59159cc9957e69cbdce6616b565",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/fsrs_fit/Cargo.lock"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/fsrs_external.mjs",
+      "sha256": "9675157cd572cc2199b9328e33f65858ad04f6487304e7a07a33b3acbd9de192",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/research/memory-proxies/fsrs_external.mjs"
+    },
+    {
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": ".github/workflows/memory-proxies-phase5.yml",
+      "sha256": "47091fd56324ba363f0cac6436c2a8d714f4dad81ce739e0d3b1bb27bb77a8aa",
+      "url": "https://github.com/forceply/plyrecall/blob/cf19f66add95cbf1cd5583fe17826c1a9de3e7fb/.github/workflows/memory-proxies-phase5.yml"
+    },
+    {
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/maia-dossier.md",
+      "sha256": "431b96d6c85383b079a6db5931b81be55325e33660885edbeeea3469cedba435",
+      "url": "https://github.com/forceply/plyrecall/blob/ac4f6b49590255e6c1ca0e6b929bb223a1194b43/research/chess-proxies/maia-dossier.md"
+    },
+    {
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/maia1.py",
+      "sha256": "01f095c0511755bc51858c20d1c734380bf7409405c6fca2ed72f0df538788d8",
+      "url": "https://github.com/forceply/plyrecall/blob/ac4f6b49590255e6c1ca0e6b929bb223a1194b43/research/chess-proxies/maia1.py"
+    },
+    {
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/ood.py",
+      "sha256": "b277650983d312819476a6273d3585ac11ef564db521da564834521312359ae7",
+      "url": "https://github.com/forceply/plyrecall/blob/ac4f6b49590255e6c1ca0e6b929bb223a1194b43/research/chess-proxies/ood.py"
+    },
+    {
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/pilot-manifest.json",
+      "sha256": "5152e91f957be82b702376bcbe21bd50f0a44860f66b34d8480a1a48aa5f2caa",
+      "url": "https://github.com/forceply/plyrecall/blob/ac4f6b49590255e6c1ca0e6b929bb223a1194b43/research/chess-proxies/pilot-manifest.json"
+    },
+    {
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/evidence/maia2.json",
+      "sha256": "80f6b124349255088ea7b35d5d063ac5c6308163411b3e1b6ea103f28fc8ddc8",
+      "url": "https://github.com/forceply/plyrecall/blob/ac4f6b49590255e6c1ca0e6b929bb223a1194b43/research/chess-proxies/evidence/maia2.json"
+    },
+    {
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/evidence/opening-v2-frequency.json",
+      "sha256": "c576ee1c813cb20c51d330db9f9ed721c9a327f72f63654a0d11506d7d80de52",
+      "url": "https://github.com/forceply/plyrecall/blob/ac4f6b49590255e6c1ca0e6b929bb223a1194b43/research/chess-proxies/evidence/opening-v2-frequency.json"
+    },
+    {
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/evidence/ood-5m.json",
+      "sha256": "27ea4229036789af23798fbc35de236e006a6744de87f1e3a53fe7b2f7912f4c",
+      "url": "https://github.com/forceply/plyrecall/blob/ac4f6b49590255e6c1ca0e6b929bb223a1194b43/research/chess-proxies/evidence/ood-5m.json"
+    },
+    {
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/evidence/ood-23m.json",
+      "sha256": "64dd616172dab251f4594be32c036847c65dd3f0239efd93162824eaf9e40803",
+      "url": "https://github.com/forceply/plyrecall/blob/ac4f6b49590255e6c1ca0e6b929bb223a1194b43/research/chess-proxies/evidence/ood-23m.json"
+    },
+    {
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/evidence/ood-79m.json",
+      "sha256": "c487def125e4931c8e13afcf750d076b147f65b7f0c232a345e01a903f0c4d13",
+      "url": "https://github.com/forceply/plyrecall/blob/ac4f6b49590255e6c1ca0e6b929bb223a1194b43/research/chess-proxies/evidence/ood-79m.json"
+    },
+    {
+      "revision": "022cbc158712ac143ff0112cb7c9d6a91e014506",
+      "path": "research/independent-review/protocol-v1.md",
+      "sha256": "76f5d46e3af8c51f80d472782db840bb5c0776dfa88afd80c20cea18809ac4a1",
+      "url": "https://github.com/forceply/plyrecall/blob/022cbc158712ac143ff0112cb7c9d6a91e014506/research/independent-review/protocol-v1.md"
+    },
+    {
+      "revision": "022cbc158712ac143ff0112cb7c9d6a91e014506",
+      "path": "research/independent-review/mandatory-corrections.md",
+      "sha256": "e272ad5a2864e61c1164723565a69898578bcf4b98b37f9552c83b1ad85c3d37",
+      "url": "https://github.com/forceply/plyrecall/blob/022cbc158712ac143ff0112cb7c9d6a91e014506/research/independent-review/mandatory-corrections.md"
+    },
+    {
+      "revision": "022cbc158712ac143ff0112cb7c9d6a91e014506",
+      "path": "research/independent-review/admission-matrix.md",
+      "sha256": "9e5d7690c34f9320eee7d5aa6dee1f8f57049d265137812bc129a9d2fa06f554",
+      "url": "https://github.com/forceply/plyrecall/blob/022cbc158712ac143ff0112cb7c9d6a91e014506/research/independent-review/admission-matrix.md"
+    },
+    {
+      "revision": "022cbc158712ac143ff0112cb7c9d6a91e014506",
+      "path": "research/independent-review/approved-c0-manifest.json",
+      "sha256": "0a50ebffc035455c84a0d552fa0b3c1be0680dbc6c056adb2b455361339e62a8",
+      "url": "https://github.com/forceply/plyrecall/blob/022cbc158712ac143ff0112cb7c9d6a91e014506/research/independent-review/approved-c0-manifest.json"
+    },
+    {
+      "revision": "022cbc158712ac143ff0112cb7c9d6a91e014506",
+      "path": "research/independent-review/evidence/run-49015801020/reviewer-motz/motz.json",
+      "sha256": "d5f42ce227c5a809214d8461922e366eb4cd931afc6405ec989097f626dfa641",
+      "url": "https://github.com/forceply/plyrecall/blob/022cbc158712ac143ff0112cb7c9d6a91e014506/research/independent-review/evidence/run-49015801020/reviewer-motz/motz.json"
+    }
+  ],
+  "field_status": {
+    "verified": "source metadata or exact artifact bytes as stated",
+    "author_reported": "primary report; not independently reproduced",
+    "inaccessible": "retrieval attempt failed",
+    "unknown": "not reported or not verified; not zero/none",
+    "not_applicable": "no corresponding object or estimand in this use"
+  },
+  "unavailable": [
+    "fresh authorized confirmatory dataset",
+    "exact Maia1 checkpoint hashes and downstream obligations pending Agent C",
+    "exact neural pretrained overlap",
+    "exact participant-level Motz/Wilschut retention gaps",
+    "effective FSRS optimizer counts",
+    "prospective numerical margins and power",
+    "joint trajectory and actual total cost validation"
+  ],
+  "notes": "No new raw records acquired. Hashes from existing peer CI evidence explicitly attributed; no hash for hypothetical final input. No full transitive dependency or legal clearance. No scientific championship."
+}

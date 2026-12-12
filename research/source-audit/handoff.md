@@ -38,3 +38,6 @@ C/B/R: chess-transfer-audit.md covers 24-player specialization experiment, indep
 
 ## Ninth-pass handoff
 B/C/D/R: retrieval-relatedness-audit.md records the new Gupta randomized study with ordinary and model-relative estimands separated. Matching licensed OSF project has an empty data folder; alternate identifiers are not substitutes. Mendeley dataset has explicit rights but ordinary file-list access failed. Exact subgroup-selection and reference-model C0 controls passed 48721078239; do not claim validated human personalization from selected within-sample signs. No new raw records acquired.
+
+## R-A1 finite correction (review issue #2)
+Read R-A1-response.md and r-a1-rights-manifest.json first. Protocol-specific Motz/Nioche/Wilschut, FSRS, Maia and transfer/chess findings and exact development data/source pins reconciled with R/B/C snapshots. R's independently reproduced Motz assignment conflict and unequal dwell are incorporated as reviewer results; no equal-time estimate or new cohort claimed. R-C1 exact Maia1 weights and cutoff, B joint trajectory/cost, D RNG and owner/custodian holdout remain separate blockers. Independent reviewer decides closure; no merge/archive.

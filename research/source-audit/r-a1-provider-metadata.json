@@ -1,0 +1,32 @@
+[
+  {
+    "provider": "OSF",
+    "project": "j2h8y",
+    "title": "Effects of Instructor Enthusiasm on Memory Performance",
+    "license_id": "563c1cf88c5e4a3877f9e96a",
+    "license": "CC-By Attribution 4.0 International"
+  },
+  {
+    "provider": "OSF",
+    "project": "cpfsq",
+    "title": "Speaking to Remember: Model-Based Adaptive Vocabulary Learning using Automatic Speech Recognition",
+    "license_id": "563c1cf88c5e4a3877f9e96a",
+    "license": "CC-By Attribution 4.0 International"
+  },
+  {
+    "provider": "Zenodo",
+    "record": 5536917,
+    "doi": "10.5281/zenodo.5536917",
+    "conceptdoi": "10.5281/zenodo.5536916",
+    "license": {
+      "id": "cc-by-4.0"
+    },
+    "files": [
+      {
+        "key": "data.csv",
+        "size": 9611576,
+        "checksum": "md5:f8ce8a120b1e7d0886fa8e4bbd7d3c10"
+      }
+    ]
+  }
+]
