@@ -1,0 +1,20 @@
+{
+  "beam": {
+    "cases": 24,
+    "mean_gap": 0.0,
+    "worst_gap": 0.0,
+    "exact_matches": 24
+  },
+  "potential": {
+    "cases": 24,
+    "mean_gap": 0.03353297847269751,
+    "worst_gap": 0.14025974025974025,
+    "exact_matches": 14
+  },
+  "coverage": {
+    "cases": 12,
+    "mean_gap": 0.025905660313011846,
+    "worst_gap": 0.13312202852614896,
+    "exact_matches": 8
+  }
+}

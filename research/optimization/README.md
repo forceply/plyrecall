@@ -22,15 +22,14 @@ clocks. Move identity includes source position plus legal move (promotion and
 castling included), not just UCI text. Prefix IDs are stable for append-only
 insertion. Invalid replay is rejected before mutation. Scope is explicit:
 shared move, family+move, or occurrence-specific. None implies human transfer.
-Confusable alternative relationships and empirical transfer remain evaluator
-or caller metadata, not implicit equivalence. Opponent reach is independent
+Confusable alternative relationships, complementary groups and prerequisite relations have explicit validated metadata. Empirical transfer is never implicit equivalence. Conditional opponent choices include off-repertoire probability mass and remain path-specific. Opponent reach is independent
 from knowledge: use explicit per-goal weights, which may differ by scenario.
 Prerequisites are observable previously practiced credit, not latent recall.
 Complementary objectives require all listed credits.
 
 Graph is append-only; replacement through RevisionGraph rejects old path
-handles even if numeric IDs are reused. Caller must use revision-local IDs
-and invalidate all action, knowledge and goal IDs when replacing a repertoire;
+and credit handles even if numeric IDs are reused. Caller must use revision-local IDs
+and invalidate all action and goal IDs when replacing a repertoire;
 semantic migration of old knowledge credit is not implemented. History is a
 prefix tree over a possibly cyclic legal position graph. Per insert length L:
 expected O(L) hash/replay operations excluding bucket collisions and rules cost;
@@ -97,16 +96,14 @@ order fails; only short first works. Maximin differs from average: goals
 (100,0),(0,100),(45,45), budget one. Robust chooses third (45), while either
 extreme has worst case 0. Shared positions do not prove same human cue; two
 move orders remain distinct occurrences. Repetition creates cycles in position
-graph, so naive DAG shortest paths are not a general solution. General graph
-decomposition and tree-specific solvers were not yet implemented; knapsack is
-a restricted independent-action decomposition.
+graph, so naive DAG shortest paths are not a general solution. Connected-component and precedence-forest exact solvers are implemented under explicit conditions; see EXTENDED.md. A general DAG with shared dependencies does not admit the same tree recurrence.
 
 ## Dynamic oracle
 
 Distinct finite model; not static coverage optimum. Per-world per-credit
 strength s is integer in [0,cap], decays by elapsed integer seconds; practice
-at start observes binary recall with probability min(s,2)/2 in stochastic
-mode (one-credit actions only), or always success in deterministic mode.
+at start observes binary recall with probability min(s,2)/2 independently per direct credit in stochastic
+mode, or always success in deterministic mode.
 At completion decay then add declared success/failure gain capped; periodic
 interruptions consume elapsed time only. Practice union tracks prerequisites.
 Wait one second, stop, or any feasible action (repeats allowed). Final probe at
@@ -116,19 +113,15 @@ world observed by policy; initial prior is explicit finite integer masses.
 The exact Bellman recurrence maximizes over decisions; for review, sum
 observation-conditioned continuation values weighted by observation mass.
 Belief merges identical latent strength vectors and stores exact integer
-unnormalized masses. Each observation contributes denominator 2; padding
-unused elapsed slots by 2 gives an exact common denominator
-sum(prior)*2^H. State includes elapsed, active spent, review count, practiced
+unnormalized masses. Each binary observation contributes denominator 2; reserve rate r=max(1,ceil(max action credits/cost)) bits per elapsed second (r=1 deterministic). Padding unused slots gives exact denominator sum(prior)*2^(rH). State includes elapsed, active spent, review count, practiced
 bits and complete weighted belief; memoization does not collapse histories
 with different future information. H<=24, K<=12, actions<=32, worlds<=8
 and explicit search cap. All probabilities and results are rational, bounded
 within u128 for these constraints. Model assumptions are intentionally simple;
-general stochastic multi-credit outcomes, arbitrary release schedules and
+arbitrarily correlated multi-credit outcomes, arbitrary release schedules and
 empirical learning models are unsupported. Upper bound reveals initial
 hidden world only, not future draws; never an implementable competitor.
-Exact solver currently returns optimal first decision and value, not a
-serialized full policy tree. Complexity exponential in H, with at most
-(2A+1)^H observation-action branches before memoization.
+Exact solver returns optimal first decision and value; solve_after replays observable history to recover the conditional optimal decision. Complexity exponential in H, with at most (2^K*A+1)^H observation-action branches before memoization. See EXTENDED.md for the distinct hidden Markov oracle with probabilistic forgetting and learning.
 
 ## Agent H and E
 
@@ -152,7 +145,8 @@ and 3 incrementally built legal-chess graph rows (up to 10k generated lines).
 The generator is original, deterministic, source-pinned and uses no human data.
 Artifacts contain raw JSONL, summary, source, CPU/toolchain metadata, process
 RSS and checksum manifest. 192 generated static ordered-reference comparisons,
-64 independent knapsack cases, 96 independent non-memoized dynamic policy-tree
-comparisons, and explicit adversarial cases are in integration tests. These are
+64 independent knapsack cases, 144 independent non-memoized dynamic policy-tree comparisons (including 48 multi-credit cases), 64 multiobjective cases, 96 decomposition cases and 48 hidden Markov policy-tree comparisons, and explicit adversarial cases are in integration tests. These are
 developer-exposed engineering fixtures, not an independent final holdout.
 Report zero/negative outcomes and resource limitations, not just mean gaps.
+
+Extended v0.2 qualification and methods: [EXTENDED.md](EXTENDED.md). The original v0.1 results remain immutable under evidence/run-49022507624.

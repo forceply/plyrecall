@@ -336,3 +336,232 @@ mod edit_tests {
         assert!(revision.resolve(revision.bind(q[1]).unwrap()).is_some());
     }
 }
+
+/// Explicit knowledge metadata. These relations do not merge identity or
+/// imply an empirical transfer/interference effect.
+#[derive(Clone, Debug, Default)]
+pub struct KnowledgeRelations {
+    pub prerequisites: Vec<(KnowledgeId, KnowledgeId)>, // required, dependent
+    pub complementary: Vec<Vec<KnowledgeId>>,
+    pub confusable: Vec<(KnowledgeId, KnowledgeId)>, // canonical unordered pair
+}
+impl KnowledgeRelations {
+    pub fn validate(&self, g: &RepertoireGraph) -> Result<(), &'static str> {
+        let valid = |k: KnowledgeId| (k.0 as usize) < g.credits.len();
+        let mut seen = std::collections::HashSet::new();
+        for &(a, b) in &self.prerequisites {
+            if a == b || !valid(a) || !valid(b) || !seen.insert((a, b)) {
+                return Err("invalid prerequisite relation");
+            }
+        }
+        seen.clear();
+        for &(a, b) in &self.confusable {
+            if a.0 >= b.0 || !valid(a) || !valid(b) || !seen.insert((a, b)) {
+                return Err("invalid confusable relation");
+            }
+        }
+        let mut groups = std::collections::HashSet::new();
+        for r in &self.complementary {
+            if r.len() < 2
+                || r.iter().any(|&k| !valid(k))
+                || r.windows(2).any(|w| w[0].0 >= w[1].0)
+                || !groups.insert(r)
+            {
+                return Err("invalid complementary relation");
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Conditional opponent choice probabilities at one path occurrence.
+/// Off-repertoire mass is retained, not renormalized away.
+#[derive(Clone, Debug)]
+pub struct OpponentChoice {
+    pub at: PathId,
+    pub children: Vec<(PathId, u32)>,
+    pub uncovered: u32,
+}
+pub const REACH_SCALE: u32 = 1_000_000;
+pub struct ReachModel {
+    choices: HashMap<PathId, HashMap<PathId, u32>>,
+}
+impl ReachModel {
+    pub fn new(g: &RepertoireGraph, choices: &[OpponentChoice]) -> Result<Self, &'static str> {
+        let mut result = HashMap::new();
+        for group in choices {
+            if g.occurrence(group.at).is_none() || result.contains_key(&group.at) {
+                return Err("invalid opponent choice location");
+            }
+            let mut children = HashMap::new();
+            let mut sum = u64::from(group.uncovered);
+            for &(path, p) in &group.children {
+                if g.occurrence(path)
+                    .is_none_or(|o| o.parent != Some(group.at))
+                    || children.insert(path, p).is_some()
+                {
+                    return Err("invalid opponent choice edge");
+                }
+                sum += u64::from(p);
+            }
+            if sum != u64::from(REACH_SCALE) {
+                return Err("invalid opponent probability mass");
+            }
+            result.insert(group.at, children);
+        }
+        Ok(Self { choices: result })
+    }
+    /// Fixed-point path reach, rounded down at each conditional choice.
+    /// Unspecified parent nodes are own decisions (factor one); a listed
+    /// opponent node with an unlisted chosen child fails closed.
+    pub fn reach(&self, g: &RepertoireGraph, mut path: PathId) -> Result<u32, &'static str> {
+        let mut factors = vec![];
+        loop {
+            let o = g.occurrence(path).ok_or("unknown reach path")?;
+            let Some(parent) = o.parent else {
+                break;
+            };
+            if let Some(children) = self.choices.get(&parent) {
+                factors.push(*children.get(&path).ok_or("unmodeled opponent edge")?);
+            }
+            path = parent;
+        }
+        let mut reach = u64::from(REACH_SCALE);
+        for p in factors.into_iter().rev() {
+            reach = reach * u64::from(p) / u64::from(REACH_SCALE);
+        }
+        Ok(reach as u32)
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RevisionCredit {
+    pub revision: u64,
+    pub credit: KnowledgeId,
+}
+impl RevisionGraph {
+    pub fn bind_credit(&self, credit: KnowledgeId) -> Option<RevisionCredit> {
+        ((credit.0 as usize) < self.graph.credits.len()).then_some(RevisionCredit {
+            revision: self.revision,
+            credit,
+        })
+    }
+    pub fn resolve_credit(&self, credit: RevisionCredit) -> Option<KnowledgeId> {
+        (credit.revision == self.revision && (credit.credit.0 as usize) < self.graph.credits.len())
+            .then_some(credit.credit)
+    }
+}
+#[cfg(test)]
+mod relation_tests {
+    use super::*;
+    #[test]
+    fn position_identity_legal_ep_and_variant() {
+        let mut g = RepertoireGraph::default();
+        let a = g
+            .add_line(
+                Variant::Standard,
+                FamilyId(0),
+                "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1",
+                &[],
+            )
+            .unwrap()[0];
+        let b = g
+            .add_line(
+                Variant::Standard,
+                FamilyId(0),
+                "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 4 3",
+                &[],
+            )
+            .unwrap()[0];
+        assert_ne!(a, b);
+        assert_eq!(
+            g.occurrence(a).unwrap().position,
+            g.occurrence(b).unwrap().position
+        );
+        let a = g
+            .add_line(
+                Variant::Standard,
+                FamilyId(0),
+                "rnbqkb1r/ppp1pppp/5n2/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3",
+                &[],
+            )
+            .unwrap()[0];
+        let b = g
+            .add_line(
+                Variant::Standard,
+                FamilyId(0),
+                "rnbqkb1r/ppp1pppp/5n2/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - 4 5",
+                &[],
+            )
+            .unwrap()[0];
+        assert_ne!(
+            g.occurrence(a).unwrap().position,
+            g.occurrence(b).unwrap().position
+        );
+        let orthodox = g
+            .add_line(
+                Variant::Standard,
+                FamilyId(0),
+                &Board::default().to_string(),
+                &[],
+            )
+            .unwrap()[0];
+        let frc = g
+            .add_line(
+                Variant::Chess960,
+                FamilyId(0),
+                &format!("{:#}", Board::default()),
+                &[],
+            )
+            .unwrap()[0];
+        assert_ne!(
+            g.occurrence(orthodox).unwrap().position,
+            g.occurrence(frc).unwrap().position
+        );
+    }
+    #[test]
+    fn conditional_reach_and_explicit_relations() {
+        let mut g = RepertoireGraph::default();
+        let start = Board::default().to_string();
+        let a = g
+            .add_line(
+                Variant::Standard,
+                FamilyId(0),
+                &start,
+                &["e2e4".into(), "c7c5".into()],
+            )
+            .unwrap();
+        let b = g
+            .add_line(
+                Variant::Standard,
+                FamilyId(0),
+                &start,
+                &["e2e4".into(), "e7e5".into()],
+            )
+            .unwrap();
+        let x = g.credit(a[2], Scope::Occurrence).unwrap();
+        let y = g.credit(b[2], Scope::Occurrence).unwrap();
+        assert_ne!(x, y);
+        KnowledgeRelations {
+            prerequisites: vec![(x, y)],
+            complementary: vec![vec![x, y]],
+            confusable: vec![(x, y)],
+        }
+        .validate(&g)
+        .unwrap();
+        let group = OpponentChoice {
+            at: a[1],
+            children: vec![(a[2], 400_000), (b[2], 300_000)],
+            uncovered: 300_000,
+        };
+        let r = ReachModel::new(&g, std::slice::from_ref(&group)).unwrap();
+        assert_eq!(r.reach(&g, a[2]).unwrap(), 400_000);
+        assert_eq!(r.reach(&g, b[2]).unwrap(), 300_000);
+        assert_eq!(r.reach(&g, a[1]).unwrap(), REACH_SCALE);
+        let bad = OpponentChoice {
+            uncovered: 0,
+            ..group
+        };
+        assert!(ReachModel::new(&g, &[bad]).is_err());
+    }
+}

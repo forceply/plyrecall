@@ -8,6 +8,7 @@ pub enum Strategy {
     Beam { width: usize, expansion_limit: u64 },
     Coverage,
     Potential { action_limit: usize },
+    IndexedPotential { action_limit: usize },
 }
 #[derive(Clone, Debug)]
 pub struct PublicPlan {
@@ -109,6 +110,9 @@ pub fn plan(
         } => problem.beam(width, expansion_limit)?,
         Strategy::Coverage => problem.coverage_greedy()?,
         Strategy::Potential { action_limit } => problem.potential_greedy(action_limit)?,
+        Strategy::IndexedPotential { action_limit } => {
+            problem.indexed_potential(action_limit)?.plan
+        }
     };
     let next = if let Some(&i) = plan.order.first() {
         let id = ActionId(u32::try_from(i).map_err(|_| "action extent")?);

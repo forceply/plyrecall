@@ -33,13 +33,14 @@ jobs:
         with:
           persist-credentials: false
       - run: rustup toolchain install 1.97.1 --profile minimal
-      - run: cargo +1.97.1 build -p plyrecall-lab --example optimization_bench --release --locked
+      - run: cargo +1.97.1 build -p plyrecall-lab --example optimization_bench --example optimization_extended --release --locked
       - run: |
           mkdir -p evidence
           git rev-parse HEAD > evidence/source.txt
           rustc +1.97.1 -Vv > evidence/toolchain.txt
           lscpu > evidence/cpu.txt
           /usr/bin/time -v -o evidence/resources.txt target/release/examples/optimization_bench > evidence/results.jsonl
+          /usr/bin/time -v -o evidence/extended-resources.txt target/release/examples/optimization_extended > evidence/extended.jsonl
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -54,6 +55,27 @@ jobs:
               summary[method]={"cases":len(gaps),"mean_gap":sum(gaps)/len(gaps),"worst_gap":max(gaps),"exact_matches":sum(x==0 for x in gaps)}
           Path("evidence/summary.json").write_text(json.dumps(summary,indent=2)+"\n")
           print(json.dumps(summary,indent=2))
+          import statistics
+          ext=[json.loads(x) for x in Path("evidence/extended.jsonl").read_text().splitlines()]
+          assert len(ext)==46,len(ext)
+          medians=[]
+          for n in (1000,10000,100000,1000000):
+              for sparse in (False,True):
+                  g=[r for r in ext if r["kind"]=="indexed" and r["n"]==n and r["sparse"]==sparse]
+                  assert len(g)==3
+                  scan=statistics.median(r["scan_us"] for r in g)
+                  indexed=statistics.median(r["index_total_us"] for r in g)
+                  medians.append({"n":n,"sparse":sparse,"scan_us":scan,"index_total_us":indexed,
+                                  "index_select_us":statistics.median(r["index_select_us"] for r in g),
+                                  "speedup":scan/max(indexed,1)})
+          robust=[r for r in ext if r["kind"]=="bounds"]
+          gaps=[(r["robust_optimum"]-r["robust_candidate"])/r["robust_optimum"] for r in robust if r["robust_optimum"]]
+          assert all(0<=x<=1 for x in gaps)
+          extended={"indexed":medians,"robust":{"cases":len(gaps),"mean_gap":sum(gaps)/len(gaps),"worst_gap":max(gaps)},
+                    "decomposition":[r for r in ext if r["kind"]=="decomposition"],
+                    "dynamic":[r for r in ext if r["kind"] in ("dynamic","markov")]}
+          Path("evidence/extended-summary.json").write_text(json.dumps(extended,indent=2)+"\n")
+          print(json.dumps(extended,indent=2))
           PY
           (cd evidence && sha256sum *.txt *.jsonl *.json > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

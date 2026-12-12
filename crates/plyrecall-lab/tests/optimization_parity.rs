@@ -98,6 +98,14 @@ fn independently_ordered_static_parity() {
                 .collect(),
         };
         let optimum = reference(&p);
+        assert_eq!(p.branch_bound(200_000).unwrap().value, optimum);
+        let scan = p.potential_greedy(100).unwrap();
+        let indexed = p.indexed_potential(100).unwrap().plan;
+        assert_eq!(
+            (scan.order, scan.cost, scan.value),
+            (indexed.order, indexed.cost, indexed.value),
+            "index case {case}"
+        );
         let exact = p.exact(200_000).unwrap();
         assert_eq!(exact.value, optimum, "case {case}");
         assert_eq!(p.score(&exact.order).unwrap().value, optimum);
@@ -248,21 +256,32 @@ fn brute(
             next_practiced[c as usize] = true;
         }
         let mut total = 0.;
-        for ok in [true, false] {
+        let outcome_count = 1usize << a.credits.len();
+        for outcome in 0..outcome_count {
+            let answers: Vec<_> = (0..a.credits.len())
+                .map(|j| outcome & (1 << j) != 0)
+                .collect();
             let branch: Vec<_> = worlds
                 .iter()
                 .filter_map(|(s, m)| {
-                    let probability = if p.mode == Mode::Deterministic {
-                        1.
-                    } else {
-                        f64::from(s[a.credits[0] as usize].min(2)) / 2.
-                    };
-                    let prob = if ok { probability } else { 1. - probability };
+                    let prob = a
+                        .credits
+                        .iter()
+                        .zip(&answers)
+                        .map(|(&c, &ok)| {
+                            let q = if p.mode == Mode::Deterministic {
+                                1.
+                            } else {
+                                f64::from(s[c as usize].min(2)) / 2.
+                            };
+                            if ok { q } else { 1. - q }
+                        })
+                        .product::<f64>();
                     if prob == 0. {
                         return None;
                     }
                     let mut n = decay(s, a.cost);
-                    for &c in &a.credits {
+                    for (&c, &ok) in a.credits.iter().zip(&answers) {
                         n[c as usize] = n[c as usize]
                             .saturating_add(if ok { p.success_gain } else { p.failure_gain })
                             .min(p.strength_cap);
@@ -288,7 +307,7 @@ fn brute(
 #[test]
 fn independent_dynamic_belief_tree_parity() {
     let mut s = 91827u64;
-    for i in 0..96 {
+    for i in 0..144 {
         let mut p = dynamic();
         p.horizon = 2 + (rng(&mut s) % 4) as u32;
         p.static_problem.budget = 1 + (rng(&mut s) % u64::from(p.horizon)) as u32;
@@ -299,6 +318,9 @@ fn independent_dynamic_belief_tree_parity() {
         } else {
             Mode::Stochastic
         };
+        if i >= 96 {
+            p.static_problem.actions[0].credits = vec![0, 1];
+        }
         p.static_problem.actions[0].deadline = if i % 3 == 0 { Some(2) } else { None };
         p.static_problem.actions[1].prerequisites = if i % 4 == 0 { vec![0] } else { vec![] };
         p.worlds[0].strength = vec![(rng(&mut s) % 5) as u8, (rng(&mut s) % 5) as u8];
@@ -356,5 +378,476 @@ fn independent_knapsack_matches_ordered_oracle() {
         let exact = p.independent_knapsack(1000).unwrap();
         assert_eq!(exact.value, reference(&p));
         assert!(p.independent_knapsack(1).is_err());
+    }
+}
+
+#[test]
+fn conditional_adaptive_history_and_multicredit() {
+    use plyrecall::optimization::dynamic::ObservedStep;
+    let mut p = dynamic();
+    p.mode = Mode::Stochastic;
+    p.static_problem.actions[0].credits = vec![0, 1];
+    p.worlds = vec![
+        World {
+            strength: vec![2, 0],
+            prior: 1,
+        },
+        World {
+            strength: vec![0, 2],
+            prior: 1,
+        },
+    ];
+    // Observing success for both is impossible in either world.
+    assert!(
+        p.solve_after(
+            &[ObservedStep::Review {
+                action: 0,
+                successes: 3
+            }],
+            1000
+        )
+        .is_err()
+    );
+    let a = p
+        .solve_after(
+            &[ObservedStep::Review {
+                action: 0,
+                successes: 1,
+            }],
+            1000,
+        )
+        .unwrap();
+    let b = p
+        .solve_after(
+            &[ObservedStep::Review {
+                action: 0,
+                successes: 2,
+            }],
+            1000,
+        )
+        .unwrap();
+    let mut known = p.clone();
+    known.worlds.truncate(1);
+    let v = known
+        .solve_after(
+            &[ObservedStep::Review {
+                action: 0,
+                successes: 1,
+            }],
+            1000,
+        )
+        .unwrap();
+    assert_eq!(a.numerator * v.denominator, v.numerator * a.denominator);
+    assert!(b.denominator > 0);
+    assert!(
+        p.solve_after(
+            &[ObservedStep::Review {
+                action: 20,
+                successes: 0
+            }],
+            1000
+        )
+        .is_err()
+    );
+    // Refuse unsupported arithmetic width instead of truncating.
+    p.horizon = 24;
+    p.static_problem.knowledge = 12;
+    p.static_problem.actions[0].credits = (0..12).collect();
+    for w in &mut p.worlds {
+        w.strength.resize(12, 1);
+    }
+    assert!(p.solve(1000).is_err());
+}
+
+#[test]
+fn exact_pareto_and_maximin_independent_ordered_oracle() {
+    let mut s = 9181;
+    for _ in 0..64 {
+        let p = Problem {
+            knowledge: 6,
+            initial: vec![],
+            budget: 5,
+            actions: (0..6)
+                .map(|i| {
+                    action(
+                        vec![i],
+                        if i > 0 && rng(&mut s).is_multiple_of(2) {
+                            vec![i - 1]
+                        } else {
+                            vec![]
+                        },
+                        1 + (rng(&mut s) % 3) as u32,
+                        None,
+                    )
+                })
+                .collect(),
+            goals: (0..6).map(|i| goal(vec![i], rng(&mut s) % 30)).collect(),
+        };
+        let weights = vec![
+            p.goals.iter().map(|g| g.value).collect::<Vec<_>>(),
+            (0..6).map(|_| rng(&mut s) % 40).collect::<Vec<_>>(),
+        ];
+        let d = oracle::Instance {
+            budget: p.budget,
+            initial_credit: 0,
+            actions: p
+                .actions
+                .iter()
+                .map(|a| oracle::Action {
+                    cost: a.cost,
+                    prerequisites: mask(&a.prerequisites),
+                    credit: mask(&a.credits),
+                    deadline: a.deadline,
+                })
+                .collect(),
+            goals: p
+                .goals
+                .iter()
+                .enumerate()
+                .map(|(i, g)| oracle::Goal {
+                    requires: mask(&g.requires),
+                    value: weights.iter().map(|w| w[i] as u32).collect(),
+                })
+                .collect(),
+        };
+        let expected = d.solve(100_000).unwrap();
+        let actual = p.pareto_exact(&weights, 100_000).unwrap();
+        let mut a: Vec<_> = actual
+            .points
+            .iter()
+            .map(|p| (p.cost, p.values.clone()))
+            .collect();
+        a.sort();
+        let mut b: Vec<_> = expected
+            .outcomes
+            .iter()
+            .map(|p| (p.cost, p.value.clone()))
+            .collect();
+        b.sort();
+        assert_eq!(a, b);
+        let maximin = expected
+            .outcomes
+            .iter()
+            .map(|o| *o.value.iter().min().unwrap())
+            .max()
+            .unwrap();
+        assert_eq!(p.robust_exact(&weights, 100_000).unwrap().value, maximin);
+        let approx = p.robust_candidates(&weights, 10).unwrap();
+        assert!(approx.worst <= maximin);
+        assert_eq!(
+            p.robust_score(&approx.plan.order, &weights).unwrap(),
+            approx
+        );
+    }
+}
+#[test]
+fn forest_and_component_decompositions_match_independent_oracle() {
+    let mut s = 7821;
+    for _ in 0..96 {
+        let p = Problem {
+            knowledge: 8,
+            initial: vec![],
+            budget: 8,
+            actions: (0..8)
+                .map(|i| {
+                    action(
+                        vec![i],
+                        if i > 0 && rng(&mut s).is_multiple_of(2) {
+                            vec![(rng(&mut s) % u64::from(i)) as u32]
+                        } else {
+                            vec![]
+                        },
+                        1 + (rng(&mut s) % 4) as u32,
+                        None,
+                    )
+                })
+                .collect(),
+            goals: (0..8).map(|i| goal(vec![i], rng(&mut s) % 50)).collect(),
+        };
+        let expected = reference(&p);
+        assert_eq!(p.forest_exact(100_000).unwrap().value, expected);
+        assert_eq!(p.component_exact(100_000).unwrap().value, expected);
+    }
+    // More than 64 total knowledge IDs, but forty independent two-credit components.
+    let p = Problem {
+        knowledge: 80,
+        initial: vec![],
+        budget: 12,
+        actions: (0..80)
+            .map(|i| {
+                action(
+                    vec![i],
+                    if i % 2 == 1 { vec![i - 1] } else { vec![] },
+                    1,
+                    None,
+                )
+            })
+            .collect(),
+        goals: (0..40)
+            .map(|i| goal(vec![2 * i, 2 * i + 1], u64::from(i + 1)))
+            .collect(),
+    };
+    assert!(p.exact(100_000).is_err());
+    assert_eq!(
+        p.component_exact(100_000).unwrap().value,
+        40 + 39 + 38 + 37 + 36 + 35
+    );
+    assert!(p.forest_exact(100_000).is_err());
+    let mut forest = p.clone();
+    forest.goals = (0..80).map(|i| goal(vec![i], 1)).collect();
+    assert_eq!(forest.forest_exact(100_000).unwrap().value, 12);
+    let mut cycle = forest.clone();
+    cycle.actions[0].prerequisites = vec![1];
+    assert!(cycle.forest_exact(100_000).is_err());
+    let mut deadline = p.clone();
+    deadline.actions[0].deadline = Some(1);
+    assert!(deadline.component_exact(100_000).is_err());
+}
+#[test]
+fn explicit_greedy_failure_and_incremental_unlock() {
+    use plyrecall::optimization::indexed::PotentialIndex;
+    let p = Problem {
+        knowledge: 4,
+        initial: vec![],
+        budget: 2,
+        actions: vec![
+            action(vec![0], vec![], 1, None),
+            action(vec![1], vec![0], 1, None),
+            action(vec![2], vec![], 1, None),
+            action(vec![3], vec![], 1, None),
+        ],
+        goals: vec![goal(vec![1], 1000), goal(vec![2], 1), goal(vec![3], 1)],
+    };
+    assert_eq!(p.exact(1000).unwrap().value, 1000);
+    assert_eq!(p.indexed_potential(4).unwrap().plan.value, 2);
+    assert_eq!(p.beam(4, 1000).unwrap().value, 1000);
+    assert_eq!(p.beam(1, 1000).unwrap().value, 2);
+    let mut index = PotentialIndex::new(&p).unwrap();
+    assert!(!index.feasible(1));
+    assert!(index.apply(1).is_err());
+    assert_eq!(index.completed_gain(0), Some(0));
+    index.apply(0).unwrap();
+    assert!(index.feasible(1));
+    assert_eq!(index.best_available(), Some(1));
+    assert_eq!(index.completed_gain(1), Some(1000));
+    assert_eq!(index.apply(1).unwrap(), 1000);
+    assert_eq!(index.finish().plan.value, 1000);
+}
+
+#[test]
+fn privileged_information_bound_is_strict() {
+    let mut p = dynamic();
+    p.horizon = 1;
+    p.static_problem.budget = 1;
+    p.success_gain = 2;
+    p.failure_gain = 0;
+    p.strength_cap = 3;
+    p.retention_threshold = 2;
+    p.static_problem.goals = vec![goal(vec![0], 1), goal(vec![1], 1)];
+    let a = p.solve(100).unwrap();
+    let b = p.initially_omniscient(100).unwrap();
+    assert_eq!(a.numerator * 2, a.denominator);
+    assert_eq!(b.numerator, b.denominator);
+}
+
+use plyrecall::optimization::markov::{Effect, MarkovProblem, TransferRule};
+fn reference_markov_events(d: &[f64], probabilities: &[(u32, u8)], set: bool) -> Vec<f64> {
+    let mut out = vec![0.; d.len()];
+    // Enumerate complete independent coin vectors, then apply every event
+    // to the original world. Distinct from the production bit convolution.
+    for (world, &mass) in d.iter().enumerate() {
+        for events in 0..1usize << probabilities.len() {
+            let mut weight = mass;
+            let mut next = world;
+            for (j, &(bit, p)) in probabilities.iter().enumerate() {
+                let q = f64::from(p) / 2.;
+                if events & (1 << j) != 0 {
+                    weight *= q;
+                    if set {
+                        next |= 1 << bit;
+                    } else {
+                        next &= !(1 << bit);
+                    }
+                } else {
+                    weight *= 1. - q;
+                }
+            }
+            out[next] += weight;
+        }
+    }
+    out
+}
+fn ref_markov_decay(p: &MarkovProblem, mut d: Vec<f64>, dt: u32) -> Vec<f64> {
+    let events: Vec<_> = p
+        .forget
+        .iter()
+        .enumerate()
+        .map(|(i, &v)| (i as u32, v))
+        .collect();
+    for _ in 0..dt {
+        d = reference_markov_events(&d, &events, false);
+    }
+    d
+}
+fn brute_markov(
+    p: &MarkovProblem,
+    d: &[f64],
+    practiced: u64,
+    now: u32,
+    spent: u32,
+    reviews: u32,
+) -> f64 {
+    let final_dist = ref_markov_decay(p, d.to_vec(), p.horizon - now);
+    let mut best = final_dist
+        .iter()
+        .enumerate()
+        .map(|(m, &w)| {
+            w * p
+                .problem
+                .goals
+                .iter()
+                .filter(|g| m as u64 & mask(&g.requires) == mask(&g.requires))
+                .map(|g| g.value as f64)
+                .sum::<f64>()
+        })
+        .sum::<f64>();
+    if now >= p.horizon || spent >= p.problem.budget {
+        return best;
+    }
+    best = best.max(brute_markov(
+        p,
+        &ref_markov_decay(p, d.to_vec(), 1),
+        practiced,
+        now + 1,
+        spent,
+        reviews,
+    ));
+    for a in &p.problem.actions {
+        let end = now + a.cost;
+        if end > p.horizon
+            || spent + a.cost > p.problem.budget
+            || a.deadline.is_some_and(|x| end > x)
+            || practiced & mask(&a.prerequisites) != mask(&a.prerequisites)
+        {
+            continue;
+        }
+        let after =
+            if p.interruption_every > 0 && (reviews + 1).is_multiple_of(p.interruption_every) {
+                (end + p.interruption_duration).min(p.horizon)
+            } else {
+                end
+            };
+        let mut expected = 0.;
+        for observed in 0..1usize << a.credits.len() {
+            let mut conditioned = d.to_vec();
+            for (m, w) in conditioned.iter_mut().enumerate() {
+                let obs = a
+                    .credits
+                    .iter()
+                    .enumerate()
+                    .fold(0, |v, (i, &c)| v | (((m >> c) & 1) << i));
+                if obs != observed {
+                    *w = 0.;
+                }
+            }
+            if conditioned.iter().all(|&x| x == 0.) {
+                continue;
+            }
+            let after_decay = ref_markov_decay(p, conditioned, a.cost);
+            let events: Vec<_> = a
+                .credits
+                .iter()
+                .enumerate()
+                .map(|(i, &c)| {
+                    (
+                        c,
+                        if observed & (1 << i) != 0 {
+                            p.learn_recalled[c as usize]
+                        } else {
+                            p.learn_failed[c as usize]
+                        },
+                    )
+                })
+                .collect();
+            let after_learning = reference_markov_events(&after_decay, &events, true);
+            let mut transferred = vec![0.; d.len()];
+            for (m, w) in after_learning.into_iter().enumerate() {
+                let mut next = m;
+                for r in &p.transfer {
+                    if a.credits.contains(&r.source) && !a.credits.contains(&r.target) {
+                        match r.effect {
+                            Effect::Gain => next |= 1 << r.target,
+                            Effect::Loss => next &= !(1 << r.target),
+                        }
+                    }
+                }
+                transferred[next] += w;
+            }
+            let next = ref_markov_decay(p, transferred, after - end);
+            expected += brute_markov(
+                p,
+                &next,
+                practiced | mask(&a.credits),
+                after,
+                spent + a.cost,
+                reviews + 1,
+            );
+        }
+        best = best.max(expected);
+    }
+    best
+}
+#[test]
+fn hidden_markov_learning_and_forgetting_independent_parity() {
+    let mut s = 8712;
+    for i in 0..48 {
+        let horizon = 2 + (rng(&mut s) % 3) as u32;
+        let p = MarkovProblem {
+            problem: Problem {
+                knowledge: 2,
+                initial: vec![],
+                budget: 1 + (rng(&mut s) % u64::from(horizon)) as u32,
+                actions: vec![
+                    action(vec![0], vec![], 1, None),
+                    action(
+                        if i % 2 == 0 { vec![1] } else { vec![0, 1] },
+                        vec![],
+                        1,
+                        Some(horizon),
+                    ),
+                ],
+                goals: vec![goal(vec![0], 2), goal(vec![1], 3), goal(vec![0, 1], 5)],
+            },
+            horizon,
+            interruption_every: if i % 4 == 0 { 1 } else { 0 },
+            interruption_duration: 1,
+            forget: (0..2).map(|_| (rng(&mut s) % 3) as u8).collect(),
+            learn_recalled: (0..2).map(|_| (rng(&mut s) % 3) as u8).collect(),
+            learn_failed: (0..2).map(|_| (rng(&mut s) % 3) as u8).collect(),
+            transfer: match i % 3 {
+                0 => vec![],
+                1 => vec![TransferRule {
+                    source: 0,
+                    target: 1,
+                    effect: Effect::Gain,
+                }],
+                _ => vec![TransferRule {
+                    source: 0,
+                    target: 1,
+                    effect: Effect::Loss,
+                }],
+            },
+            prior: vec![(0, 1), (1, 2), (2, 1)],
+        };
+        let d = vec![0.25, 0.5, 0.25, 0.];
+        let expected = brute_markov(&p, &d, 0, 0, 0, 0);
+        let actual = p.solve(100_000).unwrap();
+        assert!(
+            (actual.numerator as f64 / actual.denominator as f64 - expected).abs() < 1e-10,
+            "Markov case {i}"
+        );
+        let upper = p.initially_omniscient(100_000).unwrap();
+        assert!(upper.numerator >= actual.numerator);
+        assert_eq!(upper.denominator, actual.denominator);
     }
 }

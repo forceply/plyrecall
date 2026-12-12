@@ -1,8 +1,12 @@
 //! Experimental C0 optimization. Credit IDs are scenario-local; weights and
 //! transfer assumptions are caller-supplied, never estimates of human recall.
 use std::collections::{BinaryHeap, HashMap};
+pub mod decompose;
 pub mod dynamic;
+pub mod indexed;
+pub mod markov;
 pub mod phase2;
+pub mod robust;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Action {
@@ -101,6 +105,15 @@ impl Problem {
     /// Earlier arrival dominates later arrival at identical coverage; actions with
     /// no novel credit cannot improve a monotone static objective or prerequisites.
     pub fn exact(&self, limit: u64) -> Result<Plan, &'static str> {
+        self.exact_search(limit, false)
+    }
+
+    /// Exact branch-and-bound with an admissible prerequisite reachability bound.
+    pub fn branch_bound(&self, limit: u64) -> Result<Plan, &'static str> {
+        self.exact_search(limit, true)
+    }
+
+    fn exact_search(&self, limit: u64, use_bound: bool) -> Result<Plan, &'static str> {
         self.validate()?;
         if self.knowledge > 64 || limit == 0 {
             return Err("exact bounds");
@@ -128,6 +141,7 @@ impl Problem {
                 visited: 0,
             },
             limit,
+            use_bound,
         };
         search.visit(initial, 0, &mut vec![])?;
         Ok(search.best)
@@ -309,6 +323,7 @@ struct Search<'a> {
     earliest: HashMap<u64, u32>,
     best: Plan,
     limit: u64,
+    use_bound: bool,
 }
 impl Search<'_> {
     fn visit(&mut self, c: u64, t: u32, order: &mut Vec<usize>) -> Result<(), &'static str> {
@@ -330,6 +345,34 @@ impl Search<'_> {
             self.best.value = value;
             self.best.cost = t;
             self.best.order = order.clone();
+        }
+        if self.use_bound {
+            let mut reachable = c;
+            loop {
+                let old = reachable;
+                for (i, a) in self.p.actions.iter().enumerate() {
+                    let (credit, pre) = self.masks[i];
+                    if let Some(end) = t.checked_add(a.cost)
+                        && end <= self.p.budget
+                        && a.deadline.is_none_or(|d| end <= d)
+                        && pre & reachable == pre
+                    {
+                        reachable |= credit;
+                    }
+                }
+                if old == reachable {
+                    break;
+                }
+            }
+            let upper: u64 = self
+                .goals
+                .iter()
+                .filter(|&&(r, _)| r & reachable == r)
+                .map(|&(_, v)| v)
+                .sum();
+            if upper < self.best.value || (upper == self.best.value && t >= self.best.cost) {
+                return Ok(());
+            }
         }
         for (i, a) in self.p.actions.iter().enumerate() {
             let (credit, pre) = self.masks[i];
