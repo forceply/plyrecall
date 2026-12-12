@@ -1,0 +1,18 @@
+{
+  "version": "h-development-grid-v1",
+  "admission": "exploratory-only",
+  "lab": "8791282a30944825294d7e16b224897af7671054",
+  "reviewer": "fb2ba4b483fec1dbdd44f375b5e279c81840f08f",
+  "seed_root": "0x484144415054",
+  "seed_domain": 81,
+  "seeds_per_cell": 16,
+  "cells": 144,
+  "shards": 4,
+  "beam": 4,
+  "selection": "none; all candidates retained; no tuning",
+  "policies": ["h-round-robin-v1","h-least-reviewed-v1","h-item-gain-v1","h-graph-gain-v1","h-opponent-v1","h-uncertainty-v1","h-robust-regret-v1","h-rolling-v1","h-hierarchy-v1","h-interference-v1"],
+  "primary": "weighted_complete / weight_total",
+  "secondary": ["complete_goals / goals","recalled / credits","spent","unused","wait","interruption","runtime_ns"],
+  "static": "24 budgets; first objective only; 2 policies; no interruptions; D exhaustive oracle",
+  "limitations": ["public development keys","fixed action cost within scenario","profiles confound nuisance factors","64-credit D graph limit","no human model or production recommendation","F/G independent implementations not yet integrated"]
+}

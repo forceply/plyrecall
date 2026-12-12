@@ -6,3 +6,5 @@ pub mod memory_events;
 pub mod oracle;
 pub mod simulation;
 pub mod statistics;
+
+pub mod adaptive;
