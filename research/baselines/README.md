@@ -23,5 +23,5 @@ target/release/reference-study bench "$(command -v python)" fsrs7 100000
 
 Do not confuse expected/probe outcomes with policy input. H and E should instantiate fresh candidates per run with exact selected parameters from frozen-configurations.json after the CI evidence is retrieved. Graph-aware policies use no private opponent weights, and flat policy capabilities reject multi-credit or exposure scenarios rather than silently coercing them. Native code cooperative separation; no formal hostile-code or holdout custody guarantee.
 
-OpenSpec change remains active pending completed qualification and independent R acceptance. No production publishing, merge, archive of other changes, private BlindBase code, human enrollment, or new human data authorized.
+Bounded engineering qualification passed; see [review dossier](review-dossier.md), [main evidence](evidence/49023134109/) and [supplemental resource evidence](evidence/49023695909/). OpenSpec change remains active pending independent R acceptance. No production publishing, merge, archive of other changes, private BlindBase code, human enrollment, or new human data authorized.
 

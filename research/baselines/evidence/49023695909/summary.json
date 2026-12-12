@@ -1,0 +1,391 @@
+{
+  "graph": [
+    {
+      "actions": 999,
+      "aware": true,
+      "initialization_ns": 110,
+      "items": 1000,
+      "kind": "graph",
+      "nominal_scratch_bytes": 24992,
+      "note": "history replay integrated in decision; history/repertoire borrowed, not included; /usr/bin/time peak RSS includes fixture and harness",
+      "persistent_policy_bytes": 1,
+      "snapshot_bytes": 4,
+      "topology": "branching",
+      "decision_median_ns": 13290.0,
+      "restore_and_decide_median_ns": 13305.0
+    },
+    {
+      "actions": 999,
+      "aware": false,
+      "initialization_ns": 120,
+      "items": 1000,
+      "kind": "graph",
+      "nominal_scratch_bytes": 24992,
+      "note": "history replay integrated in decision; history/repertoire borrowed, not included; /usr/bin/time peak RSS includes fixture and harness",
+      "persistent_policy_bytes": 1,
+      "snapshot_bytes": 5,
+      "topology": "branching",
+      "decision_median_ns": 4779.0,
+      "restore_and_decide_median_ns": 4779.0
+    },
+    {
+      "actions": 999,
+      "aware": true,
+      "initialization_ns": 110,
+      "items": 1000,
+      "kind": "graph",
+      "nominal_scratch_bytes": 24992,
+      "note": "history replay integrated in decision; history/repertoire borrowed, not included; /usr/bin/time peak RSS includes fixture and harness",
+      "persistent_policy_bytes": 1,
+      "snapshot_bytes": 4,
+      "topology": "transposed",
+      "decision_median_ns": 13285.0,
+      "restore_and_decide_median_ns": 13320.0
+    },
+    {
+      "actions": 999,
+      "aware": false,
+      "initialization_ns": 110,
+      "items": 1000,
+      "kind": "graph",
+      "nominal_scratch_bytes": 24992,
+      "note": "history replay integrated in decision; history/repertoire borrowed, not included; /usr/bin/time peak RSS includes fixture and harness",
+      "persistent_policy_bytes": 1,
+      "snapshot_bytes": 5,
+      "topology": "transposed",
+      "decision_median_ns": 4788.5,
+      "restore_and_decide_median_ns": 4799.5
+    },
+    {
+      "actions": 9999,
+      "aware": true,
+      "initialization_ns": 120,
+      "items": 10000,
+      "kind": "graph",
+      "nominal_scratch_bytes": 249992,
+      "note": "history replay integrated in decision; history/repertoire borrowed, not included; /usr/bin/time peak RSS includes fixture and harness",
+      "persistent_policy_bytes": 1,
+      "snapshot_bytes": 4,
+      "topology": "branching",
+      "decision_median_ns": 132117.0,
+      "restore_and_decide_median_ns": 132117.0
+    },
+    {
+      "actions": 9999,
+      "aware": false,
+      "initialization_ns": 130,
+      "items": 10000,
+      "kind": "graph",
+      "nominal_scratch_bytes": 249992,
+      "note": "history replay integrated in decision; history/repertoire borrowed, not included; /usr/bin/time peak RSS includes fixture and harness",
+      "persistent_policy_bytes": 1,
+      "snapshot_bytes": 5,
+      "topology": "branching",
+      "decision_median_ns": 46257.0,
+      "restore_and_decide_median_ns": 46241.5
+    },
+    {
+      "actions": 9999,
+      "aware": true,
+      "initialization_ns": 120,
+      "items": 10000,
+      "kind": "graph",
+      "nominal_scratch_bytes": 249992,
+      "note": "history replay integrated in decision; history/repertoire borrowed, not included; /usr/bin/time peak RSS includes fixture and harness",
+      "persistent_policy_bytes": 1,
+      "snapshot_bytes": 4,
+      "topology": "transposed",
+      "decision_median_ns": 132698.0,
+      "restore_and_decide_median_ns": 132838.5
+    },
+    {
+      "actions": 9999,
+      "aware": false,
+      "initialization_ns": 110,
+      "items": 10000,
+      "kind": "graph",
+      "nominal_scratch_bytes": 249992,
+      "note": "history replay integrated in decision; history/repertoire borrowed, not included; /usr/bin/time peak RSS includes fixture and harness",
+      "persistent_policy_bytes": 1,
+      "snapshot_bytes": 5,
+      "topology": "transposed",
+      "decision_median_ns": 45705.5,
+      "restore_and_decide_median_ns": 45790.5
+    }
+  ],
+  "warm": [
+    {
+      "algorithm": "random",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "random",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "random",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "sequential",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "sequential",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "sequential",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "round-robin",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "round-robin",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "round-robin",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "fixed",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 40.0
+    },
+    {
+      "algorithm": "fixed",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 40.0
+    },
+    {
+      "algorithm": "fixed",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "leitner",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 40.0
+    },
+    {
+      "algorithm": "leitner",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 40.0
+    },
+    {
+      "algorithm": "leitner",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 40.0
+    },
+    {
+      "algorithm": "sm2",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "sm2",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "sm2",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 30.0
+    },
+    {
+      "algorithm": "hlr",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 130.0
+    },
+    {
+      "algorithm": "hlr",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 130.0
+    },
+    {
+      "algorithm": "hlr",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 130.0
+    },
+    {
+      "algorithm": "bayesian",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 90.0
+    },
+    {
+      "algorithm": "bayesian",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 90.0
+    },
+    {
+      "algorithm": "bayesian",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 90.0
+    },
+    {
+      "algorithm": "greedy",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 50.0
+    },
+    {
+      "algorithm": "greedy",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 50.0
+    },
+    {
+      "algorithm": "greedy",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 50.0
+    },
+    {
+      "algorithm": "fsrs6-floor",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 108628.5
+    },
+    {
+      "algorithm": "fsrs6-floor",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 108157.5
+    },
+    {
+      "algorithm": "fsrs6-floor",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 108308.0
+    },
+    {
+      "algorithm": "fsrs6-round",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 108994.0
+    },
+    {
+      "algorithm": "fsrs6-round",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 125910.0
+    },
+    {
+      "algorithm": "fsrs6-round",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 122081.5
+    },
+    {
+      "algorithm": "fsrs7",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 124648.5
+    },
+    {
+      "algorithm": "fsrs7",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 109154.5
+    },
+    {
+      "algorithm": "fsrs7",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 121572.0
+    },
+    {
+      "algorithm": "ebisu",
+      "items": 1000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 197058.5
+    },
+    {
+      "algorithm": "ebisu",
+      "items": 10000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 199067.5
+    },
+    {
+      "algorithm": "ebisu",
+      "items": 100000,
+      "kind": "warm-update",
+      "note": "100 repeat observations on ten initialized items, including failures; upstream process IPC included; no claim of dense-state memory",
+      "update_median_ns": 193106.0
+    }
+  ]
+}

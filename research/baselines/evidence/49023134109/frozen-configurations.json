@@ -1,0 +1,302 @@
+{
+  "bayesian": {
+    "actual_trials": 3,
+    "algorithm": "bayesian",
+    "default": 0.9,
+    "parameters": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "phase": "selection",
+    "scores": [
+      33,
+      33,
+      33
+    ],
+    "selected": 0.9,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "ebisu": {
+    "actual_trials": 3,
+    "algorithm": "ebisu",
+    "default": 0.9,
+    "parameters": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "phase": "selection",
+    "scores": [
+      31,
+      31,
+      32
+    ],
+    "selected": 0.97,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "fixed": {
+    "actual_trials": 3,
+    "algorithm": "fixed",
+    "default": 0.5,
+    "parameters": [
+      0.5,
+      0.125,
+      0.875
+    ],
+    "phase": "selection",
+    "scores": [
+      32,
+      32,
+      37
+    ],
+    "selected": 0.875,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "fsrs6-floor": {
+    "actual_trials": 3,
+    "algorithm": "fsrs6-floor",
+    "default": 0.9,
+    "parameters": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "phase": "selection",
+    "scores": [
+      36,
+      22,
+      31
+    ],
+    "selected": 0.9,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "fsrs6-round": {
+    "actual_trials": 3,
+    "algorithm": "fsrs6-round",
+    "default": 0.9,
+    "parameters": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "phase": "selection",
+    "scores": [
+      36,
+      22,
+      31
+    ],
+    "selected": 0.9,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "fsrs7": {
+    "actual_trials": 3,
+    "algorithm": "fsrs7",
+    "default": 0.9,
+    "parameters": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "phase": "selection",
+    "scores": [
+      45,
+      22,
+      30
+    ],
+    "selected": 0.9,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "greedy": {
+    "actual_trials": 3,
+    "algorithm": "greedy",
+    "default": 0.9,
+    "parameters": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "phase": "selection",
+    "scores": [
+      32,
+      32,
+      33
+    ],
+    "selected": 0.97,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "hlr": {
+    "actual_trials": 3,
+    "algorithm": "hlr",
+    "default": 0.9,
+    "parameters": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "phase": "selection",
+    "scores": [
+      31,
+      35,
+      32
+    ],
+    "selected": 0.75,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "leitner": {
+    "actual_trials": 3,
+    "algorithm": "leitner",
+    "default": 0.5,
+    "parameters": [
+      0.5,
+      0.125,
+      0.875
+    ],
+    "phase": "selection",
+    "scores": [
+      30,
+      33,
+      35
+    ],
+    "selected": 0.875,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "random": {
+    "actual_trials": 3,
+    "algorithm": "random",
+    "default": 0.5,
+    "parameters": [
+      0.5,
+      0.125,
+      0.875
+    ],
+    "phase": "selection",
+    "scores": [
+      58,
+      36,
+      70
+    ],
+    "selected": 0.875,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "round-robin": {
+    "actual_trials": 3,
+    "algorithm": "round-robin",
+    "default": 0.5,
+    "parameters": [
+      0.5,
+      0.125,
+      0.875
+    ],
+    "phase": "selection",
+    "scores": [
+      55,
+      31,
+      81
+    ],
+    "selected": 0.875,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true,
+      true,
+      true
+    ]
+  },
+  "sequential": {
+    "actual_trials": 1,
+    "algorithm": "sequential",
+    "default": 0.5,
+    "parameters": [
+      0.5
+    ],
+    "phase": "selection",
+    "scores": [
+      22
+    ],
+    "selected": 0.5,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true
+    ]
+  },
+  "sm2": {
+    "actual_trials": 1,
+    "algorithm": "sm2",
+    "default": 0.5,
+    "parameters": [
+      0.5
+    ],
+    "phase": "selection",
+    "scores": [
+      32
+    ],
+    "selected": 0.5,
+    "selection_metric": "sum of sampled delayed recalls; first parameter breaks ties",
+    "training_budget_trials": 3,
+    "valid": [
+      true
+    ]
+  }
+}

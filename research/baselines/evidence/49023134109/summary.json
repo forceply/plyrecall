@@ -1,0 +1,19 @@
+{
+  "algorithm_count": 13,
+  "canonical_sha256": {
+    "ebisu": "2f74feafa66498b4a891d2990a6d9ef31a51cc886531f1ab357672afa8c099c1",
+    "fsrs6": "96d3b9b7f02def8d28b0f726e77adcdf8273d80038d7d2c7434330d5ae23d6de",
+    "fsrs7": "cf457bf3d3f41ebbf79e370586a1047a4e80651f28dba6aa92997e4e75b24028",
+    "graphs": "0e68b0d66f98e1543b85cce85b4a3805b1158470af168797f7acab1920578399",
+    "native": "bce8338de8168a842476380a8fa2d240cfde1da75813f72fb5a2ef9c16edb4a1"
+  },
+  "cell_count": 1664,
+  "errors": [],
+  "evaluation_rows": 13312,
+  "graph_cell_count": 144,
+  "graph_rows": 2304,
+  "limits": "public development/evaluation seeds; 8 descriptive clusters; no multiple-comparison or human superiority claim; all outcomes model-conditional",
+  "resource_rows": 39,
+  "status": "passed",
+  "training_rows": 420
+}

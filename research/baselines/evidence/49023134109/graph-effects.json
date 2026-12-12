@@ -1,0 +1,2162 @@
+[
+  {
+    "aware_actual": 96.625,
+    "aware_mean": 1.0,
+    "blind_actual": 236.25,
+    "blind_mean": 0.8125,
+    "delta": 0.1875,
+    "descriptive_bootstrap_95": [
+      0.140625,
+      0.234375
+    ],
+    "family": "exponential",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 96.625,
+    "aware_mean": 1.0,
+    "blind_actual": 236.25,
+    "blind_mean": 0.8125,
+    "delta": 0.1875,
+    "descriptive_bootstrap_95": [
+      0.140625,
+      0.234375
+    ],
+    "family": "exponential",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 96.625,
+    "aware_mean": 1.0,
+    "blind_actual": 236.25,
+    "blind_mean": 0.921875,
+    "delta": 0.078125,
+    "descriptive_bootstrap_95": [
+      0.03125,
+      0.109375
+    ],
+    "family": "exponential",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 96.625,
+    "aware_mean": 1.0,
+    "blind_actual": 236.25,
+    "blind_mean": 0.921875,
+    "delta": 0.078125,
+    "descriptive_bootstrap_95": [
+      0.03125,
+      0.109375
+    ],
+    "family": "exponential",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 96.625,
+    "aware_mean": 1.0,
+    "blind_actual": 236.25,
+    "blind_mean": 0.9375,
+    "delta": 0.0625,
+    "descriptive_bootstrap_95": [
+      0.015625,
+      0.109375
+    ],
+    "family": "exponential",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 96.625,
+    "aware_mean": 1.0,
+    "blind_actual": 236.25,
+    "blind_mean": 0.9375,
+    "delta": 0.0625,
+    "descriptive_bootstrap_95": [
+      0.015625,
+      0.109375
+    ],
+    "family": "exponential",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 124.5,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.59375,
+    "delta": 0.359375,
+    "descriptive_bootstrap_95": [
+      0.28125,
+      0.4375
+    ],
+    "family": "power",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 124.5,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.59375,
+    "delta": 0.359375,
+    "descriptive_bootstrap_95": [
+      0.28125,
+      0.4375
+    ],
+    "family": "power",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 124.5,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.703125,
+    "delta": 0.25,
+    "descriptive_bootstrap_95": [
+      0.1875,
+      0.328125
+    ],
+    "family": "power",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 124.5,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.703125,
+    "delta": 0.25,
+    "descriptive_bootstrap_95": [
+      0.1875,
+      0.328125
+    ],
+    "family": "power",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 124.5,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.84375,
+    "delta": 0.109375,
+    "descriptive_bootstrap_95": [
+      0.046875,
+      0.171875
+    ],
+    "family": "power",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 124.5,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.84375,
+    "delta": 0.109375,
+    "descriptive_bootstrap_95": [
+      0.046875,
+      0.171875
+    ],
+    "family": "power",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 124.75,
+    "aware_mean": 0.96875,
+    "blind_actual": 236.25,
+    "blind_mean": 0.65625,
+    "delta": 0.3125,
+    "descriptive_bootstrap_95": [
+      0.234375,
+      0.390625
+    ],
+    "family": "dual-timescale",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 124.75,
+    "aware_mean": 0.96875,
+    "blind_actual": 236.25,
+    "blind_mean": 0.65625,
+    "delta": 0.3125,
+    "descriptive_bootstrap_95": [
+      0.234375,
+      0.390625
+    ],
+    "family": "dual-timescale",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 124.75,
+    "aware_mean": 0.96875,
+    "blind_actual": 236.25,
+    "blind_mean": 0.75,
+    "delta": 0.21875,
+    "descriptive_bootstrap_95": [
+      0.171875,
+      0.28125
+    ],
+    "family": "dual-timescale",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 124.75,
+    "aware_mean": 0.96875,
+    "blind_actual": 236.25,
+    "blind_mean": 0.75,
+    "delta": 0.21875,
+    "descriptive_bootstrap_95": [
+      0.171875,
+      0.28125
+    ],
+    "family": "dual-timescale",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 124.75,
+    "aware_mean": 0.96875,
+    "blind_actual": 236.25,
+    "blind_mean": 0.84375,
+    "delta": 0.125,
+    "descriptive_bootstrap_95": [
+      0.0625,
+      0.1875
+    ],
+    "family": "dual-timescale",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 124.75,
+    "aware_mean": 0.96875,
+    "blind_actual": 236.25,
+    "blind_mean": 0.84375,
+    "delta": 0.125,
+    "descriptive_bootstrap_95": [
+      0.0625,
+      0.1875
+    ],
+    "family": "dual-timescale",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 111.75,
+    "aware_mean": 0.9375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.578125,
+    "delta": 0.359375,
+    "descriptive_bootstrap_95": [
+      0.25,
+      0.484375
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 111.75,
+    "aware_mean": 0.9375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.578125,
+    "delta": 0.359375,
+    "descriptive_bootstrap_95": [
+      0.25,
+      0.484375
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 111.75,
+    "aware_mean": 0.9375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.71875,
+    "delta": 0.21875,
+    "descriptive_bootstrap_95": [
+      0.109375,
+      0.359375
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 111.75,
+    "aware_mean": 0.9375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.71875,
+    "delta": 0.21875,
+    "descriptive_bootstrap_95": [
+      0.109375,
+      0.359375
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 111.75,
+    "aware_mean": 0.9375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.875,
+    "delta": 0.0625,
+    "descriptive_bootstrap_95": [
+      0.015625,
+      0.125
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 111.75,
+    "aware_mean": 0.9375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.875,
+    "delta": 0.0625,
+    "descriptive_bootstrap_95": [
+      0.015625,
+      0.125
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 162.5,
+    "aware_mean": 0.984375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.828125,
+    "delta": 0.15625,
+    "descriptive_bootstrap_95": [
+      0.09375,
+      0.21875
+    ],
+    "family": "latent-mastery",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 162.5,
+    "aware_mean": 0.984375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.828125,
+    "delta": 0.15625,
+    "descriptive_bootstrap_95": [
+      0.09375,
+      0.21875
+    ],
+    "family": "latent-mastery",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 162.5,
+    "aware_mean": 0.984375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.84375,
+    "delta": 0.140625,
+    "descriptive_bootstrap_95": [
+      0.09375,
+      0.1875
+    ],
+    "family": "latent-mastery",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 162.5,
+    "aware_mean": 0.984375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.84375,
+    "delta": 0.140625,
+    "descriptive_bootstrap_95": [
+      0.09375,
+      0.1875
+    ],
+    "family": "latent-mastery",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 162.5,
+    "aware_mean": 0.984375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.890625,
+    "delta": 0.09375,
+    "descriptive_bootstrap_95": [
+      0.03125,
+      0.15625
+    ],
+    "family": "latent-mastery",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 162.5,
+    "aware_mean": 0.984375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.890625,
+    "delta": 0.09375,
+    "descriptive_bootstrap_95": [
+      0.03125,
+      0.15625
+    ],
+    "family": "latent-mastery",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 112.25,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.359375,
+    "delta": 0.59375,
+    "descriptive_bootstrap_95": [
+      0.515625,
+      0.671875
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 112.25,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.359375,
+    "delta": 0.59375,
+    "descriptive_bootstrap_95": [
+      0.515625,
+      0.671875
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 112.25,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.59375,
+    "delta": 0.359375,
+    "descriptive_bootstrap_95": [
+      0.234375,
+      0.5
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 112.25,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.59375,
+    "delta": 0.359375,
+    "descriptive_bootstrap_95": [
+      0.234375,
+      0.5
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 112.25,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.796875,
+    "delta": 0.15625,
+    "descriptive_bootstrap_95": [
+      0.078125,
+      0.234375
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 112.25,
+    "aware_mean": 0.953125,
+    "blind_actual": 236.25,
+    "blind_mean": 0.796875,
+    "delta": 0.15625,
+    "descriptive_bootstrap_95": [
+      0.078125,
+      0.234375
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.59375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.34375,
+    "delta": 0.25,
+    "descriptive_bootstrap_95": [
+      0.15625,
+      0.359375
+    ],
+    "family": "failure-recovery",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.59375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.34375,
+    "delta": 0.25,
+    "descriptive_bootstrap_95": [
+      0.15625,
+      0.359375
+    ],
+    "family": "failure-recovery",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.59375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.5,
+    "delta": 0.09375,
+    "descriptive_bootstrap_95": [
+      -0.015625,
+      0.21875
+    ],
+    "family": "failure-recovery",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.59375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.5,
+    "delta": 0.09375,
+    "descriptive_bootstrap_95": [
+      -0.015625,
+      0.21875
+    ],
+    "family": "failure-recovery",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.59375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.5625,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.0625,
+      0.15625
+    ],
+    "family": "failure-recovery",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.59375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.5625,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.0625,
+      0.15625
+    ],
+    "family": "failure-recovery",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.609375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.609375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.609375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.609375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.609375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 0,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235,
+    "aware_mean": 0.609375,
+    "blind_actual": 236.25,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 2,
+    "topology": "linear",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.375,
+    "aware_mean": 0.15625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.15625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "exponential",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.375,
+    "aware_mean": 0.15625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.15625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "exponential",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.5,
+    "aware_mean": 0.765625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.75,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.0625
+    ],
+    "family": "exponential",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.5,
+    "aware_mean": 0.765625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.75,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.0625
+    ],
+    "family": "exponential",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.953125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.9375,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.046875
+    ],
+    "family": "exponential",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.953125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.9375,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.046875
+    ],
+    "family": "exponential",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.5,
+    "aware_mean": 0.125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.109375,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.046875
+    ],
+    "family": "power",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.5,
+    "aware_mean": 0.125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.109375,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.046875
+    ],
+    "family": "power",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 237.375,
+    "aware_mean": 0.234375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.203125,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.078125
+    ],
+    "family": "power",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.375,
+    "aware_mean": 0.234375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.203125,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.078125
+    ],
+    "family": "power",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.5625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.5625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "power",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.5625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.5625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "power",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.75,
+    "aware_mean": 0.09375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.09375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "dual-timescale",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.75,
+    "aware_mean": 0.09375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.09375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "dual-timescale",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.21875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.25,
+    "delta": -0.03125,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      0.03125
+    ],
+    "family": "dual-timescale",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.21875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.25,
+    "delta": -0.03125,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      0.03125
+    ],
+    "family": "dual-timescale",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.640625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.078125
+    ],
+    "family": "dual-timescale",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.640625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.078125
+    ],
+    "family": "dual-timescale",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.875,
+    "aware_mean": 0.453125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.46875,
+    "delta": -0.015625,
+    "descriptive_bootstrap_95": [
+      -0.09375,
+      0.03125
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.875,
+    "aware_mean": 0.453125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.46875,
+    "delta": -0.015625,
+    "descriptive_bootstrap_95": [
+      -0.09375,
+      0.03125
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.71875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.71875,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.71875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.71875,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.625,
+    "aware_mean": 0.90625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.90625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.625,
+    "aware_mean": 0.90625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.90625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.125,
+    "aware_mean": 0.453125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.390625,
+    "delta": 0.0625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.15625
+    ],
+    "family": "latent-mastery",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.125,
+    "aware_mean": 0.453125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.390625,
+    "delta": 0.0625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.15625
+    ],
+    "family": "latent-mastery",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 237.125,
+    "aware_mean": 0.65625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.6875,
+    "delta": -0.03125,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      0.046875
+    ],
+    "family": "latent-mastery",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.125,
+    "aware_mean": 0.65625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.6875,
+    "delta": -0.03125,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      0.046875
+    ],
+    "family": "latent-mastery",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.125,
+    "aware_mean": 0.828125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.8125,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.0625
+    ],
+    "family": "latent-mastery",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.125,
+    "aware_mean": 0.828125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.8125,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.0625
+    ],
+    "family": "latent-mastery",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.5,
+    "aware_mean": 0.078125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.140625,
+    "delta": -0.0625,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      -0.015625
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.5,
+    "aware_mean": 0.078125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.140625,
+    "delta": -0.0625,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      -0.015625
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.875,
+    "aware_mean": 0.390625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.515625,
+    "delta": -0.125,
+    "descriptive_bootstrap_95": [
+      -0.21875,
+      -0.03125
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.875,
+    "aware_mean": 0.390625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.515625,
+    "delta": -0.125,
+    "descriptive_bootstrap_95": [
+      -0.21875,
+      -0.03125
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.703125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.765625,
+    "delta": -0.0625,
+    "descriptive_bootstrap_95": [
+      -0.15625,
+      0.0
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.703125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.765625,
+    "delta": -0.0625,
+    "descriptive_bootstrap_95": [
+      -0.15625,
+      0.0
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.0625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.0625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "failure-recovery",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.0625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.0625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "failure-recovery",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 237,
+    "aware_mean": 0.171875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.125,
+    "delta": 0.046875,
+    "descriptive_bootstrap_95": [
+      -0.015625,
+      0.09375
+    ],
+    "family": "failure-recovery",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237,
+    "aware_mean": 0.171875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.125,
+    "delta": 0.046875,
+    "descriptive_bootstrap_95": [
+      -0.015625,
+      0.09375
+    ],
+    "family": "failure-recovery",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.875,
+    "aware_mean": 0.484375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.453125,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.078125
+    ],
+    "family": "failure-recovery",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.875,
+    "aware_mean": 0.484375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.453125,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.078125
+    ],
+    "family": "failure-recovery",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 0,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 2,
+    "topology": "branching",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.375,
+    "aware_mean": 0.15625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.15625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "exponential",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.375,
+    "aware_mean": 0.15625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.15625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "exponential",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.5,
+    "aware_mean": 0.765625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.75,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.0625
+    ],
+    "family": "exponential",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.5,
+    "aware_mean": 0.765625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.75,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.0625
+    ],
+    "family": "exponential",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.953125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.9375,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.046875
+    ],
+    "family": "exponential",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.953125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.9375,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.046875
+    ],
+    "family": "exponential",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.5,
+    "aware_mean": 0.125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.109375,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.046875
+    ],
+    "family": "power",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.5,
+    "aware_mean": 0.125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.109375,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.046875
+    ],
+    "family": "power",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 237.375,
+    "aware_mean": 0.234375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.203125,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.078125
+    ],
+    "family": "power",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.375,
+    "aware_mean": 0.234375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.203125,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.078125
+    ],
+    "family": "power",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.5625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.5625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "power",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.5625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.5625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "power",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.75,
+    "aware_mean": 0.09375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.09375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "dual-timescale",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.75,
+    "aware_mean": 0.09375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.09375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "dual-timescale",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.21875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.25,
+    "delta": -0.03125,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      0.03125
+    ],
+    "family": "dual-timescale",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.21875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.25,
+    "delta": -0.03125,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      0.03125
+    ],
+    "family": "dual-timescale",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.640625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.078125
+    ],
+    "family": "dual-timescale",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 237.25,
+    "aware_mean": 0.640625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.078125
+    ],
+    "family": "dual-timescale",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.875,
+    "aware_mean": 0.453125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.46875,
+    "delta": -0.015625,
+    "descriptive_bootstrap_95": [
+      -0.09375,
+      0.03125
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.875,
+    "aware_mean": 0.453125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.46875,
+    "delta": -0.015625,
+    "descriptive_bootstrap_95": [
+      -0.09375,
+      0.03125
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.71875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.71875,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.71875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.71875,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      -0.046875,
+      0.046875
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.625,
+    "aware_mean": 0.90625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.90625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.625,
+    "aware_mean": 0.90625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.90625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "fsrs-inspired-not-fsrs",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.125,
+    "aware_mean": 0.453125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.390625,
+    "delta": 0.0625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.15625
+    ],
+    "family": "latent-mastery",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.125,
+    "aware_mean": 0.453125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.390625,
+    "delta": 0.0625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.15625
+    ],
+    "family": "latent-mastery",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 237.125,
+    "aware_mean": 0.65625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.6875,
+    "delta": -0.03125,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      0.046875
+    ],
+    "family": "latent-mastery",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237.125,
+    "aware_mean": 0.65625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.6875,
+    "delta": -0.03125,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      0.046875
+    ],
+    "family": "latent-mastery",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.125,
+    "aware_mean": 0.828125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.8125,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.0625
+    ],
+    "family": "latent-mastery",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.125,
+    "aware_mean": 0.828125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.8125,
+    "delta": 0.015625,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.0625
+    ],
+    "family": "latent-mastery",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.5,
+    "aware_mean": 0.078125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.140625,
+    "delta": -0.0625,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      -0.015625
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.5,
+    "aware_mean": 0.078125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.140625,
+    "delta": -0.0625,
+    "descriptive_bootstrap_95": [
+      -0.109375,
+      -0.015625
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 236.875,
+    "aware_mean": 0.390625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.515625,
+    "delta": -0.125,
+    "descriptive_bootstrap_95": [
+      -0.21875,
+      -0.03125
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.875,
+    "aware_mean": 0.390625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.515625,
+    "delta": -0.125,
+    "descriptive_bootstrap_95": [
+      -0.21875,
+      -0.03125
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.703125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.765625,
+    "delta": -0.0625,
+    "descriptive_bootstrap_95": [
+      -0.15625,
+      0.0
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 236.625,
+    "aware_mean": 0.703125,
+    "blind_actual": 235.75,
+    "blind_mean": 0.765625,
+    "delta": -0.0625,
+    "descriptive_bootstrap_95": [
+      -0.15625,
+      0.0
+    ],
+    "family": "retrieval-strengthening",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.0625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.0625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "failure-recovery",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.0625,
+    "blind_actual": 235.75,
+    "blind_mean": 0.0625,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "failure-recovery",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 237,
+    "aware_mean": 0.171875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.125,
+    "delta": 0.046875,
+    "descriptive_bootstrap_95": [
+      -0.015625,
+      0.09375
+    ],
+    "family": "failure-recovery",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 237,
+    "aware_mean": 0.171875,
+    "blind_actual": 235.75,
+    "blind_mean": 0.125,
+    "delta": 0.046875,
+    "descriptive_bootstrap_95": [
+      -0.015625,
+      0.09375
+    ],
+    "family": "failure-recovery",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.875,
+    "aware_mean": 0.484375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.453125,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.078125
+    ],
+    "family": "failure-recovery",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.875,
+    "aware_mean": 0.484375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.453125,
+    "delta": 0.03125,
+    "descriptive_bootstrap_95": [
+      -0.03125,
+      0.078125
+    ],
+    "family": "failure-recovery",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": -500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 0
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 0,
+    "topology": "transposed",
+    "transfer": 500000
+  },
+  {
+    "aware_actual": 235.375,
+    "aware_mean": 0.609375,
+    "blind_actual": 235.75,
+    "blind_mean": 0.609375,
+    "delta": 0.0,
+    "descriptive_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "family": "null",
+    "reach": 2,
+    "topology": "transposed",
+    "transfer": 500000
+  }
+]
