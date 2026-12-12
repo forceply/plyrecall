@@ -1,0 +1,1 @@
+aggregation negative-control and arithmetic self-tests passed

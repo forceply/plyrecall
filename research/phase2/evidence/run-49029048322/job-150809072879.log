@@ -1,0 +1,94 @@
+﻿2026-12-12T21:35:57.9108662Z Current runner version: '2.338.2'
+2026-12-12T21:35:57.9144723Z ##[group]Runner Image Provisioner
+2026-12-12T21:35:57.9146387Z Hosted Compute Agent
+2026-12-12T21:35:57.9147384Z Version: 20261111.635
+2026-12-12T21:35:57.9148619Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T21:35:57.9149899Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T21:35:57.9151030Z Worker ID: {c4d628f0-7006-49a5-bf63-d3826684b6e8}
+2026-12-12T21:35:57.9152343Z Region: eastus
+2026-12-12T21:35:57.9153281Z Cloud: Azure
+2026-12-12T21:35:57.9154250Z ##[endgroup]
+2026-12-12T21:35:57.9156855Z ##[group]Operating System
+2026-12-12T21:35:57.9157884Z Ubuntu
+2026-12-12T21:35:57.9158933Z 24.04.5
+2026-12-12T21:35:57.9159775Z LTS
+2026-12-12T21:35:57.9160812Z ##[endgroup]
+2026-12-12T21:35:57.9161719Z ##[group]Runner Image
+2026-12-12T21:35:57.9162705Z Image: ubuntu-24.04
+2026-12-12T21:35:57.9163825Z Version: 20261129.29.1
+2026-12-12T21:35:57.9166736Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T21:35:57.9169496Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T21:35:57.9172191Z ##[endgroup]
+2026-12-12T21:35:57.9174083Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T21:35:57.9177383Z Contents: read
+2026-12-12T21:35:57.9178372Z Metadata: read
+2026-12-12T21:35:57.9179337Z ##[endgroup]
+2026-12-12T21:35:57.9182428Z Secret source: Actions
+2026-12-12T21:35:57.9183999Z Cache mode: write
+2026-12-12T21:35:57.9185699Z Prepare workflow directory
+2026-12-12T21:35:57.9670966Z Prepare all required actions
+2026-12-12T21:35:57.9718964Z Getting action download info
+2026-12-12T21:35:58.2804902Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-12T21:35:58.6216161Z Complete job name: aggregate
+2026-12-12T21:35:58.7245683Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-12T21:35:58.7246879Z with:
+2026-12-12T21:35:58.7247363Z   pattern: final-native-*
+2026-12-12T21:35:58.7247878Z   path: artifacts
+2026-12-12T21:35:58.7248351Z   merge-multiple: false
+2026-12-12T21:35:58.7248873Z   repository: forceply/plyrecall
+2026-12-12T21:35:58.7249417Z   run-id: 49029048322
+2026-12-12T21:35:58.7250078Z env:
+2026-12-12T21:35:58.7250526Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:35:58.7251044Z   OMP_NUM_THREADS: 1
+2026-12-12T21:35:58.7251519Z   PYTHONHASHSEED: 0
+2026-12-12T21:35:58.7251987Z ##[endgroup]
+2026-12-12T21:35:59.1602185Z (node:2182) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T21:35:59.1604925Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T21:35:59.2592150Z Found 4 artifact(s)
+2026-12-12T21:35:59.2594885Z Filtering artifacts by pattern 'final-native-*'
+2026-12-12T21:35:59.2620518Z Preparing to download the following artifacts:
+2026-12-12T21:35:59.2623567Z - final-native-ubuntu-24.04 (ID: 16640017219, Size: 1016297, Expected Digest: sha256:cbb7bd110b7e60c6e9240f45345ed2600f0e07791879ebf351ac4a0107725edf)
+2026-12-12T21:35:59.2629278Z - final-native-macos-latest (ID: 16639869155, Size: 1014698, Expected Digest: sha256:e151c734c6cb8d00055336859c28ef061f176fb9dae8aa916070e24c44224861)
+2026-12-12T21:35:59.2635532Z - final-native-windows-latest (ID: 16639299087, Size: 1010220, Expected Digest: sha256:197fe7f54662808047b0f2bdc26715ea431a0637b07addb44461b8aa07325f3f)
+2026-12-12T21:35:59.4083511Z Redirecting to blob download url: https://productionresultssa16.blob.core.windows.net/actions-results/d1850773-6487-8357-880d-48a03251855c/workflow-job-run-ec72bd18-7556-5bd6-a14a-c217803c37fb/artifacts/0c5cc3baa3419e699ba2d4abfc57ef9a80b6b55ba185939e1bc42848b036ef9f.zip
+2026-12-12T21:35:59.4089801Z Starting download of artifact to: /home/runner/work/plyrecall/plyrecall/artifacts/final-native-ubuntu-24.04
+2026-12-12T21:35:59.4188226Z Redirecting to blob download url: https://productionresultssa16.blob.core.windows.net/actions-results/d1850773-6487-8357-880d-48a03251855c/workflow-job-run-8ef88b0e-b3d6-5acf-9955-ac9e0ed1891f/artifacts/44b0523e4ff0d85cb3f40856745328da3738de32517815345510e996d5118741.zip
+2026-12-12T21:35:59.4195854Z Starting download of artifact to: /home/runner/work/plyrecall/plyrecall/artifacts/final-native-macos-latest
+2026-12-12T21:35:59.4289982Z Redirecting to blob download url: https://productionresultssa16.blob.core.windows.net/actions-results/d1850773-6487-8357-880d-48a03251855c/workflow-job-run-9fde3fc4-a8ad-5d20-beab-a4163b04442f/artifacts/c7200e01d35cd028f1b3383a2b94d1b4b436a3f84bd0de44b1091faf3b1fa5a3.zip
+2026-12-12T21:35:59.4297556Z Starting download of artifact to: /home/runner/work/plyrecall/plyrecall/artifacts/final-native-windows-latest
+2026-12-12T21:35:59.4780168Z (node:2182) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-12T21:35:59.6010307Z SHA256 digest of downloaded artifact is cbb7bd110b7e60c6e9240f45345ed2600f0e07791879ebf351ac4a0107725edf
+2026-12-12T21:35:59.6014564Z Artifact download completed successfully.
+2026-12-12T21:35:59.6018736Z SHA256 digest of downloaded artifact is e151c734c6cb8d00055336859c28ef061f176fb9dae8aa916070e24c44224861
+2026-12-12T21:35:59.6022350Z Artifact download completed successfully.
+2026-12-12T21:35:59.6026171Z SHA256 digest of downloaded artifact is 197fe7f54662808047b0f2bdc26715ea431a0637b07addb44461b8aa07325f3f
+2026-12-12T21:35:59.6030224Z Artifact download completed successfully.
+2026-12-12T21:35:59.6032718Z Total of 3 artifact(s) downloaded
+2026-12-12T21:35:59.6035756Z Download artifact has finished successfully
+2026-12-12T21:35:59.6320976Z ##[group]Run python3 - <<'PY'
+2026-12-12T21:35:59.6322470Z [36;1mpython3 - <<'PY'[0m
+2026-12-12T21:35:59.6323865Z [36;1mimport hashlib,json,pathlib[0m
+2026-12-12T21:35:59.6326599Z [36;1mdirs=[pathlib.Path("artifacts")/f"final-native-{os}" for os in ["ubuntu-24.04","windows-latest","macos-latest"]][0m
+2026-12-12T21:35:59.6329231Z [36;1mfor split in ["dev","eval"]:[0m
+2026-12-12T21:35:59.6331273Z [36;1m    summaries=[json.loads((d/split/"summary.json").read_text()) for d in dirs][0m
+2026-12-12T21:35:59.6333708Z [36;1m    assert all(s["status"]=="passed" for s in summaries)[0m
+2026-12-12T21:35:59.6336049Z [36;1m    assert len({s["canonical_sha256"] for s in summaries})==1[0m
+2026-12-12T21:35:59.6338411Z [36;1m    print(split,summaries[0]["rows"],summaries[0]["canonical_sha256"])[0m
+2026-12-12T21:35:59.6340920Z [36;1mfor name in ["cell-validation.json","canonical.jsonl","plan.json"]:[0m
+2026-12-12T21:35:59.6343705Z [36;1m    hashes={hashlib.sha256((d/"final"/name).read_text().encode()).hexdigest() for d in dirs}[0m
+2026-12-12T21:35:59.6346227Z [36;1m    assert len(hashes)==1,(name,hashes)[0m
+2026-12-12T21:35:59.6347844Z [36;1m    print(name,hashes.pop())[0m
+2026-12-12T21:35:59.6349248Z [36;1mPY[0m
+2026-12-12T21:35:59.6398546Z shell: /usr/bin/bash -e {0}
+2026-12-12T21:35:59.6399876Z env:
+2026-12-12T21:35:59.6400872Z   OPENBLAS_NUM_THREADS: 1
+2026-12-12T21:35:59.6402072Z   OMP_NUM_THREADS: 1
+2026-12-12T21:35:59.6403180Z   PYTHONHASHSEED: 0
+2026-12-12T21:35:59.6404247Z ##[endgroup]
+2026-12-12T21:35:59.6800445Z dev 48 65d5f688ea0d6a0417d60742bbc29e6e095962478c0305438fda85552fdfda92
+2026-12-12T21:35:59.6805457Z eval 352 54583fdffe6f086db882afc4e5f19f16380e52144fbd9a83aeeb4ccddbc741d9
+2026-12-12T21:35:59.6809618Z cell-validation.json c93af3be34762e7c13312eadae5c090abd10e489208fb6d02cbe11e88146d92c
+2026-12-12T21:35:59.6813446Z canonical.jsonl 9da4ec4578db24013b4d121493af6c72326abbcaa2320492bf0ca79bb2720a7f
+2026-12-12T21:35:59.6817176Z plan.json cbb1a17e86dcae30437959ea83297ef4ee1eb4f9ea937a6566f7d5863417532e
+2026-12-12T21:35:59.6956117Z Cleaning up orphan processes
+2026-12-12T21:35:59.7542561Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

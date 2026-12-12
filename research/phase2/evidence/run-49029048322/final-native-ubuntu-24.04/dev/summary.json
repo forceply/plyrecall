@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "scope": "synthetic engineering only; unadjusted descriptive intervals",
+  "manifest_sha256": "9c3d304dc9f7e4cc2d9580d4225ac587f1eda23b6f98e762ee2f7487015def70",
+  "canonical_sha256": "65d5f688ea0d6a0417d60742bbc29e6e095962478c0305438fda85552fdfda92",
+  "timing_sha256": "7492cba9e9a50be1f69e271b2152d20d2b1f5ffeca448953c623c6fdc923f117",
+  "rows": 48,
+  "profiles": {
+    "dev-small": {
+      "clusters": 8,
+      "unique_recall_delta": 0.025,
+      "descriptive_95_interval": [
+        -0.07500000000000001,
+        0.125
+      ],
+      "weighted_full_delta": 0.024999999999999988,
+      "worst_seed_delta": -0.2,
+      "best_seed_delta": 0.2,
+      "mean_actual_time_delta": 0.375
+    },
+    "dev-linear": {
+      "clusters": 8,
+      "unique_recall_delta": 0.296875,
+      "descriptive_95_interval": [
+        0.15625,
+        0.453125
+      ],
+      "weighted_full_delta": 0.27083333333333337,
+      "worst_seed_delta": 0.0,
+      "best_seed_delta": 0.75,
+      "mean_actual_time_delta": 0
+    },
+    "dev-null": {
+      "clusters": 8,
+      "unique_recall_delta": 0.0,
+      "descriptive_95_interval": [
+        0.0,
+        0.0
+      ],
+      "weighted_full_delta": 0.0,
+      "worst_seed_delta": 0.0,
+      "best_seed_delta": 0.0,
+      "mean_actual_time_delta": 0.25
+    }
+  },
+  "performance": {
+    "max_decision_ns": 61,
+    "median_p95_decision_ns": 51.0,
+    "median_full_ns": 6592.0,
+    "max_full_ns": 31840
+  }
+}
