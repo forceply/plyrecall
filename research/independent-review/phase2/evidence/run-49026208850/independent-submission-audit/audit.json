@@ -1,0 +1,19 @@
+{
+  "scope": "retained evidence and descriptive arithmetic, not new performance run",
+  "manifest_entries": {
+    "E": 24,
+    "F": 13,
+    "G": 9,
+    "I": 28,
+    "F_supplement": 4,
+    "G_outer": 19,
+    "H": 7
+  },
+  "E_source_pins": 11,
+  "G_static_cases": 24,
+  "G_robust_cases": 12,
+  "G_indexed_cells": 8,
+  "H_raw_rows": 4320,
+  "H_policy_topology_groups": 45,
+  "H_paired_clusters": 192
+}

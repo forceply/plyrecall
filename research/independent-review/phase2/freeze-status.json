@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "status": "scored-qualification-complete-bounded-experimental-acceptance",
+  "previous_reviewer": "fb2ba4b483fec1dbdd44f375b5e279c81840f08f",
+  "accepted_lab": "8791282a30944825294d7e16b224897af7671054",
+  "candidate_versions": "4d521bd882285cc6107fa4cd6b4619ea45f658a1",
+  "baseline_versions": "49ca26de29359ddb709fdab6178e0025bd871df46228d7a70d754d7025357a10",
+  "scenario_implementation": "cf14c6efcaeb90c98c898bfdfe5c1d5eeeb316dce355b479bcf409cc038c086e",
+  "scored_key_commitment": "f3067f062e22a87d6e13ea494b9a10c810ea9a8fa257a46c0541a146734be415",
+  "scored_run_authorized": false,
+  "human_admission": false,
+  "scored_run_consumed": 49031189512,
+  "scored_authorization": "49c0dc3deb8da4139b78a6055f75dbdcdfa1f4ea",
+  "engineering_integrity": "pass",
+  "release_authorized": false,
+  "production_default_authorized": false
+}

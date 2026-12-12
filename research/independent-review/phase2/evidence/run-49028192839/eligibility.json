@@ -1,0 +1,117 @@
+{
+  "duplicate_exclusions": {},
+  "monthly": {
+    "2026-08": {
+      "base_eligible": 30000,
+      "eligible_blitz": 13366,
+      "eligible_bullet": 10756,
+      "eligible_classical": 198,
+      "eligible_rapid": 5542,
+      "parsed": 46911,
+      "parsed_speed_blitz": 13623,
+      "parsed_speed_bullet": 11028,
+      "parsed_speed_classical": 207,
+      "parsed_speed_rapid": 5761,
+      "prefix_at_byte_cap": 1,
+      "reject_length_or_rating": 619,
+      "reject_metadata": 23,
+      "reject_player": 138,
+      "reject_termination": 16269,
+      "site_bare_id": 46911
+    },
+    "2026-09": {
+      "base_eligible": 30000,
+      "eligible_blitz": 15755,
+      "eligible_bullet": 7397,
+      "eligible_classical": 188,
+      "eligible_rapid": 6410,
+      "parsed": 46213,
+      "parsed_speed_blitz": 16114,
+      "parsed_speed_bullet": 7591,
+      "parsed_speed_classical": 201,
+      "parsed_speed_rapid": 6669,
+      "prefix_at_byte_cap": 1,
+      "reject_length_or_rating": 575,
+      "reject_metadata": 21,
+      "reject_player": 250,
+      "reject_termination": 15617,
+      "site_bare_id": 46213
+    },
+    "2026-10": {
+      "base_eligible": 3000,
+      "eligible_blitz": 1523,
+      "eligible_bullet": 762,
+      "eligible_classical": 25,
+      "eligible_rapid": 669,
+      "parsed": 4556,
+      "parsed_speed_blitz": 1557,
+      "parsed_speed_bullet": 777,
+      "parsed_speed_classical": 25,
+      "parsed_speed_rapid": 689,
+      "prefix_at_byte_cap": 1,
+      "reject_length_or_rating": 48,
+      "reject_player": 21,
+      "reject_termination": 1508,
+      "selected": 150,
+      "site_game_prefix": 4556
+    },
+    "2026-11": {
+      "base_eligible": 3000,
+      "eligible_blitz": 1549,
+      "eligible_bullet": 763,
+      "eligible_classical": 20,
+      "eligible_rapid": 646,
+      "parsed": 4489,
+      "parsed_speed_blitz": 1572,
+      "parsed_speed_bullet": 784,
+      "parsed_speed_classical": 22,
+      "parsed_speed_rapid": 671,
+      "prefix_at_byte_cap": 1,
+      "reject_length_or_rating": 49,
+      "reject_metadata": 2,
+      "reject_player": 22,
+      "reject_termination": 1438,
+      "selected": 250,
+      "site_game_prefix": 4489
+    }
+  },
+  "protocol": "agent-i-development-1-site-correction",
+  "sources": {
+    "2026-08": {
+      "content_range": "bytes 0-67108863/30145862359",
+      "games": 30000,
+      "http_status": 206,
+      "prefix_bytes": 67108864,
+      "prefix_sha256": "b922312677735f0752dcfadebe895f1f8a5443922e942780b48f4c67cee0683e",
+      "requested_games": 30000,
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-08.pgn.zst"
+    },
+    "2026-09": {
+      "content_range": "bytes 0-67108863/29224520887",
+      "games": 30000,
+      "http_status": 206,
+      "prefix_bytes": 67108864,
+      "prefix_sha256": "9976827d30c69c67ea3ae411675cc4221d22461277789932c25dcdbb0e563673",
+      "requested_games": 30000,
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-09.pgn.zst"
+    },
+    "2026-10": {
+      "content_range": "bytes 0-67108863/30982323881",
+      "games": 3000,
+      "http_status": 206,
+      "prefix_bytes": 67108864,
+      "prefix_sha256": "3f7cd8fc154b8ddea83316811b18decfce451dcf493a7b3dbf92a4db3277ff4d",
+      "requested_games": 3000,
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-10.pgn.zst"
+    },
+    "2026-11": {
+      "content_range": "bytes 0-67108863/30885485643",
+      "games": 3000,
+      "http_status": 206,
+      "prefix_bytes": 67108864,
+      "prefix_sha256": "92ca1905c0a2c541571941ba9dcfd1c3f5aac44b424011ee781ac65e9211a442",
+      "requested_games": 3000,
+      "url": "https://database.lichess.org/standard/lichess_db_standard_rated_2026-11.pgn.zst"
+    }
+  }
+}

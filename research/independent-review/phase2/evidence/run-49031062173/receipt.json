@@ -1,0 +1,87 @@
+{
+  "conclusion": "cancelled",
+  "headSha": "eb76def7484d57394b1a136b5db581a2c5c68be0",
+  "jobs": [
+    {
+      "completedAt": "2026-12-12T21:54:38Z",
+      "conclusion": "cancelled",
+      "databaseId": 150814907232,
+      "name": "build",
+      "startedAt": "2026-12-12T21:54:08Z",
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 2,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run python3 -c 'import json; print(\"shards=\"+json.dumps(list(range(192))))' >> \"$GITHUB_OUTPUT\"",
+          "number": 3,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run rustup toolchain install 1.97.1 --profile minimal",
+          "number": 4,
+          "status": "completed"
+        },
+        {
+          "conclusion": "cancelled",
+          "name": "Run set -euo pipefail",
+          "number": 5,
+          "status": "completed"
+        },
+        {
+          "conclusion": "skipped",
+          "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "number": 6,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683",
+          "number": 12,
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 13,
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/forceply/plyrecall/actions/runs/49031062173/job/150814907232"
+    },
+    {
+      "completedAt": "2026-12-12T21:54:38Z",
+      "conclusion": "cancelled",
+      "databaseId": 150815080419,
+      "name": "score",
+      "startedAt": "2026-12-12T21:54:38Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/forceply/plyrecall/actions/runs/49031062173/job/150815080419"
+    },
+    {
+      "completedAt": "2026-12-12T21:54:38Z",
+      "conclusion": "cancelled",
+      "databaseId": 150815081096,
+      "name": "aggregate",
+      "startedAt": "2026-12-12T21:54:38Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/forceply/plyrecall/actions/runs/49031062173/job/150815081096"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/forceply/plyrecall/actions/runs/49031062173"
+}

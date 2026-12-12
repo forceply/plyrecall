@@ -1,0 +1,18 @@
+{
+  "status": "accepted C0 only; no real confirmatory benchmark admitted",
+  "purpose": "static finite single-use multiobjective exact oracle",
+  "evaluator_revision": "3a6364752559f94d2742c3c2a64333a5dbc01222",
+  "reviewer_test_revision": "5fda17370ef2ae45f8a986e9a4cbdc866bdae36c",
+  "reviewer_script_sha256": "e1ea78d37c84f1380077976c0d263747f8abacfe3b157d6d616a049cd2ff1dda",
+  "seed": 20261212,
+  "cases": 97,
+  "criterion": "exact objective frontier equality and legal witness validation; all cases pass",
+  "run": 49015261850,
+  "evidence_sha256": "dd2eb0281bdd69e4d4c449c3fe38b1362a693197c526938836953f7836d019d4",
+  "excluded": [
+    "dynamic learning optimality",
+    "independent stochastic inference",
+    "human-learning claims",
+    "C1 confirmatory comparison"
+  ]
+}

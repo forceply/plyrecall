@@ -1,0 +1,2220 @@
+{
+  "schema_version": 1,
+  "disclaimer": "Reviewer triage of full registry; not individual full-text validation or approval.",
+  "counts": {
+    "literature input only; independent scientific review required": 78,
+    "hold for targeted verification": 15,
+    "review scoped computation only": 14,
+    "retain contrary or uncertain evidence; no positive admission": 5
+  },
+  "null_field_counts": {
+    "affiliations": 71,
+    "funding": 78,
+    "conflicts": 90,
+    "population": 0,
+    "controls": 38,
+    "splits": 102,
+    "effect_uncertainty": 68,
+    "replication": 0,
+    "code": 99,
+    "data": 80,
+    "weights": 112,
+    "rights": 0
+  },
+  "claims": [
+    {
+      "id": "spacing-meta",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Heterogeneous materials and intervals; no chess; publication bias and clustering need extraction",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "spacing-ridge",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not repeated adaptive schedules; no chess or universal gap",
+      "source": "https://escholarship.org/uc/item/0kp5q19x",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "forgetting",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Savings is relearning effort, not probability of correct recall; schedule/time drift",
+      "source": "https://doi.org/10.1371/journal.pone.0120644",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "retrieval",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Restudy not necessarily equal active elaboration; feedback and test format moderators",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/25150680/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "transfer",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Task similarity and transfer test matter; no chess transposition estimate",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29733621/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "interleave",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Heterogeneous interventions; no guarantee interleaving variants helps",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/31556629/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "expanding",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not universal superiority of equal spacing either",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/17576148/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "classroom",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Recent paper, moderators and bias analysis pending; children not chess experts",
+      "source": "https://doi.org/10.1007/s10648-026-10225-5",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "actr",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Model-dependent; Japanese-English paired associates; full experimental N, effect sizes and exact comparator extraction pending.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/18590367/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "item-time",
+      "tier": "C3/C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "weights"
+      ],
+      "limitations": "Independent items assumption; authors explicitly identify transfer as missing",
+      "source": "https://doi.org/10.1038/s41539-020-00074-4",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "hlr",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "weights"
+      ],
+      "limitations": "Company authors; aggregate p_recall not chess move recall; split and online A/B details pending",
+      "source": "https://aclanthology.org/P16-1174/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "fsrs7",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "weights"
+      ],
+      "limitations": "Retrospective self-graded reviews, unequal inputs and some split/pretrain differences. No causal comparison; parameters and formula drift. No data/code clearance.",
+      "source": "https://github.com/open-spaced-repetition/srs-benchmark",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "sm2",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Historical heuristic, not optimality proof; code rights separate",
+      "source": "https://super-memory.org/english/ol/sm2.htm",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "leitner",
+      "tier": "C0",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Original edition not inspected; rules vary",
+      "source": "https://www.supermemo.com/en/blog/licensing-and-copyrighting-of-supermemo-algorithms",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "ebisu",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Developer documentation, no peer-reviewed human validation established here; exact version-specific update/defaults and prior calibration pending",
+      "source": "https://github.com/fasiha/ebisu",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "ssp",
+      "tier": "C3",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Optimality conditional on Markov state, actions, costs, transition model; real effect pending",
+      "source": "https://dblp.org/rec/conf/kdd/YeSC22.html",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "ssp-plus",
+      "tier": "C1/C3",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "weights"
+      ],
+      "limitations": "Industry involvement; no chess; rights and causal claims pending",
+      "source": "https://ieeexplore.ieee.org/abstract/document/10059206/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "memo",
+      "tier": "C1/C3; causal admission pending",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Natural experiment; policy-following selection and confounding require scrutiny. Intensity penalty is model-specific, not an actual human-time budget.",
+      "source": "https://doi.org/10.1073/pnas.1815156116",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "templates",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Board recall != move or line recall; model underdetermination",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/8812020/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "random-chess",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Randomization method affects residual structure; not direct opening training",
+      "source": "https://doi.org/10.3758/s13421-016-0663-2",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chrest",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "data",
+        "weights"
+      ],
+      "limitations": "Architecture/model fit not implementation-qualified; no direct opening scheduler validation; source rights unresolved",
+      "source": "https://www.chrest.info/software.html",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "specialization",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Selected specialists, no random training assignment; recall transformed, not raw percentage; repeated exposure before problem solving; small sample/limited opening families; no delayed move recall or causal scheduler effect",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21585497/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "opening-depth",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Fritz book definition; deliberate novelty, calculation and game/player clustering; no true memory labels",
+      "source": "https://doi.org/10.1371/journal.pone.0026692",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "opening-count",
+      "tier": "C0/C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Highly sensitive to branching, transpositions, actual repertoire and deliberate departures",
+      "source": "https://doi.org/10.1371/journal.pone.0026692",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-habits",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No study exposure or recall measurement; rating/selection confounding",
+      "source": "https://doi.org/10.1038/s41598-023-27735-9",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "sequence",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Motor skill != declarative chess; interference may be opposite in other settings",
+      "source": "https://doi.org/10.3758/s13421-021-01168-z",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "curriculum",
+      "tier": "C0",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not evidence for human prerequisite order",
+      "source": "https://doi.org/10.1145/1553374.1553380",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-transfer",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No ideal design with both active and passive controls",
+      "source": "https://doi.org/10.1016/j.edurev.2016.02.002",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "ope",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No support => non-identification; sequential scheduling needs stronger assumptions",
+      "source": "https://mlanthology.org/icml/2011/dudik2011icml-doubly/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "maia1",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not memory; opening evaluation excluded; compare frequency baselines",
+      "source": "https://arxiv.org/abs/2006.01855",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "maia2",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "data",
+        "weights"
+      ],
+      "limitations": "Shared authors with Maia1; not independent replication; rating not memory state",
+      "source": "https://arxiv.org/abs/2409.20553v2",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "maia3",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "data",
+        "weights"
+      ],
+      "limitations": "No evidence for recall or scheduling; shared authors",
+      "source": "https://arxiv.org/abs/2605.19091v1",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "out-of-book",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Variant distribution shift also changes geometry and search; not causal memory ablation; fresh preprint",
+      "source": "https://arxiv.org/abs/2612.07598v1",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "opening-fraction-arithmetic",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No reproduction of archival dataset or empirical correlation",
+      "source": "https://doi.org/10.1371/journal.pone.0026692",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "universal-observed-monotonicity",
+      "tier": "C0",
+      "status": "rejected",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Observed savings vary; this does not reject a monotonic latent probability",
+      "source": "https://doi.org/10.1371/journal.pone.0120644.t003",
+      "admission": "pending independent review",
+      "reviewer_disposition": "retain adverse finding; reject stated universal claim where applicable"
+    },
+    {
+      "id": "unsupported-policy-identification",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Synthetic existence proof only; not a human effect or policy ranking",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48559553980",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "rubin-wenzel",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Selected data sets with at least five delays and high fit; selection favors smooth patterns; no individual chess inference",
+      "source": "https://scholars.duke.edu/publication/651313",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "aggregation-artifact",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Computational analysis and reanalysis; population curve not individual law",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/9337590/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "forgetting-survey",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Full sample and effect extraction pending",
+      "source": "https://doi.org/10.3758/s13423-024-02514-3",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "personalized-review",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Offered review count matched, not necessarily actual wall-clock time; generic control not strong adaptive baseline; shared learner/items allow transfer; single instructor",
+      "source": "https://doi.org/10.1177/0956797613504302",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "retrieval-elaboration",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Full authors, methods, uncertainty and DOI pending; active controls matter",
+      "source": "https://eric.ed.gov/?id=EJ1492680",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "proactive-interference",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "List-learning task, sample and effect sizes pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/18980403/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "knowledge-tracing",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Procedural learning; assumptions on latent mastery and skill assignment; no prerequisite causality established",
+      "source": "https://doi.org/10.1007/BF01099821",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-chunking",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Classic small-sample paradigm; precise sample details pending; board reconstruction differs from move recall",
+      "source": "https://www.sciencedirect.com/science/article/pii/0010028573900042",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-chunk-revisit",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Same research lineage as template theory; independent research group evidence pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/9709441/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "rl-ope",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Theory and simulation; requires action support and suitable logging/model assumptions",
+      "source": "https://proceedings.mlr.press/v48/jiang16.html",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "rl-long-horizon",
+      "tier": "C0",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "RL benchmarks; no spaced repetition human validation",
+      "source": "https://proceedings.mlr.press/v48/thomasa16.html",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-practice-2026",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Over 40k Chess.com players; retained active users only; longitudinal observation, not random assignment",
+      "source": "https://doi.org/10.1177/09567976261452568",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-diversity",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Observational; confounded by skill, effort, choice; sample pending",
+      "source": "https://escholarship.org/uc/item/5c76v07h",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "hlr-reanalysis-2026",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "weights"
+      ],
+      "limitations": "Not new independent population or exact original model replication; aggregate session recall; different features/splits; no policy comparison; no proof of causal benefit",
+      "source": "https://doi.org/10.3389/feduc.2026.1818557",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "hlr-prospective",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "controls",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Selection on participation in both weeks; same historical corpus; no randomized action",
+      "source": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2026.1818557/full",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-opening-encoding",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No delayed retention; no counterbalancing verified; prior familiarity differs; fixed order/line confounding; small imbalanced groups; same Russian-language publication not independent",
+      "source": "https://psychologyinrussia.com/volumes/index.php?article=2889",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "mnemonic-variability",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Performance-based exclusions 47, incomplete trials 102, technical 5; recognition/association tasks, not chess; cannot infer direct transposition effects",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10962934/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "u-behavior",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Bundled coaching and incentives; post-treatment adherence association noncausal; nonsignificance not equivalence",
+      "source": "https://www.microbiologyresearch.org/content/journal/acmi/10.1099/acmi.0.001226.v3",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "sequence-strategy",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "effect_uncertainty",
+        "weights"
+      ],
+      "limitations": "Latent strategy not directly observed, no chess or spaced-review intervention; model comparison not unique cognitive mechanism",
+      "source": "https://journals.plos.org/plosbiology/article?id=10.1371%2Fjournal.pbio.3002987",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "sequence-slope-reanalysis",
+      "tier": "C2 (behavioral pattern only)",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "same-data-human",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Same original sample, no new experiment; aggregate means; no mechanism identification; contrast direction known from paper; not original mixed model",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48562846835",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-novice-chunks",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Two participants; competing CHREST explanation documented in contemporaneous commentary; not opening sequence retention or policy validation.",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/11321637/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "mcq-pacing",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Completion and short-term quiz recall differ; no delayed chess inference; individual data prohibited for ethical reasons",
+      "source": "https://onlinelibrary.wiley.com/doi/10.1002/acp.70217",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chrest-competing-explanation",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Comparison on existing two-person data, not independent cohort; models differ in predictions for random positions.",
+      "source": "https://doi.org/10.1111/1467-9450.00225",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chrest-author-reply",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Same participants and authors as original training paper; does not settle mechanism.",
+      "source": "https://doi.org/10.1111/1467-9450.00224",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "fsrs-refit",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Changes training freshness and CPU budget; developer result; no policy comparison or independent rerun",
+      "source": "https://github.com/open-spaced-repetition/srs-benchmark-rust/blob/4bf44748f0773269ee27cda2d940c6a673341d41/README.md",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "metric-cancellation",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No empirical FSRS ranking; illustrative shared history bin, not exact upstream bin implementation",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48564918097",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "reconsolidation-failed",
+      "tier": "C4",
+      "status": "failed-replication",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Specific motor and declarative sequence paradigms; no blanket disproof of reconsolidation; small individual experiments",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/27114514/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "retain adverse finding; reject stated universal claim where applicable"
+    },
+    {
+      "id": "interference-retrieval",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not chess; cue-independent inhibition is a mechanism interpretation; exact group Ns pending",
+      "source": "https://www.tandfonline.com/doi/full/10.1080/09658211.2019.1710216",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "context-transfer",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Physical context and associative tasks not chess; no fixed transfer sign",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34819361/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "list-strength",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Recognition not recall; immediate task; null depends on design; not universal competition law",
+      "source": "https://link.springer.com/article/10.3758/s13421-026-01875-5",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "spacing-feedback-corrected",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Digital vocabulary learning not chess; learning trials vary by subject; correction changes units, not original numbers",
+      "source": "https://doi.org/10.3389/fpsyg.2025.1629682",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "consolidation-spacing",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Repeated tests of same pairs; retention conditional on immediate success (post-treatment selection); neural associations not causal; between-group correlations often nonsignificant",
+      "source": "https://www.nature.com/articles/s42003-025-07964-6",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "reexposure-author",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Dataset-only report; exact delay and exclusion protocol unverified; recognition after interruption, not long-term chess recall",
+      "source": "https://zenodo.org/records/22812671",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "reexposure-reanalysis",
+      "tier": "C2 (recognition pattern only)",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "same-data-human",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Original cohort, author exclusion protocol unverified, no equivalence from nonsignificance, no chess or long-delay policy inference",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48564918097",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "vdvelde-2026-timescales",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Model-dependent comparison; alternative time-variant mechanisms not uniquely distinguished; not FSRS-7 parity or chess",
+      "source": "https://doi.org/10.1038/s41539-026-00447-1",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "select-2021-item-selection",
+      "tier": "C3",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "effect_uncertainty",
+        "data",
+        "weights"
+      ],
+      "limitations": "Attrition and reinstall exclusions, conditioning on post-assignment review counts/time; estimated normalized forgetting is not fixed-horizon objective recall; review timing user-controlled; no ITT established",
+      "source": "https://doi.org/10.1038/s41539-021-00105-8",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "vdvelde-2024-coldstart",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Target speed of forgetting is fitted latent parameter; naturalistic retrospective evaluation; not directly measured memory or causal gain",
+      "source": "https://doi.org/10.1007/s11257-024-09401-5",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "motz-2017-spacing-engagement",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "code",
+        "weights"
+      ],
+      "limitations": "Included sample, not ITT; second experiment changes items, incentive and instructor; word recall not chess; null enthusiasm contrast not equivalence",
+      "source": "https://doi.org/10.1371/journal.pone.0181775",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "motz-spacing-reanalysis",
+      "tier": "C4",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "same-data-human",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Same original cohorts, exact-response scoring and factorial averaging differ from original author model; directional reproduction only; not ITT or chess",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48569024870",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "motz-cross-cohort-priors",
+      "tier": "C1",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Exploratory novel secondary analysis; 27 items selected using experiment 1 difficulty; changed items, instructor and incentive; no uncertainty interval for scores; no longitudinal histories; not an exact literature replication",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48569024870",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "dual-power-curve-properties",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Generic mathematical model, not exact FSRS weights, state transitions or scheduler parity; not empirical",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48569024870",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "gong-2015-chess-chunks",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "No masters; selected group contrast; only two boards per condition, immediate visual reconstruction, repeated presentation can create chunks; not direct move recall or unique mechanism",
+      "source": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118756",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-order-adjacency",
+      "tier": "C2",
+      "status": "inconclusive",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Condition-dependent complete-case selection; numeric structure mapping not documented; no duration field; conditional on shared pieces; novel metric, not exact reproduction of chunk size; no move recall",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48570099168",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chess-placement-count",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Observed placements, not accuracy; source has no duration field or explicit structure-code dictionary, conditional on observed boards; nonrandom group selection; exploratory secondary endpoint",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48570099168",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "lane-chang-declarative-chess",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Cross-sectional regression; self-reported experience, no randomized study intervention; no direct opening-move recall",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/29101550/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "karl-content-prediction",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "weights"
+      ],
+      "limitations": "Feature, split, temporal cutoff, user overlap, label and uncertainty extraction pending; trivia not chess; calibration not causal policy benefit",
+      "source": "https://aclanthology.org/2024.emnlp-main.784/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "karl-online",
+      "tier": "C4",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Small sample; exact intervention randomization, path dependence, outcome horizon, baseline comparability and uncertainty pending; do not generalize",
+      "source": "https://aclanthology.org/2024.emnlp-main.784/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "walsh-session-distribution",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Unbalanced designs, session count correlated with elapsed study time (r\u00b2=.51); no preregistration; raw data by author request; subscription body unavailable",
+      "source": "https://doi.org/10.3758/s13421-022-01361-8",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "bailes-sleep-interference",
+      "tier": "C4",
+      "status": "failed-replication",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "affiliations",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Sleep/wake and time of day confounded; different training criterion and filler tasks from original; small protective effects remain possible",
+      "source": "https://doi.org/10.1371/journal.pone.0220419",
+      "admission": "pending independent review",
+      "reviewer_disposition": "retain adverse finding; reject stated universal claim where applicable"
+    },
+    {
+      "id": "holm-retrieval-satisfaction",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Subjective confidence and satisfaction not verified learning benefit or causal reinforcement mechanism; OSF data rights unresolved",
+      "source": "https://doi.org/10.1371/journal.pone.0292866",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "higham-spaced-restudy",
+      "tier": "C4",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Substantial attrition, performance/exclusion criteria, ratings change time on task; specific delayed outcome magnitudes pending",
+      "source": "https://doi.org/10.1007/s10648-023-09809-2",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "peers-combined-prior",
+      "tier": "C1",
+      "status": "inconclusive",
+      "recommended_disposition": "retain contrary or uncertain evidence; no positive admission",
+      "scope": "published negative result or bounded counterexample/exploration",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "code",
+        "weights"
+      ],
+      "limitations": "Only eight test learners, availability-selected sample; free recall not individual flashcard or elapsed-day review; fixed shrinkage; no causal policy inference",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48584996679",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "peers-personalization-negative",
+      "tier": "C1",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "code",
+        "weights"
+      ],
+      "limitations": "Small selected held-out cohort; prior specification fixed; free recall rather than review logs; no general personalization inferiority or policy claim",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48584996679",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "fsrs7-documented-contract",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Invented weights, not fitted/default FSRS parameters; documented formulas only; no actual upstream execution, Newton implementation or full cross-language/migration parity",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48585594766",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "pavlik-anderson-activation-2005",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Fitted model, not unique mechanism or prospective scheduler; full design and uncertainty not extracted",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/21702785/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "ppe-evaluation-2018",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Publisher full HTML unavailable in this pass; fitted RMSE, no policy or new-user proof; exact dataset-level scores and parameter identifiability pending",
+      "source": "https://doi.org/10.1111/cogs.12602",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "kumarlumosity-models-2022",
+      "tier": "C1",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "code",
+        "weights"
+      ],
+      "limitations": "Selected repeated users; composite speed-accuracy outcome not binary recall; within-user 80/20 allocation chronology unverified; no intervention; exact PPE supplement scores not extracted",
+      "source": "https://www.nature.com/articles/s41539-022-00142-x",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "scale-invariant-2026",
+      "tier": "C1",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Exact split, parameter identification, independent predictive results and reuse rights pending; no chess or causal scheduling claim",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/41879416/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "walsh-relearning-comparison",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Model discrimination under specific schedules, not chess transfer; abstract verified, full results pending",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/30148385/",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "beta-static-posterior",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Static latent probability only; no learning update, moment-matching/rebalance or exact Ebisu implementation; not human evidence",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48590797522",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "ppe-units-history",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Invented coefficients; no fitted empirical results or original PPE implementation parity; activation not probability",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48590797522",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "cross-world-policy-regret",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No calibrated worlds, actual human costs or causal evidence; equal opportunity slots only; fixed maximin not robust adaptive optimum",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48590797522",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "einstellung-2008",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Task-specific experimental stimuli; full effect extraction pending; not a delayed learning or opening-study intervention",
+      "source": "https://doi.org/10.1016/j.cogpsych.2007.02.001",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "einstellung-2013",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Only one suboptimal problem vs three blunder problems, different position features; eye movements grouped by final choice, not causal mediation; no delayed recall or training trial",
+      "source": "https://doi.org/10.1371/journal.pone.0075796",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "blindfold-1991",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Sighted blindfold task does not establish results for blind or low-vision learners; no delayed scheduler experiment",
+      "source": "https://doi.org/10.1016/0001-6918(91)90065-8",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "auditory-chess-1989",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Bibliographic discovery only; results and cross-modality comparisons not verified",
+      "source": "https://doi.org/10.1080/09541448908403091",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "functional-figure-1998",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "No direct move-recall or blind/low-vision participant validation; exact effects pending",
+      "source": "https://doi.org/10.1080/741941600",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "blindfold-distractors-2005",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Visual distractors in blindfold task are not interference between learned opening variants; no claim for accessibility equivalence",
+      "source": "https://doi.org/10.1080/09541440340000349",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "chrest-review-2015",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "affiliations",
+        "conflicts",
+        "controls",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Model-author review; competing architectures and fit underdetermination; no direct opening learning qualification",
+      "source": "https://doi.org/10.3389/fpsyg.2015.01785",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "novice-cognitive-2026",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Correlational convenience sample, no randomized training; full regression and uncertainty pending; no nonvisual sample",
+      "source": "https://doi.org/10.1080/02640414.2026.2632505",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "specialization-arithmetic",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Arithmetic only; transformed recall units not percentages; no mixed-model re-estimation, new cohort or causal conclusion",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48679666779",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "gupta-relatedness-raw-2026",
+      "tier": "C4",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "weights"
+      ],
+      "limitations": "Single lab student population, no preregistration, short horizon; cue-target relatedness differs from cross-item chess graph similarity; null interaction is not equivalence or universal invariance.",
+      "source": "https://www.nature.com/articles/s41539-026-00416-8",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "gupta-model-relative-2026",
+      "tier": "C2",
+      "status": "author-reported",
+      "recommended_disposition": "literature input only; independent scientific review required",
+      "scope": "author-reported",
+      "null_fields": [
+        "funding",
+        "splits",
+        "code",
+        "weights"
+      ],
+      "limitations": "Model-dependent relative deficit, not a 26 percentage-point raw causal effect; independence and equal study/test memory assumptions; separately sorted marginal distributions do not identify paired response heterogeneity; no chess transfer data.",
+      "source": "https://www.nature.com/articles/s41539-026-00416-8",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "rivas-beier-outcome-subgroups",
+      "tier": "C2",
+      "status": "candidate",
+      "recommended_disposition": "hold for targeted verification",
+      "scope": "exploratory or incomplete evidence",
+      "null_fields": [
+        "funding",
+        "conflicts",
+        "splits",
+        "effect_uncertainty",
+        "code",
+        "weights"
+      ],
+      "limitations": "Outcome-defined subgroup selection and absolute difference can create apparent advantages; companion peer review and independent repeat measures not established; raw file listing returned 403.",
+      "source": "https://data.mendeley.com/datasets/v2mpjxvzd8/1",
+      "admission": "pending independent review",
+      "reviewer_disposition": "inconclusive for PlyRecall admission; source-specific development input only"
+    },
+    {
+      "id": "outcome-defined-subgroup-math",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not a reanalysis of Rivas and Beier or estimate of participant heterogeneity; independent equal-probability item assumptions are invented",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48721078239",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    },
+    {
+      "id": "reference-model-baseline-math",
+      "tier": "C0",
+      "status": "independently-replicated",
+      "recommended_disposition": "review scoped computation only",
+      "scope": "mathematical",
+      "null_fields": [
+        "affiliations",
+        "funding",
+        "conflicts",
+        "splits",
+        "code",
+        "data",
+        "weights"
+      ],
+      "limitations": "Not a human effect or validation of the dual-memory theory; equality or inequality of raw contrasts does not identify a latent mechanism",
+      "source": "https://github.com/forceply/plyrecall/actions/runs/48721078239",
+      "admission": "pending independent review",
+      "reviewer_disposition": "conditional C0 reference; individual computational verification pending unless independently tested here"
+    }
+  ]
+}

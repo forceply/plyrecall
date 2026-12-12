@@ -1,0 +1,71 @@
+{
+  "version": "R2-scored-v1",
+  "status": "AUTHORIZED bounded synthetic cold comparison only; no human or production default admission",
+  "scored_run_authorized": true,
+  "candidate": "4d521bd882285cc6107fa4cd6b4619ea45f658a1",
+  "production_source": "a784d740bd95805177b2c22b21c2b00fa6756e26",
+  "original_evidence": "da3a53695e017d789243675b5434c64c7df036b2",
+  "scenarios_sha256": "cf14c6efcaeb90c98c898bfdfe5c1d5eeeb316dce355b479bcf409cc038c086e",
+  "candidates_sha256": "49ca26de29359ddb709fdab6178e0025bd871df46228d7a70d754d7025357a10",
+  "source_manifest_sha256": "39852d63ed1a15c4061b64ede040bcd0ecdcf0ba618a80c242cbea7ae397802e",
+  "expected_rows_sha256": "729efa7eeb2f080fcd86d4415dd8607b68fab862ca775e9c5287365d72c30e77",
+  "analysis_sha256": "26017d5f2eed1affb885ca61363df3bd0cbec524f5d044a6d4821bce6f889093",
+  "independent_secondary_sha256": "407773856ae6248aae38df5020459dd75a5ba0b1e699d7666e2af844606c3d9e",
+  "workflow_sha256": "48eb49982dbda3ff61e25e3d1bee92716213578b149fade723596e596e84f812",
+  "key_commitment": "2d020e656da441b9b9792818ba0ace5425edfa56bade6be467c8d13f5aa4fe81",
+  "key_count": 24640,
+  "key_domain": "R2-scored-v1",
+  "policy_seed_domain": "policy-public-v1/policy",
+  "author_inputs": {
+    "F": "04865275a4329f1af00070dfb30b8620ccd6de01",
+    "F_migration": "7d2aaa425d5073112c857575c8ae38b3ed7e2abe",
+    "G": "3bc1871062b7e83638e131c30feafbf6560b5056",
+    "G_attestation": "76094ee127fde5392bed01ee5c2175dc37398e78",
+    "H": "b671a6f39450f5618d71a461cb6485bdbf9b0f20",
+    "H_attestation": "04a431c78ae2baa5017143eee88c9fb497be8967",
+    "I": "3ddb81272a6ff918574e80dfddc2af3491b6537c",
+    "I_attestation": "a4761c4815b3d7d1249385da93dc2a00ff71d4d0"
+  },
+  "qualification_runs": [
+    49029048322,
+    49028254312,
+    49030301307,
+    49030658354
+  ],
+  "plan": {
+    "planned": 1281280,
+    "eligible": 306816,
+    "unsupported": 974464,
+    "cell_count": 217,
+    "candidate_count": 52,
+    "clusters": 24640,
+    "shards": 192,
+    "shard_seconds": 1200,
+    "total_runner_seconds": 230400,
+    "min_shard": 5304,
+    "max_shard": 8684,
+    "max_eligible_shard": 2266,
+    "eligibility": "Linux external packages only; flat references disconnected retrieval only; all six graph/H policies native",
+    "warning": "Bounded allocation, not a guarantee of completion. Any unexecuted or failed eligible row blocks full qualification."
+  },
+  "hardware": "GitHub hosted ubuntu-24.04, shared binary, cold processes, max 12 concurrent shards",
+  "toolchain": {
+    "Rust": "1.97.1",
+    "Node": "24.13.0",
+    "Python": "3.12.12"
+  },
+  "per_run": {
+    "wall_seconds": 60,
+    "memory_bytes": 536870912
+  },
+  "limits": [
+    "synthetic abstract canonical responses only",
+    "cold process only; full per-config warm/scale not admitted",
+    "binary recall cannot identify wrong moves",
+    "not a secure holdout against hostile code",
+    "no human effect or superiority",
+    "no hybrid model included",
+    "no tuning after reveal; any material change retires keys"
+  ],
+  "root_custody": "reviewer-generated 32 bytes stored mode 0600 outside git; ephemeral Actions secret PLYRECALL_R2_REVIEW_ROOT_V1; publish root after one-shot terminal receipt, remove secret; do not expose during run"
+}

@@ -1,0 +1,12 @@
+{
+  "rows": 1281280,
+  "expected_rows": 1281280,
+  "statuses": {
+    "unsupported": 974464,
+    "ok": 306816
+  },
+  "missing_by_cell": {},
+  "null_pairs_checked": 448,
+  "alias_groups_checked": 38016,
+  "integrity_pass": true
+}

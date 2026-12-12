@@ -1,0 +1,9 @@
+{
+  "sample_sha256": "2bb407d3f670455fcb1ec509bf03757617c1cd97104781a3afc379faa058c726",
+  "rows": 3322,
+  "historical_games": 275492,
+  "groups": 10,
+  "score_cells": 250,
+  "max_absolute_difference": 4.440892098500626e-16,
+  "scope": "independent reconstruction of test cohort and rescore of retained historical count arrays, not independent regeneration of historical counts"
+}

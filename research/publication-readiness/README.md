@@ -1,0 +1,16 @@
+# Private academic publication readiness
+
+Evidence index, not a manuscript or authorization to disclose. Retain original immutable commits in IMMUTABLE-REFS.txt and a separate Git bundle. Exact E production, reviewer, overlay and authorization are distinct. Source branches A–D contain primary-source verification, claim-level evidence, human memory/behavior experiments and RNG/cost corrections; F–I contain reference models, math, adaptive and opponent investigations; E and R include integration, adverse outcomes, all amendments, original protocol and independent verification. Do not replace original findings with this index.
+
+Primary source registry: research/sources.json plus A source-audit directory at its immutable ref. Original human admission fb2ba4b483fec1dbdd44f375b5e279c81840f08f remains unchanged. R phase2/PROTOCOL.md, PRE-SCORE-AMENDMENT-{1..4}.md, PRE-SCORE-DISPOSITION.md, SCORED-AUTHORIZATION.json, FINAL-ACCEPTANCE.md, scored_analysis.py, final_summary.py, original aggregate artifacts and resource controls define the analysis. E final/ contains definitions, exact pins, graph generator and configs; use scored overlay only for scored reproduction. Scored authorization ties exact overlay and frozen keys, never reuse for algorithm changes. No secret holdout: keys public after submission. Original raw archive and manifests are separate from Git.
+
+## Publication opportunity register (hypotheses, not established novelty)
+
+- Graph identity and bounded exact/indexed/dynamic optimization: supporting G source and independent production oracles; compare graph optimization, scheduling, Markov and repertoire learning literature; novelty and real-scale utility require expert review.
+- Equal-time graph scheduler evaluation: R final acceptance, frozen matrices and adverse results; compare spacing, FSRS, SM2, Leitner and HLR primary literature via A registry. All simultaneous intervals include zero. Separate conditional topology patterns and cadence ablations; do not claim superiority.
+- Relevance and coverage tradeoff: H3 opponent/robust conditional loss with comparable time; I chronology-safe predictions and corrected hybrid negative/limited result. Compare chess expertise and prediction literature; actual human transfer unestablished.
+- Methodological contribution: RNG domains, paired cluster analysis, explicit cost ledger and unsupported cells, sampled RSS vs charged peak. Compare simulation/reproducibility literature; independent human expert assessment required.
+
+A minimal reference implementation/pseudocode plus frozen synthetic generator, exact policy equations, configs, seeds, raw result rows and analysis code may permit reproducibility without full commercial runtime. Independent reproducer must be able to reconstruct every evaluated decision and resource context or the claim must be narrowed. Disclosing exact algorithms may conflict with secrecy; obtain owner/IP and rights review before disclosure. No restricted datasets, neural weights or original copyrighted texts without permission. No manuscript submission authorized.
+
+AI contribution record: see PROVENANCE.md and immutable Git/CI history. Automated independent agent review is not independent human scientific peer review.

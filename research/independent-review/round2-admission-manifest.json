@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "status": "scoped C0 accepted and C1 development comparators conditional; current confirmatory admission negative",
+  "checkpoints": {
+    "A": "a7f10497f822670c7230fa664cedd4a8cb89f00d",
+    "B": "ab0ca909976b4ae65b9a737931b1646c2949fe0b",
+    "C": "e76878430ecb22a25520b4700995acca31ef1f95",
+    "D": "83fb071b0b6d4f63d19bacbe5241122c267782a2",
+    "D_implementation": "8791282a30944825294d7e16b224897af7671054"
+  },
+  "approved_c0": {
+    "static_oracle_and_corrected_synthetic_engineering": "8791282a30944825294d7e16b224897af7671054",
+    "qualification_runs": [
+      49018088991,
+      49018752457
+    ],
+    "independent_oracle_cases": 97,
+    "independent_rng_tuples": 24288,
+    "previous_alias_pairs_eliminated": 6144,
+    "scope": "synthetic-v3, graph-synthetic-v2; bounded engineering and assumption-specific exploratory comparisons only",
+    "excluded": [
+      "general memory proxy validation",
+      "human study time validity",
+      "actual holdout custody",
+      "human learning superiority"
+    ]
+  },
+  "source_pins": [
+    {
+      "agent": "A",
+      "revision": "a7f10497f822670c7230fa664cedd4a8cb89f00d",
+      "path": "research/source-audit/r-a1-rights-manifest.json",
+      "sha256": "f9aca6501b30784c47b299f8b15d6dbfbfb9eec383f64995f84b693a494167b7"
+    },
+    {
+      "agent": "B",
+      "revision": "ab0ca909976b4ae65b9a737931b1646c2949fe0b",
+      "path": "research/memory-proxies/evidence/review-r1/fsrs/matched-fsrs-development.json",
+      "sha256": "221eeac539862b82cda0b9e60ffa39a326928245a0269dc4464b9197bd8de454"
+    },
+    {
+      "agent": "B",
+      "revision": "ab0ca909976b4ae65b9a737931b1646c2949fe0b",
+      "path": "research/memory-proxies/evidence/review-r1/motz/motz-fit-sensitivity.json",
+      "sha256": "4ceba4efb6b5cf4fe46097e709f781c5616ccc8e9e7b6a4feac1a69d447d0840"
+    },
+    {
+      "agent": "C",
+      "revision": "e76878430ecb22a25520b4700995acca31ef1f95",
+      "path": "research/chess-proxies/evidence/maia1-matched.json",
+      "sha256": "b186673a9c60d089af47248a5c69e5ad21e096f434ebccaab0386a68052b6282"
+    },
+    {
+      "agent": "C",
+      "revision": "e76878430ecb22a25520b4700995acca31ef1f95",
+      "path": "research/chess-proxies/evidence/maia1-matched-rows.jsonl",
+      "sha256": "a21adc26cf791cb1a97ab2e8e4607188b1b237e3490c7c5cf03fb3b467e9d2ca"
+    },
+    {
+      "agent": "C",
+      "revision": "e76878430ecb22a25520b4700995acca31ef1f95",
+      "path": "research/chess-proxies/r-c1-scaled-protocol.md",
+      "sha256": "2d9a06d8a6a0e44a1f69caaa9ba9308e645c8cd291541a5284f72a45036db025"
+    },
+    {
+      "agent": "D",
+      "revision": "83fb071b0b6d4f63d19bacbe5241122c267782a2",
+      "path": "research/lab/evidence/run-49018088991/SHA256SUMS",
+      "sha256": "3024ed50f0b33b95546f2fd0e9ddfdf3037870a2fef44bf596f13731969d1a17"
+    },
+    {
+      "agent": "D_implementation",
+      "revision": "8791282a30944825294d7e16b224897af7671054",
+      "path": "research/lab/protocol.json",
+      "sha256": "a5f9d5b0581b6fbf249875c4c2ce6d6bc725cb5ae975ca4d7b2fbf959cb0ca0a"
+    },
+    {
+      "agent": "D_implementation",
+      "revision": "8791282a30944825294d7e16b224897af7671054",
+      "path": "research/lab/smoke.json",
+      "sha256": "bf1a26026158873671553e1334883eae1f5ba9736617ed080032995c011b844e"
+    },
+    {
+      "agent": "D_implementation",
+      "revision": "8791282a30944825294d7e16b224897af7671054",
+      "path": "research/lab/graph-smoke.json",
+      "sha256": "7b4f49a4781656b7a8766c505a4bf04c2ed1f8407947649da526835e696a070e"
+    },
+    {
+      "agent": "D_implementation",
+      "revision": "8791282a30944825294d7e16b224897af7671054",
+      "path": "research/lab/scale.json",
+      "sha256": "6cbee2fc3946fbbae94d1801f9014d35bf205b8e8c6445904cf921f95c2b3b30"
+    },
+    {
+      "agent": "D_implementation",
+      "revision": "8791282a30944825294d7e16b224897af7671054",
+      "path": "research/lab/sensitivity.json",
+      "sha256": "8bdeb541e8da06349fbdb4df59c5f8761cf41e0030535d63032657f6aa426509"
+    }
+  ],
+  "reviewer_evidence": [
+    {
+      "path": "evidence/run-49018752457/round2.json",
+      "sha256": "bf90874d45a837920f505773bf9ae5d498a412ed4abae4595a900a66384af08c"
+    },
+    {
+      "path": "evidence/run-49018752457/budget.txt",
+      "sha256": "dbebd48db7bc53469964e25a43d5d05ebb1e3010765cc8b1e6e707598a929c0f"
+    },
+    {
+      "path": "evidence/run-49018950382/chess-rescore.json",
+      "sha256": "e139f543d38dd46fc164f63ec0b364366b66ec8063774bc97beb7a0a03d463d9"
+    },
+    {
+      "path": "evidence/run-49017434543/scaled-summary.json",
+      "sha256": "bbb8c90b777a694e1b7dde1367d159c76d43fd9f90436f6d15e6e9a18f1990dc"
+    },
+    {
+      "path": "evidence/run-49017434543/reviewer-coverage.json",
+      "sha256": "f53f05c731d01c35ca80f88192357c4fdbeabfc8326092d1e51ee55315b2ad00"
+    },
+    {
+      "path": "evidence/run-49015801020/reviewer-motz/motz.json",
+      "sha256": "d5f42ce227c5a809214d8461922e366eb4cd931afc6405ec989097f626dfa641"
+    },
+    {
+      "path": "protocol-v1.md",
+      "sha256": "76f5d46e3af8c51f80d472782db840bb5c0776dfa88afd80c20cea18809ac4a1"
+    },
+    {
+      "path": "exploratory-phase-v1.md",
+      "sha256": "4fac4d653441c867991b35a2d336b7bdc5833dd6096d2ca7a5c84684dab2fcaf"
+    },
+    {
+      "path": "FINAL-ADMISSION.md",
+      "sha256": "668eedb0768c7679d8f06daa89e9f8c58340d9d7c73289e9f6a951f8181a3427"
+    }
+  ],
+  "final_human_holdout": null,
+  "final_candidate_manifest": null,
+  "final_practical_margins": null,
+  "scientific_admission": "withheld; no confirmatory championship"
+}

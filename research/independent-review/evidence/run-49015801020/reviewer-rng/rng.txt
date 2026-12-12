@@ -1,0 +1,39 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded quote v1.0.47
+  Downloaded zmij v1.0.23
+  Downloaded cozy-chess-types v0.2.2
+  Downloaded serde_derive v1.0.230
+  Downloaded proc-macro2 v1.0.107
+  Downloaded itoa v1.0.19
+  Downloaded unicode-ident v1.0.27
+  Downloaded serde v1.0.230
+  Downloaded serde_core v1.0.230
+  Downloaded memchr v2.8.4
+  Downloaded serde_json v1.0.157
+  Downloaded syn v3.0.10
+  Downloaded cozy-chess v0.3.4
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling cozy-chess-types v0.2.2
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling cozy-chess v0.3.4
+   Compiling syn v3.0.10
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling serde_derive v1.0.230
+   Compiling plyrecall-lab v0.0.1 (/home/runner/work/_temp/lab/crates/plyrecall-lab)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.40s
+     Running tests/reviewer.rs (/home/runner/work/_temp/lab/target/debug/deps/reviewer-53fc0855d9c16bdb)
+
+running 2 tests
+Confirmed 6144 exact cross-cluster RNG aliases; NOT independent seed inference.
+test adjacent_seed_review_attempts_alias ... ok
+test graph_path_shared_credit_and_interruption_boundary ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

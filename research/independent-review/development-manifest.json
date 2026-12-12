@@ -1,0 +1,143 @@
+{
+  "status": "development evidence snapshot; no final holdout approved",
+  "files": [
+    {
+      "agent": "A",
+      "revision": "6fc06db9cec18df4118bf8899344e2b54e6696e0",
+      "path": "research/source-audit/claims.json",
+      "sha256": "eff9d9650ea12e55b7df3f4c020712728999366a011e6144f261bed904ae83b8"
+    },
+    {
+      "agent": "A",
+      "revision": "6fc06db9cec18df4118bf8899344e2b54e6696e0",
+      "path": "research/source-audit/datasets.json",
+      "sha256": "c87f6c208ed18ea917d8991712855376b804b53e7625bd4b695a9fa00c83d412"
+    },
+    {
+      "agent": "A",
+      "revision": "6fc06db9cec18df4118bf8899344e2b54e6696e0",
+      "path": "research/source-audit/evidence/run-48721078239/SHA256SUMS",
+      "sha256": "9550e3290c3fd170b572639dd5c821ab6527ba4012461f6b24311b3c363331fe"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/inventory.json",
+      "sha256": "959beaabee0a71af522228e52b1086e47033b2466109002c6430b1e90bfedd01"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase2/SHA256SUMS",
+      "sha256": "bc1ee9504fd82e70da9c41d27acbaea370a1e0002416b876d53c78d3f5332c10"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase3/SHA256SUMS",
+      "sha256": "14ea41e0a30108a525fdb400598c8c7412160121a3c614b32190abe8b65cf0c1"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase4/SHA256SUMS",
+      "sha256": "ef2ec79714fe4274f71e90797632d0721da4078e3c628d76261e4b1dc315d281"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase5/SHA256SUMS",
+      "sha256": "6f2ae433b4dbcbd97dbe39ad61d365a8493280d3b270a5070bc5f54aeee97757"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase6/SHA256SUMS",
+      "sha256": "776a3d244cbc074511b8fd61e38e7ae951d1a435606e7deb807a918e678ad1fe"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase7/SHA256SUMS",
+      "sha256": "6a2ec88498afccbce8faa50a4ddccc378c1f293582fd561e352a1800970c8c26"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase8/SHA256SUMS",
+      "sha256": "f00e791845c81d682958473c443f05f277d5d7f7c250a71183065cb0de89eca5"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase9/SHA256SUMS",
+      "sha256": "4fdc6a908f3d234d58a0a16d98c0aacf21d98a4729bc6be1df27e074bf0c2656"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase10/SHA256SUMS",
+      "sha256": "cd63cc607fe216648c302cd145230336fe901603df63b416dde86602643cb9e8"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase11/SHA256SUMS",
+      "sha256": "80226de64cf261160a7a985b5a6225257647b748a226823010ffa0b472d29781"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase12/SHA256SUMS",
+      "sha256": "7b8e3442cc2c7db7db29fdf5f0a6f5b71f720e9d21f3ef58973990e1c0a55f62"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase13/SHA256SUMS",
+      "sha256": "2f09bd6ca5390f50bd505eb57f02d701389d5d492aa2d0e4ff1a531dc879e2d1"
+    },
+    {
+      "agent": "B",
+      "revision": "cf19f66add95cbf1cd5583fe17826c1a9de3e7fb",
+      "path": "research/memory-proxies/evidence/phase14/SHA256SUMS",
+      "sha256": "6ac78a4874be8b27a36827e94073b4dd14562fff824cdcb6f80cc17a328355e9"
+    },
+    {
+      "agent": "C",
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/evidence-SHA256SUMS",
+      "sha256": "d3e2d578da07d9a43e7ee22016ba7948f86f62c32dff160dd4220f92a9166c6c"
+    },
+    {
+      "agent": "C",
+      "revision": "ac4f6b49590255e6c1ca0e6b929bb223a1194b43",
+      "path": "research/chess-proxies/opening-v2.json",
+      "sha256": "67c93bb9507106ae03229a936446f23772f0f2bed08ba07ca00cdd1e54c7ff08"
+    },
+    {
+      "agent": "D",
+      "revision": "3a6364752559f94d2742c3c2a64333a5dbc01222",
+      "path": "research/lab/protocol.json",
+      "sha256": "d62d0454e2801951b802ac4a66b9143fdcecce48d115edef2c917de97af2e968"
+    },
+    {
+      "agent": "D",
+      "revision": "3a6364752559f94d2742c3c2a64333a5dbc01222",
+      "path": "research/lab/graph-smoke.json",
+      "sha256": "7b4f49a4781656b7a8766c505a4bf04c2ed1f8407947649da526835e696a070e"
+    },
+    {
+      "agent": "D",
+      "revision": "3a6364752559f94d2742c3c2a64333a5dbc01222",
+      "path": "research/lab/smoke.json",
+      "sha256": "bf1a26026158873671553e1334883eae1f5ba9736617ed080032995c011b844e"
+    },
+    {
+      "agent": "D",
+      "revision": "3a6364752559f94d2742c3c2a64333a5dbc01222",
+      "path": "research/lab/scale.json",
+      "sha256": "6cbee2fc3946fbbae94d1801f9014d35bf205b8e8c6445904cf921f95c2b3b30"
+    }
+  ]
+}

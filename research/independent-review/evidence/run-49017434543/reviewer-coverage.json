@@ -1,0 +1,84 @@
+{
+  "source_run": 49017434543,
+  "checks": "four count arrays, 3322 row alignment by pinned sample digest and index; subgroup coverage, all prior model metrics; new-model target probability scores not independently recomputed",
+  "accepted_blitz_games": 275492,
+  "coverage": {
+    "all": {
+      "n": 3322,
+      "games": 200,
+      "seen": 0.627633955448525,
+      "own_seen": 0.0728476821192053,
+      "median_n": 21.0
+    },
+    "first_ten": {
+      "n": 2000,
+      "games": 200,
+      "seen": 0.9475,
+      "own_seen": 0.1205,
+      "median_n": 809.0
+    },
+    "common": {
+      "n": 1390,
+      "games": 200,
+      "seen": 1,
+      "own_seen": 0.1647482014388489,
+      "median_n": 4627.0
+    },
+    "own_prior": {
+      "n": 242,
+      "games": 108,
+      "seen": 1,
+      "own_seen": 1,
+      "median_n": 166695.0
+    },
+    "own_multiple": {
+      "n": 87,
+      "games": 61,
+      "seen": 1,
+      "own_seen": 1,
+      "median_n": 275492
+    },
+    "own_unseen": {
+      "n": 3080,
+      "games": 200,
+      "seen": 0.5983766233766233,
+      "own_seen": 0,
+      "median_n": 9.0
+    },
+    "medium": {
+      "n": 384,
+      "games": 178,
+      "seen": 1,
+      "own_seen": 0.026041666666666668,
+      "median_n": 33.0
+    },
+    "rare": {
+      "n": 311,
+      "games": 149,
+      "seen": 1,
+      "own_seen": 0.00964630225080386,
+      "median_n": 3
+    },
+    "later": {
+      "n": 1322,
+      "games": 200,
+      "seen": 0.1437216338880484,
+      "own_seen": 0.0007564296520423601,
+      "median_n": 0.0
+    },
+    "unseen": {
+      "n": 1237,
+      "games": 199,
+      "seen": 0,
+      "own_seen": 0,
+      "median_n": 0
+    }
+  },
+  "source_file_sha256": {
+    "r-c1-2025-09.json": "6f452b54b46ebb9e70499914d640b926663de195b9919b660a5eca26ffc4ead3",
+    "r-c1-2025-08.json": "8b666046a86d290f4265013a163783917903f2edf53a0f4fb8c96e81e28fee8e",
+    "r-c1-2025-10.json": "4a84a5cda9b9b7718699695ed79333c8495cd8edde7ea2c691c9e9d9b6b284ce",
+    "r-c1-scaled.json": "bbb8c90b777a694e1b7dde1367d159c76d43fd9f90436f6d15e6e9a18f1990dc",
+    "r-c1-2025-11.json": "d36e56a5a33059923447f2f7dd3aab7fca92cb7d6325da37b69423eceec1e0bc"
+  }
+}

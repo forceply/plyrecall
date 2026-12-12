@@ -1,0 +1,14 @@
+1107d7a340fc1cb50ed80ec49f11e89ba6db1458	refs/heads/main
+a7f10497f822670c7230fa664cedd4a8cb89f00d	refs/heads/openspec/audit-scientific-sources
+04a431c78ae2baa5017143eee88c9fb497be8967	refs/heads/openspec/develop-robust-adaptive-schedulers
+83fb071b0b6d4f63d19bacbe5241122c267782a2	refs/heads/openspec/establish-research-ci-lab
+da3a53695e017d789243675b5434c64c7df036b2	refs/heads/openspec/establish-scheduler-research-platform
+fb2ba4b483fec1dbdd44f375b5e279c81840f08f	refs/heads/openspec/freeze-proxy-admission-gate
+a4761c4815b3d7d1249385da93dc2a00ff71d4d0	refs/heads/openspec/implement-opponent-aware-repertoire-models
+d835b131891e7fe978fc6746f38c08a8fed4a60c	refs/heads/openspec/implement-reference-scheduling-algorithms
+76094ee127fde5392bed01ee5c2175dc37398e78	refs/heads/openspec/implement-repertoire-graph-optimization
+e76878430ecb22a25520b4700995acca31ef1f95	refs/heads/openspec/qualify-chess-behavior-proxies
+a229231b3a3f4069fc1abc618306d86dc0e952d0	refs/heads/openspec/qualify-exploratory-scheduler-candidates
+ab0ca909976b4ae65b9a737931b1646c2949fe0b	refs/heads/openspec/qualify-human-memory-proxies
+bafd4d9d573b7e4be7ab0946c9ac1f637c6ee0b2	refs/heads/review/f-reference-cadence-v12
+4d521bd882285cc6107fa4cd6b4619ea45f658a1	refs/heads/review/phase2-scored-fixture-freeze

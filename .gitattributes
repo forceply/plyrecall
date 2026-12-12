@@ -1,3 +1,4 @@
 * text=auto eol=lf
 
 research/phase2/evidence/** -text
+docs/internal/third-party-notices/** -text

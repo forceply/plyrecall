@@ -1,9 +1,10 @@
 [package]
 name = "plyrecall"
-version = "0.0.1"
+version = "0.1.0"
 edition = "2024"
 rust-version = "1.97.1"
 publish = false
+description = "Internal experimental chess-learning research infrastructure"
 
 [features]
 chessdb = ["dep:chessdb", "dep:gigachess"]

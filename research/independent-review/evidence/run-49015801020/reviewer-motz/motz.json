@@ -1,0 +1,91 @@
+{
+  "source": "Motz et al. 2017, OSF j2h8y, same-data reanalysis",
+  "experiments": [
+    {
+      "joined": 79,
+      "assignment_conflicts": 1,
+      "overlap": 0,
+      "sensitivity": {
+        "exclude": {
+          "participants": 78,
+          "spacing": 0.16959876543209876,
+          "ci95": [
+            0.08433641975308645,
+            0.25015432098765433
+          ],
+          "mean_dwell_by_assigned_arm": {
+            "massed": 722.600225,
+            "spaced": 942.8129736842104
+          }
+        },
+        "study": {
+          "participants": 79,
+          "spacing": 0.17178130511463843,
+          "ci95": [
+            0.08504188712522051,
+            0.25477292768959436
+          ],
+          "mean_dwell_by_assigned_arm": {
+            "massed": 722.3755365853659,
+            "spaced": 942.8129736842104
+          }
+        },
+        "test": {
+          "participants": 79,
+          "spacing": 0.16038011695906432,
+          "ci95": [
+            0.07478070175438592,
+            0.2416666666666667
+          ],
+          "mean_dwell_by_assigned_arm": {
+            "massed": 722.600225,
+            "spaced": 936.9302820512821
+          }
+        }
+      }
+    },
+    {
+      "joined": 199,
+      "assignment_conflicts": 0,
+      "overlap": 0,
+      "sensitivity": {
+        "exclude": {
+          "participants": 199,
+          "spacing": 0.2227134544351526,
+          "ci95": [
+            0.17691079011833732,
+            0.27197562221147126
+          ],
+          "mean_dwell_by_assigned_arm": {
+            "massed": 685.5722631578947,
+            "spaced": 885.0150673076922
+          }
+        },
+        "study": {
+          "participants": 199,
+          "spacing": 0.2227134544351526,
+          "ci95": [
+            0.17691079011833732,
+            0.27197562221147126
+          ],
+          "mean_dwell_by_assigned_arm": {
+            "massed": 685.5722631578947,
+            "spaced": 885.0150673076922
+          }
+        },
+        "test": {
+          "participants": 199,
+          "spacing": 0.2227134544351526,
+          "ci95": [
+            0.17691079011833732,
+            0.27197562221147126
+          ],
+          "mean_dwell_by_assigned_arm": {
+            "massed": 685.5722631578947,
+            "spaced": 885.0150673076922
+          }
+        }
+      }
+    }
+  ]
+}
