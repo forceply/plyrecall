@@ -1,0 +1,9 @@
+2026-12-12T20:41:15.6599383Z Traceback (most recent call last):
+2026-12-12T20:41:15.6601128Z   File "/home/runner/work/plyrecall/plyrecall/research/opponents/development.py", line 60, in <module>
+2026-12-12T20:41:15.6601570Z     val=sample(VAL,75)
+2026-12-12T20:41:15.6601699Z         ^^^^^^^^^^^^^^
+2026-12-12T20:41:15.6602182Z   File "/home/runner/work/plyrecall/plyrecall/research/opponents/development.py", line 54, in sample
+2026-12-12T20:41:15.6602773Z     assert len(groups[speed])>=each,(month,speed,len(groups[speed]))
+2026-12-12T20:41:15.6603083Z            ^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-12T20:41:15.6603314Z AssertionError: ('2026-10', 'blitz', 0)
+2026-12-12T20:41:17.5219918Z ##[error]Process completed with exit code 1.

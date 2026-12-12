@@ -621,3 +621,5 @@ pub mod fixtures;
 pub mod identity;
 
 pub mod wire;
+
+pub mod matrix;

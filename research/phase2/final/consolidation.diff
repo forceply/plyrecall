@@ -1,0 +1,1739 @@
+diff --git a/.github/workflows/phase2-qualification.yml b/.github/workflows/phase2-qualification.yml
+index ea7aae0..633078f 100644
+--- a/.github/workflows/phase2-qualification.yml
++++ b/.github/workflows/phase2-qualification.yml
+@@ -1,13 +1,17 @@
+-name: Phase 2 engineering qualification
++name: Phase 2 final engineering qualification
+ on:
+   push:
+     branches: [openspec/establish-scheduler-research-platform]
+-    paths: ['crates/**', 'Cargo.*', 'research/phase2/**', 'scripts/phase2*', '.github/workflows/phase2-qualification.yml']
++    paths: ['crates/**','Cargo.*','research/phase2/final/**','scripts/phase2*','.github/workflows/phase2-qualification.yml']
+   workflow_dispatch:
+ permissions:
+   contents: read
++env:
++  OPENBLAS_NUM_THREADS: '1'
++  OMP_NUM_THREADS: '1'
++  PYTHONHASHSEED: '0'
+ jobs:
+-  qualify:
++  native:
+     strategy:
+       fail-fast: false
+       matrix:
+@@ -17,26 +21,25 @@ jobs:
+     steps:
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+         with:
++          fetch-depth: 0
+           persist-credentials: false
+       - run: rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy
+       - run: cargo +1.97.1 fmt --all --check
+-      - run: cargo +1.97.1 clippy --workspace --all-targets --locked -- -D warnings
+-      - run: cargo +1.97.1 test --workspace --locked
++      - run: cargo +1.97.1 clippy --workspace --all-features --all-targets --locked -- -D warnings
++      - run: cargo +1.97.1 test --workspace --all-features --locked
+       - run: cargo +1.97.1 build --locked --release -p plyrecall-lab --bins
+       - shell: bash
+         run: |
+-          mkdir -p evidence/dev evidence/eval evidence/replay
++          mkdir -p evidence/dev evidence/eval evidence/replay evidence/final
+           binary=target/release/phase2
+           oracle=target/release/plyrecall-lab
+           external=target/release/phase2-external
+-          if [ "$RUNNER_OS" = Windows ]; then binary="$binary.exe"; oracle="$oracle.exe"; external="$external.exe"; fi
+-          python scripts/phase2_freeze.py
++          trial=target/release/phase2-trial
++          scale=target/release/adaptive-candidate-scale
++          if [ "$RUNNER_OS" = Windows ]; then binary="$binary.exe"; oracle="$oracle.exe"; external="$external.exe"; trial="$trial.exe"; scale="$scale.exe"; fi
++          python scripts/phase2_verify_final.py
+           "$binary" research/phase2/development-v2.json evidence/dev
+-          if [ "$RUNNER_OS" = Linux ]; then
+-            /usr/bin/time -v -o evidence/peak-rss.txt "$binary" research/phase2/evaluation-v2.json evidence/eval
+-          else
+-            "$binary" research/phase2/evaluation-v2.json evidence/eval
+-          fi
++          "$binary" research/phase2/evaluation-v2.json evidence/eval
+           "$binary" research/phase2/evaluation-v2.json evidence/replay
+           cmp evidence/eval/canonical.jsonl evidence/replay/canonical.jsonl
+           python scripts/phase2_check.py research/phase2/development-v2.json evidence/dev
+@@ -44,6 +47,11 @@ jobs:
+           python scripts/check_lab_oracles.py "$oracle" > evidence/static-oracle.txt
+           python scripts/check_rng_lab.py --binary "$oracle" --output evidence/rng.json
+           "$external" python research/phase2/external_policy_fixture.py > evidence/external.txt
++          python scripts/phase2_final.py plan > evidence/final/plan.json
++          python scripts/phase2_final.py smoke --binary "$trial" --out evidence/final
++          "$scale" > evidence/final/scale.jsonl
++          git show f111d1857767d3aad79275ce7229a7408e5c76ea:research/independent-review/phase2/dynamic_oracle.py > evidence/dynamic_oracle.py
++          python evidence/dynamic_oracle.py > evidence/independent-toy-oracle.json
+           if [ "$RUNNER_OS" = Linux ]; then
+             docker pull docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+             echo synthetic-canary > /tmp/plyrecall-reviewer-canary
+@@ -53,26 +61,64 @@ jobs:
+       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         if: always()
+         with:
+-          name: phase2-${{ matrix.os }}
++          name: final-native-${{ matrix.os }}
++          path: evidence/
++          retention-days: 30
++  external:
++    runs-on: ubuntu-24.04
++    timeout-minutes: 20
++    steps:
++      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
++        with:
++          persist-credentials: false
++      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
++        with:
++          node-version: '24.13.0'
++      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
++        with:
++          python-version: '3.12.12'
++      - run: rustup toolchain install 1.97.1 --profile minimal
++      - run: |
++          mkdir -p evidence
++          (cd research/baselines && npm ci --ignore-scripts --no-audit --no-fund)
++          python -m pip install --only-binary=:all: --no-deps --require-hashes -r research/baselines/requirements.txt
++          (cd research/baselines && for m in 6-floor 6-round 7; do node fsrs.mjs "$m" .9 test; done) > evidence/fsrs-fixtures.jsonl
++          node research/baselines/verify_fsrs.mjs > evidence/fsrs-parity.jsonl
++          python research/baselines/ebisu_policy.py .9 test > evidence/ebisu-fixtures.jsonl
++          python research/baselines/verify_ebisu.py > evidence/ebisu-parity.jsonl
++          cargo +1.97.1 build --locked --release -p plyrecall-lab --bin phase2-trial
++          python scripts/phase2_final.py smoke --binary target/release/phase2-trial --out evidence/final --external
++          python scripts/phase2_aggregate.py --self-test > evidence/aggregation-controls.txt
++          node -v > evidence/runtime.txt
++          python -V >> evidence/runtime.txt
++          rustc +1.97.1 -Vv >> evidence/runtime.txt
++      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
++        if: always()
++        with:
++          name: final-external-linux
+           path: evidence/
+           retention-days: 30
+   aggregate:
+-    needs: qualify
++    needs: [native,external]
+     runs-on: ubuntu-24.04
+     steps:
+       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+         with:
+-          pattern: phase2-*
++          pattern: final-native-*
+           path: artifacts
+       - run: |
+           python3 - <<'PY'
+-          import json,pathlib
+-          dirs=[pathlib.Path("artifacts")/f"phase2-{os}" for os in ["ubuntu-24.04","windows-latest","macos-latest"]]
++          import hashlib,json,pathlib
++          dirs=[pathlib.Path("artifacts")/f"final-native-{os}" for os in ["ubuntu-24.04","windows-latest","macos-latest"]]
+           for split in ["dev","eval"]:
+               summaries=[json.loads((d/split/"summary.json").read_text()) for d in dirs]
+               assert all(s["status"]=="passed" for s in summaries)
+               assert len({s["canonical_sha256"] for s in summaries})==1
+               print(split,summaries[0]["rows"],summaries[0]["canonical_sha256"])
++          for name in ["cell-validation.json","canonical.jsonl","plan.json"]:
++              hashes={hashlib.sha256((d/"final"/name).read_bytes()).hexdigest() for d in dirs}
++              assert len(hashes)==1,(name,hashes)
++              print(name,hashes.pop())
+           PY
+   spec:
+     runs-on: ubuntu-24.04
+@@ -81,21 +127,3 @@ jobs:
+         with:
+           persist-credentials: false
+       - run: npx --yes @fission-ai/openspec@1.13.0 validate establish-scheduler-research-platform --strict
+-  integrated:
+-    strategy:
+-      fail-fast: false
+-      matrix:
+-        os: [ubuntu-24.04, windows-latest, macos-latest]
+-    runs-on: ${{ matrix.os }}
+-    timeout-minutes: 20
+-    steps:
+-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+-        with:
+-          persist-credentials: false
+-      - run: rustup toolchain install 1.97.1 --profile minimal
+-      - shell: bash
+-        run: |
+-          git worktree add --detach ../phase2-candidate HEAD
+-          python scripts/phase2_materialize.py ../phase2-candidate research/phase2/candidate-pins.json
+-          cd ../phase2-candidate
+-          cargo +1.97.1 run --locked --release -p plyrecall-lab --bin phase2-integrated
+diff --git a/Cargo.lock b/Cargo.lock
+index 0e53287..c21f962 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2,6 +2,12 @@
+ # It is not intended for manual editing.
+ version = 4
+ 
++[[package]]
++name = "arrayvec"
++version = "0.7.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
++
+ [[package]]
+ name = "block-buffer"
+ version = "0.10.4"
+@@ -17,6 +23,16 @@ version = "1.0.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+ 
++[[package]]
++name = "chessdb"
++version = "0.3.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8dc8570d6766b9c954cf18e99d34c6880c100d51e196e4866048b5ee8562e5b1"
++dependencies = [
++ "gigachess",
++ "unicode-normalization",
++]
++
+ [[package]]
+ name = "cozy-chess"
+ version = "0.3.4"
+@@ -71,6 +87,15 @@ dependencies = [
+  "version_check",
+ ]
+ 
++[[package]]
++name = "gigachess"
++version = "0.5.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "22c969da2e614fc4d78290ac210ccd406aa9c7d739896bdca9e9d16819118c5c"
++dependencies = [
++ "arrayvec",
++]
++
+ [[package]]
+ name = "itoa"
+ version = "1.0.19"
+@@ -92,6 +117,12 @@ checksum = "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+ [[package]]
+ name = "plyrecall"
+ version = "0.0.1"
++dependencies = [
++ "chessdb",
++ "gigachess",
++ "serde",
++ "serde_json",
++]
+ 
+ [[package]]
+ name = "plyrecall-lab"
+@@ -187,6 +218,12 @@ dependencies = [
+  "unicode-ident",
+ ]
+ 
++[[package]]
++name = "tinyvec"
++version = "1.13.3"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
++
+ [[package]]
+ name = "typenum"
+ version = "1.20.1"
+@@ -199,6 +236,15 @@ version = "1.0.27"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+ 
++[[package]]
++name = "unicode-normalization"
++version = "0.1.26"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "75cd3fb03d5288b3ba9a1ee103ac7e9cbb59f0b03d64f8ddfcc04dd42758a85d"
++dependencies = [
++ "tinyvec",
++]
++
+ [[package]]
+ name = "version_check"
+ version = "0.9.5"
+diff --git a/crates/plyrecall-lab/Cargo.toml b/crates/plyrecall-lab/Cargo.toml
+index d6dc87e..09fb26a 100644
+--- a/crates/plyrecall-lab/Cargo.toml
++++ b/crates/plyrecall-lab/Cargo.toml
+@@ -9,7 +9,7 @@ default-run = "plyrecall-lab"
+ [dependencies]
+ cozy-chess = "=0.3.4"
+ serde = { version = "1.0", features = ["derive"] }
+-serde_json = "1.0"
++serde_json = { version = "1.0", features = ["float_roundtrip"] }
+ sha2 = "=0.10.9"
+ 
+ plyrecall = { path = "../plyrecall" }
+diff --git a/crates/plyrecall-lab/src/bin/phase2-trial.rs b/crates/plyrecall-lab/src/bin/phase2-trial.rs
+new file mode 100644
+index 0000000..078b2b4
+--- /dev/null
++++ b/crates/plyrecall-lab/src/bin/phase2-trial.rs
+@@ -0,0 +1,182 @@
++//! Single-trial engine. The separate launcher owns reviewer authorization and resource limits.
++use plyrecall::research::{Cost, KnowledgeId};
++use plyrecall_lab::phase2::{
++    self,
++    fixtures::Variable,
++    matrix::{self, Candidate, Cell},
++};
++use serde::Deserialize;
++use serde_json::{Value, json};
++use std::{
++    collections::BTreeSet,
++    io::{self, Read},
++    time::Instant,
++};
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct Request {
++    cell: Cell,
++    candidate: Candidate,
++    seed: u64,
++    policy_seed: u64,
++    python: String,
++    linux: bool,
++}
++fn costs(c: Cost) -> [u32; 5] {
++    [
++        c.retrieval_or_exposure,
++        c.navigation,
++        c.entry,
++        c.feedback,
++        c.accessibility,
++    ]
++}
++fn trial(q: &Request) -> Result<Value, String> {
++    let wall = Instant::now();
++    let (s, o, opponent) = matrix::build(&q.cell)?;
++    if !q.candidate.eligible(&s, q.linux) {
++        return Ok(
++            json!({"status":"unsupported","reason":"frozen capability/platform eligibility"}),
++        );
++    }
++    let mut policy = matrix::policy(&q.candidate, &s, &o, q.policy_seed, &q.python)?;
++    let mut learner = matrix::learner(&q.cell, q.seed)?;
++    let transfer = matrix::transfer(&q.cell)?;
++    let init = wall.elapsed().as_nanos();
++    let (out, t) = phase2::run_with_options(
++        &s,
++        &o,
++        policy.as_mut(),
++        phase2::Environment {
++            learner: learner.as_mut(),
++            transfer: &transfer,
++            opponent: &opponent,
++            cost: &Variable,
++        },
++        q.seed,
++    )?;
++    let required = &out.required_knowledge;
++    let r = &s.repertoire;
++    let goals: Vec<_> = r
++        .goals
++        .iter()
++        .map(|id| &r.paths[id.index()].knowledge)
++        .collect();
++    let unique = |p: &[bool]| required.iter().filter(|k| p[k.index()]).count();
++    let mut recall_by_day = vec![(7, unique(&out.final_recall))];
++    for a in &out.secondary_assessments {
++        recall_by_day.push(((a.horizon - o.study_window_end) / 86400, unique(&a.recall)));
++    }
++    recall_by_day.sort_unstable();
++    let wsum: u64 = out.weights.iter().map(|&x| u64::from(x)).sum();
++    let weighted_full: u64 = out
++        .weights
++        .iter()
++        .zip(out.goal_recalled.iter().zip(&out.goal_sizes))
++        .filter(|(_, (a, b))| a == b)
++        .map(|(&w, _)| u64::from(w))
++        .sum();
++    let mut kw = vec![0u64; r.knowledge_count as usize];
++    for (&w, g) in o.public_goal_weights.iter().zip(&goals) {
++        for k in *g {
++            kw[k.index()] += u64::from(w);
++        }
++    }
++    let weighted_recalled: u64 = required
++        .iter()
++        .filter(|k| out.final_recall[k.index()])
++        .map(|k| kw[k.index()])
++        .sum();
++    let weighted_denominator: u64 = required.iter().map(|k| kw[k.index()]).sum();
++    let mut rare: Vec<_> = (0..goals.len()).collect();
++    rare.sort_by_key(|&i| (out.weights[i], i));
++    rare.truncate(goals.len().div_ceil(4));
++    let rare_full = rare
++        .iter()
++        .filter(|&&i| out.goal_recalled[i] == out.goal_sizes[i])
++        .count();
++    let rare_partial: u32 = rare.iter().map(|&i| out.goal_recalled[i]).sum();
++    let rare_size: u32 = rare.iter().map(|&i| out.goal_sizes[i]).sum();
++    let covered: BTreeSet<_> = out
++        .observations
++        .iter()
++        .flat_map(|x| x.answers.iter().map(|a| a.knowledge))
++        .collect();
++    let mut replay = matrix::learner(&q.cell, q.seed)?;
++    let mut cursor = 0;
++    let mut trajectory = vec![];
++    // Private, non-mutating probes; no input to policy. Probe only completed feedback.
++    for i in 1..=8 {
++        let at = o.study_window_end * i / 8;
++        while cursor < out.observations.len() && out.observations[cursor].completed <= at {
++            let obs = &out.observations[cursor];
++            replay.practice_batch(&obs.answers, obs.completed)?;
++            for (k, effect) in phase2::Transfer::effects(&transfer, &obs.answers)? {
++                replay.transfer(k, effect, obs.completed)?;
++            }
++            cursor += 1;
++        }
++        let mut count = 0;
++        for &k in required {
++            let p = replay.probability(k, at)?;
++            if p > 1_000_000 {
++                return Err("bad trajectory probability".into());
++            }
++            if plyrecall_lab::simulation::sample(q.seed, 26, k.0, at, p) {
++                count += 1;
++            }
++        }
++        trajectory.push(json!({"at":at,"recalled":count,"denominator":required.len()}));
++    }
++    if cursor != out.observations.len() {
++        return Err("trajectory replay omitted feedback".into());
++    }
++    for (i, &actual) in out.final_recall.iter().enumerate() {
++        let p = replay.probability(KnowledgeId(i as u32), s.horizon)?;
++        if plyrecall_lab::simulation::sample(q.seed, 23, i as u32, 0, p) != actual {
++            return Err("trajectory replay terminal mismatch".into());
++        }
++    }
++    let obs:Vec<_>=out.observations.iter().map(|x|json!({"action":x.action.0,"start":x.started,"end":x.completed,"cost":costs(x.cost),"answers":x.answers.iter().map(|a|json!([a.knowledge.0,a.recalled])).collect::<Vec<_>>() })).collect();
++    let terminal_interruption: u32 = s
++        .interruptions
++        .iter()
++        .map(|&(a, b)| b.saturating_sub(a.max(out.finished_at)))
++        .sum();
++    Ok(json!({
++        "status":"ok","policy_id":out.policy.id,"policy_version":out.policy.version,
++        "learner":out.learner.id,"learner_version":out.learner.version,"transfer_version":out.transfer.version,"opponent_version":out.opponent.version,"cost_version":out.cost_model.version,
++        "allocated":out.allocated,"cost":costs(out.actual),"unused":out.unused,"waited":out.waited,"interrupted":out.interrupted,
++        "finished_at":out.finished_at,"idle_after_study":out.idle_after_study,"terminal_interruption":terminal_interruption,"terminal_available_idle":out.idle_after_study-terminal_interruption,
++        "study_end":o.study_window_end,"stop_reason":format!("{:?}",out.stop_reason),"horizon":out.horizon,
++        "required_ids":required.iter().map(|k|k.0).collect::<Vec<_>>(),"required_count":required.len(),"recall_by_day":recall_by_day,
++        "primary_recall":out.required_recalled,"final_recall":out.final_recall,
++        "secondary_assessments":out.secondary_assessments.iter().map(|a|json!({"horizon":a.horizon,"recall":a.recall})).collect::<Vec<_>>(),
++        "goal_ids":goals.iter().map(|g|g.iter().map(|k|k.0).collect::<Vec<_>>()).collect::<Vec<_>>(),
++        "goal_recalled":out.goal_recalled,"goal_sizes":out.goal_sizes,"private_route_weights":out.weights,"public_goal_weights":o.public_goal_weights,"sampled_route":out.route,
++        "weighted_full_numerator":weighted_full,"weighted_full_denominator":wsum,
++        "weighted_unique_numerator":weighted_recalled,"weighted_unique_denominator":weighted_denominator,
++        "rare_goal_ids":rare,"rare_full":rare_full,"rare_recalled":rare_partial,"rare_size":rare_size,
++        "covered_required":required.iter().filter(|k|covered.contains(k)).count(),"trajectory":trajectory,
++        "wrong_branch_errors":null,"wrong_branch_unavailable":"binary recall cannot identify an actual wrong move",
++        "observations":obs,"timing":{"initialization_ns":init,"evaluator_ns":t.total_ns,"decision_ns":t.decision_ns,"decision_p50_ns":t.p50_decision_ns,"decision_p95_ns":t.p95_decision_ns,"decision_max_ns":t.max_decision_ns,"decisions":t.decisions,"total_ns":wall.elapsed().as_nanos()}
++    }))
++}
++fn main() {
++    let result = (|| -> Result<Value, String> {
++        let mut input = String::new();
++        io::stdin()
++            .read_to_string(&mut input)
++            .map_err(|e| e.to_string())?;
++        let q: Request = serde_json::from_str(&input).map_err(|e| e.to_string())?;
++        if std::env::args().nth(1).as_deref() == Some("describe") {
++            let (s, o, _) = matrix::build(&q.cell)?;
++            return Ok(
++                json!({"status":"ok","eligible":q.candidate.eligible(&s,q.linux),"items":s.repertoire.knowledge_count,"goals":s.repertoire.goals.len(),"actions":s.repertoire.actions.len(),"opportunity_total":o.study_window_end-s.interruptions.iter().map(|&(a,b)|b-a).sum::<u32>(),"public_goal_weights":o.public_goal_weights}),
++            );
++        }
++        trial(&q)
++    })();
++    let row = result.unwrap_or_else(|e| json!({"status":"failed","error":e}));
++    println!("{row}");
++}
+diff --git a/crates/plyrecall-lab/src/lib.rs b/crates/plyrecall-lab/src/lib.rs
+index a8b902f..c7b9de6 100644
+--- a/crates/plyrecall-lab/src/lib.rs
++++ b/crates/plyrecall-lab/src/lib.rs
+@@ -8,3 +8,9 @@ pub mod simulation;
+ pub mod statistics;
+ 
+ pub mod phase2;
++
++pub mod opponents;
++pub mod optimization_graph;
++pub mod reference;
++pub mod reference_environments;
++pub mod reference_external;
+diff --git a/crates/plyrecall-lab/src/phase2.rs b/crates/plyrecall-lab/src/phase2.rs
+index cec017a..723d9a7 100644
+--- a/crates/plyrecall-lab/src/phase2.rs
++++ b/crates/plyrecall-lab/src/phase2.rs
+@@ -197,6 +197,7 @@ impl Scenario {
+ #[derive(Clone, Debug)]
+ pub struct ExperimentOptions {
+     pub study_window_end: u32,
++    pub public_goal_weights: Vec<u32>,
+     pub secondary_horizons: Vec<u32>,
+     pub action_deadlines: Vec<Option<u32>>,
+     pub initial_practiced: Vec<KnowledgeId>,
+@@ -208,6 +209,7 @@ impl ExperimentOptions {
+     pub fn for_scenario(s: &Scenario) -> Self {
+         Self {
+             study_window_end: s.horizon,
++            public_goal_weights: vec![],
+             secondary_horizons: vec![],
+             action_deadlines: vec![None; s.repertoire.actions.len()],
+             initial_practiced: vec![],
+@@ -218,6 +220,9 @@ impl ExperimentOptions {
+     fn validate(&self, s: &Scenario) -> Result<(), String> {
+         if self.study_window_end < s.budget
+             || self.study_window_end > s.horizon
++            || (!self.public_goal_weights.is_empty()
++                && (self.public_goal_weights.len() != s.repertoire.goals.len()
++                    || self.public_goal_weights.iter().all(|&w| w == 0)))
+             || self.max_decisions == 0
+             || self.policy_wall_limit.is_some_and(|d| d.is_zero())
+             || s.interruptions
+@@ -382,6 +387,8 @@ pub fn run_with_options(
+         initialization_ns: wall.elapsed().as_nanos(),
+         ..Timing::default()
+     };
++    let opportunity_total =
++        options.study_window_end - s.interruptions.iter().map(|(a, b)| b - a).sum::<u32>();
+     let mut interval = 0;
+     let mut decision_samples = Vec::new();
+     let mut stopped = false;
+@@ -427,6 +434,11 @@ pub fn run_with_options(
+             horizon: s.horizon,
+             session_remaining: session_end - now,
+             study_window_end: options.study_window_end,
++            opportunity_elapsed: now - interrupted,
++            opportunity_total,
++            forecast_horizon: s.horizon,
++            study_interruptions: &s.interruptions,
++            public_goal_weights: &options.public_goal_weights,
+             secondary_horizons: &options.secondary_horizons,
+             action_deadlines: &options.action_deadlines,
+             initial_practiced: &options.initial_practiced,
+@@ -609,3 +621,5 @@ pub mod fixtures;
+ pub mod identity;
+ 
+ pub mod wire;
++
++pub mod matrix;
+diff --git a/crates/plyrecall-lab/src/phase2/matrix.rs b/crates/plyrecall-lab/src/phase2/matrix.rs
+new file mode 100644
+index 0000000..54c91f2
+--- /dev/null
++++ b/crates/plyrecall-lab/src/phase2/matrix.rs
+@@ -0,0 +1,383 @@
++//! Frozen exploratory graph generators and candidate factory. No evaluator seed is policy input.
++use super::*;
++use crate::{
++    opponents::{self, RouteDistribution, RouteLaw},
++    reference_environments::{Environment as Memory, Family},
++    reference_external::ModelReference,
++};
++use plyrecall::{
++    adaptive::{Config, Family as HFamily},
++    adaptive_temporal::{TemporalFamily, TemporalScheduler},
++    reference::{GraphGreedy, Kind, Reference},
++};
++use serde::{Deserialize, Serialize};
++
++#[derive(Clone, Debug, Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++pub struct Cell {
++    pub id: String,
++    pub law: String,
++    pub transfer: String,
++    pub route: String,
++    pub graph: String,
++    pub budget: u32,
++    pub study_end: u32,
++    pub probe_offsets: Vec<u32>,
++    pub stress_clusters: u32,
++    pub core_clusters: u32,
++    #[serde(default)]
++    pub sessions: Vec<[u32; 2]>,
++    #[serde(default = "default_size")]
++    pub size: u32,
++    #[serde(default)]
++    pub exposure: bool,
++}
++fn default_size() -> u32 {
++    100
++}
++#[derive(Clone, Debug, Deserialize, Serialize)]
++#[serde(deny_unknown_fields)]
++pub struct Candidate {
++    pub id: String,
++    pub algorithm: String,
++    pub parameter: f64,
++    pub due_or_fill: bool,
++    pub reference: bool,
++    pub flat_only: bool,
++    pub linux_only: bool,
++}
++impl Candidate {
++    pub fn eligible(&self, s: &Scenario, linux: bool) -> bool {
++        (!self.linux_only || linux)
++            && (!self.flat_only || (!s.capabilities().graph && !s.capabilities().exposure))
++    }
++}
++fn push_edge(r: &mut Repertoire, from: u32, to: u32, k: Option<u32>) -> u32 {
++    let i = r.edges.len() as u32;
++    r.edges.push(Edge {
++        from,
++        to,
++        knowledge: k.map(KnowledgeId),
++    });
++    i
++}
++fn node(r: &mut Repertoire) -> u32 {
++    let n = r.nodes;
++    r.nodes += 1;
++    n
++}
++fn path(r: &mut Repertoire, edges: Vec<u32>) -> PathId {
++    let mut seen = BTreeSet::new();
++    let knowledge = edges
++        .iter()
++        .filter_map(|&i| r.edges[i as usize].knowledge)
++        .filter(|&k| seen.insert(k))
++        .collect();
++    let id = PathId(r.paths.len() as u32);
++    r.paths.push(Path { edges, knowledge });
++    id
++}
++fn action(r: &mut Repertoire, p: PathId, prerequisites: Vec<KnowledgeId>, exposure: bool) {
++    let n = r.paths[p.index()].knowledge.len() as u32;
++    let min = Cost {
++        retrieval_or_exposure: 2 * n,
++        navigation: 1,
++        entry: 1,
++        feedback: 1,
++        accessibility: 1,
++    };
++    let max = Cost {
++        retrieval_or_exposure: 3 * n,
++        ..min
++    };
++    r.actions.push(Action {
++        path: p,
++        kind: PracticeKind::Retrieval,
++        prerequisites: prerequisites.clone(),
++        cost: CostBounds {
++            minimum: min,
++            maximum: max,
++        },
++    });
++    if exposure {
++        r.actions.push(Action {
++            path: p,
++            kind: PracticeKind::Exposure,
++            prerequisites,
++            cost: CostBounds {
++                minimum: min,
++                maximum: max,
++            },
++        });
++    }
++}
++pub fn build(c: &Cell) -> Result<(Scenario, ExperimentOptions, RouteLaw), String> {
++    let n = c.size;
++    if !(2..=10000).contains(&n) || c.probe_offsets != [86400, 604800, 2592000] {
++        return Err("cell extent or probe protocol".into());
++    }
++    let mut r = Repertoire {
++        nodes: 1,
++        root: 0,
++        knowledge_count: n,
++        edges: vec![],
++        paths: vec![],
++        actions: vec![],
++        goals: vec![],
++    };
++    match c.graph.as_str() {
++        "disconnected" => {
++            // Disjoint knowledge components joined only by a synthetic root.
++            for k in 0..n {
++                let b = node(&mut r);
++                let e = push_edge(&mut r, 0, b, Some(k));
++                let p = path(&mut r, vec![e]);
++                action(&mut r, p, vec![], c.exposure);
++                r.goals.push(p);
++            }
++        }
++        "chain" => {
++            let mut at = 0;
++            let mut prefix = vec![];
++            for k in 0..n {
++                let b = node(&mut r);
++                prefix.push(push_edge(&mut r, at, b, Some(k)));
++                at = b;
++                let p = path(&mut r, prefix.clone());
++                action(&mut r, p, vec![], c.exposure);
++                // Explicit stop edges make route endpoints prefix-free.
++                if (k + 1) % (n / 4).max(1) == 0 || k + 1 == n {
++                    let end = node(&mut r);
++                    let e = push_edge(&mut r, at, end, None);
++                    let mut goal = prefix.clone();
++                    goal.push(e);
++                    let g = path(&mut r, goal);
++                    r.goals.push(g);
++                }
++            }
++        }
++        "branching" => {
++            let mut k = 0;
++            while k < n {
++                let stem = node(&mut r);
++                let e = push_edge(&mut r, 0, stem, Some(k));
++                let p = path(&mut r, vec![e]);
++                action(&mut r, p, vec![], c.exposure);
++                k += 1;
++                if k == n {
++                    r.goals.push(p);
++                }
++                for _ in 0..9 {
++                    if k == n {
++                        break;
++                    }
++                    let end = node(&mut r);
++                    let f = push_edge(&mut r, stem, end, Some(k));
++                    let p = path(&mut r, vec![e, f]);
++                    action(&mut r, p, vec![], c.exposure);
++                    r.goals.push(p);
++                    k += 1;
++                }
++            }
++        }
++        "convergent" => {
++            let a = node(&mut r);
++            let end = node(&mut r);
++            let e = push_edge(&mut r, 0, a, Some(0));
++            for k in 1..n {
++                let b = node(&mut r);
++                let f = push_edge(&mut r, a, b, Some(k));
++                let g = push_edge(&mut r, b, end, Some(0));
++                let p = path(&mut r, vec![e, f, g]);
++                action(&mut r, p, vec![], c.exposure);
++                r.goals.push(p);
++            }
++        }
++        "complementary" => {
++            let mut k = 0;
++            while k < n {
++                let a = node(&mut r);
++                let e = push_edge(&mut r, 0, a, Some(k));
++                let p = path(&mut r, vec![e]);
++                action(&mut r, p, vec![], c.exposure);
++                if k + 1 == n {
++                    r.goals.push(p);
++                    break;
++                }
++                let b = node(&mut r);
++                let f = push_edge(&mut r, 0, b, Some(k + 1));
++                let q = path(&mut r, vec![f]);
++                action(&mut r, q, vec![KnowledgeId(k)], c.exposure);
++                let end = node(&mut r);
++                let g = push_edge(&mut r, a, end, Some(k + 1));
++                let goal = path(&mut r, vec![e, g]);
++                r.goals.push(goal);
++                k += 2;
++            }
++        }
++        _ => return Err("unknown topology".into()),
++    }
++    let gaps = if c.sessions.is_empty() {
++        vec![(900, 960), (2100, 2160)]
++    } else {
++        let mut gaps = vec![];
++        let mut at = 0;
++        for &[a, b] in &c.sessions {
++            if a < at || b <= a || b > c.study_end {
++                return Err("invalid session list".into());
++            }
++            if at < a {
++                gaps.push((at, a));
++            }
++            at = b;
++        }
++        if at < c.study_end {
++            gaps.push((at, c.study_end));
++        }
++        gaps
++    };
++    let s = Scenario {
++        repertoire: r,
++        budget: c.budget,
++        horizon: c.study_end + 604800,
++        interruptions: gaps,
++    };
++    s.validate()?;
++    let mut options = ExperimentOptions::for_scenario(&s);
++    options.study_window_end = c.study_end;
++    options.secondary_horizons = vec![c.study_end + 86400, c.study_end + 2592000];
++    options.max_decisions = u64::from(c.study_end);
++    options.policy_wall_limit = Some(Duration::from_secs(if n > 500 { 300 } else { 60 }));
++    // Some action deadlines on the complementary graph are explicit public limits.
++    if c.graph == "complementary" {
++        for (i, d) in options.action_deadlines.iter_mut().enumerate() {
++            if i % 7 == 1 {
++                *d = Some(c.study_end / 2);
++            }
++        }
++    }
++    let r = &s.repertoire;
++    // Public estimate from a frozen nonuniform edge law. Independent of true route.
++    let mut totals = vec![0u64; r.nodes as usize];
++    let masses: Vec<_> = r
++        .edges
++        .iter()
++        .enumerate()
++        .map(|(i, e)| {
++            let w = 1 + (i % 7) as u64;
++            totals[e.from as usize] += w;
++            w
++        })
++        .collect();
++    let probs: Vec<_> = r
++        .edges
++        .iter()
++        .zip(masses)
++        .map(|(e, w)| w as f64 / totals[e.from as usize] as f64)
++        .collect();
++    let public = opponents::goal_routes(r, &probs)?;
++    options.public_goal_weights = public.weights().to_vec();
++    let _ = opponents::public_relevance(
++        r,
++        &probs,
++        r.paths.iter().map(|p| p.edges.len()).max().unwrap_or(1),
++    )?;
++    let g = r.goals.len();
++    let denom = (g as f64) * (g as f64 + 1.) / 2.;
++    let stable = RouteDistribution::from_disjoint_probabilities(
++        &(0..g).map(|i| (g - i) as f64 / denom).collect::<Vec<_>>(),
++    )?;
++    let shift = match c.route.as_str() {
++        "stable" => None,
++        "shifted" => Some((
++            c.study_end + 1,
++            RouteDistribution::from_disjoint_probabilities(
++                &(0..g).map(|i| (i + 1) as f64 / denom).collect::<Vec<_>>(),
++            )?,
++        )),
++        _ => return Err("invalid route regime".into()),
++    };
++    Ok((s, options, RouteLaw { stable, shift }))
++}
++fn native(name: &str) -> Option<Kind> {
++    Some(match name {
++        "random" => Kind::Random,
++        "sequential" => Kind::Sequential,
++        "round-robin" => Kind::RoundRobin,
++        "fixed" => Kind::Fixed,
++        "leitner" => Kind::Leitner,
++        "sm2" => Kind::Sm2,
++        "hlr" => Kind::Hlr,
++        "bayesian" => Kind::Bayesian,
++        "greedy" => Kind::Greedy,
++        _ => return None,
++    })
++}
++pub fn policy(
++    c: &Candidate,
++    s: &Scenario,
++    o: &ExperimentOptions,
++    policy_seed: u64,
++    python: &str,
++) -> Result<Box<dyn Policy>, String> {
++    let n = s.repertoire.knowledge_count;
++    if let Some(k) = native(&c.algorithm) {
++        let p = Reference::new(k, n, c.parameter, policy_seed)?;
++        return Ok(Box::new(if c.due_or_fill {
++            p.with_due_or_fill()
++        } else {
++            p
++        }));
++    }
++    Ok(match c.algorithm.as_str() {
++        "fsrs6-floor" | "fsrs6-round" | "fsrs7" | "ebisu" => {
++            let p = ModelReference::new(&c.algorithm, n, c.parameter, python)?;
++            Box::new(if c.due_or_fill {
++                p.with_due_or_fill()
++            } else {
++                p
++            })
++        }
++        "graph-weighted" => Box::new(GraphGreedy(true)),
++        "graph-oblivious" => Box::new(GraphGreedy(false)),
++        "h3-item" | "h3-graph" | "h3-opponent" | "h3-robust" => {
++            let f = match c.algorithm.as_str() {
++                "h3-item" => TemporalFamily::Item,
++                "h3-graph" => TemporalFamily::Graph,
++                "h3-opponent" => TemporalFamily::Opponent,
++                _ => TemporalFamily::Robust,
++            };
++            let mut config = Config::new(HFamily::ItemGain);
++            config.time_unit_seconds = 3600;
++            Box::new(TemporalScheduler::new(
++                f,
++                config,
++                Some(o.public_goal_weights.clone()),
++            ))
++        }
++        _ => return Err("unknown candidate".into()),
++    })
++}
++pub fn learner(c: &Cell, seed: u64) -> Result<Box<dyn Learner>, String> {
++    let f = match c.law.as_str() {
++        "exponential" => Family::Exponential,
++        "nonexponential-history-sensitive" => Family::FsrsInspired,
++        "null" => Family::Null,
++        "adversarial" => return Ok(Box::new(fixtures::Synthetic::new(c.size, 3))),
++        _ => return Err("invalid law".into()),
++    };
++    Ok(Box::new(
++        Memory::new(f, c.size, 1., 0., 0.2, seed, false)?.with_initial_recall(0.2)?,
++    ))
++}
++pub fn transfer(c: &Cell) -> Result<fixtures::Adjacent, String> {
++    Ok(fixtures::Adjacent {
++        items: c.size,
++        effect: match c.transfer.as_str() {
++            "negative" => -500000,
++            "zero" => 0,
++            "positive" => 500000,
++            _ => return Err("invalid transfer".into()),
++        },
++    })
++}
+diff --git a/crates/plyrecall-lab/src/phase2/wire.rs b/crates/plyrecall-lab/src/phase2/wire.rs
+index bb6f851..b68272e 100644
+--- a/crates/plyrecall-lab/src/phase2/wire.rs
++++ b/crates/plyrecall-lab/src/phase2/wire.rs
+@@ -24,7 +24,7 @@ pub fn public_payload(v: &PublicView<'_>) -> Value {
+     json!({"api_version":API_VERSION,
+         "now":v.now,"remaining_budget":v.remaining_budget,"horizon":v.horizon,
+         "session_remaining":v.session_remaining,"study_window_end":v.study_window_end,
+-        "secondary_horizons":v.secondary_horizons,"action_deadlines":v.action_deadlines,
++        "opportunity_elapsed":v.opportunity_elapsed,"opportunity_total":v.opportunity_total,"forecast_horizon":v.forecast_horizon,"study_interruptions":v.study_interruptions,"public_goal_weights":v.public_goal_weights,"secondary_horizons":v.secondary_horizons,"action_deadlines":v.action_deadlines,
+         "initial_practiced":ids(v.initial_practiced),
+         "available":v.available.iter().map(|a|a.0).collect::<Vec<_>>(),
+         "repertoire":{"nodes":r.nodes,"root":r.root,"knowledge_count":r.knowledge_count,
+diff --git a/crates/plyrecall-lab/src/reference_external.rs b/crates/plyrecall-lab/src/reference_external.rs
+index db4f9f9..c333e30 100644
+--- a/crates/plyrecall-lab/src/reference_external.rs
++++ b/crates/plyrecall-lab/src/reference_external.rs
+@@ -17,6 +17,8 @@ struct Snapshot {
+     retention: f64,
+     items: Vec<Item>,
+     consumed: usize,
++    #[serde(default)]
++    due_or_fill: bool,
+ }
+ pub struct ModelReference {
+     snapshot: Snapshot,
+@@ -67,10 +69,15 @@ impl ModelReference {
+                     n as usize
+                 ],
+                 consumed: 0,
++                due_or_fill: false,
+             },
+             bridge: Self::launch(name, p, python)?,
+         })
+     }
++    pub fn with_due_or_fill(mut self) -> Self {
++        self.snapshot.due_or_fill = true;
++        self
++    }
+     pub fn update(&mut self, i: u32, start: u32, end: u32, recalled: bool) -> Result<(), String> {
+         let s = self
+             .snapshot
+@@ -135,7 +142,7 @@ impl ModelReference {
+             return Ok(Choice::Stop);
+         };
+         let d = self.snapshot.items[i as usize].due;
+-        Ok(if d > now {
++        Ok(if d > now && !self.snapshot.due_or_fill {
+             Choice::Wait(d - now)
+         } else {
+             Choice::Review(i)
+@@ -151,7 +158,11 @@ impl plyrecall::research::Policy for ModelReference {
+                 "fsrs6-round" => "fsrs6-round-due-v1",
+                 _ => "fsrs7-fractional-due-v1",
+             },
+-            version: "1.0.0",
++            version: if self.snapshot.due_or_fill {
++                "1.1.0-due-or-fill"
++            } else {
++                "1.1.0"
++            },
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -198,7 +209,7 @@ impl plyrecall::research::Policy for ModelReference {
+         actions.dedup_by_key(|x| x.0);
+         let ids: Vec<_> = actions.iter().map(|x| x.0).collect();
+         if ids.is_empty() {
+-            return Ok(if v.session_remaining < v.horizon - v.now {
++            return Ok(if v.session_remaining < v.study_window_end - v.now {
+                 Decision::Wait(v.session_remaining)
+             } else {
+                 Decision::Stop
+diff --git a/crates/plyrecall-lab/tests/final_phase2.rs b/crates/plyrecall-lab/tests/final_phase2.rs
+new file mode 100644
+index 0000000..aa14547
+--- /dev/null
++++ b/crates/plyrecall-lab/tests/final_phase2.rs
+@@ -0,0 +1,221 @@
++use plyrecall::{
++    adaptive::{Config, Family},
++    adaptive_temporal::{TemporalFamily, TemporalScheduler},
++    reference::{Kind, Reference},
++    research::*,
++};
++use plyrecall_lab::phase2::{
++    self,
++    fixtures::{Adjacent, Reach, Synthetic, Variable, scenario},
++    matrix,
++    wire::public_payload,
++};
++
++#[test]
++fn cadence_uses_opportunity_not_delayed_assessment() {
++    let s = scenario("independent", 3, 600, 3600, false, false, false).unwrap();
++    let available = [ActionId(0), ActionId(1), ActionId(2)];
++    let deadlines = [None; 3];
++    let cost = s.repertoire.actions[0].cost.minimum;
++    assert_eq!(cost.total(), Some(6));
++    let history = [Observation {
++        action: ActionId(0),
++        started: 0,
++        completed: 6,
++        cost,
++        answers: vec![Answer {
++            knowledge: KnowledgeId(0),
++            recalled: Some(true),
++        }],
++    }];
++    let view = |total, elapsed, remaining, now, window| PublicView {
++        repertoire: &s.repertoire,
++        available: &available,
++        history: &history,
++        now,
++        remaining_budget: 594,
++        horizon: window + 604800,
++        session_remaining: remaining,
++        study_window_end: window,
++        opportunity_total: total,
++        opportunity_elapsed: elapsed,
++        forecast_horizon: window + 604800,
++        study_interruptions: &[],
++        public_goal_weights: &[],
++        secondary_horizons: &[],
++        action_deadlines: &deadlines,
++        initial_practiced: &[],
++    };
++    for f in [
++        TemporalFamily::Item,
++        TemporalFamily::Graph,
++        TemporalFamily::Opponent,
++        TemporalFamily::Robust,
++    ] {
++        let mut c = Config::new(Family::ItemGain);
++        c.time_unit_seconds = 3600;
++        let mut p = TemporalScheduler::new(f, c, None);
++        assert_eq!(
++            p.choose(view(3600, 6, 3594, 6, 3600)).unwrap(),
++            Decision::Wait(30)
++        );
++        let bytes = p.checkpoint();
++        let mut restored = TemporalScheduler::restore(f, c, None, bytes).unwrap();
++        assert_eq!(
++            restored.choose(view(3600, 6, 10, 6, 3600)).unwrap(),
++            Decision::Wait(10)
++        );
++        let mut p = TemporalScheduler::new(f, c, None);
++        assert!(matches!(
++            p.choose(view(600, 60, 60, 86400, 9 * 86400 + 60)).unwrap(),
++            Decision::Practice(_)
++        ));
++    }
++    let mut f = Reference::new(Kind::RoundRobin, 3, 0.5, 7).unwrap();
++    assert!(
++        matches!(f.choose(view(3600,6,3594,6,3600)).unwrap(),Decision::Wait(n) if n>0 && n<100)
++    );
++}
++#[test]
++fn due_only_and_fill_are_distinct() {
++    let s = scenario("independent", 1, 30, 3600, false, false, false).unwrap();
++    let cost = s.repertoire.actions[0].cost.minimum;
++    let history = [Observation {
++        action: ActionId(0),
++        started: 0,
++        completed: 6,
++        cost,
++        answers: vec![Answer {
++            knowledge: KnowledgeId(0),
++            recalled: Some(true),
++        }],
++    }];
++    let view = || PublicView {
++        repertoire: &s.repertoire,
++        available: &[ActionId(0)],
++        history: &history,
++        now: 6,
++        remaining_budget: 24,
++        horizon: 608400,
++        session_remaining: 3594,
++        study_window_end: 3600,
++        opportunity_total: 3600,
++        opportunity_elapsed: 6,
++        forecast_horizon: 608400,
++        study_interruptions: &[],
++        public_goal_weights: &[],
++        secondary_horizons: &[],
++        action_deadlines: &[None],
++        initial_practiced: &[],
++    };
++    let mut a = Reference::new(Kind::Sm2, 1, 0.5, 1).unwrap();
++    let mut b = Reference::new(Kind::Sm2, 1, 0.5, 1)
++        .unwrap()
++        .with_due_or_fill();
++    assert_ne!(a.identity(), b.identity());
++    assert_eq!(a.choose(view()).unwrap(), Decision::Wait(3594));
++    assert_eq!(b.choose(view()).unwrap(), Decision::Practice(ActionId(0)));
++}
++struct Mutant(Decision);
++impl Policy for Mutant {
++    fn identity(&self) -> Version {
++        Version {
++            id: "control-mutant",
++            version: "1",
++        }
++    }
++    fn capabilities(&self) -> Capabilities {
++        Capabilities::ALL
++    }
++    fn choose(&mut self, _: PublicView<'_>) -> Result<Decision, String> {
++        Ok(self.0)
++    }
++}
++#[test]
++fn reject_duplicate_free_exposure_invalid_wait_and_hidden_state() {
++    let s = scenario("independent", 2, 12, 60, false, true, false).unwrap();
++    let mut invalid = s.clone();
++    invalid.repertoire.paths[0].knowledge.push(KnowledgeId(0));
++    assert!(invalid.validate().is_err());
++    let mut invalid = s.clone();
++    invalid.repertoire.actions[1].cost = CostBounds {
++        minimum: Cost::default(),
++        maximum: Cost::default(),
++    };
++    assert!(invalid.validate().is_err());
++    for d in [Decision::Wait(0), Decision::Practice(ActionId(999))] {
++        let mut learner = Synthetic::new(2, 2);
++        assert!(
++            phase2::run(
++                &s,
++                &mut Mutant(d),
++                phase2::Environment {
++                    learner: &mut learner,
++                    transfer: &Adjacent {
++                        items: 2,
++                        effect: 0
++                    },
++                    opponent: &Reach(0),
++                    cost: &Variable
++                },
++                1
++            )
++            .is_err()
++        );
++    }
++    let mut learner = Synthetic::new(2, 2);
++    let (out, _) = phase2::run(
++        &s,
++        &mut Mutant(Decision::Practice(ActionId(1))),
++        phase2::Environment {
++            learner: &mut learner,
++            transfer: &Adjacent {
++                items: 2,
++                effect: 0,
++            },
++            opponent: &Reach(0),
++            cost: &Variable,
++        },
++        1,
++    )
++    .unwrap();
++    assert_eq!(out.actual.total(), Some(12));
++    assert!(
++        out.observations
++            .iter()
++            .all(|o| o.answers.iter().all(|a| a.recalled.is_none()))
++    );
++    let v = PublicView {
++        repertoire: &s.repertoire,
++        available: &[ActionId(1)],
++        history: &out.observations,
++        now: 12,
++        remaining_budget: 0,
++        horizon: 60,
++        session_remaining: 48,
++        study_window_end: 60,
++        opportunity_total: 60,
++        opportunity_elapsed: 12,
++        forecast_horizon: 60,
++        study_interruptions: &[],
++        public_goal_weights: &[],
++        secondary_horizons: &[],
++        action_deadlines: &[None; 4],
++        initial_practiced: &[],
++    };
++    let value = public_payload(&v);
++    for hidden in [
++        "private_seed",
++        "learner",
++        "probability",
++        "private_route_weights",
++        "future_responses",
++        "trajectory",
++    ] {
++        assert!(value.get(hidden).is_none());
++    }
++    let mut cell:matrix::Cell=serde_json::from_value(serde_json::json!({"id":"self-model-mutant","law":"h3-item","transfer":"zero","route":"stable","graph":"disconnected","budget":30,"study_end":3600,"probe_offsets":[86400,604800,2592000],"stress_clusters":1,"core_clusters":0,"size":2})).unwrap();
++    assert!(matrix::learner(&cell, 7).is_err());
++    cell.law = "null".into();
++    assert!(matrix::learner(&cell, 7).is_ok());
++}
+diff --git a/crates/plyrecall-lab/tests/h_adaptive.rs b/crates/plyrecall-lab/tests/h_adaptive.rs
+index 4941525..0878163 100644
+--- a/crates/plyrecall-lab/tests/h_adaptive.rs
++++ b/crates/plyrecall-lab/tests/h_adaptive.rs
+@@ -87,6 +87,15 @@ fn replay_verified_checkpoint_and_exposure_without_fabricating_retrieval() {
+         remaining_budget: 24,
+         horizon: 60,
+         session_remaining: 54,
++        study_window_end: 60,
++        forecast_horizon: 60,
++        opportunity_total: 60,
++        opportunity_elapsed: 0,
++        study_interruptions: &[],
++        public_goal_weights: &[],
++        secondary_horizons: &[],
++        action_deadlines: &[],
++        initial_practiced: &[],
+     };
+     let c = Config::new(Family::RobustRegret);
+     let mut a = Scheduler::new(c, None);
+@@ -122,6 +131,15 @@ fn candidate_limit_preserves_feasibility_at_scale() {
+             remaining_budget: 30,
+             horizon: 80,
+             session_remaining: 80,
++            study_window_end: 80,
++            forecast_horizon: 80,
++            opportunity_total: 80,
++            opportunity_elapsed: 0,
++            study_interruptions: &[],
++            public_goal_weights: &[],
++            secondary_horizons: &[],
++            action_deadlines: &[],
++            initial_practiced: &[],
+         })
+         .unwrap();
+     assert!(matches!(d,Decision::Practice(a) if available[..2].contains(&a)));
+diff --git a/crates/plyrecall-lab/tests/h_temporal.rs b/crates/plyrecall-lab/tests/h_temporal.rs
+index 27c667b..6deed0c 100644
+--- a/crates/plyrecall-lab/tests/h_temporal.rs
++++ b/crates/plyrecall-lab/tests/h_temporal.rs
+@@ -40,6 +40,15 @@ fn cadence_restore_replays_after_wait_and_at_session_boundary() {
+                 remaining_budget: 30,
+                 horizon: 86_400,
+                 session_remaining: 86_400,
++                study_window_end: 86_400,
++                forecast_horizon: 86_400,
++                opportunity_total: 86_400,
++                opportunity_elapsed: 0,
++                study_interruptions: &[],
++                public_goal_weights: &[],
++                secondary_horizons: &[],
++                action_deadlines: &[],
++                initial_practiced: &[],
+             })
+             .unwrap();
+         assert!(matches!(first, Decision::Practice(_)));
+@@ -52,6 +61,15 @@ fn cadence_restore_replays_after_wait_and_at_session_boundary() {
+             remaining_budget: 30 - end,
+             horizon: 86_400,
+             session_remaining: 10,
++            study_window_end: 86_400,
++            forecast_horizon: 86_400,
++            opportunity_total: 86_400,
++            opportunity_elapsed: now,
++            study_interruptions: &[],
++            public_goal_weights: &[],
++            secondary_horizons: &[],
++            action_deadlines: &[],
++            initial_practiced: &[],
+         };
+         assert_eq!(p.choose(view()).unwrap(), Decision::Wait(10));
+         let bytes = p.checkpoint();
+@@ -66,6 +84,15 @@ fn cadence_restore_replays_after_wait_and_at_session_boundary() {
+             remaining_budget: 30 - end,
+             horizon: 86_400,
+             session_remaining: 86_400 - later,
++            study_window_end: 86_400,
++            forecast_horizon: 86_400,
++            opportunity_total: 86_400,
++            opportunity_elapsed: later,
++            study_interruptions: &[],
++            public_goal_weights: &[],
++            secondary_horizons: &[],
++            action_deadlines: &[],
++            initial_practiced: &[],
+         };
+         assert_eq!(p.choose(view()).unwrap(), restored.choose(view()).unwrap());
+         assert_eq!(p.checkpoint(), restored.checkpoint());
+diff --git a/crates/plyrecall/Cargo.toml b/crates/plyrecall/Cargo.toml
+index ddacb1c..609a7de 100644
+--- a/crates/plyrecall/Cargo.toml
++++ b/crates/plyrecall/Cargo.toml
+@@ -4,3 +4,14 @@ version = "0.0.1"
+ edition = "2024"
+ rust-version = "1.97.1"
+ publish = false
++
++[features]
++chessdb = ["dep:chessdb", "dep:gigachess"]
++
++[dependencies]
++chessdb = {version = "=0.3.0", optional = true, default-features = false}
++gigachess = {version = "=0.5.1", optional = true, default-features = false}
++serde = { version = "1.0", features = ["derive"] }
++
++[dev-dependencies]
++serde_json = { version = "1.0", features = ["float_roundtrip"] }
+diff --git a/crates/plyrecall/src/adaptive.rs b/crates/plyrecall/src/adaptive.rs
+index ff686e7..bf93b4f 100644
+--- a/crates/plyrecall/src/adaptive.rs
++++ b/crates/plyrecall/src/adaptive.rs
+@@ -378,7 +378,7 @@ impl Scheduler {
+                         v.repertoire.actions[a].kind,
+                         start,
+                         end,
+-                        v.horizon,
++                        v.forecast_horizon,
+                         model,
+                         self.config.time_unit_seconds,
+                     ),
+@@ -399,7 +399,7 @@ impl Policy for Scheduler {
+     fn identity(&self) -> Version {
+         Version {
+             id: self.config.family.id(),
+-            version: "2.0.0",
++            version: "2.1.0",
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -412,12 +412,12 @@ impl Policy for Scheduler {
+             // there is remaining time and any action could fit the remaining budget.
+             let after = v.now.saturating_add(v.session_remaining);
+             if v.session_remaining > 0
+-                && after < v.horizon
++                && after < v.study_window_end
+                 && v.repertoire.actions.iter().any(|a| {
+                     a.cost
+                         .maximum
+                         .total()
+-                        .is_some_and(|c| c <= v.remaining_budget && c <= v.horizon - after)
++                        .is_some_and(|c| c <= v.remaining_budget && c <= v.study_window_end - after)
+                 })
+             {
+                 return Ok(Decision::Wait(v.session_remaining));
+@@ -428,7 +428,10 @@ impl Policy for Scheduler {
+         let family = self.config.family;
+         if family == Family::Paced {
+             let reserve = v.remaining_budget.saturating_mul(2);
+-            let slack = v.horizon.saturating_sub(v.now).saturating_sub(reserve);
++            let slack = v
++                .study_window_end
++                .saturating_sub(v.now)
++                .saturating_sub(reserve);
+             // Require two completed observations before considering a later session.
+             if slack > 0 && self.state.consumed >= 2 && v.session_remaining > reserve {
+                 let delay = slack.min(v.session_remaining - reserve);
+@@ -454,7 +457,7 @@ impl Policy for Scheduler {
+                 self.state
+                     .items
+                     .iter()
+-                    .map(|&x| predict(x, v.horizon, m, self.config.time_unit_seconds))
++                    .map(|&x| predict(x, v.forecast_horizon, m, self.config.time_unit_seconds))
+                     .collect()
+             })
+             .collect();
+@@ -465,7 +468,7 @@ impl Policy for Scheduler {
+             let cost = Self::cost(&v, a)?;
+             if cost > v.remaining_budget
+                 || cost > v.session_remaining
+-                || v.now.saturating_add(cost) > v.horizon
++                || v.now.saturating_add(cost) > v.study_window_end
+             {
+                 return Err("infeasible public action".into());
+             }
+@@ -557,7 +560,7 @@ impl Policy for Scheduler {
+                     let c = ca.saturating_add(cb);
+                     if c > v.remaining_budget
+                         || c > v.session_remaining
+-                        || v.now.saturating_add(c) > v.horizon
++                        || v.now.saturating_add(c) > v.study_window_end
+                     {
+                         continue;
+                     }
+diff --git a/crates/plyrecall/src/adaptive_temporal.rs b/crates/plyrecall/src/adaptive_temporal.rs
+index 67ee8b1..65a5907 100644
+--- a/crates/plyrecall/src/adaptive_temporal.rs
++++ b/crates/plyrecall/src/adaptive_temporal.rs
+@@ -63,7 +63,7 @@ impl Policy for TemporalScheduler {
+     fn identity(&self) -> Version {
+         Version {
+             id: self.family.id(),
+-            version: "3.0.0",
++            version: "3.1.0",
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -81,11 +81,11 @@ impl Policy for TemporalScheduler {
+                 if budget == 0 {
+                     return Ok(Decision::Stop);
+                 }
+-                self.allocation = Some((budget, v.horizon));
+-                (budget, v.horizon)
++                self.allocation = Some((budget, v.opportunity_total));
++                (budget, v.opportunity_total)
+             }
+         };
+-        if v.horizon != horizon || v.remaining_budget > budget {
++        if v.opportunity_total != horizon || v.remaining_budget > budget {
+             return Err("cadence allocation changed".into());
+         }
+         if v.available.is_empty() {
+@@ -94,8 +94,8 @@ impl Policy for TemporalScheduler {
+         let spent = budget - v.remaining_budget;
+         let slack = horizon.saturating_sub(budget);
+         let due = (u64::from(spent) * u64::from(horizon) / u64::from(budget)) as u32;
+-        if v.now < due {
+-            let wait = (due - v.now).min(v.session_remaining);
++        if v.opportunity_elapsed < due {
++            let wait = (due - v.opportunity_elapsed).min(v.session_remaining);
+             if wait > 0 {
+                 return Ok(Decision::Wait(wait));
+             }
+@@ -112,9 +112,9 @@ impl Policy for TemporalScheduler {
+         let probe = v
+             .now
+             .saturating_add(max_cost.max(interval.saturating_mul(2)))
+-            .min(horizon);
++            .min(v.study_window_end);
+         self.inner.choose(PublicView {
+-            horizon: probe,
++            forecast_horizon: probe,
+             ..v
+         })
+     }
+diff --git a/crates/plyrecall/src/lib.rs b/crates/plyrecall/src/lib.rs
+index 4ed21e7..3b7228f 100644
+--- a/crates/plyrecall/src/lib.rs
++++ b/crates/plyrecall/src/lib.rs
+@@ -24,3 +24,12 @@ mod tests {
+ }
+ 
+ pub mod research;
++
++pub mod adaptive;
++pub mod adaptive_temporal;
++#[cfg(feature = "chessdb")]
++pub mod chessdb_adapter;
++pub mod opponent;
++pub mod optimization;
++pub mod reach;
++pub mod reference;
+diff --git a/crates/plyrecall/src/optimization/phase2.rs b/crates/plyrecall/src/optimization/phase2.rs
+index 9fb3523..aff96b1 100644
+--- a/crates/plyrecall/src/optimization/phase2.rs
++++ b/crates/plyrecall/src/optimization/phase2.rs
+@@ -21,12 +21,15 @@ pub struct PublicPlan {
+ /// Initial credit means observable prior practice, not successful recall.
+ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'static str> {
+     let r = view.repertoire;
+-    if goal_values.len() != r.goals.len() || view.now > view.horizon {
++    if goal_values.len() != r.goals.len()
++        || view.action_deadlines.len() != r.actions.len()
++        || view.now > view.study_window_end
++    {
+         return Err("invalid public planning input");
+     }
+     let budget = view
+         .remaining_budget
+-        .min(view.horizon - view.now)
++        .min(view.study_window_end - view.now)
+         .min(view.session_remaining);
+     let path = |i: usize| {
+         r.paths
+@@ -35,14 +38,17 @@ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'
+             .ok_or("unknown public path")
+     };
+     let initial = unique_path_credit(
+-        view.history
+-            .iter()
+-            .flat_map(|o| o.answers.iter().map(|a| a.knowledge.0)),
++        view.initial_practiced.iter().map(|k| k.0).chain(
++            view.history
++                .iter()
++                .flat_map(|o| o.answers.iter().map(|a| a.knowledge.0)),
++        ),
+     );
+     let actions = r
+         .actions
+         .iter()
+-        .map(|a| {
++        .enumerate()
++        .map(|(i, a)| {
+             if !a.cost.valid() {
+                 return Err("invalid public cost bounds");
+             }
+@@ -50,7 +56,7 @@ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'
+                 credits: path(a.path.index())?,
+                 prerequisites: unique_path_credit(a.prerequisites.iter().map(|k| k.0)),
+                 cost: a.cost.maximum.total().ok_or("invalid cost total")?,
+-                deadline: None,
++                deadline: view.action_deadlines[i].map(|d| d.saturating_sub(view.now)),
+             })
+         })
+         .collect::<Result<Vec<_>, _>>()?;
+@@ -87,6 +93,7 @@ pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'
+     }
+     for (i, a) in problem.actions.iter().enumerate() {
+         let expected = a.cost <= budget
++            && a.deadline.is_none_or(|d| a.cost <= d)
+             && a.prerequisites
+                 .iter()
+                 .all(|c| problem.initial.binary_search(c).is_ok());
+@@ -122,7 +129,7 @@ pub fn plan(
+         Decision::Practice(id)
+     } else if view.remaining_budget > 0
+         && view.session_remaining > 0
+-        && view.session_remaining < view.horizon - view.now
++        && view.session_remaining < view.study_window_end - view.now
+     {
+         Decision::Wait(view.session_remaining)
+     } else {
+@@ -197,6 +204,15 @@ mod tests {
+             remaining_budget: 6,
+             horizon: 9,
+             session_remaining: 6,
++            study_window_end: 9,
++            forecast_horizon: 9,
++            opportunity_total: 9,
++            opportunity_elapsed: 0,
++            study_interruptions: &[],
++            public_goal_weights: &[],
++            secondary_horizons: &[],
++            action_deadlines: &[None, None],
++            initial_practiced: &[],
+         };
+         let x = plan(&view, &[20], Strategy::Exact { state_limit: 100 }).unwrap();
+         assert_eq!(x.plan.order, vec![0, 1]);
+diff --git a/crates/plyrecall/src/reference.rs b/crates/plyrecall/src/reference.rs
+index 95224e2..7706ef6 100644
+--- a/crates/plyrecall/src/reference.rs
++++ b/crates/plyrecall/src/reference.rs
+@@ -74,6 +74,8 @@ pub struct Reference {
+     last_item: Option<u32>,
+     items: Vec<Item>,
+     weights: [f64; 3],
++    #[serde(default)]
++    due_or_fill: bool,
+ }
+ impl Reference {
+     pub fn new(kind: Kind, items: u32, parameter: f64, policy_seed: u64) -> Result<Self, String> {
+@@ -88,8 +90,13 @@ impl Reference {
+             last_item: None,
+             items: vec![Item::default(); items as usize],
+             weights: [0., 0.55, -0.3],
++            due_or_fill: false,
+         })
+     }
++    pub fn with_due_or_fill(mut self) -> Self {
++        self.due_or_fill = true;
++        self
++    }
+     pub fn state_bytes(&self) -> usize {
+         std::mem::size_of::<Self>() + self.items.capacity() * std::mem::size_of::<Item>()
+     }
+@@ -249,6 +256,15 @@ impl Reference {
+                     .min()
+                     .unwrap();
+                 if earliest > now {
++                    if self.due_or_fill {
++                        return Ok(Choice::Review(
++                            available
++                                .iter()
++                                .map(|&(i, _)| i)
++                                .min_by_key(|&i| (self.items[i as usize].due, i))
++                                .unwrap(),
++                        ));
++                    }
+                     return Ok(Choice::Wait(earliest - now));
+                 }
+                 let score = |(i, c): (u32, u32)| {
+@@ -276,7 +292,7 @@ impl Reference {
+                     .min_by_key(|&i| (self.items[i as usize].due, i))
+                     .unwrap();
+                 let due = self.items[i as usize].due;
+-                if due > now {
++                if due > now && !self.due_or_fill {
+                     return Ok(Choice::Wait(due - now));
+                 }
+                 i
+@@ -311,7 +327,11 @@ impl crate::research::Policy for Reference {
+     fn identity(&self) -> Version {
+         Version {
+             id: self.id(),
+-            version: "1.0.0",
++            version: if self.due_or_fill {
++                "1.1.0-due-or-fill"
++            } else {
++                "1.1.0"
++            },
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -365,7 +385,7 @@ impl crate::research::Policy for Reference {
+         choices.sort_unstable();
+         choices.dedup_by_key(|x| x.0);
+         if choices.is_empty() {
+-            return Ok(if v.session_remaining < v.horizon - v.now {
++            return Ok(if v.session_remaining < v.study_window_end - v.now {
+                 Decision::Wait(v.session_remaining)
+             } else {
+                 Decision::Stop
+@@ -391,14 +411,17 @@ impl crate::research::Policy for Reference {
+             if remaining == 0 && self.kind == Kind::Sequential {
+                 return Ok(Decision::Stop);
+             }
+-            let gap = (f64::from(v.horizon.saturating_sub(last.completed))
++            let last_opportunity = v.opportunity_at(last.completed);
++            let gap = (f64::from(v.opportunity_total.saturating_sub(last_opportunity))
+                 / (capacity.min(remaining).max(1) + 1) as f64
+                 * (self.parameter * 2.))
+                 .round()
+                 .max(1.) as u32;
+-            let next = last.completed.saturating_add(gap);
+-            if next > v.now {
+-                return Ok(Decision::Wait((next - v.now).min(v.session_remaining)));
++            let next = last_opportunity.saturating_add(gap);
++            if next > v.opportunity_elapsed {
++                return Ok(Decision::Wait(
++                    (next - v.opportunity_elapsed).min(v.session_remaining),
++                ));
+             }
+         }
+         Ok(match self.select(v.now, &choices)? {
+@@ -427,7 +450,7 @@ impl crate::research::Policy for GraphGreedy {
+             } else {
+                 "graph-oblivious-age-cost-v1"
+             },
+-            version: "1.0.0",
++            version: "1.1.0",
+         }
+     }
+     fn capabilities(&self) -> Capabilities {
+@@ -435,7 +458,7 @@ impl crate::research::Policy for GraphGreedy {
+     }
+     fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
+         if v.available.is_empty() {
+-            return Ok(if v.session_remaining < v.horizon - v.now {
++            return Ok(if v.session_remaining < v.study_window_end - v.now {
+                 Decision::Wait(v.session_remaining)
+             } else {
+                 Decision::Stop
+@@ -447,9 +470,15 @@ impl crate::research::Policy for GraphGreedy {
+         let mut action_last = vec![None; v.repertoire.actions.len()];
+         let mut importance = vec![1.; n];
+         if self.0 {
+-            for &goal in &v.repertoire.goals {
++            let sum: f64 = v.public_goal_weights.iter().map(|&x| f64::from(x)).sum();
++            for (i, &goal) in v.repertoire.goals.iter().enumerate() {
++                let weight = if sum > 0. {
++                    f64::from(v.public_goal_weights[i]) * v.repertoire.goals.len() as f64 / sum
++                } else {
++                    1.
++                };
+                 for k in &v.repertoire.paths[goal.index()].knowledge {
+-                    importance[k.index()] += 1.;
++                    importance[k.index()] += weight;
+                 }
+             }
+         }
+@@ -462,7 +491,7 @@ impl crate::research::Policy for GraphGreedy {
+         }
+         let mut best = None;
+         let mut earliest = u32::MAX;
+-        let spacing = (v.horizon / 10).clamp(1, 86400);
++        let spacing = (v.opportunity_total / 10).clamp(1, 86400);
+         for &id in v.available {
+             let a = &v.repertoire.actions[id.index()];
+             let p = &v.repertoire.paths[a.path.index()];
+diff --git a/crates/plyrecall/src/research.rs b/crates/plyrecall/src/research.rs
+index ee3940c..ecf39d8 100644
+--- a/crates/plyrecall/src/research.rs
++++ b/crates/plyrecall/src/research.rs
+@@ -1,5 +1,5 @@
+ //! Versioned exploratory scheduler API. No evaluator-owned state in policy views.
+-pub const API_VERSION: &str = "1.1.0";
++pub const API_VERSION: &str = "1.2.0";
+ pub const PROBABILITY_SCALE: u32 = 1_000_000;
+ 
+ macro_rules! id {
+@@ -161,12 +161,31 @@ pub struct PublicView<'a> {
+     pub session_remaining: u32,
+     /// Primary assessment remains horizon; training must finish by this time.
+     pub study_window_end: u32,
++    /// Cumulative seconds in declared study opportunities, excluding interruptions.
++    pub opportunity_elapsed: u32,
++    pub opportunity_total: u32,
++    /// Policy forecast target; assessment horizon is never overwritten.
++    pub forecast_horizon: u32,
++    /// Declared study gaps are public, not future learner responses.
++    pub study_interruptions: &'a [(u32, u32)],
++    /// Same public goal estimates for every policy; empty means unavailable.
++    pub public_goal_weights: &'a [u32],
+     pub secondary_horizons: &'a [u32],
+     /// Inclusive completion deadlines, indexed by action ID.
+     pub action_deadlines: &'a [Option<u32>],
+     /// Observable practice at initial time, not latent mastery.
+     pub initial_practiced: &'a [KnowledgeId],
+ }
++impl PublicView<'_> {
++    pub fn opportunity_at(&self, t: u32) -> u32 {
++        let end = t.min(self.study_window_end);
++        end - self
++            .study_interruptions
++            .iter()
++            .map(|&(a, b)| end.min(b).saturating_sub(a))
++            .sum::<u32>()
++    }
++}
+ pub trait Policy {
+     fn identity(&self) -> Version;
+     fn capabilities(&self) -> Capabilities;

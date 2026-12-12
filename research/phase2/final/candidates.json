@@ -1,0 +1,474 @@
+{
+  "version": "R2-candidate-v1",
+  "status": "proposed freeze; no score authorization",
+  "policies": [
+    {
+      "id": "bayesian/default/original",
+      "algorithm": "bayesian",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "bayesian/default/due-or-fill",
+      "algorithm": "bayesian",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "bayesian/selected/original",
+      "algorithm": "bayesian",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "bayesian/selected/due-or-fill",
+      "algorithm": "bayesian",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "ebisu/default/original",
+      "algorithm": "ebisu",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "ebisu/default/due-or-fill",
+      "algorithm": "ebisu",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "ebisu/selected/original",
+      "algorithm": "ebisu",
+      "parameter": 0.97,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "ebisu/selected/due-or-fill",
+      "algorithm": "ebisu",
+      "parameter": 0.97,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fixed/default/original",
+      "algorithm": "fixed",
+      "parameter": 0.5,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "fixed/default/due-or-fill",
+      "algorithm": "fixed",
+      "parameter": 0.5,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "fixed/selected/original",
+      "algorithm": "fixed",
+      "parameter": 0.875,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "fixed/selected/due-or-fill",
+      "algorithm": "fixed",
+      "parameter": 0.875,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "fsrs6-floor/default/original",
+      "algorithm": "fsrs6-floor",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs6-floor/default/due-or-fill",
+      "algorithm": "fsrs6-floor",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs6-floor/selected/original",
+      "algorithm": "fsrs6-floor",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs6-floor/selected/due-or-fill",
+      "algorithm": "fsrs6-floor",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs6-round/default/original",
+      "algorithm": "fsrs6-round",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs6-round/default/due-or-fill",
+      "algorithm": "fsrs6-round",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs6-round/selected/original",
+      "algorithm": "fsrs6-round",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs6-round/selected/due-or-fill",
+      "algorithm": "fsrs6-round",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs7/default/original",
+      "algorithm": "fsrs7",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs7/default/due-or-fill",
+      "algorithm": "fsrs7",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs7/selected/original",
+      "algorithm": "fsrs7",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "fsrs7/selected/due-or-fill",
+      "algorithm": "fsrs7",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": true
+    },
+    {
+      "id": "greedy/default/original",
+      "algorithm": "greedy",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "greedy/default/due-or-fill",
+      "algorithm": "greedy",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "greedy/selected/original",
+      "algorithm": "greedy",
+      "parameter": 0.97,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "greedy/selected/due-or-fill",
+      "algorithm": "greedy",
+      "parameter": 0.97,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "hlr/default/original",
+      "algorithm": "hlr",
+      "parameter": 0.9,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "hlr/default/due-or-fill",
+      "algorithm": "hlr",
+      "parameter": 0.9,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "hlr/selected/original",
+      "algorithm": "hlr",
+      "parameter": 0.75,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "hlr/selected/due-or-fill",
+      "algorithm": "hlr",
+      "parameter": 0.75,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "leitner/default/original",
+      "algorithm": "leitner",
+      "parameter": 0.5,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "leitner/default/due-or-fill",
+      "algorithm": "leitner",
+      "parameter": 0.5,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "leitner/selected/original",
+      "algorithm": "leitner",
+      "parameter": 0.875,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "leitner/selected/due-or-fill",
+      "algorithm": "leitner",
+      "parameter": 0.875,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "random/default/original",
+      "algorithm": "random",
+      "parameter": 0.5,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "random/selected/original",
+      "algorithm": "random",
+      "parameter": 0.875,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "round-robin/default/original",
+      "algorithm": "round-robin",
+      "parameter": 0.5,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "round-robin/selected/original",
+      "algorithm": "round-robin",
+      "parameter": 0.875,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "sequential/default/original",
+      "algorithm": "sequential",
+      "parameter": 0.5,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "sequential/selected/original",
+      "algorithm": "sequential",
+      "parameter": 0.5,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "sm2/default/original",
+      "algorithm": "sm2",
+      "parameter": 0.5,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "sm2/default/due-or-fill",
+      "algorithm": "sm2",
+      "parameter": 0.5,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "sm2/selected/original",
+      "algorithm": "sm2",
+      "parameter": 0.5,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "sm2/selected/due-or-fill",
+      "algorithm": "sm2",
+      "parameter": 0.5,
+      "due_or_fill": true,
+      "reference": true,
+      "flat_only": true,
+      "linux_only": false
+    },
+    {
+      "id": "graph-weighted",
+      "algorithm": "graph-weighted",
+      "parameter": 0.0,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": false,
+      "linux_only": false
+    },
+    {
+      "id": "graph-oblivious",
+      "algorithm": "graph-oblivious",
+      "parameter": 0.0,
+      "due_or_fill": false,
+      "reference": true,
+      "flat_only": false,
+      "linux_only": false
+    },
+    {
+      "id": "h3-item",
+      "algorithm": "h3-item",
+      "parameter": 0.0,
+      "due_or_fill": false,
+      "reference": false,
+      "flat_only": false,
+      "linux_only": false
+    },
+    {
+      "id": "h3-graph",
+      "algorithm": "h3-graph",
+      "parameter": 0.0,
+      "due_or_fill": false,
+      "reference": false,
+      "flat_only": false,
+      "linux_only": false
+    },
+    {
+      "id": "h3-opponent",
+      "algorithm": "h3-opponent",
+      "parameter": 0.0,
+      "due_or_fill": false,
+      "reference": false,
+      "flat_only": false,
+      "linux_only": false
+    },
+    {
+      "id": "h3-robust",
+      "algorithm": "h3-robust",
+      "parameter": 0.0,
+      "due_or_fill": false,
+      "reference": false,
+      "flat_only": false,
+      "linux_only": false
+    }
+  ]
+}

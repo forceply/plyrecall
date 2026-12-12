@@ -1,0 +1,4200 @@
+{
+  "version": "R2-executable-v1",
+  "status": "proposed freeze; no score authorization",
+  "cells": [
+    {
+      "id": "exponential/negative/stable/chain/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/chain/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/chain/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/branching/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/branching/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/branching/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/convergent/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/convergent/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/convergent/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/complementary/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/complementary/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/complementary/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/disconnected/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/disconnected/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/disconnected/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/chain/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/chain/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/chain/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/branching/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/branching/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/branching/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/convergent/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/convergent/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/convergent/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/complementary/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/complementary/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/complementary/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/disconnected/120",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/disconnected/600",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/disconnected/1800",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/chain/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/chain/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/chain/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/branching/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/branching/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/branching/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/convergent/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/convergent/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/convergent/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/complementary/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/complementary/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/complementary/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/disconnected/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/disconnected/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/disconnected/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/chain/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/chain/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/chain/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/branching/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/branching/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/branching/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/convergent/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/convergent/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/convergent/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/complementary/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/complementary/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/complementary/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/disconnected/120",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/disconnected/600",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/disconnected/1800",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/chain/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/chain/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/chain/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/branching/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/branching/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/branching/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/convergent/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/convergent/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/convergent/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/complementary/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/complementary/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/complementary/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/disconnected/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/disconnected/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/disconnected/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/chain/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/chain/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/chain/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/branching/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/branching/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/branching/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/convergent/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/convergent/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/convergent/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/complementary/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/complementary/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/complementary/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/disconnected/120",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/disconnected/600",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/disconnected/1800",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/chain/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/chain/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/chain/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/branching/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/branching/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/branching/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/convergent/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/convergent/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/convergent/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/complementary/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/complementary/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/complementary/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/disconnected/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/disconnected/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/disconnected/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/chain/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/chain/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/chain/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/branching/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/branching/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/branching/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/convergent/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/convergent/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/convergent/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/complementary/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/complementary/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/complementary/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/disconnected/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/disconnected/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/disconnected/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/chain/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/chain/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/chain/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/branching/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/branching/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/branching/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/convergent/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/convergent/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/convergent/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/complementary/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/complementary/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/complementary/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/disconnected/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/disconnected/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/disconnected/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/chain/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/chain/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/chain/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/branching/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/branching/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/branching/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/convergent/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/convergent/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/convergent/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/complementary/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/complementary/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/complementary/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/disconnected/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/disconnected/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/disconnected/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/chain/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/chain/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/chain/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/branching/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/branching/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/branching/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/convergent/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/convergent/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/convergent/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/complementary/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/complementary/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/complementary/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/disconnected/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/disconnected/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/disconnected/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/chain/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/chain/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/chain/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "chain",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/branching/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/branching/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/branching/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "branching",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/convergent/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/convergent/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 512,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/convergent/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/complementary/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/complementary/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/complementary/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "complementary",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/disconnected/120",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/disconnected/600",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/disconnected/1800",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 1800,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/stable/convergent/600/multiday",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/negative/shifted/convergent/600/multiday",
+      "law": "exponential",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/stable/convergent/600/multiday",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/zero/shifted/convergent/600/multiday",
+      "law": "exponential",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/stable/convergent/600/multiday",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "exponential/positive/shifted/convergent/600/multiday",
+      "law": "exponential",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/stable/convergent/600/multiday",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/negative/shifted/convergent/600/multiday",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/stable/convergent/600/multiday",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/zero/shifted/convergent/600/multiday",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/stable/convergent/600/multiday",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "nonexponential-history-sensitive/positive/shifted/convergent/600/multiday",
+      "law": "nonexponential-history-sensitive",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 777660,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 0,
+      "core_clusters": 512,
+      "sessions": [
+        [
+          0,
+          60
+        ],
+        [
+          86400,
+          86460
+        ],
+        [
+          172800,
+          172860
+        ],
+        [
+          259200,
+          259260
+        ],
+        [
+          345600,
+          345660
+        ],
+        [
+          432000,
+          432060
+        ],
+        [
+          518400,
+          518460
+        ],
+        [
+          604800,
+          604860
+        ],
+        [
+          691200,
+          691260
+        ],
+        [
+          777600,
+          777660
+        ]
+      ],
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/null/disconnected/negative",
+      "law": "null",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/null/disconnected/zero",
+      "law": "null",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/null/disconnected/positive",
+      "law": "null",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/null/convergent/negative",
+      "law": "null",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/null/convergent/zero",
+      "law": "null",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/null/convergent/positive",
+      "law": "null",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/adversarial/disconnected/negative",
+      "law": "adversarial",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/adversarial/disconnected/zero",
+      "law": "adversarial",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/adversarial/disconnected/positive",
+      "law": "adversarial",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "disconnected",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/adversarial/convergent/negative",
+      "law": "adversarial",
+      "transfer": "negative",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/adversarial/convergent/zero",
+      "law": "adversarial",
+      "transfer": "zero",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/adversarial/convergent/positive",
+      "law": "adversarial",
+      "transfer": "positive",
+      "route": "shifted",
+      "graph": "convergent",
+      "budget": 600,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": false
+    },
+    {
+      "id": "control/charged-exposure",
+      "law": "null",
+      "transfer": "zero",
+      "route": "stable",
+      "graph": "convergent",
+      "budget": 120,
+      "study_end": 3600,
+      "probe_offsets": [
+        86400,
+        604800,
+        2592000
+      ],
+      "stress_clusters": 64,
+      "core_clusters": 0,
+      "size": 100,
+      "exposure": true
+    }
+  ]
+}

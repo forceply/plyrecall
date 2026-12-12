@@ -1,0 +1,36 @@
+name: Phase 2 bounded opponent correction
+on:
+  push:
+    branches: [openspec/establish-scheduler-research-platform]
+    paths: ['research/opponents/retry-v2.py']
+permissions:
+  contents: read
+jobs:
+  one-attempt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: git worktree add --detach /tmp/agent-c e76878430ecb22a25520b4700995acca31ef1f95
+      - run: python3 -m pip install chess==1.11.2 zstandard==0.23.0
+      - run: python3 -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python3 -m pip install 'git+https://github.com/CSSLab/maia3.git@1e13597c42d4858b7cfd7cfdae01e297263364b2'
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: cargo +1.97.1 build --release --locked --example opponent_probe
+      - run: |
+          mkdir -p evidence
+          set -o pipefail
+          python3 research/opponents/retry-v2.py /tmp/agent-c | tee evidence/behavioral-development-v2.json
+      - if: always()
+        run: |
+          mkdir -p evidence
+          (cd evidence && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: opponent-correction-v2
+          path: evidence/
+          retention-days: 30

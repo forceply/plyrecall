@@ -21,7 +21,10 @@ pub struct PublicPlan {
 /// Initial credit means observable prior practice, not successful recall.
 pub fn project(view: &PublicView<'_>, goal_values: &[u64]) -> Result<Problem, &'static str> {
     let r = view.repertoire;
-    if goal_values.len() != r.goals.len() || view.now > view.study_window_end {
+    if goal_values.len() != r.goals.len()
+        || view.action_deadlines.len() != r.actions.len()
+        || view.now > view.study_window_end
+    {
         return Err("invalid public planning input");
     }
     let budget = view
