@@ -1,0 +1,40 @@
+{
+  "agents": {
+    "F": {
+      "author_ci": 49023134109,
+      "commit": "04865275a4329f1af00070dfb30b8620ccd6de01",
+      "files": {
+        "Cargo.lock": "e6f7de90bb70363e42fbe658545d3de225e41bfcc717fb43eeb3f9d3b6336c82",
+        "crates/plyrecall-lab/src/reference_environments.rs": "13f205cb54302b5d6c117c4b7d34123324b96ad1851eb45886b69bb58980317d",
+        "crates/plyrecall/Cargo.toml": "bcb20675ab183f3a70080ce4bac8b238a3dc6ca7ff7c9c59a14da0b829a34d7b",
+        "crates/plyrecall/src/reference.rs": "589cb428bc76a9288e3269757ef020c4688d28acd04dd59df6c9be0bd9a6f611"
+      }
+    },
+    "G": {
+      "author_ci": 49022507624,
+      "commit": "a426d1f9313fa4712875ad9f3d511ffac2a5a035",
+      "files": {
+        "crates/plyrecall/src/optimization.rs": "b1cbac332993c1751aed67a4badaeefb59f5298fe4c398883625c2aa9abfaa18",
+        "crates/plyrecall/src/optimization/dynamic.rs": "46f62ec109e6b171aa38c954a173afcec6916f0d43729818363afd9edd3aa5f4",
+        "crates/plyrecall/src/optimization/phase2.rs": "591ed7bfdb292ae71c79fa52e46d7a64c2491c9ed68a0e4d19487053d666a78e"
+      }
+    },
+    "H": {
+      "author_ci": 49023231793,
+      "commit": "6a6c165995cec5b5e83ac1dc88a39f9e61c12b89",
+      "files": {
+        "crates/plyrecall/src/adaptive.rs": "3305701cd9b18d3a1a83eed55ca34bc409b5ef44265d51a73eee0fc6cb868357"
+      }
+    },
+    "I": {
+      "author_ci": 49023115391,
+      "commit": "3ddb81272a6ff918574e80dfddc2af3491b6537c",
+      "files": {
+        "crates/plyrecall-lab/src/opponents.rs": "9956762838fddd277217209c69306bcafac8219abbceb0a8f4358a263018f0d5",
+        "crates/plyrecall/src/opponent.rs": "1f5c97693aecb3ce4edb167e8867aefd5ec77a9aaccc01b6999f209d739d9d5d",
+        "crates/plyrecall/src/reach.rs": "9f9b58ad3b69f10fc27989fe24e513226a78a7979148520130c10702d6ab06a9"
+      }
+    }
+  },
+  "status": "provisional engineering interoperability only; not independent admission"
+}

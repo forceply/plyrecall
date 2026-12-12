@@ -17,7 +17,7 @@ impl Policy for First {
     }
     fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
         if v.available.is_empty() {
-            return Ok(if v.session_remaining < v.horizon - v.now {
+            return Ok(if v.session_remaining < v.study_window_end - v.now {
                 Decision::Wait(v.session_remaining)
             } else {
                 Decision::Stop
@@ -320,10 +320,31 @@ pub fn trial(
     reach: u8,
     seed: u64,
 ) -> Result<(Outcome, Timing), String> {
+    trial_with_options(
+        s,
+        &ExperimentOptions::for_scenario(s),
+        cycle,
+        family,
+        transfer,
+        reach,
+        seed,
+    )
+}
+#[allow(clippy::too_many_arguments)]
+pub fn trial_with_options(
+    s: &Scenario,
+    options: &ExperimentOptions,
+    cycle: bool,
+    family: u8,
+    transfer: i32,
+    reach: u8,
+    seed: u64,
+) -> Result<(Outcome, Timing), String> {
     let mut policy = First(cycle);
     let mut learner = Synthetic::new(s.repertoire.knowledge_count, family);
-    run(
+    run_with_options(
         s,
+        options,
         &mut policy,
         Environment {
             learner: &mut learner,
@@ -415,5 +436,35 @@ mod tests {
         let mut s = scenario("branching", 4, 20, 40, false, false, false).unwrap();
         s.repertoire.actions[0].cost.minimum.retrieval_or_exposure = 99;
         assert!(s.validate().is_err());
+    }
+    #[test]
+    fn delayed_probe_and_inclusive_deadline() {
+        let mut s = scenario("independent", 3, 12, 30, false, false, false).unwrap();
+        s.horizon = 30 + 7 * 86400;
+        s.repertoire.actions[1].prerequisites = vec![KnowledgeId(0)];
+        let mut options = ExperimentOptions::for_scenario(&s);
+        options.study_window_end = 30;
+        options.secondary_horizons = vec![30 + 86400, 30 + 30 * 86400];
+        options.action_deadlines = vec![Some(6), Some(12), Some(5)];
+        let (a, _) = trial_with_options(&s, &options, false, 2, 0, 0, 19).unwrap();
+        assert_eq!(
+            a.observations.iter().map(|o| o.action).collect::<Vec<_>>(),
+            vec![ActionId(0), ActionId(1)]
+        );
+        assert_eq!(a.finished_at, 12);
+        assert_eq!(a.study_window_end, 30);
+        assert_eq!(a.stop_reason, StopReason::AllocationExhausted);
+        assert_eq!(a.secondary_assessments.len(), 2);
+        for probe in &a.secondary_assessments {
+            assert_eq!(probe.recall.len(), 3);
+            for i in 0..3 {
+                assert_eq!(
+                    probe.recall[i],
+                    sample(19, 25, i as u32, probe.horizon, 500_000)
+                );
+            }
+        }
+        options.max_decisions = 1;
+        assert!(trial_with_options(&s, &options, false, 2, 0, 0, 19).is_err());
     }
 }

@@ -1,5 +1,5 @@
 //! Versioned exploratory scheduler API. No evaluator-owned state in policy views.
-pub const API_VERSION: &str = "1.0.0";
+pub const API_VERSION: &str = "1.1.0";
 pub const PROBABILITY_SCALE: u32 = 1_000_000;
 
 macro_rules! id {
@@ -159,6 +159,13 @@ pub struct PublicView<'a> {
     pub remaining_budget: u32,
     pub horizon: u32,
     pub session_remaining: u32,
+    /// Primary assessment remains horizon; training must finish by this time.
+    pub study_window_end: u32,
+    pub secondary_horizons: &'a [u32],
+    /// Inclusive completion deadlines, indexed by action ID.
+    pub action_deadlines: &'a [Option<u32>],
+    /// Observable practice at initial time, not latent mastery.
+    pub initial_practiced: &'a [KnowledgeId],
 }
 pub trait Policy {
     fn identity(&self) -> Version;

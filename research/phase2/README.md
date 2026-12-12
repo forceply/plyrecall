@@ -8,3 +8,6 @@ Public scenario manifests development-v1 and evaluation-v1 use separate seed ran
 Run using GitHub workflow phase2-qualification. Canonical rows, raw observations, timings, separate Linux process peak RSS, historical oracle and RNG tests, strict OpenSpec and platform replay are retained as artifacts. Python checks account for cost, credit, null probes and routes independently. Intervals are per-profile descriptive, unadjusted, not inferential claims. Full process initialization and per-decision timings are noncanonical; RSS is process peak, not per-policy isolated memory.
 
 Native trait separation is cooperative, not hostile-code sandboxing. Historical external bridges remain available; new Phase 2 external policy wire and isolation are outstanding. Dynamic exact oracle, independent candidate policy implementations, general chess predictor adapter and reviewer-held fixtures remain outstanding. Do not merge or archive.
+
+## Contract 1.1 and v2 engineering fixtures
+See docs/research/phase2-contract-v1.1.md. Public v2 smoke profiles use new seed ranges, including 1/7/30-day delayed probe plumbing under four deliberately simplistic assumed laws. R's full factorial grid and 512-cluster scored evaluation require all candidate and independent law submissions and reviewer freeze; no engineering smoke is a scored candidate comparison.

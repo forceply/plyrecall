@@ -28,20 +28,28 @@ jobs:
           mkdir -p evidence/dev evidence/eval evidence/replay
           binary=target/release/phase2
           oracle=target/release/plyrecall-lab
-          if [ "$RUNNER_OS" = Windows ]; then binary="$binary.exe"; oracle="$oracle.exe"; fi
+          external=target/release/phase2-external
+          if [ "$RUNNER_OS" = Windows ]; then binary="$binary.exe"; oracle="$oracle.exe"; external="$external.exe"; fi
           python scripts/phase2_freeze.py
-          "$binary" research/phase2/development-v1.json evidence/dev
+          "$binary" research/phase2/development-v2.json evidence/dev
           if [ "$RUNNER_OS" = Linux ]; then
-            /usr/bin/time -v -o evidence/peak-rss.txt "$binary" research/phase2/evaluation-v1.json evidence/eval
+            /usr/bin/time -v -o evidence/peak-rss.txt "$binary" research/phase2/evaluation-v2.json evidence/eval
           else
-            "$binary" research/phase2/evaluation-v1.json evidence/eval
+            "$binary" research/phase2/evaluation-v2.json evidence/eval
           fi
-          "$binary" research/phase2/evaluation-v1.json evidence/replay
+          "$binary" research/phase2/evaluation-v2.json evidence/replay
           cmp evidence/eval/canonical.jsonl evidence/replay/canonical.jsonl
-          python scripts/phase2_check.py research/phase2/development-v1.json evidence/dev
-          python scripts/phase2_check.py research/phase2/evaluation-v1.json evidence/eval
+          python scripts/phase2_check.py research/phase2/development-v2.json evidence/dev
+          python scripts/phase2_check.py research/phase2/evaluation-v2.json evidence/eval
           python scripts/check_lab_oracles.py "$oracle" > evidence/static-oracle.txt
           python scripts/check_rng_lab.py --binary "$oracle" --output evidence/rng.json
+          "$external" python research/phase2/external_policy_fixture.py > evidence/external.txt
+          if [ "$RUNNER_OS" = Linux ]; then
+            docker pull docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+            echo synthetic-canary > /tmp/plyrecall-reviewer-canary
+            PLYRECALL_PRIVATE_SEED=42 "$external" python3 scripts/run_isolated_policy.py research/phase2/external_policy_fixture.py > evidence/isolated-external.txt
+            rm /tmp/plyrecall-reviewer-canary
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -73,3 +81,21 @@ jobs:
         with:
           persist-credentials: false
       - run: npx --yes @fission-ai/openspec@1.13.0 validate establish-scheduler-research-platform --strict
+  integrated:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - shell: bash
+        run: |
+          git worktree add --detach ../phase2-candidate HEAD
+          python scripts/phase2_materialize.py ../phase2-candidate research/phase2/candidate-pins.json
+          cd ../phase2-candidate
+          cargo +1.97.1 run --locked --release -p plyrecall-lab --bin phase2-integrated
