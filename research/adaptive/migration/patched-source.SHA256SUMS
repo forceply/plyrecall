@@ -1,0 +1,4 @@
+452915a288ae7ae607f170cc742a52f96eaf9bbca942ec72c7158d3c92d7bcdb  crates/plyrecall/src/adaptive.rs
+58cd7fb05a78b88fac1be0d07d3a37aa309b5f4781f5ab55f619956100511973  crates/plyrecall/src/adaptive_temporal.rs
+25be01d03bd48eb27a355d2cf2bb16a7c0536d58effb617ba388c187ac06ae2e  crates/plyrecall/src/research.rs
+529f4102b5068933b629d8d40fb74017310e091ac7dc44f1801c20c1647565d3  crates/plyrecall-lab/tests/h_opportunity.rs

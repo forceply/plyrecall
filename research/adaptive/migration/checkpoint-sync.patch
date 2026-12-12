@@ -1,0 +1,26 @@
+diff --git a/crates/plyrecall/src/adaptive.rs b/crates/plyrecall/src/adaptive.rs
+index bf93b4f..f9722ae 100644
+--- a/crates/plyrecall/src/adaptive.rs
++++ b/crates/plyrecall/src/adaptive.rs
+@@ -317,7 +317,7 @@ impl Scheduler {
+         s.expected_checkpoint = Some(checkpoint);
+         Ok(s)
+     }
+-    fn sync(&mut self, v: &PublicView<'_>) -> Result<(), String> {
++    pub(crate) fn sync(&mut self, v: &PublicView<'_>) -> Result<(), String> {
+         if self.index.is_none() {
+             let index = Index::build(v.repertoire, self.relevance.as_deref())?;
+             let items = vec![Item::default(); v.repertoire.knowledge_count as usize];
+diff --git a/crates/plyrecall/src/adaptive_temporal.rs b/crates/plyrecall/src/adaptive_temporal.rs
+index 65a5907..f019925 100644
+--- a/crates/plyrecall/src/adaptive_temporal.rs
++++ b/crates/plyrecall/src/adaptive_temporal.rs
+@@ -70,6 +70,8 @@ impl Policy for TemporalScheduler {
+         Capabilities::ALL
+     }
+     fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
++        // Validate restored state and consume public history before any early wait.
++        self.inner.sync(&v)?;
+         let (budget, horizon) = match self.allocation {
+             Some(x) => x,
+             None => {
