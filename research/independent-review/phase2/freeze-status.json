@@ -1,13 +1,12 @@
 {
-  "version": 1,
-  "status": "rules-frozen-candidate-freeze-pending",
+  "version": 2,
+  "status": "scored-candidate-frozen-authorized",
   "previous_reviewer": "fb2ba4b483fec1dbdd44f375b5e279c81840f08f",
   "accepted_lab": "8791282a30944825294d7e16b224897af7671054",
-  "E_proposal": "170da5c40f139e9fe4b8b25d6089d2fd58d4998a",
-  "candidate_versions": null,
-  "baseline_versions": null,
-  "scenario_implementation": null,
-  "scored_key_commitment": null,
-  "scored_run_authorized": false,
+  "candidate_versions": "4d521bd882285cc6107fa4cd6b4619ea45f658a1",
+  "baseline_versions": "49ca26de29359ddb709fdab6178e0025bd871df46228d7a70d754d7025357a10",
+  "scenario_implementation": "cf14c6efcaeb90c98c898bfdfe5c1d5eeeb316dce355b479bcf409cc038c086e",
+  "scored_key_commitment": "2d020e656da441b9b9792818ba0ace5425edfa56bade6be467c8d13f5aa4fe81",
+  "scored_run_authorized": true,
   "human_admission": false
 }
