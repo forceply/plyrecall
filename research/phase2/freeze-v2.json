@@ -29,7 +29,7 @@
     "research/phase2/evaluation-v1.json": "1311aab9a1b295aa300b19553f0d7da8fa7339a13241873f6d358d160321a543",
     "research/phase2/evaluation-v2.json": "731d091401484cf61b31df62c0fa2e1f8968270b78054c553071766fc5d5d1f1",
     "research/phase2/external_policy_fixture.py": "e2bf176343b2c3f1a68f082a39c34a54ddbed771b704054e43fb9dde7f2d91e4",
-    "research/phase2/pinned-integration.rs": "a9caa442151af2c128df76014bca91af33bae052427ca9849097a82e629cfd9b",
+    "research/phase2/pinned-integration.rs": "38838ca8aa1ebe909019d6762063e9256d997c594ef217a53a2ece3da988b5b5",
     "scripts/phase2_check.py": "e734b35f5578c6d96a6dfd0c9f7570531958de2dbef66e7b4f3386c456cf5f63",
     "scripts/phase2_freeze.py": "c34d419969d450812ffdfaeff528b28abdc21315e4bedfdf8a7429b0d9fe0bbe",
     "scripts/phase2_materialize.py": "1bbe8ea3bdc3f0d23d2159cb8b9ae563c1203fbb68af2c37a2366ff7b5a95881"

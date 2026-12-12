@@ -38,7 +38,7 @@ fn main()->Result<(),String>{
                         let (out,_)=phase2::run_with_options(&s,&opts,policy.as_mut(),Environment{learner:&mut learner,transfer:&transfer,opponent:&opponent,cost:&Variable},123)?;
                         assert_eq!(out.actual.total().unwrap()+out.unused,out.allocated);
                         assert_eq!(out.horizon,604860);
-                        if let Some(prev)=prior {assert_eq!(prev,out);}else{prior=Some(out);}
+                        if let Some(ref prev)=prior {assert_eq!(prev,&out);}else{prior=Some(out);}
                         runs+=1;
                     }
                 }
