@@ -83,7 +83,7 @@ jobs:
           (cd research/baselines && npm ci --ignore-scripts --no-audit --no-fund)
           python -m pip install --only-binary=:all: --no-deps --require-hashes -r research/baselines/requirements.txt
           (cd research/baselines && for m in 6-floor 6-round 7; do node fsrs.mjs "$m" .9 test; done) > evidence/fsrs-fixtures.jsonl
-          node research/baselines/verify_fsrs.mjs > evidence/fsrs-parity.jsonl
+          (cd research/baselines && node verify_fsrs.mjs) > evidence/fsrs-parity.jsonl
           python research/baselines/ebisu_policy.py .9 test > evidence/ebisu-fixtures.jsonl
           python research/baselines/verify_ebisu.py > evidence/ebisu-parity.jsonl
           cargo +1.97.1 build --locked --release -p plyrecall-lab --bin phase2-trial
@@ -116,7 +116,7 @@ jobs:
               assert len({s["canonical_sha256"] for s in summaries})==1
               print(split,summaries[0]["rows"],summaries[0]["canonical_sha256"])
           for name in ["cell-validation.json","canonical.jsonl","plan.json"]:
-              hashes={hashlib.sha256((d/"final"/name).read_bytes()).hexdigest() for d in dirs}
+              hashes={hashlib.sha256((d/"final"/name).read_text().encode()).hexdigest() for d in dirs}
               assert len(hashes)==1,(name,hashes)
               print(name,hashes.pop())
           PY

@@ -69,15 +69,17 @@ def analyze(db,cells,policies):
     family=0
     for c in cells.values():
         ps=[p for p in policies.values() if spec.eligible(c,p)]
-        family+=sum(not p["reference"] for p in ps)*sum(p["reference"] for p in ps)
+        family+=sum(not p["reference"] for p in ps)*sum(p["reference"] for p in ps)*sum(c[k]>0 for k in ("stress_clusters","core_clusters"))
     family=max(family,1)
     result={};adverse=collections.defaultdict(list)
     counts=dict(db.execute("select status,count(*) from row group by status"))
     for cid,c in sorted(cells.items()):
-        n=spec.clusters(c);values={};metrics={};status={}
+      for cohort,n in (("stress",c["stress_clusters"]),("core",c["core_clusters"])):
+        if not n:continue
+        values={};metrics={};status={}
         for pid,p in sorted(policies.items()):
             if not spec.eligible(c,p):continue
-            records=list(db.execute("select cluster,status,recall,relevance,used,cpu,rss,rare,full from row where cell=? and policy=? order by cluster",(cid,pid)))
+            records=list(db.execute("select cluster,status,recall,relevance,used,cpu,rss,rare,full from row where cell=? and policy=? and cluster<? order by cluster",(cid,pid,n)))
             assert len(records)==n
             status[pid]=dict(collections.Counter(x[1] for x in records))
             a=np.asarray([x[2:] for x in records],dtype=float)
@@ -94,11 +96,11 @@ def analyze(db,cells,policies):
                 comps[ref]=v
                 if v.get("mean",0)<0:
                     for factor in ("law","transfer","route","graph","budget"):
-                        adverse[f"{pid}/{factor}/{c[factor]}"].append({"cell":cid,"reference":ref,"mean":v["mean"]})
+                        adverse[f"{pid}/{factor}/{c[factor]}"].append({"cell":cid,"cohort":cohort,"reference":ref,"mean":v["mean"]})
             comparisons[pid]=dict(baseline_wise=comps,strongest_complete_reference=strongest,
                                   strongest_contrast=comps.get(strongest))
         complete={p:v for p,v in metrics.items() if status[p].get("ok",0)==n}
-        result[cid]={"factor_cell":c,"planned_clusters":n,"statuses":status,"complete_case_means":metrics,
+        result[cid+"/"+cohort]={"factor_cell":c,"cohort":cohort,"planned_clusters":n,"statuses":status,"complete_case_means":metrics,
             "metric_order":["unique_7d","public_weighted_unique","actual_study","process_tree_cpu","process_tree_peak_rss","rare_branch_partial","private_weighted_full"],
             "strongest_complete_reference":strongest,"comparisons":comparisons,"pareto_complete_policies":pareto(complete)}
     return {"analysis_seed":ANALYSIS_SEED,"bootstrap_resamples":RESAMPLES,"simultaneous_family_size":family,

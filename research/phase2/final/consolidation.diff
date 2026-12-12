@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/phase2-qualification.yml b/.github/workflows/phase2-qualification.yml
-index ea7aae0..633078f 100644
+index ea7aae0..40fbecf 100644
 --- a/.github/workflows/phase2-qualification.yml
 +++ b/.github/workflows/phase2-qualification.yml
 @@ -1,13 +1,17 @@
@@ -98,7 +98,7 @@ index ea7aae0..633078f 100644
 +          (cd research/baselines && npm ci --ignore-scripts --no-audit --no-fund)
 +          python -m pip install --only-binary=:all: --no-deps --require-hashes -r research/baselines/requirements.txt
 +          (cd research/baselines && for m in 6-floor 6-round 7; do node fsrs.mjs "$m" .9 test; done) > evidence/fsrs-fixtures.jsonl
-+          node research/baselines/verify_fsrs.mjs > evidence/fsrs-parity.jsonl
++          (cd research/baselines && node verify_fsrs.mjs) > evidence/fsrs-parity.jsonl
 +          python research/baselines/ebisu_policy.py .9 test > evidence/ebisu-fixtures.jsonl
 +          python research/baselines/verify_ebisu.py > evidence/ebisu-parity.jsonl
 +          cargo +1.97.1 build --locked --release -p plyrecall-lab --bin phase2-trial
@@ -135,7 +135,7 @@ index ea7aae0..633078f 100644
                assert len({s["canonical_sha256"] for s in summaries})==1
                print(split,summaries[0]["rows"],summaries[0]["canonical_sha256"])
 +          for name in ["cell-validation.json","canonical.jsonl","plan.json"]:
-+              hashes={hashlib.sha256((d/"final"/name).read_bytes()).hexdigest() for d in dirs}
++              hashes={hashlib.sha256((d/"final"/name).read_text().encode()).hexdigest() for d in dirs}
 +              assert len(hashes)==1,(name,hashes)
 +              print(name,hashes.pop())
            PY
@@ -270,10 +270,11 @@ index d6dc87e..09fb26a 100644
  plyrecall = { path = "../plyrecall" }
 diff --git a/crates/plyrecall-lab/src/bin/phase2-trial.rs b/crates/plyrecall-lab/src/bin/phase2-trial.rs
 new file mode 100644
-index 0000000..078b2b4
+index 0000000..deb2c18
 --- /dev/null
 +++ b/crates/plyrecall-lab/src/bin/phase2-trial.rs
-@@ -0,0 +1,182 @@
+@@ -0,0 +1,183 @@
++#![recursion_limit = "512"]
 +//! Single-trial engine. The separate launcher owns reviewer authorization and resource limits.
 +use plyrecall::research::{Cost, KnowledgeId};
 +use plyrecall_lab::phase2::{

@@ -1,3 +1,4 @@
+#![recursion_limit = "512"]
 //! Single-trial engine. The separate launcher owns reviewer authorization and resource limits.
 use plyrecall::research::{Cost, KnowledgeId};
 use plyrecall_lab::phase2::{
