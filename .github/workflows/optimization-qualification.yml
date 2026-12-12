@@ -1,0 +1,72 @@
+name: Repertoire optimization qualification
+on:
+  push:
+    branches: [openspec/implement-repertoire-graph-optimization]
+    paths: ['crates/plyrecall/**', 'crates/plyrecall-lab/**', 'Cargo.*', 'openspec/changes/implement-repertoire-graph-optimization/**', '.github/workflows/optimization-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: optimization-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  correctness:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.97.1 fmt --all --check
+      - run: cargo +1.97.1 clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo +1.97.1 test --workspace --locked
+  performance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: cargo +1.97.1 build -p plyrecall-lab --example optimization_bench --release --locked
+      - run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/source.txt
+          rustc +1.97.1 -Vv > evidence/toolchain.txt
+          lscpu > evidence/cpu.txt
+          /usr/bin/time -v -o evidence/resources.txt target/release/examples/optimization_bench > evidence/results.jsonl
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          rows=[json.loads(x) for x in Path("evidence/results.jsonl").read_text().splitlines()]
+          assert len(rows)==33, len(rows)
+          exact=[r for r in rows if r["kind"]=="exact"]
+          assert len(exact)==24
+          assert all(0<=r["beam"]<=r["optimal"] and 0<=r["potential"]<=r["optimal"] for r in exact)
+          summary={}
+          for method in ("beam","potential","coverage"):
+              gaps=[(r["optimal"]-r[method])/r["optimal"] for r in exact if r[method] is not None and r["optimal"]]
+              summary[method]={"cases":len(gaps),"mean_gap":sum(gaps)/len(gaps),"worst_gap":max(gaps),"exact_matches":sum(x==0 for x in gaps)}
+          Path("evidence/summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+          print(json.dumps(summary,indent=2))
+          PY
+          (cd evidence && sha256sum *.txt *.jsonl *.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: optimization-evidence
+          path: evidence/
+          retention-days: 30
+  specification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npx --yes @fission-ai/openspec@1.13.0 validate implement-repertoire-graph-optimization --strict

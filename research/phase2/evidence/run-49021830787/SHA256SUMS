@@ -1,0 +1,16 @@
+e3302687e7db965513e6c7a96780137ada5e0595284c8d376ed9a1d80b5fe7de  ./artifact-files.SHA256SUMS
+2aa9c5b19452fec0f5fc4407ad1e14bef29c1b5a61aeceb1620a0d523a218b12  ./phase2-macos-latest/dev/summary.json
+c21efec315dd55c6f13cd8c3d760ca9a8784436e87a290f7ba73948e60c87f0c  ./phase2-macos-latest/eval/summary.json
+6419f671b10f3ec95de0b7165c34d8cd6ee6ca1865679c9467071e58bf35e430  ./phase2-macos-latest/rng.json
+2489e385684b4501a8e3fba2dc4c7c6af263a14edcc7fb06d28401d6c112925e  ./phase2-macos-latest/static-oracle.txt
+114b78eaa2c15cb0577f3cf3a5faf086789f0075c23f4d9817d3b2ee6134ce3d  ./phase2-ubuntu-24.04/dev/summary.json
+2983a72fc35c850d2bb170bcccb6e47a4dca2633d73d6827300639f11fa6af42  ./phase2-ubuntu-24.04/eval/summary.json
+59c47881c73bf086ab7cc6ae86c9cda488b069ae9fb01879a2e982030885dc49  ./phase2-ubuntu-24.04/peak-rss.txt
+6419f671b10f3ec95de0b7165c34d8cd6ee6ca1865679c9467071e58bf35e430  ./phase2-ubuntu-24.04/rng.json
+2489e385684b4501a8e3fba2dc4c7c6af263a14edcc7fb06d28401d6c112925e  ./phase2-ubuntu-24.04/static-oracle.txt
+877d6dbfb6282862c66d701cd3857c1b2230768d5edb34a386b1682e9ecf9e22  ./phase2-windows-latest/dev/summary.json
+17650b49b3e456eb6c35ffceef6448030da98d2911457b23bae1175723e0dd0f  ./phase2-windows-latest/eval/summary.json
+03e9dfdeebc54bbd4408d4fa6b5a0a2734b44d57198bbec2f2d347d25c659cd1  ./phase2-windows-latest/rng.json
+3988c89ff90e0d1f6b0da88f19c3119a28563ad597ba08ed04a77d540c8d0f9b  ./phase2-windows-latest/static-oracle.txt
+b9aed11ba18429a2aabb657bb9b3658b9c358e853ef3b323d8302fd1feee379a  ./raw-artifacts.tar.gz
+d56b53ee7fe897c66df0eaccf66516c3a7ef51628b434e3c490b4f61e80d24c9  ./receipt.json

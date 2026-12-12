@@ -3,6 +3,7 @@ pub mod chess_behavior;
 pub mod external;
 pub mod graph;
 pub mod memory_events;
+pub mod optimization_graph;
 pub mod oracle;
 pub mod simulation;
 pub mod statistics;

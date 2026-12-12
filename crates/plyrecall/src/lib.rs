@@ -1,4 +1,5 @@
 //! Research foundation. No production scheduler or qualified proxy yet.
+pub mod optimization;
 
 /// Distinguishes evidence status from the admission decision.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

@@ -1,0 +1,10 @@
+{
+  "canonical_sha256": "e188ae04f176e7de274c871b5d3f90cf0db4bcbfeb37ad4ab793b272720b27b1",
+  "distinct_outputs": 24827,
+  "old_domain_alias_pairs": 180,
+  "protocol": "sha256-tuple-v3",
+  "reviewer_seed_alias_pairs": 6144,
+  "scope": "finite regression, not mathematical proof of collision-free 64-bit outputs",
+  "status": "passed",
+  "tuples": 24827
+}
