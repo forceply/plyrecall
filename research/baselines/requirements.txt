@@ -1,0 +1,2 @@
+ebisu==2.2.0 --hash=sha256:ee333ed0de20595f2bb68dba83b07778158db3d63ad3a68c2ba370c72b6644a9
+
