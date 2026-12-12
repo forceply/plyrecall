@@ -11,3 +11,8 @@ Native trait separation is cooperative, not hostile-code sandboxing. Historical 
 
 ## Contract 1.1 and v2 engineering fixtures
 See docs/research/phase2-contract-v1.1.md. Public v2 smoke profiles use new seed ranges, including 1/7/30-day delayed probe plumbing under four deliberately simplistic assumed laws. R's full factorial grid and 512-cluster scored evaluation require all candidate and independent law submissions and reviewer freeze; no engineering smoke is a scored candidate comparison.
+
+## Pinned integration and review status
+The original public fixture result remains at 6472fdb. Contract 1.1 adds separate study/probe clocks, per-action deadlines, observable initial practice, unique required-goal union, explicit terminal idle time, failure rows and external wire. The pinned integration uses source files from F/G/H/I with SHA-256 verification and deterministic compatibility changes documented in scripts/phase2_materialize.py. No agent branch is merged; each temporary checkout is disposable. It is an interoperability smoke test, not an algorithm ranking, and does not include the entire upstream candidate sets. The latest F and I author qualifications were still running at the first pin. G uses static exact coverage (not a memory optimum); H uses native observable policies; I uses private route laws, not an inferred human learner. The full reviewer grid is enumerated in reviewer-matrix-design.json but remains a design, not a runnable frozen scoring matrix.
+
+First v1.1 qualification 49023397197 exposed a replay harness move/borrow compile error in the three integrated jobs. Fix 9dfdfa4 changes only the harness assertion and its checksum. Do not discard the failed run. No comparative score run is authorized by the reviewer.
