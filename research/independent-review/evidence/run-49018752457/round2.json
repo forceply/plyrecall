@@ -1,0 +1,61 @@
+{
+  "checksums": {
+    "A": 3,
+    "B": 7,
+    "C": 41,
+    "D": 10
+  },
+  "A_cross_references": 25,
+  "B_FSRS_reproduced_cells": 36,
+  "B_FSRS_max_delta": 0.0,
+  "B_spacing": {
+    "exclude": {
+      "observed": 0.22271345443515267,
+      "predicted": 0.18231732142580548,
+      "residual": -0.04039613300934719,
+      "residual_ci95": [
+        -0.08734655651607154,
+        0.006487314900256534
+      ]
+    },
+    "study": {
+      "observed": 0.22271345443515267,
+      "predicted": 0.18570920595583598,
+      "residual": -0.03700424847931669,
+      "residual_ci95": [
+        -0.08415932764545142,
+        0.010199865757138462
+      ]
+    },
+    "test": {
+      "observed": 0.22271345443515267,
+      "predicted": 0.18570920595583598,
+      "residual": -0.03700424847931669,
+      "residual_ci95": [
+        -0.08415932764545142,
+        0.010199865757138462
+      ]
+    }
+  },
+  "C_Maia1_reaggregation": {
+    "all": {
+      "nll": 1.5082436674597441,
+      "top1": 0.5150511739915713,
+      "top5": 0.8916315472606864,
+      "brier": 0.6276174393182348
+    },
+    "first_ten": {
+      "nll": 1.4911157808179238,
+      "top1": 0.511,
+      "top5": 0.906,
+      "brier": 0.6350976622612279
+    }
+  },
+  "D_rng": {
+    "tuple_reference_matches": 24288,
+    "old_alias_pairs_eliminated": 6144,
+    "observed_output_collisions": 0,
+    "deterministic_replay": true
+  },
+  "D_oracle_cases": 97
+}

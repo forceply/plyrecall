@@ -16,3 +16,6 @@ Unavailable evidence or rights may block work. Report negative and inconclusive 
 
 ## Round 1 decision
 See research/independent-review. Current evidence supports scoped C0/C1 and exploratory assumption-specific simulation only; independent seed alias, recovery, equal-time and holdout limitations block confirmatory championship. Freeze decision rules and development snapshot separately; do not mislabel a previously seen cohort as final holdout. No C4/C5 claim.
+
+## Final round-2 disposition
+See research/independent-review/FINAL-ADMISSION.md and round2-admission-manifest.json. Corrected synthetic-v3 laboratory and bounded C0/exploratory algorithm research authorized; scientific championship rejected for current evidence. No new human holdout, general human learning simulator or causal chess evidence. Negative research dispositions are closure of the finite review, not positive admission. Future positive gate stays open.

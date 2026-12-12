@@ -1,0 +1,10 @@
+   Compiling plyrecall-lab v0.0.1 (/home/runner/work/_temp/lab/crates/plyrecall-lab)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.13s
+     Running tests/reviewer_round2.rs (/home/runner/work/_temp/lab/target/debug/deps/reviewer_round2-cc374bbc5b0e06dd)
+
+running 2 tests
+test invalid_selection_and_cost_overrun_fail_closed ... ok
+test review_cost_charged_once_and_wait_interruption_separate ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
