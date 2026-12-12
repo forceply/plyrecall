@@ -17,3 +17,5 @@ P0 = necessary before confirmatory championship, P1 = necessary for specified na
 
 No other agent changes merged/archived. Engineering explorations and mathematical optimization on synthetic examples may proceed; no final benchmark tuning or winner claims. Each closure requires immutable commit, evidence checksum and review; failed/inconclusive evidence is valid closure of research but not of positive admission.
 
+
+Round-1 update: independent raw data reanalysis in 49015801020 closes the descriptive join, dwell and alternate-assignment effect portions of R-B2. Model-refitting sensitivity and exact timestamp availability remain open if pursuing C2. R-D1 is executable and confirmed against pinned implementation: 6,144 aliases. Passing diagnostic means bug reproduced. D owns correction, not R.
