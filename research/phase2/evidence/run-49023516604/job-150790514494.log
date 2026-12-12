@@ -1,0 +1,189 @@
+﻿2026-12-12T20:39:10.5671809Z Current runner version: '2.338.2'
+2026-12-12T20:39:10.8033024Z ##[group]Runner Image Provisioner
+2026-12-12T20:39:10.8033839Z Hosted Compute Agent
+2026-12-12T20:39:10.8034306Z Version: 20261207.648
+2026-12-12T20:39:10.8034777Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-12T20:39:10.8035305Z Build Date: 2026-12-07T12:11:09Z
+2026-12-12T20:39:10.8035853Z Worker ID: {c12c4de6-c2cd-4735-a411-0e36f8696ff1}
+2026-12-12T20:39:10.8036411Z Region: centralus
+2026-12-12T20:39:10.8036881Z Cloud: Azure
+2026-12-12T20:39:10.8037291Z ##[endgroup]
+2026-12-12T20:39:10.8038355Z ##[group]Operating System
+2026-12-12T20:39:10.8038875Z Microsoft Windows Server 2025
+2026-12-12T20:39:10.8039338Z 10.0.26100
+2026-12-12T20:39:10.8039724Z Datacenter
+2026-12-12T20:39:10.8040150Z ##[endgroup]
+2026-12-12T20:39:10.8040578Z ##[group]Runner Image
+2026-12-12T20:39:10.8041061Z Image: windows-2025-vs2026
+2026-12-12T20:39:10.8041527Z Version: 20261207.335.1
+2026-12-12T20:39:10.8042700Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+2026-12-12T20:39:10.8044478Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+2026-12-12T20:39:10.8045437Z ##[endgroup]
+2026-12-12T20:39:10.8046487Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T20:39:10.8048363Z Contents: read
+2026-12-12T20:39:10.8048850Z Metadata: read
+2026-12-12T20:39:10.8049296Z ##[endgroup]
+2026-12-12T20:39:10.8051129Z Secret source: Actions
+2026-12-12T20:39:10.8051860Z Cache mode: write
+2026-12-12T20:39:10.8052678Z Prepare workflow directory
+2026-12-12T20:39:11.2693848Z Prepare all required actions
+2026-12-12T20:39:11.2736538Z Getting action download info
+2026-12-12T20:39:12.4318534Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+2026-12-12T20:39:13.4687717Z Complete job name: integrated (windows-latest)
+2026-12-12T20:39:14.3435758Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+2026-12-12T20:39:14.3436507Z with:
+2026-12-12T20:39:14.3436715Z   persist-credentials: false
+2026-12-12T20:39:14.3436958Z   repository: forceply/plyrecall
+2026-12-12T20:39:14.3439187Z   token: ***
+2026-12-12T20:39:14.3439381Z   ssh-strict: true
+2026-12-12T20:39:14.3439571Z   ssh-user: git
+2026-12-12T20:39:14.3439747Z   clean: true
+2026-12-12T20:39:14.3439945Z   sparse-checkout-cone-mode: true
+2026-12-12T20:39:14.3440176Z   fetch-depth: 1
+2026-12-12T20:39:14.3440369Z   fetch-tags: false
+2026-12-12T20:39:14.3440564Z   show-progress: true
+2026-12-12T20:39:14.3440776Z   lfs: false
+2026-12-12T20:39:14.3440970Z   submodules: false
+2026-12-12T20:39:14.3441164Z   set-safe-directory: true
+2026-12-12T20:39:14.3441532Z ##[endgroup]
+2026-12-12T20:39:14.5084706Z Syncing repository: forceply/plyrecall
+2026-12-12T20:39:14.5085752Z ##[group]Getting Git version info
+2026-12-12T20:39:14.5086118Z Working directory is 'D:\a\plyrecall\plyrecall'
+2026-12-12T20:39:14.5642176Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T20:39:14.8761271Z git version 2.56.1.windows.2
+2026-12-12T20:39:14.8811739Z ##[endgroup]
+2026-12-12T20:39:14.8851007Z Temporarily overriding HOME='D:\a\_temp\0cdbf5a4-54ea-49c2-b0f1-03323625f21e' before making global git config changes
+2026-12-12T20:39:14.8851808Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T20:39:14.8852372Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\plyrecall\plyrecall
+2026-12-12T20:39:14.9376146Z Deleting the contents of 'D:\a\plyrecall\plyrecall'
+2026-12-12T20:39:14.9381534Z ##[group]Initializing the repository
+2026-12-12T20:39:14.9389385Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\plyrecall\plyrecall
+2026-12-12T20:39:15.0500847Z Initialized empty Git repository in D:/a/plyrecall/plyrecall/.git/
+2026-12-12T20:39:15.0548525Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/forceply/plyrecall
+2026-12-12T20:39:15.1118417Z ##[endgroup]
+2026-12-12T20:39:15.1119019Z ##[group]Disabling automatic garbage collection
+2026-12-12T20:39:15.1127484Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-12T20:39:15.1470422Z ##[endgroup]
+2026-12-12T20:39:15.1470894Z ##[group]Setting up auth
+2026-12-12T20:39:15.1471375Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T20:39:15.1862226Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T20:39:16.4430265Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T20:39:16.4756126Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T20:39:16.9368020Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-12T20:39:16.9668758Z ##[endgroup]
+2026-12-12T20:39:16.9670388Z ##[group]Fetching the repository
+2026-12-12T20:39:16.9680467Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9dfdfa49ae797343070a6e0773c024979de692c9:refs/remotes/origin/openspec/establish-scheduler-research-platform
+2026-12-12T20:39:19.2013343Z From https://github.com/forceply/plyrecall
+2026-12-12T20:39:19.2014587Z  * [new ref]         9dfdfa49ae797343070a6e0773c024979de692c9 -> origin/openspec/establish-scheduler-research-platform
+2026-12-12T20:39:19.2052866Z ##[endgroup]
+2026-12-12T20:39:19.2056125Z ##[group]Determining the checkout info
+2026-12-12T20:39:19.2056819Z ##[endgroup]
+2026-12-12T20:39:19.2064104Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-12T20:39:19.2549612Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-12T20:39:19.2855177Z ##[group]Checking out the ref
+2026-12-12T20:39:19.2864905Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B openspec/establish-scheduler-research-platform refs/remotes/origin/openspec/establish-scheduler-research-platform
+2026-12-12T20:39:19.4231980Z Switched to a new branch 'openspec/establish-scheduler-research-platform'
+2026-12-12T20:39:19.4359229Z branch 'openspec/establish-scheduler-research-platform' set up to track 'origin/openspec/establish-scheduler-research-platform'.
+2026-12-12T20:39:19.4404187Z ##[endgroup]
+2026-12-12T20:39:19.4890108Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-12T20:39:19.5175637Z 9dfdfa49ae797343070a6e0773c024979de692c9
+2026-12-12T20:39:19.5213139Z ##[group]Removing auth
+2026-12-12T20:39:19.5220933Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T20:39:19.5516932Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T20:39:20.0069252Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T20:39:20.0337866Z http.https://github.com/.extraheader
+2026-12-12T20:39:20.0377355Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T20:39:20.0689054Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T20:39:20.5243470Z ##[endgroup]
+2026-12-12T20:39:20.5604426Z ##[group]Run rustup toolchain install 1.97.1 --profile minimal
+2026-12-12T20:39:20.5604889Z [36;1mrustup toolchain install 1.97.1 --profile minimal[0m
+2026-12-12T20:39:20.6151586Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T20:39:20.6151881Z ##[endgroup]
+2026-12-12T20:39:21.4247760Z info: syncing channel updates for 1.97.1-x86_64-pc-windows-msvc
+2026-12-12T20:39:21.8938713Z info: latest update on 2026-07-16 for version 1.97.1 (8bab26f4f 2026-07-14)
+2026-12-12T20:39:21.8978014Z info: downloading 3 components
+2026-12-12T20:39:28.6181996Z 
+2026-12-12T20:39:28.6446788Z   1.97.1-x86_64-pc-windows-msvc installed - rustc 1.97.1 (8bab26f4f 2026-07-14)
+2026-12-12T20:39:28.6447074Z 
+2026-12-12T20:39:28.7678630Z ##[group]Run git worktree add --detach ../phase2-candidate HEAD
+2026-12-12T20:39:28.7679058Z [36;1mgit worktree add --detach ../phase2-candidate HEAD[0m
+2026-12-12T20:39:28.7679511Z [36;1mpython scripts/phase2_materialize.py ../phase2-candidate research/phase2/candidate-pins.json[0m
+2026-12-12T20:39:28.7679893Z [36;1mcd ../phase2-candidate[0m
+2026-12-12T20:39:28.7680194Z [36;1mcargo +1.97.1 run --locked --release -p plyrecall-lab --bin phase2-integrated[0m
+2026-12-12T20:39:28.7728638Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+2026-12-12T20:39:28.7728947Z ##[endgroup]
+2026-12-12T20:39:28.9534814Z Preparing worktree (detached HEAD 9dfdfa4)
+2026-12-12T20:39:29.0287497Z HEAD is now at 9dfdfa4 Borrow prior outcome in integrated replay assertion
+2026-12-12T20:39:30.4643556Z From https://github.com/forceply/plyrecall
+2026-12-12T20:39:30.4644699Z  * branch            04865275a4329f1af00070dfb30b8620ccd6de01 -> FETCH_HEAD
+2026-12-12T20:39:30.9315314Z From https://github.com/forceply/plyrecall
+2026-12-12T20:39:30.9315714Z  * branch            a426d1f9313fa4712875ad9f3d511ffac2a5a035 -> FETCH_HEAD
+2026-12-12T20:39:31.4754870Z From https://github.com/forceply/plyrecall
+2026-12-12T20:39:31.4755564Z  * branch            6a6c165995cec5b5e83ac1dc88a39f9e61c12b89 -> FETCH_HEAD
+2026-12-12T20:39:31.8375995Z From https://github.com/forceply/plyrecall
+2026-12-12T20:39:31.8376393Z  * branch            3ddb81272a6ff918574e80dfddc2af3491b6537c -> FETCH_HEAD
+2026-12-12T20:39:31.9142690Z Pinned sources verified and materialized; provisional interoperability only
+2026-12-12T20:39:32.4490138Z     Updating crates.io index
+2026-12-12T20:39:32.8585111Z  Downloading crates ...
+2026-12-12T20:39:32.9848959Z   Downloaded itoa v1.0.19
+2026-12-12T20:39:32.9964335Z   Downloaded cpufeatures v0.2.17
+2026-12-12T20:39:33.0098359Z   Downloaded block-buffer v0.10.4
+2026-12-12T20:39:33.0207103Z   Downloaded version_check v0.9.5
+2026-12-12T20:39:33.0299262Z   Downloaded crypto-common v0.1.7
+2026-12-12T20:39:33.0364332Z   Downloaded generic-array v0.14.7
+2026-12-12T20:39:33.0511779Z   Downloaded cfg-if v1.0.5
+2026-12-12T20:39:33.0611724Z   Downloaded cozy-chess-types v0.2.2
+2026-12-12T20:39:33.0726963Z   Downloaded zmij v1.0.23
+2026-12-12T20:39:33.0868686Z   Downloaded quote v1.0.47
+2026-12-12T20:39:33.1105191Z   Downloaded digest v0.10.7
+2026-12-12T20:39:33.1245368Z   Downloaded serde v1.0.230
+2026-12-12T20:39:33.1500472Z   Downloaded sha2 v0.10.9
+2026-12-12T20:39:33.1725016Z   Downloaded proc-macro2 v1.0.107
+2026-12-12T20:39:33.1983444Z   Downloaded unicode-ident v1.0.27
+2026-12-12T20:39:33.2200031Z   Downloaded serde_core v1.0.230
+2026-12-12T20:39:33.2373979Z   Downloaded serde_derive v1.0.230
+2026-12-12T20:39:33.2651960Z   Downloaded memchr v2.8.4
+2026-12-12T20:39:33.3044187Z   Downloaded typenum v1.20.1
+2026-12-12T20:39:33.3262629Z   Downloaded serde_json v1.0.157
+2026-12-12T20:39:33.3893737Z   Downloaded syn v3.0.10
+2026-12-12T20:39:33.4624570Z   Downloaded cozy-chess v0.3.4
+2026-12-12T20:39:33.5619803Z    Compiling proc-macro2 v1.0.107
+2026-12-12T20:39:33.5620416Z    Compiling version_check v0.9.5
+2026-12-12T20:39:33.5621422Z    Compiling unicode-ident v1.0.27
+2026-12-12T20:39:33.5622310Z    Compiling quote v1.0.47
+2026-12-12T20:39:33.6722461Z    Compiling typenum v1.20.1
+2026-12-12T20:39:33.8493253Z    Compiling generic-array v0.14.7
+2026-12-12T20:39:34.4257524Z    Compiling serde_core v1.0.230
+2026-12-12T20:39:35.6183086Z    Compiling serde v1.0.230
+2026-12-12T20:39:35.9306305Z    Compiling cozy-chess-types v0.2.2
+2026-12-12T20:39:36.5914227Z    Compiling zmij v1.0.23
+2026-12-12T20:39:36.6306000Z    Compiling cozy-chess v0.3.4
+2026-12-12T20:39:36.7994943Z    Compiling syn v3.0.10
+2026-12-12T20:39:36.8858262Z    Compiling crypto-common v0.1.7
+2026-12-12T20:39:36.8989808Z    Compiling block-buffer v0.10.4
+2026-12-12T20:39:37.0212758Z    Compiling serde_json v1.0.157
+2026-12-12T20:39:37.0234296Z    Compiling digest v0.10.7
+2026-12-12T20:39:37.3503920Z    Compiling memchr v2.8.4
+2026-12-12T20:39:37.7144429Z    Compiling cpufeatures v0.2.17
+2026-12-12T20:39:37.7671502Z    Compiling itoa v1.0.19
+2026-12-12T20:39:38.8222209Z    Compiling cfg-if v1.0.5
+2026-12-12T20:39:38.8719629Z    Compiling sha2 v0.10.9
+2026-12-12T20:39:40.0124060Z    Compiling serde_derive v1.0.230
+2026-12-12T20:39:43.5406609Z    Compiling plyrecall v0.0.1 (D:\a\plyrecall\phase2-candidate\crates\plyrecall)
+2026-12-12T20:39:44.4187531Z    Compiling plyrecall-lab v0.0.1 (D:\a\plyrecall\phase2-candidate\crates\plyrecall-lab)
+2026-12-12T20:39:53.1887051Z     Finished `release` profile [optimized] target(s) in 20.79s
+2026-12-12T20:39:53.1949455Z      Running `target\release\phase2-integrated.exe`
+2026-12-12T20:39:53.2077306Z pinned F/G/H/I interoperability: 108 successful runs including exact repeat replay; no scientific scores
+2026-12-12T20:39:53.2845702Z Post job cleanup.
+2026-12-12T20:39:53.4231693Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T20:39:53.4511318Z git version 2.56.1.windows.2
+2026-12-12T20:39:53.4571319Z Temporarily overriding HOME='D:\a\_temp\0111adeb-8cda-4c7f-88e5-3491dbb84e10' before making global git config changes
+2026-12-12T20:39:53.4572114Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T20:39:53.4580924Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\plyrecall\plyrecall
+2026-12-12T20:39:53.4907592Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T20:39:53.5231068Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T20:39:53.9914034Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T20:39:54.0209748Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T20:39:54.4957618Z Cleaning up orphan processes
+2026-12-12T20:39:54.5148580Z Terminate orphan process: pid (9596) (vctip)
+2026-12-12T20:39:54.5216686Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
