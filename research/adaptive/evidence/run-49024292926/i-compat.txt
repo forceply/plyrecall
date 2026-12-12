@@ -1,0 +1,10 @@
+   Compiling plyrecall v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall)
+   Compiling plyrecall-lab v0.0.1 (/home/runner/work/plyrecall/plyrecall/crates/plyrecall-lab)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.97s
+     Running tests/h_i_compat.rs (target/debug/deps/h_i_compat-609b4132a39d7c53)
+
+running 1 test
+test exact_i_public_estimate_and_private_route_law_do_not_cross_boundary ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

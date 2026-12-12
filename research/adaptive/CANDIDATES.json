@@ -1,0 +1,16 @@
+{
+  "admission":"exploratory-only; not a production default or confirmatory contest",
+  "code_commit":"b671a6f39450f5618d71a461cb6485bdbf9b0f20",
+  "development_run":49023766046,
+  "api":"research::Policy 1.0.0",
+  "construct":"TemporalScheduler::new(TemporalFamily, Config, Option<Vec<u32>>)",
+  "fixed_config":{"candidate_limit":1024,"beam":4,"time_unit_seconds":3600},
+  "candidates":[{"family":"Opponent","id":"h3-cadence-opponent","version":"3.0.0"},{"family":"Robust","id":"h3-cadence-robust","version":"3.0.0"}],
+  "mandatory_controls":[{"family":"Item","id":"h3-cadence-item","version":"3.0.0"},{"family":"Graph","id":"h3-cadence-graph","version":"3.0.0"}],
+  "relevance":"caller-provided goal-aligned PUBLIC estimate, same information across capable policies; absent estimate None, no private law; no evaluator true weights. Synthetic descending vector used only on declared development grid.",
+  "selection":"public v4 only: choose robust and opponent for lower transposed worst-cell opportunity regret vs F graph-oblivious and same-cadence item while retaining close mean; no universal superiority and no selection using R. No tuning trials for these fixed configs.",
+  "parameters":"3600 seconds per predictor unit for day-scale evaluation; short engineering-only fixtures use 1 in H2. Do not silently rescale H3 finalists to improve scores. New configuration requires a new explicit evaluation version.",
+  "freeze":"do not modify candidate source, coefficient assumptions, relevance acquisition, computational budgets or identities after R evaluation without R authorizing a new version",
+  "not_finalists":["H2 robust transfer","H2 late-paced","H2 immediate robust/rolling/hierarchy/interference/uncertainty","H3 graph and item retained as controls"],
+  "required_R_evidence":"Independent public-contract/seed isolation and capability check, matched default and preselected tuned F policies, distinct learner families/costs/topologies/horizons with unannounced probe schedule, terminal plus trajectory and rare branch subgroup scores, tail-shift sensitivity, exact tiny dynamic oracle, dense graph latency, full matrices and adverse cases. No claim of human superiority."
+}

@@ -9,3 +9,6 @@ Use graph::Policy, canonical bitmask credit identity, observable retrieval histo
 
 ## Risks / Trade-offs
 Graph evaluator is limited to 64 credits and fixed per-action costs; no general dynamic optimum, no fitted recovery, no calibrated posterior. Product probabilities underestimate or overestimate correlated recall. Rolling estimates do not model repeated credit updates or interruption timing. Rare-weight floor is heuristic. Resource costs and adverse cells must be retained.
+
+## Versioned Phase 2 implementation
+H2 migrates the same observable hypotheses to E's public contract, with bounded candidate/beam search, sparse path incidence, exposure-safe counters and replay-verified checkpoints. Robust transfer, finite-probe pacing and H3 cadence are distinct hypotheses. H2 rolling considers only already-feasible actions. H3 separates allocation cadence from action ranking and is evaluated at eight retention probes. See research/adaptive/README.md and manifests for the exact assumptions and failure mechanisms. F/G implementations are pinned; I goal-aligned public relevance integration remains with E. No production default or final holdout admission.
