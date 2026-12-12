@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "status": "rules-frozen-candidate-freeze-pending",
+  "previous_reviewer": "fb2ba4b483fec1dbdd44f375b5e279c81840f08f",
+  "accepted_lab": "8791282a30944825294d7e16b224897af7671054",
+  "E_proposal": "170da5c40f139e9fe4b8b25d6089d2fd58d4998a",
+  "candidate_versions": null,
+  "baseline_versions": null,
+  "scenario_implementation": null,
+  "scored_key_commitment": null,
+  "scored_run_authorized": false,
+  "human_admission": false
+}

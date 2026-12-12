@@ -1,0 +1,30 @@
+name: Independent Phase 2 oracle preparation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oracle:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          mkdir -p phase2-evidence
+          python3 research/independent-review/phase2/dynamic_oracle.py > phase2-evidence/dynamic.json
+          python3 -c "from pathlib import Path; import hashlib; p=Path('phase2-evidence/dynamic.json'); print(hashlib.sha256(p.read_bytes()).hexdigest()+'  dynamic.json')" > phase2-evidence/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: independent-phase2-${{ matrix.os }}
+          path: phase2-evidence/
+          retention-days: 30

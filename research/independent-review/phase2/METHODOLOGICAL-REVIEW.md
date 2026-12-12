@@ -1,0 +1,16 @@
+# Independent Phase 2 pre-result review
+Parent fb2ba4b483fec1dbdd44f375b5e279c81840f08f; accepted lab 8791282a30944825294d7e16b224897af7671054. Prior FINAL-ADMISSION and exploratory-phase-v1 remain controlling. Reviewed E proposal and shared contract 170da5c40f139e9fe4b8b25d6089d2fd58d4998a. F/G/H/I had no complete immutable submission at inspection. Their findings are prospective gates rather than verified implementation defects.
+
+| ID | Owner | Required disposition before qualification |
+|---|---|---|
+| R2-E1 | E/G | Scenario-local IDs alone do not establish canonical chess identity. Specify side, castling, legally relevant EP, position vs required response vs path, alternative acceptable moves. Test convergent paths, same position with distinct target answers, duplicate credit, conflicting IDs, cycles. |
+| R2-E2 | E/F/H | Specify observation vs passive exposure, simultaneous/sequential updates, inclusive deadlines, study-window end, elapsed/active time, wait progress, interruptions and reservation vs charge. No free exposure or hidden feasibility information. |
+| R2-E3 | E | Stable event-key semantics across paths, fresh instances, separate policy RNG, no zero-cost loops, explicit invalid/timeout/stop/unsupported rows, common final probe. Native boundary cooperative only. |
+| R2-F1 | F | Exact upstream SM-2 and FSRS6/7 revision, rating mapping, day/rounding conventions, state, weights, same-day behavior, cold start. Adapter deviations named separately. Defaults and equally tuned strong references; no latent probabilities. Code, weights, data rights separately. |
+| R2-F2 | F/E | Independently specified transition mechanisms, not variants of H self-model alone. State initialization, law, units, observations, time costs, null and contrary mechanisms. No psychological ground truth. |
+| R2-G1 | G | Dynamic exact solver distinct from prior static oracle. Witness, information pattern, repeated reviews, waiting, stochastic/partial observation, resource/complexity limits. Privileged optimum only upper bound. Complementarity and prerequisites invalidate generic submodular guarantees. |
+| R2-H1 | H | No hidden state, seeds, future costs, true transfer/route; development-only tuning, ablate graph, adaptation, robustness and relevance against matched simple priorities. Retain failures, adverse cases and worst-group regressions. |
+| R2-I1 | I | Chronology, legal support, personal history eligibility, normalized identity, duplicate games, source rights and model cutoff. Proper scores/calibration and coverage. Distinguish conditional move prediction, position reach, importance, recall and efficacy. Test shift and propagate prediction error into scheduling. |
+| R2-R1 | R/E | Freeze complete candidate, baseline, scenario, code and analysis manifest before scoring. No retrospective exclusions or weighting. Public fixtures not human holdouts. |
+
+Ownership: E controls shared API and evaluator, F references and independently specified laws, G optimization, H public-observation estimators, I opponent generation and separately exposed relevance, R qualification. F and H must not share hidden state. E/I agree route provenance; G/H do not redefine credit. No merge/archive, publication or rights inference. All findings open.
