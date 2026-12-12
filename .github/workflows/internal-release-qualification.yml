@@ -7,7 +7,6 @@ permissions:
   contents: read
 jobs:
   rust:
-    if: github.event.repository.private
     strategy:
       fail-fast: false
       matrix:
@@ -33,7 +32,6 @@ jobs:
       - run: python scripts/internal_release_audit.py
       - run: git diff --exit-code a784d740bd95805177b2c22b21c2b00fa6756e26 -- crates/plyrecall/src crates/plyrecall-lab/src crates/plyrecall/tests crates/plyrecall-lab/tests research/phase2/final scripts/phase2_final.py
   evidence:
-    if: github.event.repository.private
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

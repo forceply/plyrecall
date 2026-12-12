@@ -4,7 +4,7 @@
 - [x] 1.3 Verify original raw artifacts and make separate local preservation archive.
 - [x] 1.4 Prepare private academic evidence index.
 ## 2. Owner and qualification gates
-- [ ] 2.1 Authorize private repository migration and independent off-host evidence storage.
-- [ ] 2.2 Complete provenance and redistribution rights clearance; confirm missing notices.
-- [ ] 2.3 Execute one private hosted cross-platform qualification batch against exact candidate.
+- [x] 2.1 Owner authorized public hosted CI, release branch push, main consolidation and internal tag; off-host backup deferred separately.
+- [x] 2.2 Complete locked dependency and notices inventory for internal experimental use; commercial rights clearance remains deferred and is not established.
+- [ ] 2.3 Execute one hosted cross-platform qualification batch against exact candidate.
 - [ ] 2.4 Final owner acceptance and archive scoped changes; no human or product gate closure implied.

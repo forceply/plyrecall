@@ -13,3 +13,7 @@ Locked all-feature cargo metadata resolved 28 registry packages across both work
 2. Confirm target is private and approved users only. Enable release-branch push and run the dedicated qualification workflow once. Do not merge/tag until separate owner approval. Preserve historic artifact references; do not assume privacy retroactively retracts public copies.
 3. Transfer checksummed evidence tar and Git bundle to independently recoverable, encrypted owner-approved off-server storage; test restore. Do not put raw scientific evidence in public artifacts. No new external sharing without authorization.
 4. Confirm registry history and third-party licenses/rights; obtain human/IP legal review of ownership and previously granted permissions. Keep no-license/publish=false until owner decides future terms.
+
+
+## Owner decision for v0.1.0
+Public repository visibility is retained for hosted CI. The owner authorized release branch push, main consolidation and an internal Git version tag after passing qualification. The source is publicly readable but no outbound open-source license or registry publication is authorized. No new raw data or neural weights are published. Private migration is an optional future decision, not a current gate. Off-server backup and commercial rights clearance remain deferred.
