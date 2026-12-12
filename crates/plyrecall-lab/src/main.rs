@@ -3,6 +3,20 @@ use std::io::{self, Write};
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let args: Vec<String> = std::env::args().collect();
+    if args.len() == 2 && args[1] == "rng-audit" {
+        use std::io::BufRead;
+        let mut out = io::BufWriter::new(io::stdout().lock());
+        for line in io::stdin().lock().lines() {
+            let (seed, domain, item, attempt): (u64, u64, u32, u32) = serde_json::from_str(&line?)?;
+            writeln!(
+                out,
+                "{}",
+                plyrecall_lab::simulation::draw(seed, domain, item, attempt)
+            )?;
+        }
+        out.flush()?;
+        return Ok(());
+    }
     if args.len() == 3 && args[1] == "oracle" {
         let instance: plyrecall_lab::oracle::Instance =
             serde_json::from_str(&std::fs::read_to_string(&args[2])?)?;
@@ -51,6 +65,42 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
         out.flush()?;
+        return Ok(());
+    }
+    if args.len() == 5 && args[1] == "isolated-policy" {
+        use plyrecall_lab::external::{Bridge, ExternalPolicy};
+        let config: Config = serde_json::from_str(&std::fs::read_to_string(&args[2])?)?;
+        config.validate()?;
+        let mut policy = ExternalPolicy::new(
+            Bridge::launch_with_initial_timeout(
+                &args[3],
+                &[&args[4]],
+                std::time::Duration::from_secs(30),
+            )?,
+            "isolated-policy".into(),
+        );
+        let run = simulate(
+            &config,
+            42,
+            &mut SyntheticLearner::new(config.items, 0),
+            &mut policy,
+            &SyntheticCost,
+        )?;
+        let baseline = simulate(
+            &config,
+            42,
+            &mut SyntheticLearner::new(config.items, 0),
+            &mut Baseline(true),
+            &SyntheticCost,
+        )?;
+        if run.observations != baseline.observations
+            || run.probe_successes != baseline.probe_successes
+            || run.study_time != baseline.study_time
+            || run.elapsed_time != baseline.elapsed_time
+        {
+            return Err("isolated policy parity mismatch".into());
+        }
+        println!("Isolated external policy matched native baseline");
         return Ok(());
     }
     if args.len() == 5 && args[1] == "external-smoke" {

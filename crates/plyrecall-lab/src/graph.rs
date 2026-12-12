@@ -321,12 +321,17 @@ pub struct GoalResult {
 #[derive(Debug, Clone, Serialize, PartialEq, Eq)]
 pub struct ResultRow {
     pub schema_version: u32,
+    pub protocol: String,
     pub seed: u64,
     pub policy: String,
     pub learner: String,
     pub transfer: String,
     pub opponent: String,
     pub study_time: u32,
+    pub unused_budget: u32,
+    pub wait_time: u32,
+    pub interruption_time: u32,
+    pub stop_reason: String,
     pub elapsed_time: u32,
     pub practiced: u64,
     pub recalled: u64,
@@ -341,7 +346,7 @@ pub struct ResultRow {
     pub sampled_goal_complete: bool,
 }
 fn sampled(seed: u64, domain: u64, item: u32, attempt: u32, p: u32) -> bool {
-    u64::from(draw(seed, domain, item, attempt)) * u64::from(SCALE) < u64::from(p) * (1u64 << 32)
+    crate::simulation::sample(seed, domain, item, attempt, p)
 }
 pub fn simulate(
     s: &Scenario,
@@ -375,7 +380,17 @@ pub fn simulate_with_opponent(
     let (mut now, mut spent, mut indirect_updates) = (0u32, 0u32, 0u64);
     let mut attempts = vec![0u32; s.credits as usize];
     let mut history = Vec::new();
-    while now < s.horizon && spent < s.budget {
+    let (mut wait_time, mut interruption_time) = (0, 0);
+    let stop_reason;
+    loop {
+        if spent >= s.budget {
+            stop_reason = "budget_exhausted";
+            break;
+        }
+        if now >= s.horizon {
+            stop_reason = "horizon_reached";
+            break;
+        }
         let available: Vec<_> = s
             .actions
             .iter()
@@ -397,9 +412,14 @@ pub fn simulate_with_opponent(
             history: &history,
             available_actions: &available,
         })? {
-            Decision::Stop => break,
+            Decision::Stop => {
+                stop_reason = "policy_stop";
+                break;
+            }
             Decision::Wait(dt) if dt > 0 => {
-                now = now.saturating_add(dt).min(s.horizon);
+                let end = now.saturating_add(dt).min(s.horizon);
+                wait_time += end - now;
+                now = end;
                 continue;
             }
             Decision::Wait(_) => return Err("zero graph wait".into()),
@@ -446,7 +466,9 @@ pub fn simulate_with_opponent(
                 if s.interruption_every > 0
                     && (history.len() as u32).is_multiple_of(s.interruption_every)
                 {
-                    now = now.saturating_add(s.interruption_duration).min(s.horizon);
+                    let end = now.saturating_add(s.interruption_duration).min(s.horizon);
+                    interruption_time += end - now;
+                    now = end;
                 }
             }
         }
@@ -465,7 +487,7 @@ pub fn simulate_with_opponent(
     let mut objective_values = vec![0u64; s.goals[0].value.len()];
     let mut complete_reach_weight = 0u64;
     let total_reach_weight = weights.iter().map(|&w| u64::from(w)).sum::<u64>();
-    let pick = ((u128::from(draw(seed, 13, 0, 0)) * u128::from(total_reach_weight)) >> 32) as u64;
+    let pick = ((u128::from(draw(seed, 13, 0, 0)) * u128::from(total_reach_weight)) >> 64) as u64;
     let mut cumulative = 0u64;
     let mut sampled_goal = None;
     for (i, g) in s.goals.iter().enumerate() {
@@ -489,13 +511,18 @@ pub fn simulate_with_opponent(
     }
     let sampled_goal = sampled_goal.ok_or("invalid goal weights")?;
     Ok(ResultRow {
-        schema_version: 1,
+        schema_version: 2,
+        protocol: "graph-synthetic-v2".into(),
         seed,
         policy: policy.id().into(),
         learner: env.id().into(),
         transfer: transfer.id().into(),
         opponent: opponent.id().into(),
         study_time: spent,
+        unused_budget: s.budget - spent,
+        wait_time,
+        interruption_time,
+        stop_reason: stop_reason.into(),
         elapsed_time: now,
         practiced,
         recalled,

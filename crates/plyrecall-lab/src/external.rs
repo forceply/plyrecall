@@ -155,7 +155,7 @@ impl Policy for ExternalPolicy {
         &self.id
     }
     fn choose(&mut self, view: PublicView<'_>) -> Result<Decision, String> {
-        let response=self.bridge.request("choose",json!({"now":view.now,"horizon":view.horizon,"remaining_budget":view.remaining_budget,"items":view.items,"history":view.history}))?;
+        let response=self.bridge.request("choose",json!({"now":view.now,"horizon":view.horizon,"remaining_budget":view.remaining_budget,"items":view.items,"history":view.history,"review_cost_bounds":view.review_cost_bounds,"available_items":view.available_items}))?;
         serde_json::from_value(response).map_err(|e| e.to_string())
     }
 }

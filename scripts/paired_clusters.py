@@ -2,7 +2,7 @@
 import math
 import statistics
 from collections import defaultdict
-from research_lab import paired_interval
+from research_lab import paired_interval, bootstrap_replicates
 
 
 def summarize(diffs, alpha, margin):
@@ -52,10 +52,7 @@ def compare(rows, *, subgroups, margin=None, alpha=.05, other_comparisons=1):
     if not seen:
         raise ValueError("empty paired cohort")
     adjusted = alpha / ((1 + len(subgroups)) * other_comparisons)
-    # Bound the bootstrap at a practical resolution: very small adjusted alpha
-    # cannot be estimated meaningfully with this fixed replicate budget.
-    if adjusted * 4000 / 2 < 1:
-        raise ValueError("multiplicity exceeds exploratory bootstrap resolution")
+    replicates = bootstrap_replicates(adjusted)
     report = {}
     for group, clusters in pools.items():
         means = [statistics.fmean(clusters[c]) for c in sorted(clusters)]
@@ -64,4 +61,5 @@ def compare(rows, *, subgroups, margin=None, alpha=.05, other_comparisons=1):
     return {"estimand": "equal-cluster mean of candidate-minus-baseline paired differences",
             "nominal_alpha": alpha, "bonferroni_alpha": adjusted,
             "multiplicity": (1 + len(subgroups)) * other_comparisons,
+            "bootstrap_replicates":replicates,
             "inference": "exploratory percentile bootstrap; no causal or confirmatory claim", "groups": report}

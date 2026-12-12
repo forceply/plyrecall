@@ -29,8 +29,10 @@ class LabTests(unittest.TestCase):
     def test_event_accounting(self):
         cfg = dict(items=2, horizon=30, budget=8, navigation=1, entry=1,
                    feedback=1, accessibility=1, interruption_every=1, interruption_duration=3)
-        row = dict(policy=lab.POLICIES[0], observations=[dict(item=0, at=0, recalled=True, duration=6)],
-                   review_count=1, study_time=6, elapsed_time=9)
+        seed = next(s for s in range(100) if lab.draw(s,2,0,0)%3 == 1)
+        row = dict(seed=seed, policy=lab.POLICIES[0], observations=[dict(item=0, at=0, recalled=True, duration=6)],
+                   review_count=1, study_time=6, elapsed_time=9, unused_budget=2, wait_time=0,
+                   interruption_time=3, stop_reason="policy_stop")
         lab.validate_events(row, cfg)
         for field, value in [("at", 1), ("item", 1), ("duration", 4), ("recalled", 1)]:
             bad = dict(row, observations=[dict(row["observations"][0], **{field:value})])
@@ -39,7 +41,7 @@ class LabTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "interruption"):
             lab.validate_events(dict(row, elapsed_time=6), cfg)
         with self.assertRaisesRegex(ValueError, "stopped"):
-            lab.validate_events(row, dict(cfg, budget=20))
+            lab.validate_events(dict(row, unused_budget=14), dict(cfg, budget=20))
 
     def test_aggregate_rejects_self_declared_extent_and_missing_platform(self):
         with tempfile.TemporaryDirectory() as d:

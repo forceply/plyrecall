@@ -11,8 +11,10 @@ for line in sys.stdin:
     p = message["payload"]
     if role == "policy":
         assert op == "choose"
-        assert set(p) == {"now", "horizon", "remaining_budget", "items", "history"}
-        result = {"review": len(p["history"]) % p["items"]}
+        assert set(p) == {"now", "horizon", "remaining_budget", "items", "history", "review_cost_bounds", "available_items"}
+        preferred = len(p["history"]) % p["items"]
+        choices = p["available_items"]
+        result = {"review": next((i for i in choices if i >= preferred), choices[0])} if choices else "stop"
     elif op == "reset":
         state = [(0, 1)] * p["items"]
         result = None

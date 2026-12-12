@@ -2,9 +2,9 @@ name: Research lab qualification
 on:
   push:
     branches: [openspec/establish-research-ci-lab]
-    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', 'scripts/check_chess_interop.py', 'scripts/*paired_clusters.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', 'scripts/check_chess_interop.py', 'scripts/check_rng_lab.py', 'scripts/check_isolation_lab.py', 'scripts/run_isolated_policy.py', 'scripts/*review_bundle.py', 'scripts/*canonical_chess_position.py', 'scripts/*paired_clusters.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
   pull_request:
-    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', 'scripts/check_chess_interop.py', 'scripts/*paired_clusters.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
+    paths: ['crates/plyrecall-lab/**', 'research/lab/**', 'scripts/*lab*.py', 'scripts/*evaluation_split.py', 'scripts/check_chess_interop.py', 'scripts/check_rng_lab.py', 'scripts/check_isolation_lab.py', 'scripts/run_isolated_policy.py', 'scripts/*review_bundle.py', 'scripts/*canonical_chess_position.py', 'scripts/*paired_clusters.py', '.github/workflows/lab-*.yml', 'Cargo.*', '.gitattributes']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,6 +27,7 @@ jobs:
       - run: python3 scripts/research_lab.py check
       - run: python3 scripts/test_research_lab.py
       - run: python3 scripts/test_evaluation_split.py
+      - run: python3 scripts/test_review_bundle.py
       - run: python3 scripts/test_paired_clusters.py
       - run: cargo +1.97.1 build -p plyrecall-lab --locked
       - run: python3 scripts/check_lab_oracles.py target/debug/plyrecall-lab
@@ -58,6 +59,7 @@ jobs:
           for shard in 0 1; do
             python scripts/research_lab.py run --profile smoke --binary "$binary" --shard "$shard" --shards 2 --count 8 --output "evidence/shard-$shard" || exit 1
           done
+          python scripts/check_rng_lab.py --binary "$binary" --output evidence/rng-audit.json
           "$binary" graph-run research/lab/graph-smoke.json 200000 16 > evidence/graph-replay.jsonl
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -155,6 +157,7 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - run: python3 -m pip install chess==1.11.2
+      - run: python3 scripts/test_canonical_chess_position.py
       - run: rustup toolchain install 1.97.1 --profile minimal
       - run: rustup override set 1.97.1
       - run: cargo build -p plyrecall-lab --locked
@@ -186,9 +189,26 @@ jobs:
           name: graph-evidence
           path: graph-evidence/
           retention-days: 30
+  isolation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: rustup override set 1.97.1
+      - run: cargo build -p plyrecall-lab --release --locked
+      - run: python3 scripts/check_isolation_lab.py --binary target/release/plyrecall-lab --output isolation-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: isolation-evidence
+          path: isolation-evidence/
+          retention-days: 30
   aggregate:
     if: always()
-    needs: [correctness, smoke, resources, robustness, rich-interop, chess-interop, graph-qualification]
+    needs: [correctness, smoke, resources, robustness, rich-interop, chess-interop, graph-qualification, isolation]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -216,5 +236,5 @@ jobs:
             summary.json
             graph-repro-summary.json
           retention-days: 30
-      - if: needs.correctness.result != 'success' || needs.smoke.result != 'success' || needs.resources.result != 'success' || needs.robustness.result != 'success' || needs.rich-interop.result != 'success' || needs.chess-interop.result != 'success' || needs.graph-qualification.result != 'success'
+      - if: needs.correctness.result != 'success' || needs.smoke.result != 'success' || needs.resources.result != 'success' || needs.robustness.result != 'success' || needs.rich-interop.result != 'success' || needs.chess-interop.result != 'success' || needs.graph-qualification.result != 'success' || needs.isolation.result != 'success'
         run: exit 1

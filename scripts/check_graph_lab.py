@@ -10,6 +10,7 @@ import time
 
 import research_lab as lab
 from paired_clusters import compare as compare_clusters
+from check_rng_lab import draw
 
 POLICIES = ("graph-first-available-v1", "graph-novel-credit-v1")
 TRANSFERS = ("none-v1", "synthetic-adjacent-v1")
@@ -64,13 +65,27 @@ def oracle_reference(s):
 
 
 def validate_row(s, row):
-    assert row["schema_version"] == 1
+    assert row["schema_version"] == 2
+    assert row["protocol"] == "graph-synthetic-v2"
     assert row["opponent"] == "declared-route-weights-v1"
     assert 0 <= row["study_time"] <= s["budget"]
     assert 0 <= row["elapsed_time"] <= s["horizon"]
     assert 0 <= row["recalled"] < (1 << s["credits"])
     practiced = bits(s["initial_practiced"], s["credits"])
-    elapsed = spent = indirect = 0
+    elapsed = spent = indirect = interruption = 0
+    attempts, strengths, last = {}, {}, {}
+    family=row["learner"]
+    def probability(i, now):
+        if family == lab.FAMILIES[2]:
+            return 500000
+        strength=10*strengths.get(i,1)
+        age=(now-last.get(i,0))*(3 if family==lab.FAMILIES[1] else 1)
+        return 1000000*strength//(strength+age)
+    def sampled(i, now, domain, n):
+        return draw(row["seed"],domain,i,n)*1000000 < probability(i,now)*(1<<64)
+    def update(i, now, success):
+        strengths[i]=strengths.get(i,1)+(2 if success else 1)
+        last[i]=now
     for k, o in enumerate(row["direct_history"], 1):
         a = s["actions"][o["action"]]
         credit = credit_set(s, a["path"])
@@ -80,17 +95,31 @@ def validate_row(s, row):
         assert len(o["direct"]) == len(credit)
         assert {i for i, _ in o["direct"]} == credit
         assert all(type(v) is bool for _, v in o["direct"])
+        for i, ok in o["direct"]:
+            assert ok == sampled(i, elapsed, 11, attempts.get(i,0))
+        for i,ok in o["direct"]:
+            attempts[i]=attempts.get(i,0)+1
+            update(i,o["end"],ok)
         if row["transfer"] == TRANSFERS[1]:
-            indirect += len({(i + 1) % s["credits"] for i in credit} - credit)
+            targets={(i+1)%s["credits"] for i in credit}-credit
+            indirect += len(targets)
+            for i in targets:
+                update(i,o["end"],False)
         practiced |= credit
         spent += a["cost"]
         elapsed = o["end"]
         if s["interruption_every"] and k % s["interruption_every"] == 0:
-            elapsed = min(s["horizon"], elapsed + s["interruption_duration"])
+            end=min(s["horizon"],elapsed+s["interruption_duration"])
+            interruption+=end-elapsed
+            elapsed=end
     assert row["practiced"] == mask(practiced)
     assert row["indirect_updates"] == indirect
     assert row["elapsed_time"] == elapsed and row["study_time"] == spent
+    assert row["unused_budget"]==s["budget"]-spent
+    assert row["wait_time"]==0 and row["interruption_time"]==interruption
+    assert row["stop_reason"]==("budget_exhausted" if spent==s["budget"] else "horizon_reached" if elapsed==s["horizon"] else "policy_stop")
     recall = bits(row["recalled"], s["credits"])
+    assert recall=={i for i in range(s["credits"]) if sampled(i,s["horizon"],12,0)}
     required = [credit_set(s, g["path"]) for g in s["goals"]]
     complete = [c <= recall for c in required]
     assert row["goals"] == [dict(required=len(c), recalled=len(c & recall), complete=ok)
@@ -101,6 +130,13 @@ def validate_row(s, row):
     assert row["total_reach_weight"] == sum(g["reach_weight"] for g in s["goals"])
     assert 0 <= row["sampled_goal"] < len(complete)
     assert s["goals"][row["sampled_goal"]]["reach_weight"] > 0
+    pick=(draw(row["seed"],13,0,0)*row["total_reach_weight"])>>64
+    cumulative=0
+    for j,g in enumerate(s["goals"]):
+        cumulative+=g["reach_weight"]
+        if pick<cumulative:
+            assert row["sampled_goal"]==j
+            break
     assert row["sampled_goal_complete"] == complete[row["sampled_goal"]]
 
 
@@ -108,7 +144,7 @@ def qualify(binary, config, out):
     lab.check_frozen()
     out.mkdir(parents=True, exist_ok=False)
     scenario = lab.read(config)
-    manifest = dict(schema_version=1, protocol="graph-synthetic-v1", scientific_status="development-only",
+    manifest = dict(schema_version=1, protocol="graph-synthetic-v2", scientific_status="development-only", rng="sha256-tuple-v3", time_unit="virtual_seconds",
                     revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=lab.ROOT, text=True).strip(),
                     config_sha256=lab.sha(config), protocol_sha256=lab.sha(lab.LAB / "protocol.json"),
                     seed_first=FIRST, seed_count=COUNT, policies=POLICIES, learners=lab.FAMILIES,
