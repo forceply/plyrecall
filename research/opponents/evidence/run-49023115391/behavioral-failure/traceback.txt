@@ -1,0 +1,7 @@
+behavioral-development	Run mkdir -p evidence	2026-12-12T20:41:15.6599337Z Traceback (most recent call last):
+behavioral-development	Run mkdir -p evidence	2026-12-12T20:41:15.6601117Z   File "/home/runner/work/plyrecall/plyrecall/research/opponents/development.py", line 60, in <module>
+behavioral-development	Run mkdir -p evidence	2026-12-12T20:41:15.6601567Z     val=sample(VAL,75)
+behavioral-development	Run mkdir -p evidence	2026-12-12T20:41:15.6602178Z   File "/home/runner/work/plyrecall/plyrecall/research/opponents/development.py", line 54, in sample
+behavioral-development	Run mkdir -p evidence	2026-12-12T20:41:15.6602682Z     assert len(groups[speed])>=each,(month,speed,len(groups[speed]))
+behavioral-development	Run mkdir -p evidence	2026-12-12T20:41:15.6603312Z AssertionError: ('2026-10', 'blitz', 0)
+behavioral-development	Run mkdir -p evidence	2026-12-12T20:41:17.5219889Z ##[error]Process completed with exit code 1.

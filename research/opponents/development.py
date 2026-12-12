@@ -1,15 +1,16 @@
 """Bounded C1-only development experiment, never Phase 2 scheduler scoring."""
 import collections as C
 import hashlib, json, math, os, pathlib, random, resource, statistics as S
-import subprocess, sys, time
-from urllib.parse import urlsplit
+import subprocess, sys, time, datetime as dt, io, logging, urllib.request
+from site_identity import normalized_site
+import chess, chess.pgn, zstandard as zstd
 
 root=pathlib.Path.cwd()
 binary=root/"target/release/examples/opponent_probe"
 source_dir=pathlib.Path(sys.argv[1]).resolve()
 os.chdir(source_dir)
 sys.path.insert(0,str(source_dir/"research/chess-proxies"))
-from pilot import CFG,source,events,measures
+from pilot import CFG,events,measures
 from compare import prepare
 
 CFG.update(max_plies=40,compressed_cap=64*1024*1024)
@@ -23,36 +24,117 @@ SELECTED_PLIES=set(range(10))|{11,15,19,23,29,39}
 seen=set()
 provenance={}
 duplicates=C.Counter()
-def identity(g):
+diagnostics={}
+diagnostic_path=root/"evidence"/"eligibility.json"
+diagnostic_path.parent.mkdir(exist_ok=True)
+logging.getLogger("chess.pgn").setLevel(logging.CRITICAL)
+
+def save_diagnostics():
+    diagnostic_path.write_text(json.dumps({"protocol":"agent-i-development-1-site-correction",
+        "sources":provenance,"monthly":diagnostics,"duplicate_exclusions":dict(duplicates)},
+        indent=2,sort_keys=True)+"\n")
+
+def source(month,count):
+    # Same selection and byte cap as C's pinned pilot.source(), with
+    # aggregate pre-label audit counters and explicit bounded exhaustion.
+    cap=CFG["compressed_cap"]
+    url=f"https://database.lichess.org/standard/lichess_db_standard_rated_{month}.pgn.zst"
+    counters=C.Counter()
+    diagnostics[month]=counters
+    games=[]
+    try:
+        req=urllib.request.Request(url,headers={"Range":f"bytes=0-{cap-1}",
+            "User-Agent":"PlyRecall-research/0.1 (github.com/forceply/plyrecall)"})
+        with urllib.request.urlopen(req,timeout=60) as response:
+            data=response.read(cap)
+            provenance[month]={"url":url,"prefix_sha256":hashlib.sha256(data).hexdigest(),
+                "prefix_bytes":len(data),"http_status":response.status,
+                "content_range":response.headers.get("Content-Range"),"requested_games":count}
+        counters["prefix_at_byte_cap"]=int(len(data)==cap)
+        with io.TextIOWrapper(zstd.ZstdDecompressor().stream_reader(io.BytesIO(data)),encoding="utf-8") as pgn:
+            while len(games)<count:
+                g=chess.pgn.read_game(pgn)
+                if g is None:
+                    counters["prefix_exhausted"]+=1
+                    break
+                h=g.headers
+                counters["parsed"]+=1
+                counters["site_"+normalized_site(h.get("Site",""))[1]]+=1
+                if not h.get("UTCDate","").startswith(month.replace("-",".")):
+                    counters["outside_month"]+=1
+                if g.errors:
+                    counters["reject_parse"]+=1
+                    continue
+                if h.get("Termination")!="Normal":
+                    counters["reject_termination"]+=1
+                    continue
+                if not h.get("UTCDate","").startswith(month.replace("-",".")):
+                    counters["reject_month"]+=1
+                    continue
+                try:
+                    ratings=(int(h["WhiteElo"]),int(h["BlackElo"]))
+                    base,inc=map(int,h["TimeControl"].split("+"))
+                    stamp=dt.datetime.strptime(h["UTCDate"]+" "+h["UTCTime"],"%Y.%m.%d %H:%M:%S").replace(tzinfo=dt.timezone.utc).timestamp()
+                except (KeyError,ValueError):
+                    counters["reject_metadata"]+=1
+                    continue
+                effective=base+40*inc
+                speed="bullet" if effective<180 else "blitz" if effective<480 else "rapid" if effective<1500 else "classical"
+                counters["parsed_speed_"+speed]+=1
+                if len(list(g.mainline()))<12 or min(ratings)<600 or max(ratings)>3000:
+                    counters["reject_length_or_rating"]+=1
+                    continue
+                games.append((g,ratings,base,inc,stamp))
+        counters["base_eligible"]=len(games)
+        provenance[month]["games"]=len(games)
+        if len(games)!=count:
+            raise RuntimeError(f"{month}: bounded prefix expected {count}, got {len(games)}")
+        return games,provenance[month]
+    finally:
+        save_diagnostics()
+
+def eligible(g,month):
+    c=diagnostics[month]
     h=g[0].headers
-    if any(h.get(c+"Title")=="BOT" or h.get(c,"?") in ("?","") for c in ("White","Black")):return None
-    u=urlsplit(h.get("Site",""))
-    game_id=u.path.strip("/")
-    if u.netloc!="lichess.org" or len(game_id)!=8 or not game_id.isalnum():return None
+    if any(h.get(color+"Title")=="BOT" or h.get(color,"?") in ("?","") for color in ("White","Black")):
+        c["reject_player"]+=1
+        return False
+    game_id,shape=normalized_site(h.get("Site",""))
+    if game_id is None:
+        c["reject_site_"+shape]+=1
+        return False
     if game_id in seen:
         duplicates["duplicate"]+=1
-        return None
+        c["reject_duplicate"]+=1
+        return False
     seen.add(game_id)
-    return game_id
-def eligible(g):
-    if not identity(g):return False
-    if g[2]<0 or g[3]<0:return False
+    if g[2]<0 or g[3]<0:
+        c["reject_negative_time"]+=1
+        return False
+    effective=g[2]+40*g[3]
+    speed="bullet" if effective<180 else "blitz" if effective<480 else "rapid" if effective<1500 else "classical"
+    c["eligible_"+speed]+=1
+    if g[0].board().chess960 or g[0].board().fen()!=chess.STARTING_FEN:
+        c["nonstandard_start"]+=1
     return True
 def sample(month,each):
     games,pr=source(month,3000)
     provenance[month]=pr
     groups=C.defaultdict(list)
     for g in games:
-        if not eligible(g):continue
+        if not eligible(g,month):continue
         effective=g[2]+40*g[3]
         speed="blitz" if 180<=effective<480 else "rapid" if 480<=effective<1500 else None
         if speed:groups[speed].append(g)
+    save_diagnostics()
     rng=random.Random(SEED)
     chosen=[]
     for speed in ("blitz","rapid"):
         rng.shuffle(groups[speed])
         assert len(groups[speed])>=each,(month,speed,len(groups[speed]))
         chosen.extend(groups[speed][:each])
+    diagnostics[month]['selected']=len(chosen)
+    save_diagnostics()
     return chosen
 
 # Only keys and player membership are needed for targeted exact lookup. No
@@ -84,7 +166,7 @@ for month in TRAIN:
     games,pr=source(month,30000)
     provenance[month]=pr
     for g in sorted(games,key=lambda g:g[-1]):
-        if not eligible(g):continue
+        if not eligible(g,month):continue
         train_count+=1
         for e in events(g):
             if e["key"] not in positions:continue
@@ -92,6 +174,7 @@ for month in TRAIN:
             proc.stdin.write("O "+" ".join(map(str,fields))+"\n")
             train_rows+=1
     del games
+    save_diagnostics()
 proc.stdin.flush()
 build_seconds=time.perf_counter()-t
 t=time.perf_counter()
@@ -174,7 +257,7 @@ def interval(rs,a,b):
 groups=C.defaultdict(list)
 for r in records:
     for g in ("all",*r["groups"]):groups[g].append(r)
-report={"protocol":"agent-i-development-1","training_games":train_count,"training_targeted_observations":train_rows,
+report={"protocol":"agent-i-development-1-site-correction","training_games":train_count,"training_targeted_observations":train_rows,
     "validation_games":len(val),"test_games":len(test),"source":provenance,"duplicate_exclusions":dict(duplicates),
     "sample_sha256":digests,"model":model_meta,"validation_counts":dict(counts),
     "validation_fixed_mean_nll":{k:v/counts["all"] for k,v in fixed.items()},

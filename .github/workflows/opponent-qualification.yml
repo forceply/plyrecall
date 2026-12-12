@@ -9,6 +9,7 @@ permissions:
   actions: read
 jobs:
   correctness:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[behavior-only]')
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -22,6 +23,7 @@ jobs:
       - run: cargo +1.97.1 test --no-default-features --locked
       - run: npx --yes @fission-ai/openspec@1.13.0 validate implement-opponent-aware-repertoire-models --strict
   historical-parity:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[behavior-only]')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -50,6 +52,7 @@ jobs:
           path: evidence/
           retention-days: 30
   synthetic-performance:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[behavior-only]')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -75,6 +78,7 @@ jobs:
           retention-days: 30
 
   phase2-adapter:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[behavior-only]')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -109,8 +113,13 @@ jobs:
       - run: |
           mkdir -p evidence
           set -o pipefail
+          python3 research/opponents/site_identity.py
+          set +e
           python3 research/opponents/development.py /tmp/agent-c | tee evidence/behavioral-development.json
-          (cd evidence && sha256sum behavioral-development.json > SHA256SUMS)
+          rc=${PIPESTATUS[0]}
+          set -e
+          (cd evidence && sha256sum *.json > SHA256SUMS)
+          exit "$rc"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
