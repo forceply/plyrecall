@@ -5,7 +5,7 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::BTreeMap,
     fs::{File, OpenOptions},
-    io::{BufRead, BufReader, Seek, SeekFrom, Write},
+    io::{BufRead, BufReader, Read, Seek, SeekFrom, Write},
     path::Path,
 };
 
@@ -22,6 +22,7 @@ pub enum Error {
     ConflictingId,
     Limit,
     Poisoned,
+    Busy,
 }
 
 impl From<std::io::Error> for Error {
@@ -86,7 +87,7 @@ impl<E: Serialize + DeserializeOwned> Ledger<E> {
             .write(true)
             .create_new(true)
             .open(path)?;
-        file.lock()?;
+        file.try_lock().map_err(|_| Error::Busy)?;
         file.write_all(HEADER.as_bytes())?;
         file.sync_all()?;
         #[cfg(unix)]
@@ -114,7 +115,7 @@ impl<E: Serialize + DeserializeOwned> Ledger<E> {
     /// A torn record is a hard error, not permission to discard history.
     pub fn open(path: &Path) -> Result<Self, Error> {
         let file = OpenOptions::new().read(true).write(true).open(path)?;
-        file.lock()?;
+        file.try_lock().map_err(|_| Error::Busy)?;
         let size = file.metadata()?.len();
         if size > MAX_FILE {
             return Err(Error::Limit);
@@ -156,6 +157,69 @@ impl<E: Serialize + DeserializeOwned> Ledger<E> {
         // Adopt a complete frame left by an interrupted writer before reporting duplicates.
         ledger.file.sync_all()?;
         Ok(ledger)
+    }
+
+    /// Explicit, non-destructive recovery of an unterminated final frame.
+    /// Validate the entire committed prefix and write it to a *new* file.
+    /// The original journal is left intact for investigation; never recover
+    /// a terminated invalid frame or an unknown version by truncation.
+    pub fn recover_torn_tail(source: &Path, destination: &Path) -> Result<u64, Error> {
+        let mut input = OpenOptions::new().read(true).write(true).open(source)?;
+        input.try_lock().map_err(|_| Error::Busy)?;
+        if input.metadata()?.len() > MAX_FILE {
+            return Err(Error::Limit);
+        }
+        let mut raw = Vec::new();
+        input.read_to_end(&mut raw)?;
+        if !raw.starts_with(HEADER.as_bytes()) {
+            return Err(Error::UnsupportedVersion);
+        }
+        if raw.ends_with(b"\n") {
+            return Err(Error::Corrupt);
+        }
+        let end = raw
+            .iter()
+            .rposition(|b| *b == b'\n')
+            .ok_or(Error::Corrupt)?
+            + 1;
+        let prefix = &raw[..end];
+        let mut previous = String::new();
+        let mut ids = BTreeMap::new();
+        let mut count = 0u64;
+        for line in prefix[HEADER.len()..].split_inclusive(|b| *b == b'\n') {
+            if line.len() > MAX_RECORD {
+                return Err(Error::Limit);
+            }
+            let frame: Frame = serde_json::from_slice(line).map_err(|_| Error::Corrupt)?;
+            if frame.sequence != count
+                || frame.previous != previous
+                || frame.digest != frame.digest()
+                || !valid_id(&frame.id)
+                || ids.insert(frame.id, ()).is_some()
+            {
+                return Err(Error::Corrupt);
+            }
+            let _: E = serde_json::from_str(&frame.payload).map_err(|_| Error::Corrupt)?;
+            previous = frame.digest;
+            count += 1;
+        }
+        let mut output = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(destination)?;
+        output.try_lock().map_err(|_| Error::Busy)?;
+        output.write_all(prefix)?;
+        output.sync_all()?;
+        #[cfg(unix)]
+        File::open(
+            destination
+                .parent()
+                .filter(|p| !p.as_os_str().is_empty())
+                .unwrap_or(Path::new(".")),
+        )?
+        .sync_all()?;
+        Ok(count)
     }
 
     pub fn events(&self) -> &[E] {

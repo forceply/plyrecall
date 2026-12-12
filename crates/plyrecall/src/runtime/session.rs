@@ -1,6 +1,6 @@
 //! Deterministic event-driven study sessions. The journal is authoritative.
 use super::{
-    chess::{Assessment, Question, ResponseKey},
+    chess::{Assessment, Question, ResponseKey, describe_position},
     ledger::{Commit, Ledger},
 };
 use crate::{
@@ -142,10 +142,10 @@ impl Catalog {
             let mut goal = Vec::new();
             for q in &v.questions {
                 let key = q.primary_key()?;
-                if let Some(previous) = distinct.insert(key.clone(), q.clone()) {
-                    if previous.alternatives != q.alternatives {
-                        return Err("conflicting accepted alternatives for shared response".into());
-                    }
+                if let Some(previous) = distinct.insert(key.clone(), q.clone())
+                    && previous.alternatives != q.alternatives
+                {
+                    return Err("conflicting accepted alternatives for shared response".into());
                 }
                 if !goal.contains(&key) {
                     goal.push(key);
@@ -507,6 +507,13 @@ pub enum NextAction {
     Stop,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum StudyAction {
+    Prompt(Prompt),
+    Wait(u32),
+    Stop,
+}
+
 pub struct Runtime {
     ledger: Ledger<Event>,
     state: State,
@@ -532,6 +539,13 @@ impl Runtime {
             return Err("missing profile".into());
         }
         Ok(Self { ledger, state })
+    }
+
+    /// Recover a torn tail into a new file, then validate all study transitions.
+    /// The caller must explicitly choose the recovered file as the new store.
+    pub fn recover_torn_tail(source: &Path, destination: &Path) -> Result<Self, String> {
+        Ledger::<Event>::recover_torn_tail(source, destination).map_err(|e| e.to_string())?;
+        Self::open(destination)
     }
 
     pub fn events(&self) -> &[Event] {
@@ -672,8 +686,40 @@ impl Runtime {
         let q = &c.questions[c.keys.binary_search(key).ok()?];
         Some(Prompt {
             fen: q.fen.clone(),
-            text: "Enter a repertoire move in SAN or UCI.".into(),
+            text: format!(
+                "{} Enter a repertoire move in SAN or UCI.",
+                describe_position(&q.fen).ok()?
+            ),
         })
+    }
+
+    /// Idempotently select and persist the next prompt without exposing its
+    /// answer. If the request was already committed, return the current prompt
+    /// only when it still belongs to that request; otherwise report stale.
+    pub fn next_prompt(&mut self, id: &str, now: u32) -> Result<StudyAction, String> {
+        if let Some(previous) = self.ledger.event_by_id(id) {
+            let Event::Prompt { key, at } = previous else {
+                return Err("conflicting idempotency key".into());
+            };
+            let current = self.state.session.as_ref().and_then(|s| s.pending.as_ref());
+            if *at != now || current != Some(key) || self.ledger.events().last() != Some(previous) {
+                return Err("stale prompt request; query current session".into());
+            }
+            return self
+                .prompt()
+                .map(StudyAction::Prompt)
+                .ok_or("missing prompt".into());
+        }
+        match self.recommend(now)? {
+            NextAction::Practice(key) => {
+                self.commit(id, Event::Prompt { key, at: now })?;
+                self.prompt()
+                    .map(StudyAction::Prompt)
+                    .ok_or("missing prompt".into())
+            }
+            NextAction::Wait(seconds) => Ok(StudyAction::Wait(seconds)),
+            NextAction::Stop => Ok(StudyAction::Stop),
+        }
     }
 
     /// Pure policy query, using stable-history migration by exact primary response.

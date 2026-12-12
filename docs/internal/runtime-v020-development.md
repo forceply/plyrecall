@@ -28,7 +28,7 @@ remain unchanged. No human-learning benefit is established.
 - BlindBase already uses SQLite for its owner-managed learning sessions.
   A standalone journal prototype avoids bringing an additional storage
   engine into the research library; existing SQLite transaction integration
-  remains an option for the eventual private consumer. A file lock covers
+  remains an option for the eventual private consumer. A nonblocking exclusive file lock covers
   the open journal lifetime; every event has a sequence, idempotency key,
   previous SHA-256 and current SHA-256. Return success only after sync_all.
   Replay validates transitions and recomputes the recorded chess assessment.
@@ -36,7 +36,7 @@ remain unchanged. No human-learning benefit is established.
   A torn record or unknown schema is rejected without truncation, and original
   bytes must be preserved for explicit recovery. Full suffix deletion cannot
   be detected without an independent trusted checkpoint. Directory durability
-  on Windows, automatic torn-tail recovery and checkpoint/schema migration are
+  on Windows, automatic in-place repair and checkpoint/schema migration are
   unqualified. This is not a substitute for a production transactional store.
 - Times are caller-supplied integral seconds on one nondecreasing clock,
   with active charge capped by elapsed interval and remaining allocation.
@@ -59,3 +59,5 @@ action 50 ms, answer durable commit 100 ms, memory 256 MiB).
 
 The product OpenSpec stays active. No acceptance, publication, tag, archive
 or merge is implied by this checkpoint.
+
+The explicit recover_torn_tail operation validates every complete frame, writes the prefix to a new file, and leaves the source untouched. The safe next_prompt projection emits a full textual position without returning the answer, and retrying a reveal returns its originally committed response.

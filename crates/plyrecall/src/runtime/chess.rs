@@ -97,8 +97,11 @@ fn resolve(b: &Board, input: &str) -> Result<Move, Assessment> {
     let mut abbreviated_matches = Vec::new();
     for m in b.legal_moves() {
         let coordinate = uci(b, m);
+        if coordinate == input {
+            return Ok(m);
+        }
         let san = move_to_san(b, m).map(|s| s.to_string());
-        if coordinate == input || san.as_ref().is_some_and(|s| stripped(s) == text) {
+        if san.as_ref().is_some_and(|s| stripped(s) == text) {
             exact.push(m);
         } else if (coordinate.len() == 5 && &coordinate[..4] == input)
             || san.as_ref().and_then(|s| abbreviated(s)).as_deref() == Some(text)
@@ -115,6 +118,18 @@ fn resolve(b: &Board, input: &str) -> Result<Move, Assessment> {
 }
 
 impl Question {
+    pub fn new_for_variant(
+        variant: &str,
+        fen: &str,
+        primary: &str,
+        alternatives: &[String],
+    ) -> Result<Self, String> {
+        if variant != "standard" {
+            return Err(format!("unsupported chess variant: {variant}"));
+        }
+        Self::new(fen, primary, alternatives)
+    }
+
     /// Import only explicitly declared legal responses. Normalize order and notation.
     pub fn new(fen: &str, primary: &str, alternatives: &[String]) -> Result<Self, String> {
         let b = board(fen)?;
@@ -177,6 +192,43 @@ impl Question {
             Assessment::IncorrectLegal(response)
         })
     }
+}
+
+/// Deterministic text for speech/keyboard consumers, without the solution.
+/// Input must be a valid complete standard FEN.
+pub fn describe_position(fen: &str) -> Result<String, String> {
+    let canonical = board(fen)?.to_fen();
+    let fields: Vec<_> = canonical.split_ascii_whitespace().collect();
+    let mut pieces = [Vec::new(), Vec::new()];
+    for (row, rank) in fields[0].split('/').enumerate() {
+        let mut file = 0u8;
+        for ch in rank.chars() {
+            if let Some(n) = ch.to_digit(10) {
+                file += n as u8;
+                continue;
+            }
+            let role = match ch.to_ascii_lowercase() {
+                'k' => "king",
+                'q' => "queen",
+                'r' => "rook",
+                'b' => "bishop",
+                'n' => "knight",
+                'p' => "pawn",
+                _ => return Err("invalid canonical piece".into()),
+            };
+            let color = usize::from(ch.is_ascii_lowercase());
+            pieces[color].push(format!("{role} {}{}", char::from(b'a' + file), 8 - row));
+            file += 1;
+        }
+    }
+    let side = if fields[1] == "w" { "White" } else { "Black" };
+    Ok(format!(
+        "{side} to move. White: {}. Black: {}. Castling: {}. En passant: {}.",
+        pieces[0].join(", "),
+        pieces[1].join(", "),
+        fields[2],
+        fields[3]
+    ))
 }
 
 /// Validate a real line and preserve every occurrence (including transpositions).

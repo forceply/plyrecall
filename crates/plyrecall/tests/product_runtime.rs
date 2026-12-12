@@ -2,7 +2,7 @@
 use plyrecall::runtime::{
     chess::{Assessment, Question, replay_line},
     ledger::{Commit, Ledger},
-    session::{Event, NextAction, Profile, Revision, Runtime, Scheduler, Variation},
+    session::{Event, NextAction, Profile, Revision, Runtime, Scheduler, StudyAction, Variation},
 };
 use std::{
     fs::{self, OpenOptions},
@@ -49,6 +49,7 @@ fn actual_responses_and_transposition() {
     assert_eq!(q.assess("e2e5").unwrap(), Assessment::Illegal);
     assert_eq!(q.assess("--").unwrap(), Assessment::Illegal);
     assert!(Question::new(START, "e4", &texts(&["e2e4"])).is_err());
+    assert!(Question::new_for_variant("chess960", START, "e4", &[]).is_err());
     let a = replay_line(START, &texts(&["Nf3", "Nf6", "g3", "g6", "Bg2"])).unwrap();
     let b = replay_line(START, &texts(&["g3", "g6", "Nf3", "Nf6", "Bg2"])).unwrap();
     assert_eq!(a[4].primary_key().unwrap(), b[4].primary_key().unwrap());
@@ -81,6 +82,7 @@ fn ledger_duplicates_and_torn_tail_fail_closed() {
     {
         let mut l = Ledger::create(&path).unwrap();
         assert_eq!(l.append("a", 42u32).unwrap(), Commit::Appended(0));
+        assert!(Ledger::<u32>::open(&path).is_err());
         assert_eq!(l.append("a", 42).unwrap(), Commit::Duplicate(0));
         assert!(l.append("a", 43).is_err());
     }
@@ -97,6 +99,14 @@ fn ledger_duplicates_and_torn_tail_fail_closed() {
     let original = fs::read(&path).unwrap();
     assert!(Ledger::<u32>::open(&path).is_err());
     assert_eq!(fs::read(&path).unwrap(), original);
+    let recovered = temp.0.join("recovered");
+    assert_eq!(
+        Ledger::<u32>::recover_torn_tail(&path, &recovered).unwrap(),
+        1
+    );
+    assert_eq!(Ledger::<u32>::open(&recovered).unwrap().events(), &[42]);
+    assert_eq!(fs::read(&path).unwrap(), original);
+    assert!(Ledger::<u32>::recover_torn_tail(&path, &recovered).is_err());
     let unknown = temp.0.join("unknown");
     fs::write(&unknown, b"plyrecall-ledger-v99\n").unwrap();
     assert!(Ledger::<u32>::open(&unknown).is_err());
@@ -192,4 +202,44 @@ fn unsupported_h3_product_rejected_without_creating_file() {
     let p = Profile::new("l".into(), "r".into(), Scheduler::H3Graph);
     assert!(Runtime::create(&path, p, revision(1, "e4", &[])).is_err());
     assert!(!path.exists());
+}
+
+#[test]
+fn nonvisual_prompt_and_exposure_receipt() {
+    let temp = Temp::new();
+    let path = temp.0.join("study");
+    let rev = revision(1, "e4", &["d4"]);
+    let key = rev.variations[0].questions[0].primary_key().unwrap();
+    let profile = Profile::new("learner".into(), "white".into(), Scheduler::GraphWeighted);
+    let mut r = Runtime::create(&path, profile, rev).unwrap();
+    r.commit(
+        "begin",
+        Event::Begin {
+            session: "s1".into(),
+            at: 10,
+            allocation: 60,
+        },
+    )
+    .unwrap();
+    let prompt = r.next_prompt("next", 10).unwrap();
+    assert_eq!(r.next_prompt("next", 10).unwrap(), prompt);
+    let StudyAction::Prompt(prompt) = prompt else {
+        panic!("expected prompt")
+    };
+    assert!(prompt.text.contains("White to move"));
+    assert!(prompt.text.contains("king e1"));
+    assert!(!prompt.text.contains("e2e4"));
+    assert_eq!(r.reveal("reveal", 13, 3).unwrap(), "e2e4");
+    assert_eq!(r.reveal("reveal", 13, 3).unwrap(), "e2e4");
+    assert!(matches!(
+        r.submit("assisted", "e4", 15, 2).unwrap().1,
+        Assessment::Correct(_)
+    ));
+    assert_eq!(r.review_counts(&key), (0, 0, 2));
+    // Retry of reveal references the original prompt, not a new question.
+    assert_eq!(r.reveal("reveal", 13, 3).unwrap(), "e2e4");
+    assert!(r.next_prompt("next", 10).is_err());
+    drop(r);
+    let r = Runtime::open(&path).unwrap();
+    assert_eq!(r.review_counts(&key), (0, 0, 2));
 }
