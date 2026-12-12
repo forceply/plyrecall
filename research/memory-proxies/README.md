@@ -24,6 +24,7 @@ The canonical reproducible procedures are the branch GitHub workflows, each pins
 | 12 | empirical response-duration distributions | phase12-review.md | 48682350560 |
 | 13 | latent mastery and exact marginalized trajectory evaluation | phase13-review.md | 48721070257 |
 | 14 | measured flashcard exposure and cross-experiment delayed recall | phase14-review.md | 48721919296 |
+| R1 | finite reviewer correction audit, negative admission dispositions | review-r1-report.md | 49017506696 |
 
 The phase-specific evidence files in evidence/ are checksum-addressed. The original review-dossier.md describes phase 1 only; later conclusions supersede its then-current scope/status. Reproduction of every package transitive dependency is not fully hash-locked (explicitly documented); evidence artifacts themselves are checksummed.
 
@@ -35,6 +36,9 @@ C2: limited protocol-specific categorical surrogates match marginal effects in Y
 
 C3: stress tests conditional; no scheduler contest or policy winner. C4/C5: no general human causal scheduler or chess benefit established. Logged actions depend on observed outcomes, so fixed logged-path simulation is not on-policy; no counterfactual inference without overlap and credible design. Equal trials are not equal time. Median duration often beats fitted regression; phase12 improves proper response-duration distribution scores but recognition total response seconds remain overpredicted; no validated duration generator.
 
-## Open work
+## Round-1 review and remaining prerequisites
+
+Agent R issue #2 and revision 022cbc158712ac143ff0112cb7c9d6a91e014506 supersede open-ended model development. R-B1 no approved fresh holdout; R-B2 raw and fitted assignment sensitivities plus timestamp audit submitted; R-B3 no qualified joint intervention/cost validation. See review-r1-report.md and review-r1-disposition.md. Request independent acceptance of finite negative research dispositions. No scientific championship; do not continue inventing models absent new evidence/authorization.
+
 
 Independent human review and new confirmatory holdouts; empirical generative calibration with valid interventions; independent personalized FSRS validation, exact ACT-R and other published algorithms (heuristic readouts clearly labeled); independent trained neural transfer; accessibility-specific and chess validation coordinated with C/D; latency and actual study cost models; missing data rights for gated adaptive logs. Source rights verified before acquisition, no restricted data downloaded. All four OpenSpec tasks remain open until complete evidence and reviewer acceptance. Do not start a human-proxy championship from these results.

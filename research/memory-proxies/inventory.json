@@ -58,8 +58,8 @@
       "id": "eglington-pavlik",
       "source": "https://osf.io/d9rms/",
       "paper": "https://doi.org/10.1038/s41539-020-00074-4",
-      "rights": "OSF metadata HTTP 500; article CC BY does not establish data rights",
-      "status": "blocked",
+      "rights": "Agent A current source registry 6fc06db reports no explicit OSF license",
+      "status": "hold; no acquisition",
       "observations": "Japanese-English practice, latency, final recall, controlled scheduling conditions",
       "limits": "word learning, limited retention and population; examine design before causal claims"
     },
@@ -198,8 +198,8 @@
       "id": "motz-spacing",
       "source": "https://osf.io/j2h8y/",
       "paper": "https://doi.org/10.1371/journal.pone.0181775",
-      "rights": "article CC BY, OSF raw license unresolved",
-      "status": "not acquired",
+      "rights": "historical unresolved entry superseded: CC BY 4.0 OSF project verified by Agent A",
+      "status": "superseded by motz-measured-exposure; see phase14 and round-1 audit",
       "observations": "spacing/massed and enthusiasm interventions, recall counts",
       "limits": "verify data schema, experiment retention intervals and rights"
     },
@@ -257,7 +257,7 @@
       "source": "https://osf.io/j2h8y/",
       "paper": "https://doi.org/10.1371/journal.pone.0181775",
       "rights": "CC BY 4.0, Agent A verified OSF project license",
-      "status": "four generated day1/day2 files evaluated CI 48721919296; aggregate only",
+      "status": "four generated study/test files verified, evaluated CI 48721919296 and reviewer round-1 CI 49017506696; independent raw review 49015801020",
       "observations": "278 included participants, 40032 study exposures, 10008 joined delayed outcomes; one conflicting exp1 assignment excluded from fits, 78 train and 199 test",
       "limits": "no study retrieval labels, exact cross-session delays unavailable, fixed 7d primary assumption, unequal recorded card dwell, author included cohort not ITT, A previously examined final outcomes",
       "sha256": [
