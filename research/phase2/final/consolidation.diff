@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/phase2-qualification.yml b/.github/workflows/phase2-qualification.yml
-index ea7aae0..c287c98 100644
+index ea7aae0..5360575 100644
 --- a/.github/workflows/phase2-qualification.yml
 +++ b/.github/workflows/phase2-qualification.yml
 @@ -1,13 +1,17 @@
@@ -59,7 +59,7 @@ index ea7aae0..c287c98 100644
            "$binary" research/phase2/evaluation-v2.json evidence/replay
            cmp evidence/eval/canonical.jsonl evidence/replay/canonical.jsonl
            python scripts/phase2_check.py research/phase2/development-v2.json evidence/dev
-@@ -44,6 +47,11 @@ jobs:
+@@ -44,7 +47,13 @@ jobs:
            python scripts/check_lab_oracles.py "$oracle" > evidence/static-oracle.txt
            python scripts/check_rng_lab.py --binary "$oracle" --output evidence/rng.json
            "$external" python research/phase2/external_policy_fixture.py > evidence/external.txt
@@ -69,9 +69,11 @@ index ea7aae0..c287c98 100644
 +          git show f111d1857767d3aad79275ce7229a7408e5c76ea:research/independent-review/phase2/dynamic_oracle.py > evidence/dynamic_oracle.py
 +          python evidence/dynamic_oracle.py > evidence/independent-toy-oracle.json
            if [ "$RUNNER_OS" = Linux ]; then
++            sudo python3 scripts/phase2_resource_controls.py > evidence/final/resource-controls.json
              docker pull docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
              echo synthetic-canary > /tmp/plyrecall-reviewer-canary
-@@ -53,26 +61,65 @@ jobs:
+             PLYRECALL_PRIVATE_SEED=42 "$external" python3 scripts/run_isolated_policy.py research/phase2/external_policy_fixture.py > evidence/isolated-external.txt
+@@ -53,26 +62,65 @@ jobs:
        - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
          if: always()
          with:
@@ -142,7 +144,7 @@ index ea7aae0..c287c98 100644
            PY
    spec:
      runs-on: ubuntu-24.04
-@@ -81,21 +128,3 @@ jobs:
+@@ -81,21 +129,3 @@ jobs:
          with:
            persist-credentials: false
        - run: npx --yes @fission-ai/openspec@1.13.0 validate establish-scheduler-research-platform --strict
@@ -271,10 +273,10 @@ index d6dc87e..09fb26a 100644
  plyrecall = { path = "../plyrecall" }
 diff --git a/crates/plyrecall-lab/src/bin/phase2-trial.rs b/crates/plyrecall-lab/src/bin/phase2-trial.rs
 new file mode 100644
-index 0000000..deb2c18
+index 0000000..8e78474
 --- /dev/null
 +++ b/crates/plyrecall-lab/src/bin/phase2-trial.rs
-@@ -0,0 +1,183 @@
+@@ -0,0 +1,186 @@
 +#![recursion_limit = "512"]
 +//! Single-trial engine. The separate launcher owns reviewer authorization and resource limits.
 +use plyrecall::research::{Cost, KnowledgeId};
@@ -318,6 +320,9 @@ index 0000000..deb2c18
 +        );
 +    }
 +    let mut policy = matrix::policy(&q.candidate, &s, &o, q.policy_seed, &q.python)?;
++    if policy.identity().version != q.candidate.policy_version {
++        return Err("candidate policy version mismatch".into());
++    }
 +    let mut learner = matrix::learner(&q.cell, q.seed)?;
 +    let transfer = matrix::transfer(&q.cell)?;
 +    let init = wall.elapsed().as_nanos();
@@ -531,10 +536,10 @@ index cec017a..723d9a7 100644
 +pub mod matrix;
 diff --git a/crates/plyrecall-lab/src/phase2/matrix.rs b/crates/plyrecall-lab/src/phase2/matrix.rs
 new file mode 100644
-index 0000000..54c91f2
+index 0000000..32e5c31
 --- /dev/null
 +++ b/crates/plyrecall-lab/src/phase2/matrix.rs
-@@ -0,0 +1,383 @@
+@@ -0,0 +1,384 @@
 +//! Frozen exploratory graph generators and candidate factory. No evaluator seed is policy input.
 +use super::*;
 +use crate::{
@@ -577,6 +582,7 @@ index 0000000..54c91f2
 +pub struct Candidate {
 +    pub id: String,
 +    pub algorithm: String,
++    pub policy_version: String,
 +    pub parameter: f64,
 +    pub due_or_fill: bool,
 +    pub reference: bool,

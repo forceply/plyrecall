@@ -53,6 +53,7 @@ jobs:
           git show f111d1857767d3aad79275ce7229a7408e5c76ea:research/independent-review/phase2/dynamic_oracle.py > evidence/dynamic_oracle.py
           python evidence/dynamic_oracle.py > evidence/independent-toy-oracle.json
           if [ "$RUNNER_OS" = Linux ]; then
+            sudo python3 scripts/phase2_resource_controls.py > evidence/final/resource-controls.json
             docker pull docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
             echo synthetic-canary > /tmp/plyrecall-reviewer-canary
             PLYRECALL_PRIVATE_SEED=42 "$external" python3 scripts/run_isolated_policy.py research/phase2/external_policy_fixture.py > evidence/isolated-external.txt

@@ -71,7 +71,7 @@ def invoke(binary,request,limit=60,memory=512*1024*1024,cgroup_root=None,describ
                 if LINUX:
                     rss,c=linux_tree(p.pid);peak=max(peak,rss);cpu=max(cpu,c)
                 if time.monotonic()-start>limit:err="wall_limit";break
-                if peak>memory:err="rss_limit";break
+                if peak>memory and not cg:err="rss_limit";break
                 time.sleep(.01 if not describe else .002)
             if err:
                 if cg:(cg/"cgroup.kill").write_text("1")
@@ -95,7 +95,10 @@ def invoke(binary,request,limit=60,memory=512*1024*1024,cgroup_root=None,describ
         finally:
             if cg:
                 (cg/"cgroup.kill").write_text("1")
-                cg.rmdir()
+                for _ in range(100):
+                    try:cg.rmdir();break
+                    except OSError:time.sleep(.01)
+                else:raise RuntimeError("cgroup cleanup failed")
     row["resources"]={"wall_seconds":time.monotonic()-start,"process_tree_peak_rss_bytes":peak if LINUX else None,
                       "process_tree_cpu_seconds":cpu if LINUX else None,"cgroup_charged_peak_bytes":charged_peak,
                       "measurement":"cgroup-v2 charged process-tree memory peak" if cg else "sampled process-group RSS on Linux; unavailable on other OS"}
@@ -178,6 +181,8 @@ def authorize(args):
     if len(args.review)!=40 or any(x not in "0123456789abcdef" for x in args.review):raise SystemExit("immutable R commit required")
     subprocess.run(["git","merge-base","--is-ancestor",args.review,"origin/openspec/qualify-exploratory-scheduler-candidates"],cwd=ROOT,check=True)
     a=json.loads(git("show",args.review+":research/independent-review/phase2/SCORED-AUTHORIZATION.json"))
+    subprocess.run([sys.executable,str(ROOT/"scripts/phase2_verify_final.py")],cwd=ROOT,check=True)
+    subprocess.run(["git","diff","--quiet","HEAD","--"],cwd=ROOT,check=True)
     root=args.root.read_bytes()
     if a.get("scored_run_authorized") is not True or a.get("candidate")!=git("rev-parse","HEAD") or a.get("scenarios_sha256")!=digest(D/"scenarios.json") or a.get("candidates_sha256")!=digest(D/"candidates.json") or a.get("key_commitment")!=hashlib.sha256(root).hexdigest() or len(root)<32:
         raise SystemExit("R authorization does not bind exact candidate, scenario/config or root commitment")

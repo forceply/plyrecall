@@ -9,7 +9,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "bayesian/default/due-or-fill",
@@ -18,7 +19,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "bayesian/selected/original",
@@ -27,7 +29,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "bayesian/selected/due-or-fill",
@@ -36,7 +39,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "ebisu/default/original",
@@ -45,7 +49,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0"
     },
     {
       "id": "ebisu/default/due-or-fill",
@@ -54,7 +59,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "ebisu/selected/original",
@@ -63,7 +69,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0"
     },
     {
       "id": "ebisu/selected/due-or-fill",
@@ -72,7 +79,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "fixed/default/original",
@@ -81,7 +89,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "fixed/default/due-or-fill",
@@ -90,7 +99,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "fixed/selected/original",
@@ -99,7 +109,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "fixed/selected/due-or-fill",
@@ -108,7 +119,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "fsrs6-floor/default/original",
@@ -117,7 +129,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0"
     },
     {
       "id": "fsrs6-floor/default/due-or-fill",
@@ -126,7 +139,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "fsrs6-floor/selected/original",
@@ -135,7 +149,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0"
     },
     {
       "id": "fsrs6-floor/selected/due-or-fill",
@@ -144,7 +159,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "fsrs6-round/default/original",
@@ -153,7 +169,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0"
     },
     {
       "id": "fsrs6-round/default/due-or-fill",
@@ -162,7 +179,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "fsrs6-round/selected/original",
@@ -171,7 +189,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0"
     },
     {
       "id": "fsrs6-round/selected/due-or-fill",
@@ -180,7 +199,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "fsrs7/default/original",
@@ -189,7 +209,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0"
     },
     {
       "id": "fsrs7/default/due-or-fill",
@@ -198,7 +219,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "fsrs7/selected/original",
@@ -207,7 +229,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0"
     },
     {
       "id": "fsrs7/selected/due-or-fill",
@@ -216,7 +239,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": true
+      "linux_only": true,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "greedy/default/original",
@@ -225,7 +249,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "greedy/default/due-or-fill",
@@ -234,7 +259,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "greedy/selected/original",
@@ -243,7 +269,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "greedy/selected/due-or-fill",
@@ -252,7 +279,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "hlr/default/original",
@@ -261,7 +289,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "hlr/default/due-or-fill",
@@ -270,7 +299,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "hlr/selected/original",
@@ -279,7 +309,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "hlr/selected/due-or-fill",
@@ -288,7 +319,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "leitner/default/original",
@@ -297,7 +329,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "leitner/default/due-or-fill",
@@ -306,7 +339,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "leitner/selected/original",
@@ -315,7 +349,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "leitner/selected/due-or-fill",
@@ -324,7 +359,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "random/default/original",
@@ -333,7 +369,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.1"
     },
     {
       "id": "random/selected/original",
@@ -342,7 +379,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.1"
     },
     {
       "id": "round-robin/default/original",
@@ -351,7 +389,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.1"
     },
     {
       "id": "round-robin/selected/original",
@@ -360,7 +399,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.1"
     },
     {
       "id": "sequential/default/original",
@@ -369,7 +409,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.1"
     },
     {
       "id": "sequential/selected/original",
@@ -378,7 +419,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.1"
     },
     {
       "id": "sm2/default/original",
@@ -387,7 +429,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "sm2/default/due-or-fill",
@@ -396,7 +439,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "sm2/selected/original",
@@ -405,7 +449,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "sm2/selected/due-or-fill",
@@ -414,7 +459,8 @@
       "due_or_fill": true,
       "reference": true,
       "flat_only": true,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0-due-or-fill"
     },
     {
       "id": "graph-weighted",
@@ -423,7 +469,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": false,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "graph-oblivious",
@@ -432,7 +479,8 @@
       "due_or_fill": false,
       "reference": true,
       "flat_only": false,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "1.1.0"
     },
     {
       "id": "h3-item",
@@ -441,7 +489,8 @@
       "due_or_fill": false,
       "reference": false,
       "flat_only": false,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "3.1.0"
     },
     {
       "id": "h3-graph",
@@ -450,7 +499,8 @@
       "due_or_fill": false,
       "reference": false,
       "flat_only": false,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "3.1.0"
     },
     {
       "id": "h3-opponent",
@@ -459,7 +509,8 @@
       "due_or_fill": false,
       "reference": false,
       "flat_only": false,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "3.1.0"
     },
     {
       "id": "h3-robust",
@@ -468,7 +519,8 @@
       "due_or_fill": false,
       "reference": false,
       "flat_only": false,
-      "linux_only": false
+      "linux_only": false,
+      "policy_version": "3.1.0"
     }
   ]
 }

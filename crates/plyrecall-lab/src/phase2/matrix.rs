@@ -40,6 +40,7 @@ fn default_size() -> u32 {
 pub struct Candidate {
     pub id: String,
     pub algorithm: String,
+    pub policy_version: String,
     pub parameter: f64,
     pub due_or_fill: bool,
     pub reference: bool,

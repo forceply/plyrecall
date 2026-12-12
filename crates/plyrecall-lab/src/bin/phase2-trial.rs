@@ -41,6 +41,9 @@ fn trial(q: &Request) -> Result<Value, String> {
         );
     }
     let mut policy = matrix::policy(&q.candidate, &s, &o, q.policy_seed, &q.python)?;
+    if policy.identity().version != q.candidate.policy_version {
+        return Err("candidate policy version mismatch".into());
+    }
     let mut learner = matrix::learner(&q.cell, q.seed)?;
     let transfer = matrix::transfer(&q.cell)?;
     let init = wall.elapsed().as_nanos();
