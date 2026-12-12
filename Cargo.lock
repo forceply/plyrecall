@@ -98,6 +98,7 @@ name = "plyrecall-lab"
 version = "0.0.1"
 dependencies = [
  "cozy-chess",
+ "plyrecall",
  "serde",
  "serde_json",
  "sha2",

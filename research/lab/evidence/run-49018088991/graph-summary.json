@@ -1,0 +1,574 @@
+{
+  "canonical_sha256": "beead7af0e7bd7de1fdde5c352ccd9c3d052e14a17ec9c57859a02b398e20175",
+  "comparisons": [
+    {
+      "best_seed": 0.4,
+      "clusters": 16,
+      "goal_subgroups": {
+        "bonferroni_alpha": 0.0016666666666666668,
+        "bootstrap_replicates": 24000,
+        "estimand": "equal-cluster mean of candidate-minus-baseline paired differences",
+        "groups": {
+          "goal-0": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              -0.4375,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": -0.125,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": -1.0
+          },
+          "goal-1": {
+            "best_cluster_effect": 1.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.4375
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.125,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-2": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-3": {
+            "best_cluster_effect": 1.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.3125
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0625,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "overall": {
+            "best_cluster_effect": 0.5,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              -0.09375,
+              0.15625
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.015625,
+            "paired_rows": 64,
+            "status": "exploratory",
+            "worst_cluster_effect": -0.25
+          }
+        },
+        "inference": "exploratory percentile bootstrap; no causal or confirmatory claim",
+        "multiplicity": 30,
+        "nominal_alpha": 0.05
+      },
+      "interval": [
+        -0.0625,
+        0.11875000000000001
+      ],
+      "learner": "synthetic-decay-v1",
+      "mean_partial_recall_effect": -0.020833333333333332,
+      "mean_study_time_effect": -1.0,
+      "transfer": "none-v1",
+      "weighted_full_recall_effect": 0.01875,
+      "worst_seed": -0.2
+    },
+    {
+      "best_seed": 0.0,
+      "clusters": 16,
+      "goal_subgroups": {
+        "bonferroni_alpha": 0.0016666666666666668,
+        "bootstrap_replicates": 24000,
+        "estimand": "equal-cluster mean of candidate-minus-baseline paired differences",
+        "groups": {
+          "goal-0": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              -0.3125,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": -0.0625,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": -1.0
+          },
+          "goal-1": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              -0.3125,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": -0.0625,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": -1.0
+          },
+          "goal-2": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-3": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "overall": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              -0.109375,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": -0.03125,
+            "paired_rows": 64,
+            "status": "exploratory",
+            "worst_cluster_effect": -0.25
+          }
+        },
+        "inference": "exploratory percentile bootstrap; no causal or confirmatory claim",
+        "multiplicity": 30,
+        "nominal_alpha": 0.05
+      },
+      "interval": [
+        -0.1,
+        0.0
+      ],
+      "learner": "synthetic-decay-v1",
+      "mean_partial_recall_effect": -0.03645833333333333,
+      "mean_study_time_effect": -1.0,
+      "transfer": "synthetic-adjacent-v1",
+      "weighted_full_recall_effect": -0.03125,
+      "worst_seed": -0.3
+    },
+    {
+      "best_seed": 0.3,
+      "clusters": 16,
+      "goal_subgroups": {
+        "bonferroni_alpha": 0.0016666666666666668,
+        "bootstrap_replicates": 24000,
+        "estimand": "equal-cluster mean of candidate-minus-baseline paired differences",
+        "groups": {
+          "goal-0": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              -0.3125,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": -0.0625,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": -1.0
+          },
+          "goal-1": {
+            "best_cluster_effect": 1.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.3125
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0625,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-2": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-3": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "overall": {
+            "best_cluster_effect": 0.25,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              -0.078125,
+              0.078125
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 64,
+            "status": "exploratory",
+            "worst_cluster_effect": -0.25
+          }
+        },
+        "inference": "exploratory percentile bootstrap; no causal or confirmatory claim",
+        "multiplicity": 30,
+        "nominal_alpha": 0.05
+      },
+      "interval": [
+        -0.05,
+        0.075
+      ],
+      "learner": "synthetic-steeper-v1",
+      "mean_partial_recall_effect": -0.026041666666666664,
+      "mean_study_time_effect": -1.0,
+      "transfer": "none-v1",
+      "weighted_full_recall_effect": 0.006249999999999999,
+      "worst_seed": -0.2
+    },
+    {
+      "best_seed": 0.0,
+      "clusters": 16,
+      "goal_subgroups": {
+        "bonferroni_alpha": 0.0016666666666666668,
+        "bootstrap_replicates": 24000,
+        "estimand": "equal-cluster mean of candidate-minus-baseline paired differences",
+        "groups": {
+          "goal-0": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-1": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              -0.3125,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": -0.0625,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": -1.0
+          },
+          "goal-2": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-3": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "overall": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              -0.078125,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": -0.015625,
+            "paired_rows": 64,
+            "status": "exploratory",
+            "worst_cluster_effect": -0.25
+          }
+        },
+        "inference": "exploratory percentile bootstrap; no causal or confirmatory claim",
+        "multiplicity": 30,
+        "nominal_alpha": 0.05
+      },
+      "interval": [
+        -0.075,
+        0.0
+      ],
+      "learner": "synthetic-steeper-v1",
+      "mean_partial_recall_effect": -0.02083333333333333,
+      "mean_study_time_effect": -1.0,
+      "transfer": "synthetic-adjacent-v1",
+      "weighted_full_recall_effect": -0.01875,
+      "worst_seed": -0.3
+    },
+    {
+      "best_seed": 0.0,
+      "clusters": 16,
+      "goal_subgroups": {
+        "bonferroni_alpha": 0.0016666666666666668,
+        "bootstrap_replicates": 24000,
+        "estimand": "equal-cluster mean of candidate-minus-baseline paired differences",
+        "groups": {
+          "goal-0": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-1": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-2": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-3": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "overall": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 64,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          }
+        },
+        "inference": "exploratory percentile bootstrap; no causal or confirmatory claim",
+        "multiplicity": 30,
+        "nominal_alpha": 0.05
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "learner": "synthetic-null-v1",
+      "mean_partial_recall_effect": 0.0,
+      "mean_study_time_effect": -1.0,
+      "transfer": "none-v1",
+      "weighted_full_recall_effect": 0.0,
+      "worst_seed": 0.0
+    },
+    {
+      "best_seed": 0.0,
+      "clusters": 16,
+      "goal_subgroups": {
+        "bonferroni_alpha": 0.0016666666666666668,
+        "bootstrap_replicates": 24000,
+        "estimand": "equal-cluster mean of candidate-minus-baseline paired differences",
+        "groups": {
+          "goal-0": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-1": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-2": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "goal-3": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 16,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          },
+          "overall": {
+            "best_cluster_effect": 0.0,
+            "clusters": 16,
+            "equivalence_margin": null,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "interval_inside_margin": null,
+            "mean_effect": 0.0,
+            "paired_rows": 64,
+            "status": "exploratory",
+            "worst_cluster_effect": 0.0
+          }
+        },
+        "inference": "exploratory percentile bootstrap; no causal or confirmatory claim",
+        "multiplicity": 30,
+        "nominal_alpha": 0.05
+      },
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "learner": "synthetic-null-v1",
+      "mean_partial_recall_effect": 0.0,
+      "mean_study_time_effect": -1.0,
+      "transfer": "synthetic-adjacent-v1",
+      "weighted_full_recall_effect": 0.0,
+      "worst_seed": 0.0
+    }
+  ],
+  "compute_seconds": 0.7985777499999998,
+  "oracle_frontier_size": 7,
+  "rows": 192,
+  "scope": "synthetic graph engineering only",
+  "status": "passed"
+}

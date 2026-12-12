@@ -8,3 +8,4 @@ pub mod simulation;
 pub mod statistics;
 
 pub mod adaptive;
+pub mod phase2;

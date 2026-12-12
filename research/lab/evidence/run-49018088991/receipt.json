@@ -1,0 +1,145 @@
+{
+  "artifact_file_count": 84,
+  "artifact_file_manifest_sha256": "fbc103dc17fadc90a764c729c8a06f8fcdf5984fee7c260b510c36a9dd1ab20f",
+  "canonical_digests": {
+    "flat": "b719d70c19f409a3b31be1c9bb44052539c77ed87fbd137e2e8f4f8b91b1ae27",
+    "graph": "beead7af0e7bd7de1fdde5c352ccd9c3d052e14a17ec9c57859a02b398e20175",
+    "rng": "e188ae04f176e7de274c871b5d3f90cf0db4bcbfeb37ad4ab793b272720b27b1",
+    "scale": "1264ee3159e138fe8ea6fdce3821cb38dde8f6a07cd18ba12b546866b546b6b6"
+  },
+  "github_artifacts": [
+    {
+      "archive_digest": "sha256:759c1c5fdc7dafafd6ff99b48f579d87d12f29c3b532c7485b49f3669dbc80b7",
+      "id": 16636020073,
+      "name": "chess-interop",
+      "size_in_bytes": 47830
+    },
+    {
+      "archive_digest": "sha256:02640b13395b920aebf5cbcf189fe6a0f54899883c4b118f84ccced68198736e",
+      "id": 16635910625,
+      "name": "isolation-evidence",
+      "size_in_bytes": 2024
+    },
+    {
+      "archive_digest": "sha256:29786e02e97f06e7aba4ab4f15f818e0f0fc57c663e23fd2afb3df1a17352717",
+      "id": 16635840677,
+      "name": "sensitivity-evidence",
+      "size_in_bytes": 21847
+    },
+    {
+      "archive_digest": "sha256:51aa6cc325a70247e4cab96e645494df8502ef0cd681244eca370f5c1ff217b1",
+      "id": 16635771453,
+      "name": "rich-interop",
+      "size_in_bytes": 666
+    },
+    {
+      "archive_digest": "sha256:e182e0e7e8b0484346bd5dfcf2552ed52f5e172da8644442d177283a7bef8483",
+      "id": 16635337809,
+      "name": "scale-resources",
+      "size_in_bytes": 2058876
+    },
+    {
+      "archive_digest": "sha256:2fdfaa1480c86e45a07da63117c2f974b2b857d4639dfa2d3b3a8a48fca4a464",
+      "id": 16635273001,
+      "name": "lab-ubuntu-24.04",
+      "size_in_bytes": 16115
+    },
+    {
+      "archive_digest": "sha256:37b445107c9e9944742c3b8bb19193adb43009f826566e92eb4ee8730517073e",
+      "id": 16635246699,
+      "name": "lab-windows-latest",
+      "size_in_bytes": 16146
+    },
+    {
+      "archive_digest": "sha256:237974600956a74b5353f116f9a3669b34483ba636f91ebc83629bdaeda254e2",
+      "id": 16635168602,
+      "name": "qualification-summary",
+      "size_in_bytes": 1294
+    },
+    {
+      "archive_digest": "sha256:6d28f62823a9c48eb9cba39f90724a2bcd66a5a869cf69770a08b46a94e2076a",
+      "id": 16635074352,
+      "name": "graph-evidence",
+      "size_in_bytes": 6323
+    },
+    {
+      "archive_digest": "sha256:fd22f71ce0d99015f4f0591411caa2731fc685f65dc4027265e96400101222f3",
+      "id": 16634963748,
+      "name": "lab-macos-latest",
+      "size_in_bytes": 16113
+    }
+  ],
+  "implementation_revision": "8791282a30944825294d7e16b224897af7671054",
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 150772888810,
+      "name": "rich-interop"
+    },
+    {
+      "conclusion": "success",
+      "id": 150772888966,
+      "name": "smoke (macos-latest)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150772888972,
+      "name": "graph-qualification"
+    },
+    {
+      "conclusion": "success",
+      "id": 150772888982,
+      "name": "smoke (windows-latest)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150772888994,
+      "name": "robustness"
+    },
+    {
+      "conclusion": "success",
+      "id": 150772889031,
+      "name": "chess-interop"
+    },
+    {
+      "conclusion": "success",
+      "id": 150772889039,
+      "name": "isolation"
+    },
+    {
+      "conclusion": "success",
+      "id": 150772889048,
+      "name": "correctness"
+    },
+    {
+      "conclusion": "success",
+      "id": 150772889073,
+      "name": "resources"
+    },
+    {
+      "conclusion": "success",
+      "id": 150772889076,
+      "name": "smoke (ubuntu-24.04)"
+    },
+    {
+      "conclusion": "success",
+      "id": 150773185545,
+      "name": "aggregate"
+    }
+  ],
+  "protocol_sha256": "a5f9d5b0581b6fbf249875c4c2ce6d6bc725cb5ae975ca4d7b2fbf959cb0ca0a",
+  "rng": {
+    "canonical_sha256": "e188ae04f176e7de274c871b5d3f90cf0db4bcbfeb37ad4ab793b272720b27b1",
+    "distinct_outputs": 24827,
+    "old_domain_alias_pairs": 180,
+    "protocol": "sha256-tuple-v3",
+    "reviewer_seed_alias_pairs": 6144,
+    "scope": "finite regression, not mathematical proof of collision-free 64-bit outputs",
+    "status": "passed",
+    "tuples": 24827
+  },
+  "scientific_status": "no admission; prior XOR-based stochastic intervals withdrawn; new results exploratory",
+  "scope": "public synthetic engineering evidence only",
+  "status": "passed",
+  "url": "https://github.com/forceply/plyrecall/actions/runs/49018088991"
+}

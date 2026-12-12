@@ -1,0 +1,75 @@
+name: Phase 2 engineering qualification
+on:
+  push:
+    branches: [openspec/establish-scheduler-research-platform]
+    paths: ['crates/**', 'Cargo.*', 'research/phase2/**', 'scripts/phase2*', '.github/workflows/phase2-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy
+      - run: cargo +1.97.1 fmt --all --check
+      - run: cargo +1.97.1 clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo +1.97.1 test --workspace --locked
+      - run: cargo +1.97.1 build --locked --release -p plyrecall-lab --bins
+      - shell: bash
+        run: |
+          mkdir -p evidence/dev evidence/eval evidence/replay
+          binary=target/release/phase2
+          oracle=target/release/plyrecall-lab
+          if [ "$RUNNER_OS" = Windows ]; then binary="$binary.exe"; oracle="$oracle.exe"; fi
+          python scripts/phase2_freeze.py
+          "$binary" research/phase2/development-v1.json evidence/dev
+          if [ "$RUNNER_OS" = Linux ]; then
+            /usr/bin/time -v -o evidence/peak-rss.txt "$binary" research/phase2/evaluation-v1.json evidence/eval
+          else
+            "$binary" research/phase2/evaluation-v1.json evidence/eval
+          fi
+          "$binary" research/phase2/evaluation-v1.json evidence/replay
+          cmp evidence/eval/canonical.jsonl evidence/replay/canonical.jsonl
+          python scripts/phase2_check.py research/phase2/development-v1.json evidence/dev
+          python scripts/phase2_check.py research/phase2/evaluation-v1.json evidence/eval
+          python scripts/check_lab_oracles.py "$oracle" > evidence/static-oracle.txt
+          python scripts/check_rng_lab.py --binary "$oracle" --output evidence/rng.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: phase2-${{ matrix.os }}
+          path: evidence/
+          retention-days: 30
+  aggregate:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: phase2-*
+          path: artifacts
+      - run: |
+          python3 - <<'PY'
+          import json,pathlib
+          dirs=[pathlib.Path("artifacts")/f"phase2-{os}" for os in ["ubuntu-24.04","windows-latest","macos-latest"]]
+          for split in ["dev","eval"]:
+              summaries=[json.loads((d/split/"summary.json").read_text()) for d in dirs]
+              assert all(s["status"]=="passed" for s in summaries)
+              assert len({s["canonical_sha256"] for s in summaries})==1
+              print(split,summaries[0]["rows"],summaries[0]["canonical_sha256"])
+          PY
+  spec:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npx --yes @fission-ai/openspec@1.13.0 validate establish-scheduler-research-platform --strict

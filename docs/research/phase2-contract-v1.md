@@ -1,0 +1,17 @@
+# Phase 2 interface contract — 1.0.0 (exploratory)
+E owns integration. R owns independent admission. Base D 8791282a30944825294d7e16b224897af7671054; evidence 83fb071b0b6d4f63d19bacbe5241122c267782a2; R fb2ba4b483fec1dbdd44f375b5e279c81840f08f. Reviewer documents control; no human-memory or human-superiority claim.
+
+## Ownership
+- E: plyrecall::research public types and policy/estimator traits; plyrecall_lab::phase2 evaluator, manifests, CI and runner.
+- F: plyrecall::reference native policies; plyrecall_lab::reference_environments independent learners. Fixed, random, Leitner, SM-2, FSRS6/7 where rights allow.
+- G: plyrecall::optimization static/dynamic exact and approximate algorithms; reuse D oracle; independent exhaustive parity.
+- H: plyrecall::adaptive adaptive and robust policies; development only tuning.
+- I: plyrecall_lab::opponents evaluator-side opponent distributions; public relevance features separately. Reuse chess_behavior legality and external bridge; audit ForcePly alternatives before adding chess functionality.
+- R: independent fixtures, candidate/evaluation freeze and review.
+Agents own modules and tests, submit immutable code SHA, rights record, algorithm/config version, CI run, raw evidence checksum and limitations. Coordinate any shared file edits with E. Breaking changes require versioned issue and migration. No merge into main, license change or archive.
+
+## Interfaces
+Scenario-local zero-based u32 newtypes KnowledgeId, PathId, ActionId. Knowledge identity is canonical and distinct from path identity. Public repertoire includes nodes, ordered edge paths, unique credits, action prerequisites and cost bounds. Private scenario owns true route weights, transfer and learner parameters. Time integer virtual seconds; probability millionths. Policy::choose receives borrowed PublicView: repertoire, feasible action IDs, observable history, elapsed time, remaining budget, horizon. Decision Practice(ActionId), Wait(seconds), Stop. Exposure observations have None outcome; retrieval has per-credit actual answers only. Estimator uses public observations only. Fresh instances per run. Capabilities explicit; unsupported requirements fail closed. Policy RNG independent of evaluator seed.
+Evaluator owns Learner, Transfer, Opponent and CostModel. Sample retrieval at start per distinct knowledge, update at completion; exposure charged and unsampled. Signed transfer once per non-direct target. Public min/max cost reservation fits active cap and current session/horizon; charge actual components once. Waiting/interruptions consume elapsed time, not active budget. Common final probe without learning. D SHA-256 tuple draw: domains 21 retrieval (per knowledge counter), 22 cost (per action counter), 23 probe (counter zero), 24 route. No security claim for native cooperative isolation. External clients need separately versioned wire and isolation qualification; historical bridges retained, not silently wire-compatible.
+## Acceptance
+Small exhaustive, medium and scale; null/adverse/positive transfer, opponent shift, transpositions, variable costs and interruptions. Separate per-environment results, allocated/actual/unused time, waits, interruptions, overhead, compute latency and memory. Paired seed clusters; no universal winner. Public development/evaluation are exposed, never secret holdouts. Freeze versions and checksums, raw evidence and failure statuses. R owns independent review and future real holdout custody.

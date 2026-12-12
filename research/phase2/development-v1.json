@@ -1,0 +1,50 @@
+{
+  "version": "phase2-fixture-v1",
+  "profiles": [
+    {
+      "id": "dev-small",
+      "topology": "independent",
+      "size": 5,
+      "budget": 30,
+      "horizon": 80,
+      "family": 0,
+      "transfer": 0,
+      "reach": 0,
+      "variable": true,
+      "exposure": true,
+      "sessions": true,
+      "count": 8,
+      "seed_start": 100
+    },
+    {
+      "id": "dev-linear",
+      "topology": "linear",
+      "size": 8,
+      "budget": 48,
+      "horizon": 96,
+      "family": 1,
+      "transfer": 50000,
+      "reach": 1,
+      "variable": false,
+      "exposure": false,
+      "sessions": false,
+      "count": 8,
+      "seed_start": 200
+    },
+    {
+      "id": "dev-null",
+      "topology": "transposed",
+      "size": 6,
+      "budget": 30,
+      "horizon": 60,
+      "family": 2,
+      "transfer": -30000,
+      "reach": 2,
+      "variable": true,
+      "exposure": true,
+      "sessions": true,
+      "count": 8,
+      "seed_start": 300
+    }
+  ]
+}

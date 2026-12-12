@@ -1,0 +1,29 @@
+{
+  "accepted_lab": "8791282a30944825294d7e16b224897af7671054",
+  "reviewer": "fb2ba4b483fec1dbdd44f375b5e279c81840f08f",
+  "sha256": {
+    ".github/workflows/phase2-qualification.yml": "a66412e8f6f166c4a0e485dc0e6d0704f699fdd329a46990d3f9abd457057547",
+    "Cargo.lock": "494be2f2396f2823c34972646d62ea1d485482a49c02bd96a2fdb7b036370683",
+    "Cargo.toml": "283e10c44dd7dc7e5d5b3a950ee8abf1368eae88c72b1aa8ddb3946d531066f3",
+    "crates/plyrecall-lab/Cargo.toml": "a4a0f3960eb2bd7e43a671362f1205653f75c48621b02c5b0486f9323935686f",
+    "crates/plyrecall-lab/src/bin/phase2.rs": "0d72d02fe66f0949eb5de8737839c800060fc8ade95aad7bf95d482b7a8a6cdd",
+    "crates/plyrecall-lab/src/lib.rs": "b712f842b4edeed6bf24adf1d5d802c8adfd1e51ef04ee60a3a9a5202d30d3be",
+    "crates/plyrecall-lab/src/oracle.rs": "5915b4139526cf6438a9e31792b6b4a1fcbde8cb7d0319a32e6c3f5826e891c9",
+    "crates/plyrecall-lab/src/phase2.rs": "5ce8a16b6dc3c25a08b9dbaef71ef2754cba8bb4eedecef68662f3a40cb75ae5",
+    "crates/plyrecall-lab/src/phase2/fixtures.rs": "ba6a0fc13758921fe42410b1a2a979f445b3dbcaf905e10ac1d22db201785ce9",
+    "crates/plyrecall-lab/src/simulation.rs": "d25d5fb920c429a9df9884a212f623cd8b59779f2a3daebbc17453403370cbe2",
+    "crates/plyrecall/Cargo.toml": "0a039c01edd02c9cb1fc11785bffd22d09caf445a6d3669c363d41a8a6991897",
+    "crates/plyrecall/src/lib.rs": "0eb65ebe4b1b7a551b697dac66b66b8cece8e648c8cd2bd25edbd82f294af0d7",
+    "crates/plyrecall/src/research.rs": "744dc656b1ff757491fe027a20eb93a12f4ec4205cce130562f17d128d4e7b22",
+    "research/phase2/admission/FINAL-ADMISSION.md": "668eedb0768c7679d8f06daa89e9f8c58340d9d7c73289e9f6a951f8181a3427",
+    "research/phase2/admission/exploratory-phase-v1.md": "4fac4d653441c867991b35a2d336b7bdc5833dd6096d2ca7a5c84684dab2fcaf",
+    "research/phase2/admission/protocol-v1.md": "76f5d46e3af8c51f80d472782db840bb5c0776dfa88afd80c20cea18809ac4a1",
+    "research/phase2/admission/round2-admission-manifest.json": "2f63c96ad04c7180203d7835561b43ea63af336754ad7144316d710d39a74883",
+    "research/phase2/development-v1.json": "83adc2e9c092fa78bb8fd6bf59327f7e72e7e2640c91aa8501d18b09bea5e002",
+    "research/phase2/evaluation-v1.json": "1311aab9a1b295aa300b19553f0d7da8fa7339a13241873f6d358d160321a543",
+    "scripts/phase2_check.py": "0977a7d944fe9df3df9b657fec4b87392683d11aa432991a70a43f09395704b5",
+    "scripts/phase2_freeze.py": "0d6f27909fae7b06677733074e4208a7d2ae979185e194215eadab8a21be58c3"
+  },
+  "status": "public engineering fixture freeze; no scientific admission",
+  "version": "phase2-fixture-v1"
+}
