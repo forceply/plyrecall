@@ -1,0 +1,91 @@
+{
+  "F": {
+    "commit": "04865275a4329f1af00070dfb30b8620ccd6de01",
+    "files": {
+      "crates/plyrecall-lab/src/reference.rs": "3341636588f7e744fd7128a5b12c5a69280549c5a5f45760d5f4173b9c9be862",
+      "crates/plyrecall-lab/src/reference_environments.rs": "13f205cb54302b5d6c117c4b7d34123324b96ad1851eb45886b69bb58980317d",
+      "crates/plyrecall-lab/src/reference_external.rs": "1491ef5e4e037fd19fcdc23148214f4778d80fdfc38d5392759699a7cac91a65",
+      "crates/plyrecall/src/reference.rs": "589cb428bc76a9288e3269757ef020c4688d28acd04dd59df6c9be0bd9a6f611",
+      "research/baselines/.gitignore": "8842d2b4d44a5867dd78fa2ef2a67704624295aa5b3c0ea3ad0687ae57441a01",
+      "research/baselines/README.md": "1ee3860d076ab2d091a615d383e79804388bfcfc5385fa514a36a5c65b8f5545",
+      "research/baselines/ebisu_policy.py": "a6ca6559430adf382723d351d1819276617381fe1cec77e899b54c4d36ad8250",
+      "research/baselines/fsrs.mjs": "b8982e926b2e2382162750dba8563e4d6d5ec98c9ad561ca47c30176eca72286",
+      "research/baselines/package-lock.json": "2bbe29ce4d6f717cc96348787e91e830c0b8d1775eabce99b8c38979913fe6ea",
+      "research/baselines/package.json": "cfb3d292670a5140d23de9fe5f5c12af065db5bc9232f5370a2bcb8bdf222f14",
+      "research/baselines/protocol.json": "b4c0741c37e4d456bed8c637f60f76d6d1822f59088a6e01cc3ff125710cc862",
+      "research/baselines/provenance.md": "4c2d0340d2b0e37e2d170497c8e07912a9ea9b1c42fd018d6b09eed76cb72f78",
+      "research/baselines/requirements.txt": "1276aa8384649e1bfc20d35f7b3363d5370447433e03c8bb09604400b0d4e74f",
+      "research/baselines/summarize.py": "56cd9c527d311efa037f56f0caf5a36907e940f48fd1e22012af046b763f73fa",
+      "research/baselines/verify_ebisu.py": "86f9c4e7f6268c714eaa6e2eb8f74580238267b211af75a66673fe08f27da989",
+      "research/baselines/verify_fsrs.mjs": "5e57abace512b5f88081379c0324c9558cb1217cf9504f753dff228840ba999a"
+    }
+  },
+  "F-evidence": {
+    "commit": "d835b131891e7fe978fc6746f38c08a8fed4a60c",
+    "files": {
+      "research/baselines/evidence/49023134109/frozen-configurations.json": "7844652d50df642b0b5488d699033a40a33dde1b72552118dd05a553d669de54",
+      "research/baselines/review-dossier.md": "61247557be1ab273d251d0a05bad019cbd8f551a9bb6bec9845191f0f418ec1f"
+    }
+  },
+  "G": {
+    "commit": "3bc1871062b7e83638e131c30feafbf6560b5056",
+    "files": {
+      "crates/plyrecall-lab/examples/optimization_bench.rs": "0669900485880a877a0670c420addf3b35fb7842adbad1246c63b118be7f0d59",
+      "crates/plyrecall-lab/examples/optimization_extended.rs": "e3f589e3eb03b4316c7963e4dd64e2031bd1be8384205cc6f24c60af3bd9a3eb",
+      "crates/plyrecall-lab/src/optimization_graph.rs": "ecc21535c18d338ae10e70f8dd45b26ff581f6c995c6eb40b200c9abe06cac86",
+      "crates/plyrecall-lab/tests/optimization_parity.rs": "6d11f754c2693936d4dbf056890793bc74fd822fb43f64bb1a8d9f9ee1220c27",
+      "crates/plyrecall/src/optimization.rs": "1c19569e13862bdddfcff8733f90eac5223aaddccfe0ea2f092f4ddc7bb7b924",
+      "crates/plyrecall/src/optimization/decompose.rs": "a42e473cb862b6034e296aaec403b3afda870d7c08fcd3e33da0b0db34c024be",
+      "crates/plyrecall/src/optimization/dynamic.rs": "e7d5fef8325b29c7fb9717c290de64670d04d55617bdd4701835f9f2af014cca",
+      "crates/plyrecall/src/optimization/indexed.rs": "f8f6fe3895c588087fe91cd87a6db773f6744016baceb753aada7d25d8c0ede0",
+      "crates/plyrecall/src/optimization/markov.rs": "aa4881e7dec55cb562a477596fc64a21ebdab808acbd1aa479098b7c806b5e46",
+      "crates/plyrecall/src/optimization/phase2.rs": "fd336a6d52322d2b47b857f7875b94375350db07d6b2c91ac5ae4d1ae4d3309c",
+      "crates/plyrecall/src/optimization/robust.rs": "9cb2bb80d66f90177e0d232545f7d8c2fe2814ce00f6e20d58ef1f2490034eba"
+    }
+  },
+  "H": {
+    "commit": "b671a6f39450f5618d71a461cb6485bdbf9b0f20",
+    "files": {
+      "crates/plyrecall/src/adaptive.rs": "3305701cd9b18d3a1a83eed55ca34bc409b5ef44265d51a73eee0fc6cb868357",
+      "crates/plyrecall/src/adaptive_temporal.rs": "286f1ccf242bfa5ed6158e2eb3a54d5b0144bda3d4ffd2a0848174b02ca3fd4a",
+      "research/adaptive/manifest-v4.json": "cbc7a04ef87729c25cbb504c14dabb2ea9051fb405ed3f777cd93f7a956ba1fc"
+    }
+  },
+  "H-tests": {
+    "commit": "186a047331680476f09d84a184e21b43fb94fce1",
+    "files": {
+      "crates/plyrecall-lab/src/bin/adaptive-candidate-scale.rs": "bbd2c8e2281c88588d94b9de0a6c0c8e333340f6f81cd00a4f9f1ae64415156d",
+      "crates/plyrecall-lab/tests/h_adaptive.rs": "f07b26919ca3c8c512fb025ea8ce7e6d61dbc8ce877ca5481de004c1c93bac76",
+      "crates/plyrecall-lab/tests/h_temporal.rs": "264e6fec792fa13d9ef3b2fd9f0a2e4ec5b267ac1cd4e721fa47cb90d707b12c"
+    }
+  },
+  "I": {
+    "commit": "3ddb81272a6ff918574e80dfddc2af3491b6537c",
+    "files": {
+      "crates/plyrecall-lab/src/opponents.rs": "9956762838fddd277217209c69306bcafac8219abbceb0a8f4358a263018f0d5",
+      "crates/plyrecall/examples/historical_parity.rs": "5e15abbc8222c3a84537dd67559789ddbfb8fc0c0eae53b770594b991b10f6b5",
+      "crates/plyrecall/examples/opponent_perf.rs": "b601318b34589cb8d552351bf61be9aac56e2f60568f1c68668c023f57745d12",
+      "crates/plyrecall/examples/opponent_probe.rs": "3b204fa58f351cbbb4fe81b7aeb8472b62792811e6659868a07bb5af4df78b6a",
+      "crates/plyrecall/src/chessdb_adapter.rs": "89ed6d83407d157935bcbc55abaeff05a5ec4a9be85c892561d32e8d8a38dcb4",
+      "crates/plyrecall/src/opponent.rs": "1f5c97693aecb3ce4edb167e8867aefd5ec77a9aaccc01b6999f209d739d9d5d",
+      "crates/plyrecall/src/reach.rs": "9f9b58ad3b69f10fc27989fe24e513226a78a7979148520130c10702d6ab06a9",
+      "crates/plyrecall/tests/opponents.rs": "78b5af7b885db40088c402ffb74beb516b2929459880825f27bfb3e9518750ac",
+      "research/opponents/DEVELOPMENT-PROTOCOL.md": "ed357a0c0117cd153090981b66f17b62f147b4ce38856b7d18542a1008a47dc0",
+      "research/opponents/HANDOFF.md": "5878257118a94d2721000a87a76855ede066093a243ee2565512d8601b2da029",
+      "research/opponents/RIGHTS.md": "9962fea20e997e2e59121e56f1ac144e6c39f3807452ed91a62d23c1cf4f33bf",
+      "research/opponents/development.py": "f76f6c07ba631ae3d2c8e0acecac87254d3473b8bef799418b88129a1c08f2ba",
+      "research/opponents/evidence/run-49022240754/historical/SHA256SUMS": "a3f68ab1fbcd01028bfe9a7b6e427ef6ff3a24025dca33ad45015829426695b8",
+      "research/opponents/evidence/run-49022240754/historical/historical-parity.json": "e76a754e41e44afebaa1d02fbb71f21e661fd3b2f06124590bde12862c8579a1",
+      "research/opponents/evidence/run-49022240754/performance/SHA256SUMS": "4806661798c1029a95bea39a628427f6f25c0d54f438f93507efdd6b8e61a929",
+      "research/opponents/evidence/run-49022240754/performance/cpu.txt": "9e4b12c784c42c427436ccf7cee76f48c7cabb56fc17fefb5e682ff1a67bc73c",
+      "research/opponents/evidence/run-49022240754/performance/perf-100000.json": "d828b89be08f5f457bd3b1adda124e24040e5d87a87619a96030088139a9dbb5",
+      "research/opponents/evidence/run-49022240754/performance/perf-1000000.json": "55122eeced3c79d1c8d93bbd1a2cbe3c0198e5e68f485501b4e32c42ceed3d5e",
+      "research/opponents/evidence/run-49022240754/performance/perf-25000.json": "276490f7473dc0a1a66b5f29fbccd487f404ae214a3af733d5443be829e1ae80",
+      "research/opponents/evidence/run-49022240754/performance/rss-100000.txt": "f1ec2492549211bc2a1c0fdc4dc8703f3def802993dc2fa70da38629d403fc47",
+      "research/opponents/evidence/run-49022240754/performance/rss-1000000.txt": "2a175b3717847afa17aa950d087a5d2cda4e3edc8d17ff6670f7be1592555294",
+      "research/opponents/evidence/run-49022240754/performance/rss-25000.txt": "577123b7611af3577b1e94f59182a6c3043a01ea5ceaabee4309cff5c708696a",
+      "research/opponents/evidence/run-49022240754/performance/rust.txt": "b2bdf493bcf6d1dc55181a0efc2774b6d9cf7bf5c8dcc5bed592c994b2ad38c4",
+      "research/opponents/rescore.py": "a15b3dd6b19bbb038e9baf9a06088a2738b87e476dd6b27cddbc5bc02cce4eba"
+    }
+  }
+}

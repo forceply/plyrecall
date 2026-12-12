@@ -1,0 +1,13 @@
+{
+  "name": "baselines",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@open-spaced-repetition/srs-kit": "1.0.1",
+    "ts-fsrs": "6.0.1"
+  },
+  "private": true
+}
