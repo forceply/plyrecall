@@ -1,0 +1,9 @@
+# Source, dependency and model rights manifest
+
+Core Rust code authored for PlyRecall in this change, no third-party implementation copied. Outbound project license pending owner decision; publish=false. No private BlindBase code or data.
+
+Optional dependencies (exact versions and registry SHA256 in Cargo.lock): chessdb 0.3.0 MIT, gigachess 0.5.1 MIT, arrayvec 0.7.9 MIT/Apache-2.0, unicode-normalization 0.1.26 MIT/Apache-2.0, tinyvec 1.13.3 MIT/Apache-2.0/Zlib (check installed package metadata and license files for exact expression). No neural dependency. No model weights acquired or redistributed by Agent I.
+
+Historical evidence only: Agent C e76878430ecb22a25520b4700995acca31ef1f95; reviewer fb2ba4b483fec1dbdd44f375b5e279c81840f08f; exact monthly Lichess CC0 game prefix checksums and test digest in reviewer scaled-summary.json and Agent C manifests. Retained count arrays from 49017434543 are transient CI inputs, not committed. Pinned R Python reconstruction source reused within the same project; research-only chess 1.11.2 GPL-3.0-or-later and zstandard 0.23.0 BSD-3-Clause installed in disposable CI. No PGN, identities, row arrays or model files published.
+
+Optional neural candidates inherit exact code/weights manifests and rights dispositions from C's maia-dossier.md, alternatives.md and evidence-SHA256SUMS. Maia2 MIT code and explicit MIT rapid/blitz weights, exact cutoffs caveat. Otter MIT candidate, exact pinned artifacts in rapid-matched-v2 evidence. Maia1 GPL-3 research only, downstream weight rights unresolved; Maia3 AGPL-3 code/weights, separate acquisition only; Maia4All GPL research only, cutoff and rights not fully resolved. No permission inferred from subprocess isolation. No new rights claim, neural implementation, weight redistribution or shipping approval.

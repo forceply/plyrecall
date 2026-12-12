@@ -22,3 +22,9 @@ mod tests {
         );
     }
 }
+
+pub mod opponent;
+pub mod reach;
+
+#[cfg(feature = "chessdb")]
+pub mod chessdb_adapter;
