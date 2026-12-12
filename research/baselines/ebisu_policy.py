@@ -29,24 +29,19 @@ if len(sys.argv)>2 and sys.argv[2]=="test":
     print(json.dumps({"prior":[3,3,1],"retention":retention,"interval_seconds":interval(update(None,0,True))}))
     sys.exit(0)
 
-states, last, due, consumed = [], [], [], 0
+# Explicit compact protocol. No evaluator or hidden state.
 for line in sys.stdin:
     req=json.loads(line)
     p=req["payload"]
-    assert req["schema_version"]==1 and req["operation"]=="choose"
-    if not states:
-        states=[None]*p["items"]
-        last=[0]*p["items"]
-        due=[0]*p["items"]
-    assert len(states)==p["items"] and consumed<=len(p["history"])
-    for o in p["history"][consumed:]:
-        i=o["item"]
-        assert o["at"]>=last[i]
-        states[i]=update(states[i],(o["at"]-last[i])/DAY,o["recalled"])
-        last[i]=o["at"]+o["duration"]
-        due[i]=last[i]+interval(states[i])
-        consumed+=1
-    i=min(p["available_items"],key=lambda i:(due[i],i),default=None)
-    result="stop" if i is None else {"wait":due[i]-p["now"]} if due[i]>p["now"] else {"review":i}
-    print(json.dumps({"schema_version":1,"request_id":req["request_id"],"payload":result}),flush=True)
-
+    assert req["schema_version"]==1
+    if req["operation"]=="model-ping-v1":
+        result="ready"
+    elif req["operation"]=="model-update-v1":
+        assert math.isfinite(p["elapsed_days"]) and p["elapsed_days"]>=0
+        assert type(p["recalled"]) is bool
+        state=update(p["state"],p["elapsed_days"],p["recalled"])
+        assert all(math.isfinite(float(x)) and x>0 for x in state)
+        result={"state":list(map(float,state)),"interval_seconds":interval(state) if p["recalled"] else 600}
+    else:
+        raise ValueError("unknown operation")
+    print(json.dumps({"schema_version":1,"request_id":req["request_id"],"payload":result},allow_nan=False),flush=True)

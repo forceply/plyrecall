@@ -18,20 +18,17 @@ if(process.argv[4]==='test'){
   let m=s; for(let i=0;i<200;i++){m=step(m,.25+i%7,i%3!==0);assert(interval(m)>=60);assert(Object.values(m).every(Number.isFinite));}
   console.log(JSON.stringify({mode,retention,initial:s,interval_seconds:interval(s),weights:mode==='7'?FSRS7_DEFAULT_WEIGHTS:FSRS6_DEFAULT_WEIGHTS}));process.exit(0);
 }
-let states=[],last=[],due=[],consumed=0;
+// Explicit compact protocol; only public policy-owned memory and completed review.
 for await(const line of readline.createInterface({input:process.stdin,crlfDelay:Infinity})){
   const req=JSON.parse(line),p=req.payload;
-  assert(req.schema_version===1&&req.operation==='choose');
-  if(!states.length){states=Array(p.items).fill(null);last=Array(p.items).fill(0);due=Array(p.items).fill(0);}
-  assert(states.length===p.items&&consumed<=p.history.length);
-  for(const o of p.history.slice(consumed)){
-    assert(o.at>=last[o.item]);
-    const s=step(states[o.item],states[o.item]===null?0:(o.at-last[o.item])/DAY,o.recalled);
-    states[o.item]=s;last[o.item]=o.at+o.duration;due[o.item]=last[o.item]+interval(s);consumed++;
-  }
-  let i=null;
-  for(const j of p.available_items)if(i===null||due[j]<due[i]||(due[j]===due[i]&&j<i))i=j;
-  const payload=i===null?'stop':due[i]>p.now?{wait:due[i]-p.now}:{review:i};
+  assert(req.schema_version===1);
+  let payload;
+  if(req.operation==='model-ping-v1')payload='ready';
+  else if(req.operation==='model-update-v1'){
+    assert(Number.isFinite(p.elapsed_days)&&p.elapsed_days>=0&&typeof p.recalled==='boolean');
+    const state=step(p.state,p.elapsed_days,p.recalled);
+    assert(Object.values(state).every(Number.isFinite));
+    payload={state,interval_seconds:p.recalled?interval(state):600};
+  } else throw Error('unknown operation');
   console.log(JSON.stringify({schema_version:1,request_id:req.request_id,payload}));
 }
-

@@ -1,0 +1,234 @@
+{
+  "version": "reference-phase2-v1",
+  "purpose": "exploratory model-conditional comparisons; not a human-learning or superiority gate",
+  "base": "6472fdb468b176fe17aeb614b3793f51b413d685",
+  "lab": "8791282a30944825294d7e16b224897af7671054",
+  "reviewer": "fb2ba4b483fec1dbdd44f375b5e279c81840f08f",
+  "time_unit": "seconds",
+  "horizon_seconds": 604800,
+  "allocated_budget_seconds": 240,
+  "items": 12,
+  "families": [
+    "exponential",
+    "power",
+    "dual-timescale",
+    "fsrs-inspired-not-fsrs",
+    "latent-mastery",
+    "retrieval-strengthening",
+    "failure-recovery",
+    "null"
+  ],
+  "profiles": [
+    {
+      "id": 0,
+      "scale": 1,
+      "transfer": 0,
+      "heterogeneity": 0,
+      "extra_accessibility": 0
+    },
+    {
+      "id": 1,
+      "scale": 0.55,
+      "transfer": 0,
+      "heterogeneity": 0,
+      "extra_accessibility": 0
+    },
+    {
+      "id": 2,
+      "scale": 1.6,
+      "transfer": 0,
+      "heterogeneity": 0,
+      "extra_accessibility": 0
+    },
+    {
+      "id": 3,
+      "scale": 1,
+      "transfer": -500000,
+      "heterogeneity": 0,
+      "extra_accessibility": 0
+    },
+    {
+      "id": 4,
+      "scale": 1,
+      "transfer": 500000,
+      "heterogeneity": 0,
+      "extra_accessibility": 0
+    },
+    {
+      "id": 5,
+      "scale": 1,
+      "transfer": 0,
+      "heterogeneity": 0.8,
+      "extra_accessibility": 0
+    },
+    {
+      "id": 6,
+      "scale": 1,
+      "transfer": 0,
+      "heterogeneity": 0,
+      "extra_accessibility": 4
+    },
+    {
+      "id": 7,
+      "scale": 1,
+      "transfer": 0,
+      "heterogeneity": 0,
+      "extra_accessibility": 0,
+      "initial_recall_multiplier": 0.2
+    }
+  ],
+  "training": {
+    "seeds": [
+      81001,
+      81002,
+      81003,
+      81004
+    ],
+    "policy_seeds": [
+      938596357,
+      849382094,
+      199281023,
+      486986701
+    ],
+    "families": [
+      "exponential",
+      "latent-mastery",
+      "failure-recovery"
+    ],
+    "profile": 0,
+    "maximum_parameter_trials": 3,
+    "objective": "sum of sampled final recall; first candidate breaks ties; no evaluator probabilities"
+  },
+  "evaluation": {
+    "seeds": [
+      82001,
+      82002,
+      82003,
+      82004,
+      82005,
+      82006,
+      82007,
+      82008
+    ],
+    "policy_seeds": [
+      715512093,
+      333800712,
+      100103902,
+      957194770,
+      649391556,
+      590509405,
+      830257173,
+      126741772
+    ],
+    "labels": [
+      "default",
+      "tuned"
+    ],
+    "held_out": "public distinct seeds only, not independent or confidential"
+  },
+  "algorithms": {
+    "random": [
+      0.5,
+      0.125,
+      0.875
+    ],
+    "sequential": [
+      0.5
+    ],
+    "round-robin": [
+      0.5,
+      0.125,
+      0.875
+    ],
+    "fixed": [
+      0.5,
+      0.125,
+      0.875
+    ],
+    "leitner": [
+      0.5,
+      0.125,
+      0.875
+    ],
+    "sm2": [
+      0.5
+    ],
+    "hlr": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "bayesian": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "greedy": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "fsrs6-floor": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "fsrs6-round": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "fsrs7": [
+      0.9,
+      0.75,
+      0.97
+    ],
+    "ebisu": [
+      0.9,
+      0.75,
+      0.97
+    ]
+  },
+  "graphs": {
+    "topologies": [
+      "linear",
+      "branching",
+      "transposed"
+    ],
+    "items": 8,
+    "transfer": [
+      -500000,
+      0,
+      500000
+    ],
+    "reach": [
+      0,
+      2
+    ],
+    "policies": [
+      false,
+      true
+    ],
+    "exposure": false
+  },
+  "resource": {
+    "item_counts": [
+      1000,
+      10000,
+      100000
+    ],
+    "observations": 100,
+    "units": "ns, bytes, KiB",
+    "native_state": "nominal Vec allocation; process RSS includes harness",
+    "external_state": "nominal Vec excludes dynamic JSON state; RSS includes process tree and may count shared pages twice"
+  },
+  "scientific_limits": [
+    "all scenarios assumptions",
+    "no human holdout",
+    "no claim of general proxy validity",
+    "no enrollment",
+    "recovery, spacing equivalence and complete cost prediction failures stand",
+    "no passive exposure gain",
+    "no universal ranking"
+  ]
+}
