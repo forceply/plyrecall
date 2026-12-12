@@ -35,3 +35,9 @@ Historical parity 49022240754 all three jobs passed; 250 metric cells max absolu
 ## Verified iteration 2 receipt
 
 Run 49023115391 passed correctness, historical parity, synthetic performance and the pinned E Phase 2 adapter. Selective 10-player index: 21628 KiB peak RSS vs 520580 KiB unrestricted; 0.396 s construction vs 2.353 s, median 3.792 us vs 4.129 us. Behavior-development job still running at this snapshot. See REVIEWER-DOSSIER.md and evidence manifests. E can integrate the engineering candidate now, but scientific admission and remaining validation are not implied.
+
+## Targeted continuation: 2026-12-12
+
+The final outcome of 49023115391 was four engineering jobs passed, behavioral-development failed before predictions (zero accepted October blitz games). The small pre-label diagnostic and exact corrected sampling protocol are in SITE-CORRECTION-PROTOCOL.md. The correction is commit 61705d9e8bf521dc8a5b779ca405a6f3248f3728 and the sole authorized retry is run 49028192839. No revised performance or predictive claim until actual evidence. No change to the core implementation or held-out months.
+
+Author review of E migration fa6e2bfc6b33e9fb106902159172ce10aa1f1713: all four I source modules are byte-identical to 3ddb812, including the optional native adapter. E exposes public_goal_weights separately from the evaluator's private Opponent::weights. I confirms these migrated semantics, conditional on candidate factories using only the public estimate, with unavailable public weights explicitly treated as unavailable rather than substituted with private truth. Nested/non-disjoint goals are not categorical route probabilities without explicit disjointization. This is a source-level author confirmation, not independent evaluation or a new CI result. H reported exact I compatibility in 49024292926; E previously passed 8/8 engineering jobs at 9dfdfa4. No scoring authorization is requested.
