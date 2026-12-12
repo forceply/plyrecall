@@ -70,7 +70,6 @@ jobs:
           path: build
       - shell: bash
         env:
-          R2_ROOT_HEX: ${{ secrets.PLYRECALL_R2_REVIEW_ROOT_V1 }}
           SHARD: ${{ matrix.shard }}
           REVIEW: ${{ github.sha }}
         run: |
@@ -85,8 +84,7 @@ jobs:
           python -m pip install --only-binary=:all: --no-deps --require-hashes -r research/baselines/requirements.txt
           key=$(mktemp)
           chmod 600 "$key"
-          printf '%s' "$R2_ROOT_HEX" | python -c 'import sys; x=bytes.fromhex(sys.stdin.read()); assert len(x)==32; sys.stdout.buffer.write(x)' > "$key"
-          unset R2_ROOT_HEX
+          python -c 'import json,sys; x=bytes.fromhex(json.load(open(sys.argv[1]))["public_root_hex"]); assert len(x)==32; sys.stdout.buffer.write(x)' "$GITHUB_WORKSPACE/research/independent-review/phase2/SCORED-AUTHORIZATION.json" > "$key"
           cg=/sys/fs/cgroup/plyrecall-score
           trap 'rm -f "$key"; sudo rmdir "$cg" 2>/dev/null || true' EXIT
           sudo mkdir "$cg"
@@ -129,8 +127,6 @@ jobs:
           pattern: r2-shard-*
           path: shards
       - shell: bash
-        env:
-          R2_ROOT_HEX: ${{ secrets.PLYRECALL_R2_REVIEW_ROOT_V1 }}
         run: |
           set -euo pipefail
           mkdir -p evidence
@@ -139,8 +135,7 @@ jobs:
           key=$(mktemp)
           trap 'rm -f "$key"' EXIT
           chmod 600 "$key"
-          printf '%s' "$R2_ROOT_HEX" | python -c 'import sys; x=bytes.fromhex(sys.stdin.read()); assert len(x)==32; sys.stdout.buffer.write(x)' > "$key"
-          unset R2_ROOT_HEX
+          python -c 'import json,sys; x=bytes.fromhex(json.load(open(sys.argv[1]))["public_root_hex"]); assert len(x)==32; sys.stdout.buffer.write(x)' "$GITHUB_WORKSPACE/research/independent-review/phase2/SCORED-AUTHORIZATION.json" > "$key"
           for d in shards/r2-shard-*; do (cd "$d" && sha256sum -c SHA256SUMS); done
           find shards -name rows.jsonl.gz | sort > evidence/shard-files.txt
           python research/independent-review/phase2/scored_analysis.py --candidate-dir ../score-candidate --candidate "$CANDIDATE" --root "$key" --out evidence/secondary.json $(cat evidence/shard-files.txt) | tee evidence/secondary-receipt.json

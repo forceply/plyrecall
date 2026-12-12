@@ -11,8 +11,8 @@
   "expected_rows_sha256": "729efa7eeb2f080fcd86d4415dd8607b68fab862ca775e9c5287365d72c30e77",
   "analysis_sha256": "26017d5f2eed1affb885ca61363df3bd0cbec524f5d044a6d4821bce6f889093",
   "independent_secondary_sha256": "407773856ae6248aae38df5020459dd75a5ba0b1e699d7666e2af844606c3d9e",
-  "workflow_sha256": "48eb49982dbda3ff61e25e3d1bee92716213578b149fade723596e596e84f812",
-  "key_commitment": "2d020e656da441b9b9792818ba0ace5425edfa56bade6be467c8d13f5aa4fe81",
+  "workflow_sha256": "4737d6beebe35e86b603829b217bcc07023d3e2e2f2dd22d62ad4d12134a7928",
+  "key_commitment": "f3067f062e22a87d6e13ea494b9a10c810ea9a8fa257a46c0541a146734be415",
   "key_count": 24640,
   "key_domain": "R2-scored-v1",
   "policy_seed_domain": "policy-public-v1/policy",
@@ -67,5 +67,12 @@
     "no hybrid model included",
     "no tuning after reveal; any material change retires keys"
   ],
-  "root_custody": "reviewer-generated 32 bytes stored mode 0600 outside git; ephemeral Actions secret PLYRECALL_R2_REVIEW_ROOT_V1; publish root after one-shot terminal receipt, remove secret; do not expose during run"
+  "public_root_hex": "8c8f678e463570d185dc646119fc2074f64f6671554e558bc1875aff41c51e3f",
+  "key_custody": "Public reproducibility amendment before any score: SHA256(domain + newline + retired authorization commit), immutable post-submission root, no secret holdout; no policy changes or tuning after disclosure.",
+  "root_derivation": {
+    "domain": "PlyRecall R2 post-freeze public key v1",
+    "prior_authorization": "eb76def7484d57394b1a136b5db581a2c5c68be0",
+    "retired_run": 49031062173,
+    "retired_root_commitment": "2d020e656da441b9b9792818ba0ace5425edfa56bade6be467c8d13f5aa4fe81"
+  }
 }
