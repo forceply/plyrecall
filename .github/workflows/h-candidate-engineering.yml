@@ -1,0 +1,47 @@
+name: H candidate engineering and I compatibility
+on:
+  push:
+    branches: [openspec/develop-robust-adaptive-schedulers]
+    paths: ['crates/plyrecall-lab/tests/h_temporal.rs','crates/plyrecall-lab/src/bin/adaptive-candidate-scale.rs','research/adaptive/integration-i.rs','.github/workflows/h-candidate-engineering.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engineering:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - run: rustup toolchain install 1.97.1 --profile minimal --component clippy --component rustfmt
+      - run: cargo +1.97.1 fmt --all --check
+      - run: cargo +1.97.1 clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo +1.97.1 test --workspace --locked
+      - run: cargo +1.97.1 build --release --locked -p plyrecall-lab --bin adaptive-candidate-scale
+      - run: |
+          mkdir -p evidence
+          git rev-parse HEAD > evidence/commit.txt
+          /usr/bin/time -v -o evidence/resource.txt target/release/adaptive-candidate-scale > evidence/scale.jsonl
+          python3 -c 'import json; a=[json.loads(l) for l in open("evidence/scale.jsonl")]; assert len(a)==12; print(json.dumps(a,indent=2))'
+      - name: Exact I adapter compatibility in disposable checkout
+        run: |
+          I=3ddb81272a6ff918574e80dfddc2af3491b6537c
+          for p in crates/plyrecall/src/opponent.rs crates/plyrecall/src/reach.rs crates/plyrecall-lab/src/opponents.rs; do
+            git show "$I:$p" > "$p"
+            test "$(git hash-object "$p")" = "$(git rev-parse "$I:$p")"
+          done
+          printf '\npub mod opponent;\npub mod reach;\n' >> crates/plyrecall/src/lib.rs
+          printf '\npub mod opponents;\n' >> crates/plyrecall-lab/src/lib.rs
+          cp research/adaptive/integration-i.rs crates/plyrecall-lab/tests/h_i_compat.rs
+          set -o pipefail
+          cargo +1.97.1 test --locked -p plyrecall-lab --test h_i_compat 2>&1 | tee evidence/i-compat.txt
+          printf '%s\n' "$I" > evidence/i-commit.txt
+          (cd evidence && sha256sum *.txt *.jsonl > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: h-candidate-engineering
+          path: evidence/
+          retention-days: 30
