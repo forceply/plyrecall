@@ -56,6 +56,7 @@ def invoke(binary,request,limit=60,memory=512*1024*1024,cgroup_root=None,describ
         cg.mkdir()
         try:
             (cg/"memory.max").write_text(str(memory))
+            if int((cg/"memory.max").read_text())!=memory:raise RuntimeError("memory cap readback mismatch")
             if (cg/"memory.swap.max").exists():(cg/"memory.swap.max").write_text("0")
             (cg/"memory.oom.group").write_text("1")
         except BaseException:

@@ -21,6 +21,8 @@ def main():
             cg.mkdir()
             assert (cg/"memory.max").exists(),"memory controller not delegated"
             assert (cg/"cgroup.kill").exists(),"cgroup.kill unavailable"
+            assert "memory" in (cg/"cgroup.controllers").read_text().split(),"memory controller unavailable for child"
+            (cg/"cgroup.subtree_control").write_text("+memory")
         except (OSError,AssertionError) as e:
             results["cgroup"]={"status":"unsupported","reason":str(e)}
             if cg.exists():cg.rmdir()

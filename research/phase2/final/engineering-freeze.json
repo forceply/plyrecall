@@ -123,8 +123,8 @@
     "scripts/check_rng_lab.py": "ac88f7b12e184e4b294c9396237ff57c92f54a6144c62623c653d996b09cf9c5",
     "scripts/phase2_aggregate.py": "26017d5f2eed1affb885ca61363df3bd0cbec524f5d044a6d4821bce6f889093",
     "scripts/phase2_check.py": "e734b35f5578c6d96a6dfd0c9f7570531958de2dbef66e7b4f3386c456cf5f63",
-    "scripts/phase2_final.py": "c9656802fa64f7a543a44cdbdc866603293c118c64b287aca22a385fb5a6daeb",
-    "scripts/phase2_resource_controls.py": "53053d0460b01fad6aee6f729858ceaa33970367cc9151c26e3c97210fd393e8",
+    "scripts/phase2_final.py": "33d462064306f2ad571c41f5fb627e7f5d4bfe2d800bdf529b43c2e25b624a41",
+    "scripts/phase2_resource_controls.py": "fb8b9a85d9c994ed77cc53b9895c6a2f2da578d1f448b0f5aa2ee70f723266cb",
     "scripts/phase2_verify_final.py": "eb97729981694c3adbcff14809f5f4bad3fe00003eed423549e68c8cad6087c8",
     "scripts/run_isolated_policy.py": "1f3628c6862254882ef22f628034d19e6f89c030083ffc4d15a3e7aa9b01dabb"
   },
