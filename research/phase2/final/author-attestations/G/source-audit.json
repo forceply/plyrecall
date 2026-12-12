@@ -1,0 +1,91 @@
+{
+  "g_source": "3bc1871062b7e83638e131c30feafbf6560b5056",
+  "e_import": "e2b83520bebdee8f9c89c30cc5e1523aa17a17e7",
+  "e_migration": "fa6e2bfc6b33e9fb106902159172ce10aa1f1713",
+  "files": [
+    {
+      "path": "crates/plyrecall-lab/examples/optimization_bench.rs",
+      "g_original": "0669900485880a877a0670c420addf3b35fb7842adbad1246c63b118be7f0d59",
+      "e_import": "0669900485880a877a0670c420addf3b35fb7842adbad1246c63b118be7f0d59",
+      "e_migration": "0669900485880a877a0670c420addf3b35fb7842adbad1246c63b118be7f0d59",
+      "changed": false
+    },
+    {
+      "path": "crates/plyrecall-lab/examples/optimization_extended.rs",
+      "g_original": "e3f589e3eb03b4316c7963e4dd64e2031bd1be8384205cc6f24c60af3bd9a3eb",
+      "e_import": "e3f589e3eb03b4316c7963e4dd64e2031bd1be8384205cc6f24c60af3bd9a3eb",
+      "e_migration": "e3f589e3eb03b4316c7963e4dd64e2031bd1be8384205cc6f24c60af3bd9a3eb",
+      "changed": false
+    },
+    {
+      "path": "crates/plyrecall-lab/src/optimization_graph.rs",
+      "g_original": "ecc21535c18d338ae10e70f8dd45b26ff581f6c995c6eb40b200c9abe06cac86",
+      "e_import": "ecc21535c18d338ae10e70f8dd45b26ff581f6c995c6eb40b200c9abe06cac86",
+      "e_migration": "ecc21535c18d338ae10e70f8dd45b26ff581f6c995c6eb40b200c9abe06cac86",
+      "changed": false
+    },
+    {
+      "path": "crates/plyrecall-lab/tests/optimization_parity.rs",
+      "g_original": "6d11f754c2693936d4dbf056890793bc74fd822fb43f64bb1a8d9f9ee1220c27",
+      "e_import": "6d11f754c2693936d4dbf056890793bc74fd822fb43f64bb1a8d9f9ee1220c27",
+      "e_migration": "6d11f754c2693936d4dbf056890793bc74fd822fb43f64bb1a8d9f9ee1220c27",
+      "changed": false
+    },
+    {
+      "path": "crates/plyrecall/src/optimization.rs",
+      "g_original": "1c19569e13862bdddfcff8733f90eac5223aaddccfe0ea2f092f4ddc7bb7b924",
+      "e_import": "1c19569e13862bdddfcff8733f90eac5223aaddccfe0ea2f092f4ddc7bb7b924",
+      "e_migration": "1c19569e13862bdddfcff8733f90eac5223aaddccfe0ea2f092f4ddc7bb7b924",
+      "changed": false
+    },
+    {
+      "path": "crates/plyrecall/src/optimization/decompose.rs",
+      "g_original": "a42e473cb862b6034e296aaec403b3afda870d7c08fcd3e33da0b0db34c024be",
+      "e_import": "a42e473cb862b6034e296aaec403b3afda870d7c08fcd3e33da0b0db34c024be",
+      "e_migration": "a42e473cb862b6034e296aaec403b3afda870d7c08fcd3e33da0b0db34c024be",
+      "changed": false
+    },
+    {
+      "path": "crates/plyrecall/src/optimization/dynamic.rs",
+      "g_original": "e7d5fef8325b29c7fb9717c290de64670d04d55617bdd4701835f9f2af014cca",
+      "e_import": "e7d5fef8325b29c7fb9717c290de64670d04d55617bdd4701835f9f2af014cca",
+      "e_migration": "e7d5fef8325b29c7fb9717c290de64670d04d55617bdd4701835f9f2af014cca",
+      "changed": false
+    },
+    {
+      "path": "crates/plyrecall/src/optimization/indexed.rs",
+      "g_original": "f8f6fe3895c588087fe91cd87a6db773f6744016baceb753aada7d25d8c0ede0",
+      "e_import": "f8f6fe3895c588087fe91cd87a6db773f6744016baceb753aada7d25d8c0ede0",
+      "e_migration": "f8f6fe3895c588087fe91cd87a6db773f6744016baceb753aada7d25d8c0ede0",
+      "changed": false
+    },
+    {
+      "path": "crates/plyrecall/src/optimization/markov.rs",
+      "g_original": "aa4881e7dec55cb562a477596fc64a21ebdab808acbd1aa479098b7c806b5e46",
+      "e_import": "aa4881e7dec55cb562a477596fc64a21ebdab808acbd1aa479098b7c806b5e46",
+      "e_migration": "aa4881e7dec55cb562a477596fc64a21ebdab808acbd1aa479098b7c806b5e46",
+      "changed": false
+    },
+    {
+      "path": "crates/plyrecall/src/optimization/phase2.rs",
+      "g_original": "fd336a6d52322d2b47b857f7875b94375350db07d6b2c91ac5ae4d1ae4d3309c",
+      "e_import": "fd336a6d52322d2b47b857f7875b94375350db07d6b2c91ac5ae4d1ae4d3309c",
+      "e_migration": "45a503945e5e3fad235608bf92ffbf84354aaaabb1b2809befd57486d1a0737d",
+      "changed": true
+    },
+    {
+      "path": "crates/plyrecall/src/optimization/robust.rs",
+      "g_original": "9cb2bb80d66f90177e0d232545f7d8c2fe2814ce00f6e20d58ef1f2490034eba",
+      "e_import": "9cb2bb80d66f90177e0d232545f7d8c2fe2814ce00f6e20d58ef1f2490034eba",
+      "e_migration": "9cb2bb80d66f90177e0d232545f7d8c2fe2814ce00f6e20d58ef1f2490034eba",
+      "changed": false
+    }
+  ],
+  "regression_smoke": {
+    "platform": "aiserver Linux",
+    "method": "isolated rustc 1.97.1 library and test only; no other-agent working-tree sources",
+    "passed": 5,
+    "failed": 0,
+    "qualification": "targeted author smoke; E hosted full integration qualification pending"
+  }
+}

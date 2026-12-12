@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/phase2-qualification.yml b/.github/workflows/phase2-qualification.yml
-index ea7aae0..40fbecf 100644
+index ea7aae0..c287c98 100644
 --- a/.github/workflows/phase2-qualification.yml
 +++ b/.github/workflows/phase2-qualification.yml
 @@ -1,13 +1,17 @@
@@ -71,7 +71,7 @@ index ea7aae0..40fbecf 100644
            if [ "$RUNNER_OS" = Linux ]; then
              docker pull docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
              echo synthetic-canary > /tmp/plyrecall-reviewer-canary
-@@ -53,26 +61,64 @@ jobs:
+@@ -53,26 +61,65 @@ jobs:
        - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
          if: always()
          with:
@@ -103,6 +103,7 @@ index ea7aae0..40fbecf 100644
 +          python research/baselines/verify_ebisu.py > evidence/ebisu-parity.jsonl
 +          cargo +1.97.1 build --locked --release -p plyrecall-lab --bin phase2-trial
 +          python scripts/phase2_final.py smoke --binary target/release/phase2-trial --out evidence/final --external
++          F_REFERENCE_PYTHON="$(command -v python)" cargo +1.97.1 test --locked -p plyrecall-lab --test f_reference_v12 external_horizon_due_and_restore -- --ignored
 +          python scripts/phase2_aggregate.py --self-test > evidence/aggregation-controls.txt
 +          node -v > evidence/runtime.txt
 +          python -V >> evidence/runtime.txt
@@ -141,7 +142,7 @@ index ea7aae0..40fbecf 100644
            PY
    spec:
      runs-on: ubuntu-24.04
-@@ -81,21 +127,3 @@ jobs:
+@@ -81,21 +128,3 @@ jobs:
          with:
            persist-credentials: false
        - run: npx --yes @fission-ai/openspec@1.13.0 validate establish-scheduler-research-platform --strict
@@ -990,6 +991,357 @@ index db4f9f9..c333e30 100644
                  Decision::Wait(v.session_remaining)
              } else {
                  Decision::Stop
+diff --git a/crates/plyrecall-lab/tests/f_reference_v12.rs b/crates/plyrecall-lab/tests/f_reference_v12.rs
+new file mode 100644
+index 0000000..f388752
+--- /dev/null
++++ b/crates/plyrecall-lab/tests/f_reference_v12.rs
+@@ -0,0 +1,345 @@
++//! Author-attested R2-F4 engineering checks. No scores or candidate tuning.
++use plyrecall::{
++    reference::{GraphGreedy, Kind, Reference},
++    research::{ActionId, Answer, Cost, Decision, KnowledgeId, Observation, Policy, PublicView},
++};
++use plyrecall_lab::{
++    phase2::{
++        self, Environment, ExperimentOptions, Outcome, Scenario,
++        fixtures::{Adjacent, Reach, Synthetic, Variable, scenario},
++    },
++    reference_external::ModelReference,
++};
++const END: u32 = 9 * 86400 + 60;
++const KINDS: [Kind; 9] = [
++    Kind::Random,
++    Kind::Sequential,
++    Kind::RoundRobin,
++    Kind::Fixed,
++    Kind::Leitner,
++    Kind::Sm2,
++    Kind::Hlr,
++    Kind::Bayesian,
++    Kind::Greedy,
++];
++
++fn schedule(days: bool, graph: bool, horizon: u32) -> (Scenario, ExperimentOptions) {
++    let mut s = scenario(
++        if graph { "branching" } else { "independent" },
++        3,
++        600,
++        horizon,
++        false,
++        false,
++        false,
++    )
++    .unwrap();
++    let mut options = ExperimentOptions::for_scenario(&s);
++    options.study_window_end = if days { END } else { 3600 };
++    if days {
++        s.interruptions = (0..9).map(|d| (d * 86400 + 60, (d + 1) * 86400)).collect();
++    }
++    (s, options)
++}
++
++fn run(s: &Scenario, options: &ExperimentOptions, policy: &mut dyn Policy) -> Outcome {
++    let n = s.repertoire.knowledge_count;
++    let mut learner = Synthetic::new(n, 2);
++    let (out, _) = phase2::run_with_options(
++        s,
++        options,
++        policy,
++        Environment {
++            learner: &mut learner,
++            transfer: &Adjacent {
++                items: n,
++                effect: 0,
++            },
++            opponent: &Reach(0),
++            cost: &Variable,
++        },
++        17,
++    )
++    .unwrap();
++    let cost = out.actual.total().unwrap();
++    assert_eq!(cost + out.unused, s.budget);
++    assert_eq!(cost + out.waited + out.interrupted, out.finished_at);
++    assert_eq!(
++        out.finished_at + out.idle_after_study,
++        options.study_window_end
++    );
++    for o in &out.observations {
++        assert!(o.completed <= options.study_window_end);
++        assert_eq!(o.completed - o.started, o.cost.total().unwrap());
++        assert!(
++            s.interruptions
++                .iter()
++                .all(|&(a, b)| o.completed <= a || o.started >= b)
++        );
++        assert!(options.action_deadlines[o.action.index()].is_none_or(|d| o.completed <= d));
++    }
++    out
++}
++fn reference(k: Kind, p: f64, fill: bool) -> Reference {
++    let r = Reference::new(k, 3, p, 12345).unwrap();
++    if fill { r.with_due_or_fill() } else { r }
++}
++
++fn assert_horizon_invariance(factory: impl Fn() -> Box<dyn Policy>, days: bool, graph: bool) {
++    let end = if days { END } else { 3600 };
++    let (a, oa) = schedule(days, graph, end + 7 * 86400);
++    let (b, ob) = schedule(days, graph, end + 30 * 86400);
++    let x = run(&a, &oa, &mut *factory());
++    let y = run(&b, &ob, &mut *factory());
++    assert_eq!(x.observations, y.observations);
++    assert_eq!(x.actual, y.actual);
++    assert_eq!(x.unused, y.unused);
++    assert_eq!(x.waited, y.waited);
++    assert_eq!(x.finished_at, y.finished_at);
++}
++
++#[test]
++fn native_horizon_invariance_and_legal_sessions() {
++    for days in [false, true] {
++        for k in KINDS {
++            let paced = matches!(k, Kind::Random | Kind::RoundRobin | Kind::Sequential);
++            let p = if paced { 0.875 } else { 0.9 };
++            assert_horizon_invariance(|| Box::new(reference(k, p, false)), days, false);
++            if !paced {
++                assert_horizon_invariance(|| Box::new(reference(k, p, true)), days, false);
++            }
++        }
++        for aware in [false, true] {
++            assert_horizon_invariance(|| Box::new(GraphGreedy(aware)), days, true);
++        }
++    }
++}
++#[test]
++fn full_opportunity_allocation_has_no_artificial_pacing_wait() {
++    let (s, o) = schedule(true, false, END + 7 * 86400);
++    for k in [Kind::Random, Kind::RoundRobin] {
++        for p in [0.5, 0.875] {
++            let mut policy = reference(k, p, false);
++            assert_eq!(policy.identity().version, "1.1.1");
++            let x = run(&s, &o, &mut policy);
++            assert_eq!(x.actual.total(), Some(600));
++            assert_eq!(x.waited, 0);
++            assert_eq!(x.observations.len(), 100);
++            for day in 0..10u32 {
++                assert_eq!(
++                    x.observations
++                        .iter()
++                        .filter(|e| e.started / 86400 == day)
++                        .count(),
++                    10
++                );
++            }
++        }
++    }
++    let x = run(&s, &o, &mut reference(Kind::Sequential, 0.5, false));
++    assert_eq!(x.observations.len(), 3);
++    assert_eq!(x.actual.total(), Some(18));
++}
++
++#[test]
++fn due_only_and_fill_are_distinct_and_respect_deadlines() {
++    let (s, mut o) = schedule(true, false, END + 7 * 86400);
++    o.action_deadlines[0] = Some(6);
++    let due = run(&s, &o, &mut reference(Kind::Fixed, 0.5, false));
++    let fill = run(&s, &o, &mut reference(Kind::Fixed, 0.5, true));
++    assert_ne!(due.policy, fill.policy);
++    assert!(due.waited > 0);
++    assert_eq!(fill.waited, 0);
++    assert_eq!(fill.actual.total(), Some(600));
++    for r in [due, fill] {
++        assert!(
++            r.observations
++                .iter()
++                .all(|x| x.action != ActionId(0) || x.completed <= 6)
++        );
++    }
++}
++fn observation() -> Observation {
++    Observation {
++        action: ActionId(0),
++        started: 0,
++        completed: 6,
++        cost: Cost {
++            retrieval_or_exposure: 6,
++            ..Cost::default()
++        },
++        answers: vec![Answer {
++            knowledge: KnowledgeId(0),
++            recalled: Some(true),
++        }],
++    }
++}
++#[test]
++fn exact_paced_wait_and_checkpoint() {
++    let (s, o) = schedule(false, false, 608400);
++    let history = [observation()];
++    let ids = [ActionId(0), ActionId(1), ActionId(2)];
++    let view = || PublicView {
++        repertoire: &s.repertoire,
++        available: &ids,
++        history: &history,
++        now: 6,
++        remaining_budget: 594,
++        horizon: 608400,
++        session_remaining: 3594,
++        study_window_end: 3600,
++        opportunity_elapsed: 6,
++        opportunity_total: 3600,
++        forecast_horizon: 608400,
++        study_interruptions: &[],
++        public_goal_weights: &[],
++        secondary_horizons: &[],
++        action_deadlines: &o.action_deadlines,
++        initial_practiced: &[],
++    };
++    let mut r = reference(Kind::RoundRobin, 0.5, false);
++    assert_eq!(r.choose(view()).unwrap(), Decision::Wait(36));
++    let data = serde_json::to_vec(&r).unwrap();
++    let mut restored: Reference = serde_json::from_slice(&data).unwrap();
++    assert_eq!(restored.choose(view()).unwrap(), Decision::Wait(36));
++    let mut later = view();
++    later.now = 42;
++    later.opportunity_elapsed = 42;
++    later.session_remaining = 3558;
++    assert_eq!(
++        restored.choose(later).unwrap(),
++        Decision::Practice(ActionId(1))
++    );
++}
++
++#[test]
++fn graph_public_weights_and_wall_time_cadence() {
++    let (s, o) = schedule(true, false, END + 7 * 86400);
++    let ids = [ActionId(0), ActionId(1), ActionId(2)];
++    let view = || PublicView {
++        repertoire: &s.repertoire,
++        available: &ids,
++        history: &[],
++        now: 0,
++        remaining_budget: 600,
++        horizon: s.horizon,
++        session_remaining: 60,
++        study_window_end: END,
++        opportunity_elapsed: 0,
++        opportunity_total: 600,
++        forecast_horizon: s.horizon,
++        study_interruptions: &s.interruptions,
++        public_goal_weights: &[1, 10, 1],
++        secondary_horizons: &[],
++        action_deadlines: &o.action_deadlines,
++        initial_practiced: &[],
++    };
++    assert_eq!(
++        GraphGreedy(true).choose(view()).unwrap(),
++        Decision::Practice(ActionId(1))
++    );
++    assert_eq!(
++        GraphGreedy(false).choose(view()).unwrap(),
++        Decision::Practice(ActionId(0))
++    );
++    let mut fallback = view();
++    fallback.public_goal_weights = &[];
++    assert_eq!(
++        GraphGreedy(true).choose(fallback).unwrap(),
++        Decision::Practice(ActionId(0))
++    );
++    let obs = [observation()];
++    let mut next = view();
++    next.history = &obs;
++    next.available = &ids[..1];
++    next.now = 86400;
++    next.opportunity_elapsed = 60;
++    next.remaining_budget = 594;
++    assert_eq!(next.opportunity_at(86400), 60);
++    // Opportunity-derived 60-second cadence, but elapsed wall-time due.
++    assert_eq!(
++        GraphGreedy(false).choose(next).unwrap(),
++        Decision::Practice(ActionId(0))
++    );
++}
++#[test]
++fn empty_feasible_set_waits_only_to_current_session_or_stops() {
++    let (s, o) = schedule(true, false, END + 7 * 86400);
++    let view = || PublicView {
++        repertoire: &s.repertoire,
++        available: &[],
++        history: &[],
++        now: 55,
++        remaining_budget: 600,
++        horizon: s.horizon,
++        session_remaining: 5,
++        study_window_end: END,
++        opportunity_elapsed: 55,
++        opportunity_total: 600,
++        forecast_horizon: s.horizon,
++        study_interruptions: &s.interruptions,
++        public_goal_weights: &[],
++        secondary_horizons: &[],
++        action_deadlines: &o.action_deadlines,
++        initial_practiced: &[],
++    };
++    for mut p in [
++        Box::new(reference(Kind::Sm2, 0.5, false)) as Box<dyn Policy>,
++        Box::new(GraphGreedy(true)),
++    ] {
++        assert_eq!(p.choose(view()).unwrap(), Decision::Wait(5));
++        let mut terminal = view();
++        terminal.now = END - 5;
++        terminal.opportunity_elapsed = 595;
++        assert_eq!(p.choose(terminal).unwrap(), Decision::Stop);
++    }
++}
++
++// The external package scope is Linux x86-64 CPython 3.12.12. The test
++// process is dedicated, and runs only when pinned packages are installed.
++#[test]
++#[ignore = "requires the pinned Node/Python model packages"]
++fn external_horizon_due_and_restore() {
++    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
++    std::env::set_current_dir(root).unwrap();
++    let python = std::env::var("F_REFERENCE_PYTHON").unwrap_or_else(|_| "python3".into());
++    for name in ["fsrs6-floor", "fsrs6-round", "fsrs7", "ebisu"] {
++        for days in [false, true] {
++            for fill in [false, true] {
++                assert_horizon_invariance(
++                    || {
++                        let p = ModelReference::new(name, 3, 0.9, &python).unwrap();
++                        Box::new(if fill { p.with_due_or_fill() } else { p })
++                    },
++                    days,
++                    false,
++                );
++            }
++        }
++        let mut p = ModelReference::new(name, 3, 0.9, &python)
++            .unwrap()
++            .with_due_or_fill();
++        p.update(0, 0, 6, true).unwrap();
++        let mut r = ModelReference::restore(&p.serialize().unwrap(), &python).unwrap();
++        assert_eq!(p.identity(), r.identity());
++        p.update(0, 43200, 43206, false).unwrap();
++        r.update(0, 43200, 43206, false).unwrap();
++        assert_eq!(p.serialize().unwrap(), r.serialize().unwrap());
++        let (s, o) = schedule(true, false, END + 7 * 86400);
++        let due = run(
++            &s,
++            &o,
++            &mut ModelReference::new(name, 3, 0.9, &python).unwrap(),
++        );
++        let fill = run(
++            &s,
++            &o,
++            &mut ModelReference::new(name, 3, 0.9, &python)
++                .unwrap()
++                .with_due_or_fill(),
++        );
++        assert_ne!(due.policy, fill.policy);
++        assert_eq!(fill.actual.total(), Some(600));
++        assert_eq!(fill.waited, 0);
++    }
++}
 diff --git a/crates/plyrecall-lab/tests/final_phase2.rs b/crates/plyrecall-lab/tests/final_phase2.rs
 new file mode 100644
 index 0000000..aa14547
@@ -1253,6 +1605,170 @@ index 4941525..0878163 100644
          })
          .unwrap();
      assert!(matches!(d,Decision::Practice(a) if available[..2].contains(&a)));
+diff --git a/crates/plyrecall-lab/tests/h_opportunity.rs b/crates/plyrecall-lab/tests/h_opportunity.rs
+new file mode 100644
+index 0000000..9861434
+--- /dev/null
++++ b/crates/plyrecall-lab/tests/h_opportunity.rs
+@@ -0,0 +1,158 @@
++// Engineering-only regression for E API 1.2; no scored evaluation or reviewer keys.
++use plyrecall::{
++    adaptive::{Config, Family},
++    adaptive_temporal::{TemporalFamily, TemporalScheduler},
++    research::*,
++};
++use plyrecall_lab::phase2::{
++    self,
++    fixtures::{Adjacent, Reach, Synthetic, Variable, scenario},
++};
++const FAMILIES: [TemporalFamily; 4] = [
++    TemporalFamily::Item,
++    TemporalFamily::Graph,
++    TemporalFamily::Opponent,
++    TemporalFamily::Robust,
++];
++
++fn exercise(
++    f: TemporalFamily,
++    study_end: u32,
++    assessment: u32,
++    gaps: Vec<(u32, u32)>,
++) -> phase2::Outcome {
++    let mut s = scenario("independent", 3, 600, assessment, false, false, false).unwrap();
++    s.interruptions = gaps;
++    // All legal actions cost exactly six seconds. Initial practice authorizes
++    // attempted-practice prerequisites but does not establish memory mastery.
++    for a in &mut s.repertoire.actions {
++        a.prerequisites = vec![KnowledgeId(0)];
++    }
++    let mut o = phase2::ExperimentOptions::for_scenario(&s);
++    o.study_window_end = study_end;
++    o.initial_practiced = vec![KnowledgeId(0)];
++    o.action_deadlines = vec![Some(study_end); 3];
++    o.public_goal_weights = vec![3, 2, 1];
++    o.max_decisions = 1000;
++    let mut cfg = Config::new(Family::ItemGain);
++    cfg.time_unit_seconds = 3600;
++    let mut p = TemporalScheduler::new(f, cfg, Some(o.public_goal_weights.clone()));
++    assert_eq!(p.identity().version, "3.1.0");
++    let mut learner = Synthetic::new(3, 2);
++    let (r, _) = phase2::run_with_options(
++        &s,
++        &o,
++        &mut p,
++        phase2::Environment {
++            learner: &mut learner,
++            transfer: &Adjacent {
++                items: 3,
++                effect: 0,
++            },
++            opponent: &Reach(0),
++            cost: &Variable,
++        },
++        123456,
++    )
++    .unwrap();
++    assert_eq!(r.actual.total(), Some(600));
++    assert_eq!(r.unused, 0);
++    assert_eq!(
++        r.actual.total().unwrap() + r.waited + r.interrupted + r.idle_after_study,
++        study_end
++    );
++    assert_eq!(r.observations.len(), 100);
++    assert!(r.observations.iter().all(|o| o.completed <= study_end
++        && o.completed - o.started == 6
++        && o.answers.iter().all(|a| a.recalled.is_some())));
++    r
++}
++
++#[test]
++fn all_h3_variants_spend_full_budget_and_ignore_delayed_assessment_in_allocation() {
++    for f in FAMILIES {
++        let early = exercise(f, 3600, 608400, vec![]);
++        let late = exercise(f, 3600, 2595600, vec![]);
++        assert_eq!(early.observations, late.observations);
++        assert_eq!(early.waited, 2970);
++        assert_eq!(early.idle_after_study, 30);
++        for (i, o) in early.observations.iter().enumerate() {
++            assert_eq!(o.started, i as u32 * 36);
++        }
++    }
++}
++
++#[test]
++fn all_h3_variants_use_each_of_ten_sixty_second_sessions() {
++    let day = 86400;
++    let study_end = 9 * day + 60;
++    let gaps = (0..9)
++        .map(|d| (d * day + 60, (d + 1) * day))
++        .collect::<Vec<_>>();
++    for f in FAMILIES {
++        let out = exercise(f, study_end, study_end + 604800, gaps.clone());
++        assert_eq!(out.waited, 0);
++        assert_eq!(out.interrupted, 9 * (day - 60));
++        assert_eq!(out.idle_after_study, 0);
++        for (i, o) in out.observations.iter().enumerate() {
++            let i = i as u32;
++            assert_eq!(o.started, (i / 10) * day + (i % 10) * 6);
++        }
++    }
++}
++
++#[test]
++fn checkpoint_after_first_wait_from_existing_history_is_restorable() {
++    let s = scenario("independent", 3, 600, 608400, false, false, false).unwrap();
++    let cost = s.repertoire.actions[0].cost.minimum;
++    let history = [Observation {
++        action: ActionId(0),
++        started: 0,
++        completed: 6,
++        cost,
++        answers: vec![Answer {
++            knowledge: KnowledgeId(0),
++            recalled: Some(true),
++        }],
++    }];
++    let available = [ActionId(0), ActionId(1), ActionId(2)];
++    let view = |now| PublicView {
++        repertoire: &s.repertoire,
++        available: &available,
++        history: &history,
++        now,
++        remaining_budget: 594,
++        horizon: 608400,
++        session_remaining: 3600 - now,
++        study_window_end: 3600,
++        opportunity_total: 3600,
++        opportunity_elapsed: now,
++        forecast_horizon: 608400,
++        study_interruptions: &[],
++        public_goal_weights: &[],
++        secondary_horizons: &[],
++        action_deadlines: &[None; 3],
++        initial_practiced: &[],
++    };
++    for f in FAMILIES {
++        let mut cfg = Config::new(Family::ItemGain);
++        cfg.time_unit_seconds = 3600;
++        let mut p = TemporalScheduler::new(f, cfg, None);
++        assert_eq!(p.choose(view(6)).unwrap(), Decision::Wait(30));
++        let checkpoint = p.checkpoint();
++        let mut restored = TemporalScheduler::restore(f, cfg, None, checkpoint.clone()).unwrap();
++        assert_eq!(restored.choose(view(6)).unwrap(), Decision::Wait(30));
++        assert_eq!(
++            restored.choose(view(36)).unwrap(),
++            p.choose(view(36)).unwrap()
++        );
++        let mut corrupt = checkpoint;
++        let last = corrupt.len() - 1;
++        corrupt[last] ^= 1;
++        let mut bad = TemporalScheduler::restore(f, cfg, None, corrupt).unwrap();
++        assert!(
++            bad.choose(view(6)).is_err(),
++            "invalid checkpoint must fail before wait"
++        );
++    }
++}
 diff --git a/crates/plyrecall-lab/tests/h_temporal.rs b/crates/plyrecall-lab/tests/h_temporal.rs
 index 27c667b..6deed0c 100644
 --- a/crates/plyrecall-lab/tests/h_temporal.rs
@@ -1325,9 +1841,18 @@ index ddacb1c..609a7de 100644
 +[dev-dependencies]
 +serde_json = { version = "1.0", features = ["float_roundtrip"] }
 diff --git a/crates/plyrecall/src/adaptive.rs b/crates/plyrecall/src/adaptive.rs
-index ff686e7..bf93b4f 100644
+index ff686e7..f9722ae 100644
 --- a/crates/plyrecall/src/adaptive.rs
 +++ b/crates/plyrecall/src/adaptive.rs
+@@ -317,7 +317,7 @@ impl Scheduler {
+         s.expected_checkpoint = Some(checkpoint);
+         Ok(s)
+     }
+-    fn sync(&mut self, v: &PublicView<'_>) -> Result<(), String> {
++    pub(crate) fn sync(&mut self, v: &PublicView<'_>) -> Result<(), String> {
+         if self.index.is_none() {
+             let index = Index::build(v.repertoire, self.relevance.as_deref())?;
+             let items = vec![Item::default(); v.repertoire.knowledge_count as usize];
 @@ -378,7 +378,7 @@ impl Scheduler {
                          v.repertoire.actions[a].kind,
                          start,
@@ -1401,10 +1926,10 @@ index ff686e7..bf93b4f 100644
                          continue;
                      }
 diff --git a/crates/plyrecall/src/adaptive_temporal.rs b/crates/plyrecall/src/adaptive_temporal.rs
-index 67ee8b1..65a5907 100644
+index 67ee8b1..f019925 100644
 --- a/crates/plyrecall/src/adaptive_temporal.rs
 +++ b/crates/plyrecall/src/adaptive_temporal.rs
-@@ -63,7 +63,7 @@ impl Policy for TemporalScheduler {
+@@ -63,13 +63,15 @@ impl Policy for TemporalScheduler {
      fn identity(&self) -> Version {
          Version {
              id: self.family.id(),
@@ -1413,7 +1938,15 @@ index 67ee8b1..65a5907 100644
          }
      }
      fn capabilities(&self) -> Capabilities {
-@@ -81,11 +81,11 @@ impl Policy for TemporalScheduler {
+         Capabilities::ALL
+     }
+     fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
++        // Validate restored state and consume public history before any early wait.
++        self.inner.sync(&v)?;
+         let (budget, horizon) = match self.allocation {
+             Some(x) => x,
+             None => {
+@@ -81,11 +83,11 @@ impl Policy for TemporalScheduler {
                  if budget == 0 {
                      return Ok(Decision::Stop);
                  }
@@ -1428,7 +1961,7 @@ index 67ee8b1..65a5907 100644
              return Err("cadence allocation changed".into());
          }
          if v.available.is_empty() {
-@@ -94,8 +94,8 @@ impl Policy for TemporalScheduler {
+@@ -94,8 +96,8 @@ impl Policy for TemporalScheduler {
          let spent = budget - v.remaining_budget;
          let slack = horizon.saturating_sub(budget);
          let due = (u64::from(spent) * u64::from(horizon) / u64::from(budget)) as u32;
@@ -1439,7 +1972,7 @@ index 67ee8b1..65a5907 100644
              if wait > 0 {
                  return Ok(Decision::Wait(wait));
              }
-@@ -112,9 +112,9 @@ impl Policy for TemporalScheduler {
+@@ -112,9 +114,9 @@ impl Policy for TemporalScheduler {
          let probe = v
              .now
              .saturating_add(max_cost.max(interval.saturating_mul(2)))
@@ -1555,7 +2088,7 @@ index 9fb3523..aff96b1 100644
          let x = plan(&view, &[20], Strategy::Exact { state_limit: 100 }).unwrap();
          assert_eq!(x.plan.order, vec![0, 1]);
 diff --git a/crates/plyrecall/src/reference.rs b/crates/plyrecall/src/reference.rs
-index 95224e2..7706ef6 100644
+index 95224e2..7f93201 100644
 --- a/crates/plyrecall/src/reference.rs
 +++ b/crates/plyrecall/src/reference.rs
 @@ -74,6 +74,8 @@ pub struct Reference {
@@ -1606,12 +2139,17 @@ index 95224e2..7706ef6 100644
                      return Ok(Choice::Wait(due - now));
                  }
                  i
-@@ -311,7 +327,11 @@ impl crate::research::Policy for Reference {
+@@ -311,7 +327,16 @@ impl crate::research::Policy for Reference {
      fn identity(&self) -> Version {
          Version {
              id: self.id(),
 -            version: "1.0.0",
-+            version: if self.due_or_fill {
++            version: if matches!(
++                self.kind,
++                Kind::Random | Kind::RoundRobin | Kind::Sequential
++            ) {
++                "1.1.1"
++            } else if self.due_or_fill {
 +                "1.1.0-due-or-fill"
 +            } else {
 +                "1.1.0"
@@ -1619,7 +2157,7 @@ index 95224e2..7706ef6 100644
          }
      }
      fn capabilities(&self) -> Capabilities {
-@@ -365,7 +385,7 @@ impl crate::research::Policy for Reference {
+@@ -365,7 +390,7 @@ impl crate::research::Policy for Reference {
          choices.sort_unstable();
          choices.dedup_by_key(|x| x.0);
          if choices.is_empty() {
@@ -1628,13 +2166,14 @@ index 95224e2..7706ef6 100644
                  Decision::Wait(v.session_remaining)
              } else {
                  Decision::Stop
-@@ -391,14 +411,17 @@ impl crate::research::Policy for Reference {
+@@ -391,14 +416,33 @@ impl crate::research::Policy for Reference {
              if remaining == 0 && self.kind == Kind::Sequential {
                  return Ok(Decision::Stop);
              }
 -            let gap = (f64::from(v.horizon.saturating_sub(last.completed))
 +            let last_opportunity = v.opportunity_at(last.completed);
-+            let gap = (f64::from(v.opportunity_total.saturating_sub(last_opportunity))
++            let remaining_opportunity = v.opportunity_total.saturating_sub(last_opportunity);
++            let requested_gap = (f64::from(remaining_opportunity)
                  / (capacity.min(remaining).max(1) + 1) as f64
                  * (self.parameter * 2.))
                  .round()
@@ -1642,6 +2181,21 @@ index 95224e2..7706ef6 100644
 -            let next = last.completed.saturating_add(gap);
 -            if next > v.now {
 -                return Ok(Decision::Wait((next - v.now).min(v.session_remaining)));
++            // Reserve active allocation before intentionally waiting. For one-pass
++            // sequential, reserve at most the conservative cost of unseen credits.
++            // Anchor slack to the same completed observation as the requested gap:
++            // repeated choose calls after waiting must not move the target.
++            let reserve = if self.kind == Kind::Sequential {
++                let unseen_cost = choices
++                    .iter()
++                    .filter(|&&(i, _)| !self.items[i as usize].seen())
++                    .map(|&(_, c)| u64::from(c))
++                    .sum::<u64>();
++                unseen_cost.min(u64::from(v.remaining_budget)) as u32
++            } else {
++                v.remaining_budget
++            };
++            let gap = requested_gap.min(remaining_opportunity.saturating_sub(reserve));
 +            let next = last_opportunity.saturating_add(gap);
 +            if next > v.opportunity_elapsed {
 +                return Ok(Decision::Wait(
@@ -1650,7 +2204,7 @@ index 95224e2..7706ef6 100644
              }
          }
          Ok(match self.select(v.now, &choices)? {
-@@ -427,7 +450,7 @@ impl crate::research::Policy for GraphGreedy {
+@@ -427,7 +471,7 @@ impl crate::research::Policy for GraphGreedy {
              } else {
                  "graph-oblivious-age-cost-v1"
              },
@@ -1659,7 +2213,7 @@ index 95224e2..7706ef6 100644
          }
      }
      fn capabilities(&self) -> Capabilities {
-@@ -435,7 +458,7 @@ impl crate::research::Policy for GraphGreedy {
+@@ -435,7 +479,7 @@ impl crate::research::Policy for GraphGreedy {
      }
      fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
          if v.available.is_empty() {
@@ -1668,7 +2222,7 @@ index 95224e2..7706ef6 100644
                  Decision::Wait(v.session_remaining)
              } else {
                  Decision::Stop
-@@ -447,9 +470,15 @@ impl crate::research::Policy for GraphGreedy {
+@@ -447,9 +491,15 @@ impl crate::research::Policy for GraphGreedy {
          let mut action_last = vec![None; v.repertoire.actions.len()];
          let mut importance = vec![1.; n];
          if self.0 {
@@ -1686,11 +2240,13 @@ index 95224e2..7706ef6 100644
                  }
              }
          }
-@@ -462,7 +491,7 @@ impl crate::research::Policy for GraphGreedy {
+@@ -462,7 +512,9 @@ impl crate::research::Policy for GraphGreedy {
          }
          let mut best = None;
          let mut earliest = u32::MAX;
 -        let spacing = (v.horizon / 10).clamp(1, 86400);
++        // Opportunity length sets the cadence scale. Due timestamps and age
++        // remain wall time: overnight gaps count toward forgetting and retries.
 +        let spacing = (v.opportunity_total / 10).clamp(1, 86400);
          for &id in v.available {
              let a = &v.repertoire.actions[id.index()];
@@ -1738,3 +2294,223 @@ index ee3940c..ecf39d8 100644
  pub trait Policy {
      fn identity(&self) -> Version;
      fn capabilities(&self) -> Capabilities;
+diff --git a/crates/plyrecall/tests/g_phase2_migration.rs b/crates/plyrecall/tests/g_phase2_migration.rs
+new file mode 100644
+index 0000000..b95d6ad
+--- /dev/null
++++ b/crates/plyrecall/tests/g_phase2_migration.rs
+@@ -0,0 +1,214 @@
++// Targeted Agent G regression supplement for E's Phase 2 v1.1 migration.
++// Copy to crates/plyrecall/tests/g_phase2_migration.rs in the integration tree.
++use plyrecall::optimization::phase2::{Strategy, plan, project};
++use plyrecall::research::{
++    Action, ActionId, Answer, Cost, CostBounds, Decision, Edge, KnowledgeId, Observation, Path,
++    PathId, PracticeKind, PublicView, Repertoire,
++};
++
++const EXACT: Strategy = Strategy::Exact { state_limit: 1000 };
++fn cost(n: u32) -> CostBounds {
++    CostBounds {
++        minimum: Cost {
++            retrieval_or_exposure: n - 1,
++            ..Cost::default()
++        },
++        maximum: Cost {
++            retrieval_or_exposure: n - 1,
++            accessibility: 1,
++            ..Cost::default()
++        },
++    }
++}
++fn repertoire() -> Repertoire {
++    Repertoire {
++        nodes: 4,
++        root: 0,
++        knowledge_count: 3,
++        edges: (0..3)
++            .map(|i| Edge {
++                from: 0,
++                to: i + 1,
++                knowledge: Some(KnowledgeId(i)),
++            })
++            .collect(),
++        paths: (0..3)
++            .map(|i| Path {
++                edges: vec![i],
++                knowledge: vec![KnowledgeId(i)],
++            })
++            .collect(),
++        actions: vec![
++            Action {
++                path: PathId(0),
++                kind: PracticeKind::Retrieval,
++                prerequisites: vec![],
++                cost: cost(6),
++            },
++            Action {
++                path: PathId(1),
++                kind: PracticeKind::Exposure,
++                prerequisites: vec![KnowledgeId(0)],
++                cost: cost(6),
++            },
++            Action {
++                path: PathId(2),
++                kind: PracticeKind::Retrieval,
++                prerequisites: vec![KnowledgeId(1)],
++                cost: cost(6),
++            },
++        ],
++        goals: vec![PathId(2)],
++    }
++}
++fn view(r: &Repertoire) -> PublicView<'_> {
++    PublicView {
++        repertoire: r,
++        available: &[ActionId(0)],
++        history: &[],
++        now: 0,
++        remaining_budget: 600,
++        horizon: 608400,
++        session_remaining: 60,
++        study_window_end: 3600,
++        forecast_horizon: 608400,
++        opportunity_total: 3600,
++        opportunity_elapsed: 0,
++        study_interruptions: &[],
++        public_goal_weights: &[20],
++        secondary_horizons: &[],
++        action_deadlines: &[None, None, None],
++        initial_practiced: &[],
++    }
++}
++
++#[test]
++fn assessment_and_forecast_do_not_extend_the_study_window() {
++    let r = repertoire();
++    let v = PublicView {
++        now: 3594,
++        session_remaining: 6,
++        opportunity_elapsed: 3594,
++        ..view(&r)
++    };
++    let problem = project(&v, &[20]).unwrap();
++    assert_eq!(problem.budget, 6);
++    let p = plan(&v, &[20], EXACT).unwrap();
++    assert_eq!(p.next, Decision::Stop);
++    let alternate = PublicView {
++        horizon: 2595600,
++        forecast_horizon: 3600,
++        ..v
++    };
++    let q = plan(&alternate, &[20], EXACT).unwrap();
++    assert_eq!(p.plan.order, q.plan.order);
++    assert_eq!(p.next, q.next);
++}
++
++#[test]
++fn initial_practice_unlocks_and_deadline_is_inclusive_with_reserved_cost() {
++    let r = repertoire();
++    let v = PublicView {
++        available: &[ActionId(0), ActionId(1)],
++        initial_practiced: &[KnowledgeId(0)],
++        now: 100,
++        action_deadlines: &[None, Some(106), None],
++        ..view(&r)
++    };
++    let p = project(&v, &[20]).unwrap();
++    assert_eq!(p.initial, vec![0]);
++    assert_eq!(p.actions[1].deadline, Some(6));
++    assert_eq!(p.actions[1].cost, 6);
++    let x = plan(&v, &[20], EXACT).unwrap();
++    assert_eq!(x.plan.order, vec![1, 2]);
++    assert_eq!(x.plan.cost, 12);
++    assert_eq!(x.next, Decision::Practice(ActionId(1)));
++    let expired = PublicView {
++        available: &[ActionId(0)],
++        action_deadlines: &[None, Some(105), None],
++        ..v
++    };
++    assert!(plan(&expired, &[20], EXACT).unwrap().plan.order.is_empty());
++    let stale = PublicView {
++        available: &[ActionId(0), ActionId(1)],
++        ..expired
++    };
++    assert!(project(&stale, &[20]).is_err());
++}
++
++#[test]
++fn attempted_practice_is_not_recall_and_exposure_is_not_free() {
++    let r = repertoire();
++    let history = [
++        Observation {
++            action: ActionId(0),
++            started: 0,
++            completed: 6,
++            cost: cost(6).maximum,
++            answers: vec![Answer {
++                knowledge: KnowledgeId(0),
++                recalled: Some(false),
++            }],
++        },
++        Observation {
++            action: ActionId(1),
++            started: 6,
++            completed: 12,
++            cost: cost(6).maximum,
++            answers: vec![Answer {
++                knowledge: KnowledgeId(1),
++                recalled: None,
++            }],
++        },
++    ];
++    let v = PublicView {
++        history: &history,
++        now: 12,
++        remaining_budget: 588,
++        session_remaining: 48,
++        opportunity_elapsed: 12,
++        initial_practiced: &[KnowledgeId(0)],
++        available: &[ActionId(0), ActionId(1), ActionId(2)],
++        ..view(&r)
++    };
++    let p = project(&v, &[20]).unwrap();
++    assert_eq!(p.initial, vec![0, 1]);
++    assert_eq!(p.budget, 48);
++    let x = plan(&v, &[20], EXACT).unwrap();
++    assert_eq!(x.plan.order, vec![2]);
++    assert_eq!(x.plan.cost, 6);
++    assert_eq!(x.next, Decision::Practice(ActionId(2)));
++}
++
++#[test]
++fn partial_sessions_wait_only_within_study_opportunity() {
++    let r = repertoire();
++    let v = PublicView {
++        available: &[],
++        session_remaining: 5,
++        ..view(&r)
++    };
++    assert_eq!(plan(&v, &[20], EXACT).unwrap().next, Decision::Wait(5));
++    // Last five seconds of the declared study window: no wait into assessment.
++    let end = PublicView {
++        available: &[],
++        now: 3595,
++        opportunity_elapsed: 3595,
++        session_remaining: 5,
++        ..v
++    };
++    assert_eq!(plan(&end, &[20], EXACT).unwrap().next, Decision::Stop);
++    let zero = PublicView {
++        available: &[],
++        session_remaining: 0,
++        ..view(&r)
++    };
++    assert_eq!(plan(&zero, &[20], EXACT).unwrap().next, Decision::Stop);
++}
++
++#[test]
++fn coverage_strategy_rejects_precedence_and_deadlines() {
++    let r = repertoire();
++    let v = view(&r);
++    assert!(plan(&v, &[20], Strategy::Coverage).is_err());
++}

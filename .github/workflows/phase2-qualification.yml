@@ -88,6 +88,7 @@ jobs:
           python research/baselines/verify_ebisu.py > evidence/ebisu-parity.jsonl
           cargo +1.97.1 build --locked --release -p plyrecall-lab --bin phase2-trial
           python scripts/phase2_final.py smoke --binary target/release/phase2-trial --out evidence/final --external
+          F_REFERENCE_PYTHON="$(command -v python)" cargo +1.97.1 test --locked -p plyrecall-lab --test f_reference_v12 external_horizon_due_and_restore -- --ignored
           python scripts/phase2_aggregate.py --self-test > evidence/aggregation-controls.txt
           node -v > evidence/runtime.txt
           python -V >> evidence/runtime.txt

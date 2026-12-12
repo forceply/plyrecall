@@ -70,6 +70,8 @@ impl Policy for TemporalScheduler {
         Capabilities::ALL
     }
     fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
+        // Validate restored state and consume public history before any early wait.
+        self.inner.sync(&v)?;
         let (budget, horizon) = match self.allocation {
             Some(x) => x,
             None => {

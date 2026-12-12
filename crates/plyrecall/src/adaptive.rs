@@ -317,7 +317,7 @@ impl Scheduler {
         s.expected_checkpoint = Some(checkpoint);
         Ok(s)
     }
-    fn sync(&mut self, v: &PublicView<'_>) -> Result<(), String> {
+    pub(crate) fn sync(&mut self, v: &PublicView<'_>) -> Result<(), String> {
         if self.index.is_none() {
             let index = Index::build(v.repertoire, self.relevance.as_deref())?;
             let items = vec![Item::default(); v.repertoire.knowledge_count as usize];
