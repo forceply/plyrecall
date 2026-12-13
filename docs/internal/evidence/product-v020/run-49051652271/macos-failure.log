@@ -1,0 +1,349 @@
+rust (macos-latest)	Set up job	﻿2026-12-13T01:32:47.9316060Z Current runner version: '2.338.2'
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9334860Z ##[group]Runner Image Provisioner
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9335540Z Hosted Compute Agent
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9335920Z Version: 20261111.635
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9336350Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9336830Z Build Date: 2026-11-11T01:49:01Z
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9337280Z Worker ID: {6b82db88-87b8-418c-8913-033bddc06691}
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9337740Z Region: westus
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9338100Z Cloud: MacCloud
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9338470Z ##[endgroup]
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9339470Z ##[group]Operating System
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9339920Z macOS
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9340290Z 26.7.3
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9340620Z 25G342
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9340970Z ##[endgroup]
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9341320Z ##[group]Runner Image
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9341680Z Image: macos-26-arm64
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9342040Z Version: 20261207.0551.1
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9342780Z Included Software: https://github.com/actions/runner-images/blob/macos-26-arm64/20261207.0551/images/macos/macos-26-arm64-Readme.md
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9343940Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-26-arm64%2F20261207.0551
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9344630Z ##[endgroup]
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9345520Z ##[group]GITHUB_TOKEN Permissions
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9350660Z Contents: read
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9351860Z Metadata: read
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9352860Z ##[endgroup]
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9357750Z Secret source: Actions
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9358680Z Cache mode: write
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9359260Z Prepare workflow directory
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9683610Z Prepare all required actions
+rust (macos-latest)	Set up job	2026-12-13T01:32:47.9733590Z Getting action download info
+rust (macos-latest)	Set up job	2026-12-13T01:32:48.2395690Z Download action repository 'actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683' (SHA:11bd71901bbe5b1630ceea73d27597364c9af683)
+rust (macos-latest)	Set up job	2026-12-13T01:32:48.7547140Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+rust (macos-latest)	Set up job	2026-12-13T01:32:49.3067470Z Complete job name: rust (macos-latest)
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-13T01:32:49.4065810Z ##[group]Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4066760Z with:
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4067130Z   persist-credentials: false
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4067580Z   repository: forceply/plyrecall
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4070620Z   token: ***
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4070950Z   ssh-strict: true
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4071360Z   ssh-user: git
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4071700Z   clean: true
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4072110Z   sparse-checkout-cone-mode: true
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4072540Z   fetch-depth: 1
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4072910Z   fetch-tags: false
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4073230Z   show-progress: true
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4073630Z   lfs: false
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4073960Z   submodules: false
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4074380Z   set-safe-directory: true
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:49.4075020Z ##[endgroup]
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0101150Z Syncing repository: forceply/plyrecall
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0107550Z ##[group]Getting Git version info
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0142170Z Working directory is '/Users/runner/work/plyrecall/plyrecall'
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0152990Z [command]/opt/homebrew/bin/git version
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0623610Z git version 2.56.1
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0661220Z ##[endgroup]
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0670550Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/ea612b72-2880-4135-b310-336216aeea31/.gitconfig'
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0674130Z Temporarily overriding HOME='/Users/runner/work/_temp/ea612b72-2880-4135-b310-336216aeea31' before making global git config changes
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0677310Z Adding repository directory to the temporary git global config as a safe directory
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0679500Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/plyrecall/plyrecall
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0823320Z Deleting the contents of '/Users/runner/work/plyrecall/plyrecall'
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0832670Z ##[group]Initializing the repository
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.0838300Z [command]/opt/homebrew/bin/git init /Users/runner/work/plyrecall/plyrecall
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1384190Z hint: Using 'master' as the name for the initial branch. This default branch name
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1411720Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1414420Z hint: to use in all of your new repositories, which will suppress this warning,
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1430380Z hint: call:
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1431440Z hint:
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1432430Z hint: 	git config --global init.defaultBranch <name>
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1433250Z hint:
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1433920Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1434790Z hint: 'development'. The just-created branch can be renamed via this command:
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1435490Z hint:
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1436150Z hint: 	git branch -m <name>
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1436690Z hint:
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1437430Z hint: Disable this message with "git config set advice.defaultBranchName false"
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1438810Z Initialized empty Git repository in /Users/runner/work/plyrecall/plyrecall/.git/
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1443400Z [command]/opt/homebrew/bin/git remote add origin https://github.com/forceply/plyrecall
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1943250Z ##[endgroup]
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1970970Z ##[group]Disabling automatic garbage collection
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.1972720Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.2043640Z ##[endgroup]
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.2046040Z ##[group]Setting up auth
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.2054740Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.2420560Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.4280310Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.4411360Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.6528450Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.6861710Z ##[endgroup]
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.6984180Z ##[group]Fetching the repository
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:50.7094670Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +72a34f1a51874c0a077cda8f21655f26d03cea2d:refs/remotes/origin/openspec/implement-persistent-chess-learning-runtime
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:51.8244520Z From https://github.com/forceply/plyrecall
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:51.8250510Z  * [new ref]         72a34f1a51874c0a077cda8f21655f26d03cea2d -> origin/openspec/implement-persistent-chess-learning-runtime
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:51.8254940Z ##[endgroup]
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:51.8255510Z ##[group]Determining the checkout info
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:51.8261500Z ##[endgroup]
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:51.8271040Z [command]/opt/homebrew/bin/git sparse-checkout disable
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:51.8384550Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:51.8465800Z ##[group]Checking out the ref
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:51.8468300Z [command]/opt/homebrew/bin/git checkout --progress --force -B openspec/implement-persistent-chess-learning-runtime refs/remotes/origin/openspec/implement-persistent-chess-learning-runtime
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.0692100Z Switched to a new branch 'openspec/implement-persistent-chess-learning-runtime'
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.0696950Z branch 'openspec/implement-persistent-chess-learning-runtime' set up to track 'origin/openspec/implement-persistent-chess-learning-runtime'.
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.0701020Z ##[endgroup]
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.0865800Z [command]/opt/homebrew/bin/git log -1 --format=%H
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.0974850Z 72a34f1a51874c0a077cda8f21655f26d03cea2d
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.0988420Z ##[group]Removing auth
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.0994790Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.1121730Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.2829100Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.2953440Z http.https://github.com/.extraheader
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.2971700Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.3080800Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rust (macos-latest)	Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:32:52.4382080Z ##[endgroup]
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	﻿2026-12-13T01:32:52.5018420Z ##[group]Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:32:52.5019180Z [36;1mrustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy[0m
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:32:52.5115560Z shell: /bin/bash -e {0}
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:32:52.5115920Z ##[endgroup]
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:32:52.6604090Z info: syncing channel updates for 1.97.1-aarch64-apple-darwin
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:32:52.9189730Z info: latest update on 2026-07-16 for version 1.97.1 (8bab26f4f 2026-07-14)
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:32:52.9290040Z info: downloading 5 components
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:33:03.1232920Z 
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:33:03.4075160Z   1.97.1-aarch64-apple-darwin installed - rustc 1.97.1 (8bab26f4f 2026-07-14)
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:33:03.4088600Z info: self-update is disabled for this build of rustup
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:33:03.4089080Z info: any updates to rustup will need to be fetched with your system package manager
+rust (macos-latest)	Run rustup toolchain install 1.97.1 --profile minimal --component rustfmt --component clippy	2026-12-13T01:33:03.4089610Z 
+rust (macos-latest)	Run cargo +1.97.1 fmt --all --check	﻿2026-12-13T01:33:03.4505480Z ##[group]Run cargo +1.97.1 fmt --all --check
+rust (macos-latest)	Run cargo +1.97.1 fmt --all --check	2026-12-13T01:33:03.4506240Z [36;1mcargo +1.97.1 fmt --all --check[0m
+rust (macos-latest)	Run cargo +1.97.1 fmt --all --check	2026-12-13T01:33:03.4716210Z shell: /bin/bash -e {0}
+rust (macos-latest)	Run cargo +1.97.1 fmt --all --check	2026-12-13T01:33:03.4716590Z ##[endgroup]
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	﻿2026-12-13T01:33:04.1131460Z ##[group]Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:04.1132350Z [36;1mcargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings[0m
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:04.1230330Z shell: /bin/bash -e {0}
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:04.1231680Z ##[endgroup]
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:04.5735300Z     Updating crates.io index
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.3961720Z  Downloading crates ...
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.4253980Z   Downloaded bitflags v2.13.2
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.4682510Z   Downloaded cfg-if v1.0.5
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.4710250Z   Downloaded cpufeatures v0.2.17
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.4857780Z   Downloaded fallible-iterator v0.3.0
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.4925630Z   Downloaded itoa v1.0.19
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.4965420Z   Downloaded serde_json v1.0.157
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5192430Z   Downloaded serde v1.0.230
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5323470Z   Downloaded arrayvec v0.7.9
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5446250Z   Downloaded block-buffer v0.10.4
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5488430Z   Downloaded proc-macro2 v1.0.107
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5627130Z   Downloaded crypto-common v0.1.7
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5656720Z   Downloaded find-msvc-tools v0.1.18
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5707700Z   Downloaded smallvec v1.16.6
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5782130Z   Downloaded version_check v0.9.5
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5837630Z   Downloaded zmij v1.0.23
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5882560Z   Downloaded fallible-streaming-iterator v0.1.9
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.5905260Z   Downloaded hashbrown v0.17.2
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6082750Z   Downloaded cozy-chess-types v0.2.2
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6166130Z   Downloaded foldhash v0.2.0
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6194030Z   Downloaded generic-array v0.14.7
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6259050Z   Downloaded hashlink v0.12.2
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6338920Z   Downloaded pkg-config v0.3.34
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6407750Z   Downloaded quote v1.0.47
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6476820Z   Downloaded digest v0.10.7
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6518440Z   Downloaded serde_core v1.0.230
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6572810Z   Downloaded serde_derive v1.0.230
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6657300Z   Downloaded sha2 v0.10.9
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6722610Z   Downloaded shlex v2.0.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6750870Z   Downloaded unicode-ident v1.0.27
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6814760Z   Downloaded typenum v1.20.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.6910290Z   Downloaded memchr v2.8.4
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.7234690Z   Downloaded cc v1.14.0
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.7508050Z   Downloaded rusqlite v0.41.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.7646100Z   Downloaded vcpkg v0.2.15
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.9322050Z   Downloaded syn v3.0.10
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.9631330Z   Downloaded cozy-chess v0.3.4
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:05.9789800Z   Downloaded libc v0.2.191
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:06.0944430Z   Downloaded gigachess v0.5.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:06.1235540Z   Downloaded libsqlite3-sys v0.39.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:06.2552670Z    Compiling version_check v0.9.5
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:06.2609820Z    Compiling proc-macro2 v1.0.107
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:06.2610710Z    Compiling find-msvc-tools v0.1.18
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:06.9439170Z    Compiling quote v1.0.47
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:06.9495650Z    Compiling generic-array v0.14.7
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:12.1148150Z    Compiling unicode-ident v1.0.27
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:12.2109230Z     Checking typenum v1.20.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:12.4637660Z    Compiling shlex v2.0.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:12.6940620Z    Compiling cc v1.14.0
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:13.2759410Z    Compiling vcpkg v0.2.15
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:13.6342210Z    Compiling libc v0.2.191
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:13.9511450Z    Compiling pkg-config v0.3.34
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:14.1267580Z    Compiling serde_core v1.0.230
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:14.5510340Z     Checking foldhash v0.2.0
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:14.6570460Z    Compiling libsqlite3-sys v0.39.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:14.7010080Z    Compiling zmij v1.0.23
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:14.7778710Z     Checking hashbrown v0.17.2
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:15.0429840Z    Compiling syn v3.0.10
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:17.4983770Z     Checking block-buffer v0.10.4
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:17.6345860Z     Checking crypto-common v0.1.7
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:17.7382520Z    Compiling gigachess v0.5.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:18.0848220Z    Compiling serde v1.0.230
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:18.1902470Z    Compiling serde_json v1.0.157
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:18.5128870Z     Checking digest v0.10.7
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:18.5439200Z    Compiling serde_derive v1.0.230
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:18.6519890Z     Checking cpufeatures v0.2.17
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:18.7416490Z     Checking hashlink v0.12.2
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:19.3042890Z     Checking fallible-iterator v0.3.0
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:19.6767890Z     Checking smallvec v1.16.6
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:20.0445360Z     Checking memchr v2.8.4
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:20.8624280Z     Checking itoa v1.0.19
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:21.1121020Z     Checking bitflags v2.13.2
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:21.2703960Z     Checking arrayvec v0.7.9
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:21.4275900Z     Checking fallible-streaming-iterator v0.1.9
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:21.5593860Z     Checking cfg-if v1.0.5
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:21.6131580Z     Checking sha2 v0.10.9
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:23.8298250Z    Compiling cozy-chess-types v0.2.2
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:24.6218610Z    Compiling cozy-chess v0.3.4
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:25.2881980Z     Checking rusqlite v0.41.1
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:26.2948920Z     Checking plyrecall v0.1.0 (/Users/runner/work/plyrecall/plyrecall/crates/plyrecall)
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:30.1971000Z     Checking plyrecall-lab v0.1.0 (/Users/runner/work/plyrecall/plyrecall/crates/plyrecall-lab)
+rust (macos-latest)	Run cargo +1.97.1 clippy --workspace --all-targets --features plyrecall/runtime --locked -- -D warnings	2026-12-13T01:33:33.3470150Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 28.99s
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	﻿2026-12-13T01:33:33.4333180Z ##[group]Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:33.4333850Z [36;1mcargo +1.97.1 test --workspace --features plyrecall/runtime --locked[0m
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:33.4423550Z shell: /bin/bash -e {0}
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:33.4424000Z ##[endgroup]
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:33.9301980Z    Compiling typenum v1.20.1
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:33.9352250Z    Compiling foldhash v0.2.0
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:33.9361620Z    Compiling serde_core v1.0.230
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:34.1139620Z    Compiling hashbrown v0.17.2
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:34.6881510Z    Compiling generic-array v0.14.7
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:34.9916210Z    Compiling libc v0.2.191
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:35.6463960Z    Compiling block-buffer v0.10.4
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:35.7672580Z    Compiling crypto-common v0.1.7
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:35.8593670Z    Compiling libsqlite3-sys v0.39.1
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:36.0340360Z    Compiling cpufeatures v0.2.17
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:36.0888280Z    Compiling digest v0.10.7
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:36.1492500Z    Compiling hashlink v0.12.2
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:36.2570180Z    Compiling zmij v1.0.23
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:36.4113540Z    Compiling memchr v2.8.4
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:36.6430660Z    Compiling smallvec v1.16.6
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:36.8402930Z    Compiling fallible-iterator v0.3.0
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:36.9276180Z    Compiling fallible-streaming-iterator v0.1.9
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:37.0413130Z    Compiling arrayvec v0.7.9
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:37.0515430Z    Compiling itoa v1.0.19
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:37.2065250Z    Compiling cfg-if v1.0.5
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:37.2275500Z    Compiling bitflags v2.13.2
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:37.2377610Z    Compiling gigachess v0.5.1
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:37.2682120Z    Compiling sha2 v0.10.9
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:37.4428140Z    Compiling rusqlite v0.41.1
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:37.5395550Z    Compiling serde_json v1.0.157
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:38.8274150Z    Compiling serde v1.0.230
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:39.1801340Z    Compiling cozy-chess-types v0.2.2
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:39.3760330Z    Compiling plyrecall v0.1.0 (/Users/runner/work/plyrecall/plyrecall/crates/plyrecall)
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:39.6868830Z    Compiling cozy-chess v0.3.4
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:33:43.5346460Z    Compiling plyrecall-lab v0.1.0 (/Users/runner/work/plyrecall/plyrecall/crates/plyrecall-lab)
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9016060Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 31.31s
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9221670Z      Running unittests src/lib.rs (target/debug/deps/plyrecall-3b027c7226625a1a)
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9353160Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9355820Z running 5 tests
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9422730Z test reference::tests::leitner_and_bayesian ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9423470Z test optimization::phase2::tests::reserved_cost_and_observable_practice ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9428910Z test reference::tests::sm2_exact_intervals ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9432430Z test tests::author_claim_is_not_independent_replication ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9433120Z test reference::tests::replay_and_restore ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9434890Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9435910Z      Running tests/g_phase2_migration.rs (target/debug/deps/g_phase2_migration-a4680d68ae0ff024)
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9446640Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9446980Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9586050Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9586520Z running 5 tests
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9605760Z test assessment_and_forecast_do_not_extend_the_study_window ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9608450Z test attempted_practice_is_not_recall_and_exposure_is_not_free ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9609870Z test coverage_strategy_rejects_precedence_and_deadlines ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9611540Z test initial_practice_unlocks_and_deadline_is_inclusive_with_reserved_cost ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9613710Z      Running tests/opponents.rs (target/debug/deps/opponents-a0503352724907db)
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9615480Z test partial_sessions_wait_only_within_study_opportunity ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9616250Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9616800Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9619990Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9684040Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9687220Z running 8 tests
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9699510Z test exact_variation_is_not_transposition_union ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9700820Z test cyclic_first_hit_matches_independent_path_enumeration ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9701860Z test scores_and_blends ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9702730Z test chronological_decay_and_batch_equivalence ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9705470Z test transposition_diamond_and_exit ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9706470Z test union_of_credited_edges_not_sum_of_repeated_exposures ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9707570Z test historical_baselines_and_context ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9708530Z test selective_history_preserves_population_and_tracked_predictions ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9709320Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9709960Z test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9710700Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9711360Z      Running tests/product_runtime.rs (target/debug/deps/product_runtime-4c692aa797979593)
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9761290Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9764380Z running 14 tests
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9815640Z test actual_responses_and_transposition ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:04.9816150Z test crash_child ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.0054450Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.0055890Z running 1 test
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.0385020Z test custody_rollback_and_unacknowledged_suffix ... FAILED
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.0424000Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.0429030Z running 1 test
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.0723360Z test abrupt_process_exit_before_and_after_commit ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.0791220Z test explicit_alternative_follows_real_existing_branch ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.0991010Z test full_line_scope_migration_and_anchored_suffix ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.1081920Z test h3_portfolio_restores_across_sessions ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.1103580Z test ledger_duplicates_and_torn_tail_fail_closed ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.1247290Z test nonvisual_prompt_and_exposure_receipt ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.1435450Z test persistent_retrieval_retry_resume_edit_and_idempotence ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.1441760Z test service_clock_and_restart ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.1449220Z test special_moves_and_ambiguous_input ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.1692520Z test v1_migration_and_trusted_checkpoint_tamper ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3837540Z test compact_policy_matches_full_history ... ok
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3838910Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3840380Z failures:
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3840820Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3841420Z ---- custody_rollback_and_unacknowledged_suffix stdout ----
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3842730Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3843960Z thread 'custody_rollback_and_unacknowledged_suffix' (24818) panicked at crates/plyrecall/tests/product_runtime.rs:626:57:
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3845200Z called `Result::unwrap()` on an `Err` value: "learning store is busy"
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3845770Z note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3846150Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3846160Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3846320Z failures:
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3846620Z     custody_rollback_and_unacknowledged_suffix
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3846870Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3847220Z test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3847640Z 
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.3847840Z error: test failed, to rerun pass `-p plyrecall --test product_runtime`
+rust (macos-latest)	Run cargo +1.97.1 test --workspace --features plyrecall/runtime --locked	2026-12-13T01:34:05.4004630Z ##[error]Process completed with exit code 101.
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	﻿2026-12-13T01:34:05.4307670Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:05.4308230Z with:
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:05.4308470Z   name: product-bench-macos-latest
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:05.4308810Z   path: product-bench-results.jsonl
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:05.4309070Z   if-no-files-found: warn
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:05.4309240Z   compression-level: 6
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:05.4309390Z   overwrite: false
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:05.4309540Z   include-hidden-files: false
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:05.4309720Z ##[endgroup]
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:06.0965060Z (node:6141) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:06.0966010Z (Use `node --trace-deprecation ...` to show where the warning was created)
+rust (macos-latest)	Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02	2026-12-13T01:34:06.1005540Z ##[warning]No files were found with the provided path: product-bench-results.jsonl. No artifacts will be uploaded.
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	﻿2026-12-13T01:34:06.1257190Z Post job cleanup.
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.2662550Z [command]/opt/homebrew/bin/git version
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.2998340Z git version 2.56.1
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.3038460Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/d800aecc-acad-44a7-a70e-9522d049b738/.gitconfig'
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.3053800Z Temporarily overriding HOME='/Users/runner/work/_temp/d800aecc-acad-44a7-a70e-9522d049b738' before making global git config changes
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.3056390Z Adding repository directory to the temporary git global config as a safe directory
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.3058720Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/plyrecall/plyrecall
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.4023430Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.4524490Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.7166610Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+rust (macos-latest)	Post Run actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683	2026-12-13T01:34:06.7281250Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+rust (macos-latest)	Complete job	﻿2026-12-13T01:34:06.8941530Z Cleaning up orphan processes
+rust (macos-latest)	Complete job	2026-12-13T01:34:08.5662700Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
