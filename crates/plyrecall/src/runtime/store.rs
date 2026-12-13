@@ -7,7 +7,7 @@ use sha2::{Digest, Sha256};
 use std::{
     fs::{File, OpenOptions},
     marker::PhantomData,
-    path::Path,
+    path::{Path, PathBuf},
 };
 
 const APPLICATION: i64 = 0x5052434c;
@@ -67,6 +67,92 @@ fn valid_id(id: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b))
 }
 
+// SQLite WAL/SHM filenames must use the same underlying directory entry as
+// the owner file. Canonicalize the parent for creation and the whole existing
+// path for opening (including symlinks, junctions and Windows short names).
+// Hard links have multiple directory entries, so reject them rather than
+// attempting to use multiple SQLite WAL namespaces for one inode/file ID.
+fn creation_path(path: &Path) -> Result<PathBuf, String> {
+    let name = path.file_name().ok_or("invalid learning store filename")?;
+    #[cfg(windows)]
+    if name.to_string_lossy().contains(':') {
+        return Err("alternate data streams are unsupported".into());
+    }
+    let parent = path
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    Ok(std::fs::canonicalize(parent).map_err(err)?.join(name))
+}
+
+fn single_link_file(path: &Path) -> Result<(), String> {
+    let metadata = std::fs::metadata(path).map_err(err)?;
+    if !metadata.is_file() {
+        return Err("learning store must be a regular file".into());
+    }
+    #[cfg(unix)]
+    let links = {
+        use std::os::unix::fs::MetadataExt;
+        metadata.nlink()
+    };
+    #[cfg(windows)]
+    let links = windows_link_count(path)?;
+    #[cfg(not(any(unix, windows)))]
+    return Err("unsupported learning store filesystem identity".into());
+    #[cfg(any(unix, windows))]
+    if links != 1 {
+        return Err("hard-linked learning store is unsupported".into());
+    }
+    Ok(())
+}
+
+#[cfg(windows)]
+fn windows_link_count(path: &Path) -> Result<u64, String> {
+    use std::{mem::MaybeUninit, os::windows::io::AsRawHandle};
+    // ABI of BY_HANDLE_FILE_INFORMATION (DWORDs and three FILETIMEs).
+    #[repr(C)]
+    struct FileInformation {
+        attributes: u32,
+        creation: [u32; 2],
+        access: [u32; 2],
+        write: [u32; 2],
+        volume: u32,
+        size_high: u32,
+        size_low: u32,
+        links: u32,
+        index_high: u32,
+        index_low: u32,
+    }
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetFileInformationByHandle(
+            handle: *mut std::ffi::c_void,
+            info: *mut FileInformation,
+        ) -> i32;
+    }
+    let file = File::open(path).map_err(err)?;
+    let mut info = MaybeUninit::<FileInformation>::uninit();
+    // SAFETY: the live File supplies a valid HANDLE; the ABI-sized output
+    // buffer is writable, and the API initializes it on nonzero return.
+    if unsafe { GetFileInformationByHandle(file.as_raw_handle(), info.as_mut_ptr()) } == 0 {
+        return Err(err(std::io::Error::last_os_error()));
+    }
+    Ok(u64::from(unsafe { info.assume_init() }.links))
+}
+
+fn existing_path(path: &Path) -> Result<PathBuf, String> {
+    let path = std::fs::canonicalize(path).map_err(err)?;
+    #[cfg(windows)]
+    if path
+        .file_name()
+        .is_some_and(|n| n.to_string_lossy().contains(':'))
+    {
+        return Err("alternate data streams are unsupported".into());
+    }
+    single_link_file(&path)?;
+    Ok(path)
+}
+
 // Explicit unlock is important on Unix: a concurrently spawned child can
 // inherit the open file description between fork and exec, even with CLOEXEC.
 // Closing only the parent's descriptor need not release flock immediately.
@@ -118,9 +204,13 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
         Ok(OwnerLock(f))
     }
 
-    fn connect(path: &Path) -> Result<Connection, String> {
-        let conn =
-            Connection::open_with_flags(path, OpenFlags::SQLITE_OPEN_READ_WRITE).map_err(err)?;
+    fn connect(path: &Path, read_only: bool) -> Result<Connection, String> {
+        let flags = if read_only {
+            OpenFlags::SQLITE_OPEN_READ_ONLY
+        } else {
+            OpenFlags::SQLITE_OPEN_READ_WRITE
+        };
+        let conn = Connection::open_with_flags(path, flags).map_err(err)?;
         conn.busy_timeout(std::time::Duration::from_secs(2))
             .map_err(err)?;
         Ok(conn)
@@ -140,13 +230,16 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
     }
 
     pub fn create(path: &Path) -> Result<Self, String> {
-        let owner = Self::lock(path)?;
+        let path = creation_path(path)?;
+        let owner = Self::lock(&path)?;
         OpenOptions::new()
             .write(true)
             .create_new(true)
-            .open(path)
+            .open(&path)
             .map_err(err)?;
-        let mut conn = Self::connect(path)?;
+        // Recheck the created entry before allowing SQLite to create sidecars.
+        single_link_file(&path)?;
+        let mut conn = Self::connect(&path, false)?;
         Self::configure(&conn)?;
         let tx = conn
             .transaction_with_behavior(TransactionBehavior::Immediate)
@@ -175,14 +268,19 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
     }
 
     pub fn open(path: &Path) -> Result<Self, String> {
-        Self::open_impl(path, true)
+        Self::open_impl(path, true, false)
     }
     pub(crate) fn open_fast(path: &Path) -> Result<Self, String> {
-        Self::open_impl(path, false)
+        Self::open_impl(path, false, false)
     }
-    fn open_impl(path: &Path, audit: bool) -> Result<Self, String> {
-        let owner = Self::lock(path)?;
-        let conn = Self::connect(path)?;
+    pub(crate) fn open_read_only(path: &Path) -> Result<Self, String> {
+        Self::open_impl(path, true, true)
+    }
+    fn open_impl(path: &Path, audit: bool, read_only: bool) -> Result<Self, String> {
+        let path = existing_path(path)?;
+        let owner = Self::lock(&path)?;
+        single_link_file(&path)?;
+        let conn = Self::connect(&path, read_only)?;
         let app: i64 = conn
             .query_row("PRAGMA application_id", [], |r| r.get(0))
             .map_err(err)?;
@@ -200,7 +298,9 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
                 return Err("SQLite integrity check failed".into());
             }
         }
-        Self::configure(&conn)?;
+        if !read_only {
+            Self::configure(&conn)?;
+        }
         let (count, digest) = conn
             .query_row("SELECT count,digest FROM tip WHERE singleton=1", [], |r| {
                 Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?))
@@ -579,6 +679,22 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
                 [sql_int(count)?],
             )
             .map_err(err)?;
+        Ok(())
+    }
+
+    /// Recovery may ignore damaged derived projection bytes, but must still
+    /// corroborate the external snapshot digest with the original checkpoint
+    /// metadata or bytes. An unrelated well-formed checksum is not admission.
+    pub(crate) fn verify_recovery_anchor(&self, anchor: &Anchor) -> Result<(), String> {
+        self.verify_tip(anchor.count, &anchor.digest)?;
+        let (stored_hash, bytes): (String, Vec<u8>) = self.conn.query_row(
+            "SELECT checksum,projection FROM checkpoints WHERE count=?1 AND length(projection)<=?2",
+            params![sql_int(anchor.count)?, MAX_PAYLOAD as i64],
+            |r| Ok((r.get(0)?,r.get(1)?)),
+        ).map_err(err)?;
+        if stored_hash != anchor.checkpoint_sha256 && checksum(&bytes) != anchor.checkpoint_sha256 {
+            return Err("trusted recovery checksum cannot be corroborated".into());
+        }
         Ok(())
     }
 

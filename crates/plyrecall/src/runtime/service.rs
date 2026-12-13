@@ -100,6 +100,7 @@ impl Service {
     /// Reopening always records an interruption at the last durable time.
     /// No downtime is charged. The user explicitly resumes an interrupted session.
     pub fn attach(mut runtime: Runtime) -> Result<Self, String> {
+        let wall = wall_now()?;
         if runtime.progress().is_some_and(|p| !p.paused) {
             let id = format!("owner-interrupt-{}", runtime.event_count());
             runtime.commit(
@@ -111,7 +112,7 @@ impl Service {
         }
         Ok(Self {
             runtime,
-            wall: wall_now()?,
+            wall,
             tick: Instant::now(),
             custody: None,
             phase: ActivityKind::Navigation,
@@ -123,9 +124,15 @@ impl Service {
         Self::attach(Runtime::open(path)?)
     }
 
-    pub fn attach_custodied(runtime: Runtime, custody: Custody) -> Result<Self, String> {
+    pub fn attach_custodied(mut runtime: Runtime, mut custody: Custody) -> Result<Self, String> {
+        custody.verify_attachment(&runtime)?;
+        // Publish any already committed suffix before recording a new pause.
+        // On publication failure no new learning event has been inserted.
+        custody.acknowledge(&mut runtime)?;
         let mut service = Self::attach(runtime)?;
         service.custody = Some(custody);
+        // If this publication fails, the just-committed interruption remains
+        // an unacknowledged valid suffix; reopening will not append it twice.
         service.acknowledge()?;
         Ok(service)
     }

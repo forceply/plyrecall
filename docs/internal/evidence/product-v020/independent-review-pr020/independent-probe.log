@@ -1,0 +1,71 @@
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling generic-array v0.14.7
+   Compiling quote v1.0.47
+   Compiling find-msvc-tools v0.1.18
+   Compiling typenum v1.20.1
+   Compiling shlex v2.0.1
+   Compiling unicode-ident v1.0.27
+   Compiling cc v1.14.0
+   Compiling serde_core v1.0.230
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.34
+   Compiling foldhash v0.2.0
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.2
+   Compiling libsqlite3-sys v0.39.1
+   Compiling syn v3.0.10
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling gigachess v0.5.1
+   Compiling digest v0.10.7
+   Compiling serde_derive v1.0.230
+   Compiling hashlink v0.12.2
+   Compiling bitflags v2.13.2
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling cfg-if v1.0.5
+   Compiling fallible-streaming-iterator v0.1.9
+   Compiling fallible-iterator v0.3.0
+   Compiling arrayvec v0.7.9
+   Compiling cpufeatures v0.2.17
+   Compiling smallvec v1.16.6
+   Compiling sha2 v0.10.9
+   Compiling rusqlite v0.41.1
+   Compiling plyrecall v0.1.0 (/home/debian/projects/plyrecall-independent-review-dYEnwS/plyrecall/crates/plyrecall)
+    Finished `test` profile [unoptimized] target(s) in 28.96s
+     Running tests/independent_acceptance.rs (../probe-target/debug/deps/independent_acceptance-6cb28548182c1b2e)
+
+running 4 tests
+second owner admitted: true
+
+thread 'reviewer_aliased_owner_lock' (3963724) panicked at crates/plyrecall/tests/independent_acceptance.rs:39:286:
+same database admitted through alternate path
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test reviewer_aliased_owner_lock ... FAILED
+event count before attach 2, after 3
+
+thread 'reviewer_receipt_removed_before_attach' (3963727) panicked at crates/plyrecall/tests/independent_acceptance.rs:34:265:
+assertion `left == right` failed: mutation despite missing receipt
+  left: 3
+ right: 2
+test reviewer_receipt_removed_before_attach ... FAILED
+malformed receipt recovery result: Ok((1, "1579a0209fdafb2f861290aa51f78ec8e872b7a1c8e03966baab0f31229c7118"))
+
+thread 'reviewer_invalid_receipt_recovery' (3963726) panicked at crates/plyrecall/tests/independent_acceptance.rs:29:2:
+invalid receipt admitted for recovery
+test reviewer_invalid_receipt_recovery ... FAILED
+test reviewer_scheduler_boundaries ... ok
+
+failures:
+
+failures:
+    reviewer_aliased_owner_lock
+    reviewer_invalid_receipt_recovery
+    reviewer_receipt_removed_before_attach
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+error: test failed, to rerun pass `-p plyrecall --test independent_acceptance`

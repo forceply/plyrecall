@@ -63,7 +63,7 @@ impl Custody {
     /// Complete original-event audit, including the independently held
     /// acknowledgment and checkpoint bytes. Does not adopt or write progress.
     pub fn audit(path: &Path, database: &Path) -> Result<(u64, String), String> {
-        let runtime = Runtime::open(database)?;
+        let runtime = Runtime::open_read_only(database)?;
         let receipt = Self::read(path)?;
         runtime.verify_tip(receipt.acknowledged_count, &receipt.acknowledged_digest)?;
         runtime.verify_checkpoint(&receipt.checkpoint)?;
@@ -79,9 +79,12 @@ impl Custody {
         new_database: &Path,
         new_receipt: &Path,
     ) -> Result<(u64, String), String> {
-        let runtime = Runtime::open(database)?;
         let receipt = Self::read(path)?;
-        runtime.verify_tip(receipt.checkpoint.count, &receipt.checkpoint.digest)?;
+        let runtime = Runtime::open_read_only(database)?;
+        if Self::read(path)? != receipt {
+            return Err("receipt changed during recovery admission".into());
+        }
+        runtime.verify_recovery_anchor(&receipt.checkpoint)?;
         runtime.verify_tip(receipt.acknowledged_count, &receipt.acknowledged_digest)?;
         if new_receipt.symlink_metadata().is_ok() {
             return Err("recovery receipt already exists".into());
@@ -102,8 +105,24 @@ impl Custody {
         }
         let receipt: Receipt = serde_json::from_slice(&fs::read(path).map_err(|e| e.to_string())?)
             .map_err(|e| e.to_string())?;
-        if receipt.version != 1 || receipt.acknowledged_count < receipt.checkpoint.count {
-            return Err("invalid receipt schema".into());
+        // All issued digests use canonical lowercase SHA-256 hex. A live
+        // learner receipt always refers to a nonempty history (Create).
+        let valid_digest = |s: &str| {
+            s.len() == 64
+                && s.bytes()
+                    .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        };
+        if receipt.version != 1
+            || receipt.checkpoint.count == 0
+            || receipt.acknowledged_count < receipt.checkpoint.count
+            || receipt.acknowledged_count > i64::MAX as u64
+            || !valid_digest(&receipt.checkpoint.digest)
+            || !valid_digest(&receipt.checkpoint.checkpoint_sha256)
+            || !valid_digest(&receipt.acknowledged_digest)
+            || (receipt.acknowledged_count == receipt.checkpoint.count
+                && receipt.acknowledged_digest != receipt.checkpoint.digest)
+        {
+            return Err("invalid receipt schema or digest".into());
         }
         Ok(receipt)
     }
@@ -141,6 +160,20 @@ impl Custody {
         #[cfg(not(unix))]
         let _ = parent;
         Ok(())
+    }
+
+    /// Admission must precede any interruption/pause event. Unlike the
+    /// dispatch guard, this permits a valid committed, unacknowledged suffix.
+    pub(crate) fn verify_attachment(&self, runtime: &Runtime) -> Result<(), String> {
+        runtime.check_ready()?;
+        if Self::read(&self.path)? != self.receipt {
+            return Err("receipt changed; reopen required".into());
+        }
+        runtime.verify_tip(
+            self.receipt.acknowledged_count,
+            &self.receipt.acknowledged_digest,
+        )?;
+        runtime.verify_checkpoint(&self.receipt.checkpoint)
     }
 
     pub(crate) fn verify_current(&self, runtime: &Runtime) -> Result<(), String> {

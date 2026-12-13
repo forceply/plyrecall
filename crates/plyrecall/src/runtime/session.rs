@@ -1162,6 +1162,16 @@ impl Runtime {
         })
     }
 
+    pub(crate) fn open_read_only(path: &Path) -> Result<Self, String> {
+        let ledger = Store::open_read_only(path)?;
+        let state = Self::replay_state(&ledger, false)?;
+        Ok(Self {
+            ledger,
+            state,
+            poisoned: false,
+        })
+    }
+
     /// Explicit v1 -> v2 migration, never overwriting original evidence.
     pub fn migrate_v1(source: &Path, destination: &Path) -> Result<Self, String> {
         let old = Ledger::<Event>::open(source).map_err(|e| e.to_string())?;
@@ -1275,6 +1285,10 @@ impl Runtime {
 
     pub(crate) fn verify_checkpoint(&self, anchor: &Anchor) -> Result<(), String> {
         self.ledger.anchored_projection(anchor).map(|_| ())
+    }
+
+    pub(crate) fn verify_recovery_anchor(&self, anchor: &Anchor) -> Result<(), String> {
+        self.ledger.verify_recovery_anchor(anchor)
     }
 
     pub(crate) fn copy_history_to(&self, path: &Path) -> Result<Self, String> {

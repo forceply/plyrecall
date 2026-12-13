@@ -92,3 +92,38 @@ answer credit exists only if its own event committed. Idempotent receipts
 prevent repeated answers/charges on retries. No microphone/AT telemetry,
 no inferred speech duration, no synthetic learner grade. Phase attribution
 is a conservative bounded interaction estimate, not a human-learning metric.
+
+## Bounded independent-review remediation (PR020-01–03)
+
+The owner lock and SQLite path share the canonical existing directory entry.
+Creation canonicalizes the parent before the atomic create-new operation.
+Relative/absolute paths, symlink entries and aliased parents use one
+namespace; Windows normalization resolves filesystem aliases where supported.
+The underlying regular file must have exactly one hard link (Unix metadata
+or Win32 GetFileInformationByHandle); hard-linked databases and Windows
+alternate data streams are explicitly unsupported. Do not rename, replace,
+link or move a live database/owner/sidecar, or use network filesystems that
+lack SQLite's local WAL/lock semantics. The owner lock is never unlinked;
+the explicit macOS unlock remains. This is cooperative ownership, not a
+defense against a same-account process concurrently rewriting filesystem
+entries or ignoring the lock.
+
+Receipt admission uses one strict decoder (schema, canonical lowercase
+64-character SHA-256, positive representable counts, count ordering and
+equal-count digest equality). Explicit recovery validates before destination
+creation, audits originals with a read-only SQLite connection, verifies both
+chain boundaries, and corroborates the external checkpoint checksum with
+retained checkpoint metadata or bytes. If neither survives, recovery cannot
+distinguish a bad receipt from destroyed corroboration; use a trusted
+backup rather than silently admitting a new receipt. SQLite may manage
+read-only WAL/SHM access files, but this path performs no source DB or receipt
+writes. Damaged projection bytes with retained valid checkpoint metadata
+remain recoverable into a separate destination.
+
+Service attachment revalidates the on-disk receipt, acknowledged prefix
+and checkpoint before mutation. Valid newer unacknowledged events are
+published before the interruption; failed publication there leaves the
+original event count intact. A failure publishing the interruption itself
+may leave that committed pause as an unacknowledged suffix. Subsequent
+reopening adopts it exactly once, then returns duplicate request receipts.
+No failure is reported as acknowledged success.

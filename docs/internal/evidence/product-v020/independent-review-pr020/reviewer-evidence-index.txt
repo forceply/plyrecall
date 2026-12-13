@@ -1,0 +1,8 @@
+PlyRecall implementation ffdf5e1ba59c05fbf874601d343257eb7a052ef3
+PlyRecall dossier 8c7fb885da384a1978eeb929e7ce9d6e2094d1d5
+BlindBase candidate bf6041461d0331cba22884ac610a37e3a27108e1
+Independent Linux job 150916398528, run 49053917186 attempt 2
+Reviewer-created probe exit: 101
+Experimental bundle exit: 1
+Ordinary bundle exit: 0
+Targeted frontend rerun exit: 0
