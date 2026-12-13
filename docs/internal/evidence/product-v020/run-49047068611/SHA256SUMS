@@ -1,0 +1,6 @@
+b3e7c96cdf33d69523f3aefd7238a6a2bf25eaea8a13e2565141b56460ee6a88  ./artifacts-receipt.json
+b97ccefb053b214b4fe5238454febd359127d920b0b3c917bcf16c454ff21ecd  ./initial-failure-receipt.json
+7425558ffeae98dbbca14a9a64070eb99104f41b29608eeb27e606e5b02d3e79  ./product-bench-macos-latest/product-bench-results.jsonl
+78619e2be10abf8a031c76c964ec0a27da214b2a4a54eaaf43c7159ba6ff4ffb  ./product-bench-ubuntu-24.04/product-bench-results.jsonl
+4d8c54622e8803ad7cf6c6a784daa60d0478233bbd961c555437b6baf60c2c53  ./product-bench-windows-latest/product-bench-results.jsonl
+69f19a1fe250cda92d934c2f943e83b4278e3bd3a2cc69065e1649726f76c7e0  ./qualification-receipt.json
