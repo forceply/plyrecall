@@ -52,6 +52,13 @@ fn checksum(bytes: &[u8]) -> String {
     format!("{:x}", Sha256::digest(bytes))
 }
 
+fn sql_int(n: u64) -> Result<i64, String> {
+    i64::try_from(n).map_err(err)
+}
+fn nonnegative(n: i64) -> Result<u64, String> {
+    u64::try_from(n).map_err(err)
+}
+
 fn valid_id(id: &str) -> bool {
     !id.is_empty()
         && id.len() <= 128
@@ -161,10 +168,10 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
         Self::configure(&conn)?;
         let (count, digest) = conn
             .query_row("SELECT count,digest FROM tip WHERE singleton=1", [], |r| {
-                Ok((r.get::<_, u64>(0)?, r.get::<_, String>(1)?))
+                Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?))
             })
             .map_err(err)?;
-        let actual: u64 = conn
+        let actual: i64 = conn
             .query_row("SELECT count(*) FROM events", [], |r| r.get(0))
             .map_err(err)?;
         if count != actual {
@@ -173,7 +180,7 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
         Ok(Self {
             conn,
             _owner: owner,
-            count,
+            count: nonnegative(count)?,
             digest,
             poisoned: false,
             marker: PhantomData,
@@ -201,11 +208,11 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
                 "SELECT seq,request,payload,previous,digest FROM events WHERE seq>=?1 ORDER BY seq",
             )
             .map_err(err)?;
-        let mut rows = stmt.query([start]).map_err(err)?;
+        let mut rows = stmt.query([sql_int(start)?]).map_err(err)?;
         let mut expected = start;
         let mut prev = previous.to_owned();
         while let Some(row) = rows.next().map_err(err)? {
-            let seq: u64 = row.get(0).map_err(err)?;
+            let seq = nonnegative(row.get::<_, i64>(0).map_err(err)?)?;
             let id: String = row.get(1).map_err(err)?;
             let payload: String = row.get(2).map_err(err)?;
             let stored_prev: String = row.get(3).map_err(err)?;
@@ -242,7 +249,7 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
                 [id],
                 |r| {
                     Ok((
-                        r.get::<_, u64>(0)?,
+                        r.get::<_, i64>(0)?,
                         r.get::<_, String>(1)?,
                         r.get::<_, String>(2)?,
                         r.get::<_, String>(3)?,
@@ -252,6 +259,7 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             .optional()
             .map_err(err)?;
         row.map(|(seq, payload, previous, stored)| {
+            let seq = nonnegative(seq)?;
             if payload.len() > MAX_PAYLOAD || stored != digest(seq, id, &payload, &previous) {
                 return Err("receipt corrupt".into());
             }
@@ -288,10 +296,10 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             .map_err(err)?;
         tx.execute(
             "INSERT INTO events VALUES(?1,?2,?3,?4,?5)",
-            params![self.count, id, payload, self.digest, next],
+            params![sql_int(self.count)?, id, payload, self.digest, next],
         )
         .map_err(err)?;
-        let changed = tx.execute("UPDATE tip SET count=count+1,digest=?1 WHERE singleton=1 AND count=?2 AND digest=?3", params![next,self.count,self.digest]).map_err(err)?;
+        let changed = tx.execute("UPDATE tip SET count=count+1,digest=?1 WHERE singleton=1 AND count=?2 AND digest=?3", params![next,sql_int(self.count)?,self.digest]).map_err(err)?;
         if changed != 1 {
             return Err("stale writer".into());
         }
@@ -326,14 +334,14 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             let next = digest(index as u64, id, &payload, &previous);
             tx.execute(
                 "INSERT INTO events VALUES(?1,?2,?3,?4,?5)",
-                params![index as u64, id, payload, previous, next],
+                params![sql_int(index as u64)?, id, payload, previous, next],
             )
             .map_err(err)?;
             previous = next;
         }
         tx.execute(
             "UPDATE tip SET count=?1,digest=?2 WHERE singleton=1",
-            params![records.len() as u64, previous],
+            params![sql_int(records.len() as u64)?, previous],
         )
         .map_err(err)?;
         self.poisoned = true;
@@ -362,7 +370,7 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
         tx.execute(
             "INSERT OR REPLACE INTO checkpoints VALUES(?1,?2,?3,?4)",
             params![
-                anchor.count,
+                sql_int(anchor.count)?,
                 anchor.digest,
                 projection,
                 anchor.checkpoint_sha256
@@ -383,7 +391,7 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             self.conn
                 .query_row(
                     "SELECT digest FROM events WHERE seq=?1",
-                    [anchor.count - 1],
+                    [sql_int(anchor.count - 1)?],
                     |r| r.get(0),
                 )
                 .map_err(err)?
@@ -395,7 +403,7 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             .conn
             .query_row(
                 "SELECT digest,projection,checksum FROM checkpoints WHERE count=?1",
-                [anchor.count],
+                [sql_int(anchor.count)?],
                 |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
             )
             .map_err(err)?;

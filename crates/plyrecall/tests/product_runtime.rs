@@ -410,7 +410,7 @@ fn v1_migration_and_trusted_checkpoint_tamper() {
         let conn = rusqlite::Connection::open(&path).unwrap();
         conn.execute(
             "UPDATE checkpoints SET projection=x'00' WHERE count=?1",
-            [anchor.count],
+            [i64::try_from(anchor.count).unwrap()],
         )
         .unwrap();
     }
