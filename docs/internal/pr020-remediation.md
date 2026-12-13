@@ -21,3 +21,31 @@ PR020-03: pre-mutation attachment validation and acknowledgment ordering.
 PR020-04–06: private consumer verification, native owner acceptance and
 owner-approved opt-in packaging are tracked in the private consumer change.
 No native assistive technology result is implied by library or automated tests.
+
+## Corrected library qualification
+
+Implementation: 87a5ac24c9641a3fe4391d32f63930a1d7bb7482.
+Hosted CI: https://github.com/forceply/plyrecall/actions/runs/49065506666
+All eight jobs succeeded. Native strict Clippy, formatting, original suite,
+and independent regression suite passed (Linux 10, macOS 10, Windows 8;
+the two Unix symlink tests are conditional). Raw 37 repertoire and 12
+long-history cases, native logs and receipt are in evidence/product-v020/run-49065506666.
+Recalculated nearest-rank p50/p95/p99 from every raw sample array; all
+mandatory gates pass without changing thresholds. See recalculated-gates.json.
+SHA-256 of SHA256SUMS: 608c912500c1a448283b459020c8c68d579a958f7464bc5c027001fb2700eaad.
+
+Worst Linux 10k response results: next 3.648ms, answer 0.545ms, peak 39.942MiB.
+Linux 100k diagnostic: next 1.177ms, answer 0.429ms, peak 323.891MiB.
+Worst 100k event results: next 0.022ms, owner answer 3.006ms,
+anchored 0.999ms, ordinary startup 0.944ms, full replay 304.488ms,
+checkpoint 0.336ms, peak 13.680MiB.
+All four exact 1M diagnostics succeeded: next <=0.026ms, owner answer
+<=1.480ms, anchored <=6.038ms, ordinary startup <=5.885ms,
+full replay <=3039.887ms, checkpoint <=58.200ms, peak <=73.336MiB.
+No dependency, scientific algorithm, scoring, or original fixture changes.
+
+Closure reviewer: inspect only the three bounded source corrections,
+the original independent assertions and added regressions, persistence
+contract and exact CI receipt. Recompute the frozen gates. Review the
+separately held private consumer qualification and packaging/owner acceptance
+handoff. Report ACCEPT or HOLD per PR020-01–06. Native AT remains owner-only.

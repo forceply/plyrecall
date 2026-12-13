@@ -21,3 +21,10 @@
 ## Evidence and outstanding gates
 
 See [engineering review dossier](../../../docs/internal/product-v020-review-dossier.md) and frozen hosted receipts. Library implementation 06ae516b354466290ac2f8c4f70e2d6a3cf8ad53 qualified in run 49047068611. Final library implementation ffdf5e1ba59c05fbf874601d343257eb7a052ef3 passed all eight jobs in run 49053917186. See [final engineering dossier](../../../docs/internal/product-v020-final-acceptance-dossier.md). Private consumer implementation and targeted integration tests complete; mandatory local gate and owner-platform acceptance are separately recorded. Do not archive or publish.
+
+PR020-01–03 bounded remediation implemented and qualified at
+87a5ac24c9641a3fe4391d32f63930a1d7bb7482 (run 49065506666).
+See [remediation dossier](../../../docs/internal/pr020-remediation.md).
+Task 4.3 means the permitted local consumer gate under ADR-083, with actual
+owner-native accessibility acceptance separately pending. No new private
+hosted workflow is authorized. Closure review and release approval remain open.
