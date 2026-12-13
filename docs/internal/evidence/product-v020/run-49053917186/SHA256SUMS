@@ -6,3 +6,6 @@
 5b8c5ad4638c1efc856c1a89b354bd67b3fda363c32f44dcd3524e1106c67dd4  product-bench-ubuntu-24.04.jsonl
 7f1e4e9b71040263c72a4778160394ef76a60917c2ef3aa28be97c06e3c58c9e  product-bench-windows-latest.jsonl
 24b08de68d2bd33f9b1acecd04d02b0d9a4c9aed665923016d714b38bcd814e3  run.json
+49543e68cbd299081ba5ef4dcfb52e66c79d3e46fa38f0d0b4688d4ee25d600d  macos-latest.log.gz
+68f8023ecc0aae2d2c5fb3e9dd69b3d1bbfd1b82f26052c3a61bd24e6d5127c1  ubuntu-24.04.log.gz
+bc2b1574d7b9b3e6fe5c3de47981b17f40f5562d312956aa4889550121ef6be7  windows-latest.log.gz

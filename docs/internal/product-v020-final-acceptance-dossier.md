@@ -148,3 +148,10 @@ and checksums are preserved in evidence/product-v020/run-49051652271.
 | 100000 | 99970 | h3-graph | 0.023 | 9.999 | 14.18 | 225.40 | Gate pass |
 | 1000000 | — | oblivious | — | — | — | — | 600 s timeout |
 | 1000000 | — | h3-graph | — | — | — | — | 600 s timeout |
+
+Native test receipts: 107 passed, 0 failed, 1 ignored on each of Linux,
+macOS and Windows (321 executions, not 321 distinct tests). The exact
+three job logs are retained compressed with checksums. The named macOS
+regression and retained descriptor regression are explicitly green.
+The Linux native all-features dependency tree includes rusqlite and
+libsqlite3-sys but excludes the target-specific sqlite-wasm-rs/rsqlite-vfs.
