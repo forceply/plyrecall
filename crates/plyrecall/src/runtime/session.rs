@@ -151,7 +151,8 @@ pub struct Revision {
 }
 
 struct Catalog {
-    questions: Vec<Question>,
+    questions: Vec<(usize, usize)>,
+    variation_keys: Vec<(String, String)>,
     keys: Vec<ResponseKey>,
     graph: Repertoire,
     weights: Vec<u32>,
@@ -159,8 +160,12 @@ struct Catalog {
 }
 
 impl Catalog {
+    fn question(&self, index: usize) -> &Question {
+        let (vi, qi) = self.questions[index];
+        &self.variations[&self.variation_keys[vi]].questions[qi]
+    }
     fn build(rev: &Revision) -> Result<Self, String> {
-        let mut distinct = BTreeMap::new();
+        let mut distinct: BTreeMap<ResponseKey, (usize, usize, usize)> = BTreeMap::new();
         let mut paths = BTreeSet::new();
         let mut goal_keys = Vec::new();
         let mut weights = Vec::new();
@@ -172,7 +177,8 @@ impl Catalog {
         // Sort by stable path ID so an ordinary reordering does not affect tie-breaking.
         let mut variations: Vec<_> = rev.variations.iter().collect();
         variations.sort_by(|a, b| (&a.family, &a.id).cmp(&(&b.family, &b.id)));
-        for v in variations {
+        let mut variation_keys = Vec::with_capacity(variations.len());
+        for (vi, v) in variations.iter().copied().enumerate() {
             if v.family.is_empty()
                 || v.id.is_empty()
                 || v.family.len() > 128
@@ -194,10 +200,12 @@ impl Catalog {
             {
                 return Err("line and required responses disagree".into());
             }
-            stored_variations.insert((v.family.clone(), v.id.clone()), v.clone());
+            let path = (v.family.clone(), v.id.clone());
+            variation_keys.push(path.clone());
+            stored_variations.insert(path, v.clone());
             let mut goal = Vec::new();
             let mut goal_seen = BTreeSet::new();
-            for q in &v.questions {
+            for (qi, q) in v.questions.iter().enumerate() {
                 match &q.scope {
                     Scope::Shared => {}
                     Scope::Family(f) if f == &v.family => {}
@@ -207,13 +215,16 @@ impl Catalog {
                     _ => return Err("knowledge scope does not match variation".into()),
                 }
                 let key = q.primary_key()?;
-                if let Some(previous) = distinct.insert(key.clone(), q.clone())
-                    && previous.alternatives != q.alternatives
-                {
+                let next = distinct.len();
+                let entry = distinct.entry(key).or_insert((next, vi, qi));
+                if variations[entry.1].questions[entry.2].alternatives != q.alternatives {
                     return Err("conflicting accepted alternatives for shared response".into());
                 }
-                if goal_seen.insert(key.clone()) {
-                    goal.push(key);
+                // Same deterministic last-question choice as the previous map.
+                entry.1 = vi;
+                entry.2 = qi;
+                if goal_seen.insert(entry.0) {
+                    goal.push(entry.0);
                 }
             }
             goal_keys.push(goal);
@@ -222,13 +233,20 @@ impl Catalog {
         if distinct.is_empty() {
             return Err("empty repertoire".into());
         }
-        let (keys, questions): (Vec<_>, Vec<_>) = distinct.into_iter().unzip();
-        let n = keys.len();
+        let n = distinct.len();
+        let mut keys = Vec::with_capacity(n);
+        let mut questions = Vec::with_capacity(n);
+        let mut remap = vec![0; n];
+        for (i, (key, (temporary, vi, qi))) in distinct.into_iter().enumerate() {
+            keys.push(key);
+            questions.push((vi, qi));
+            remap[temporary] = i as u32;
+        }
         // Position-prompt practice, not simulated whole-line retrieval: one
         // action per canonical primary. Full variation memberships remain goals.
-        let mut edges = Vec::new();
-        let mut graph_paths = Vec::new();
-        let mut actions = Vec::new();
+        let mut edges = Vec::with_capacity(n);
+        let mut graph_paths = Vec::with_capacity(n + goal_keys.len());
+        let mut actions = Vec::with_capacity(n);
         for i in 0..n {
             let k = KnowledgeId(i as u32);
             edges.push(Edge {
@@ -258,10 +276,7 @@ impl Catalog {
         }
         let mut goals = Vec::new();
         for goal in goal_keys {
-            let knowledge: Vec<_> = goal
-                .iter()
-                .map(|k| KnowledgeId(keys.binary_search(k).expect("interned") as u32))
-                .collect();
+            let knowledge: Vec<_> = goal.iter().map(|&k| KnowledgeId(remap[k])).collect();
             goals.push(PathId(graph_paths.len() as u32));
             graph_paths.push(StudyPath {
                 edges: vec![],
@@ -270,6 +285,7 @@ impl Catalog {
         }
         Ok(Self {
             questions,
+            variation_keys,
             keys,
             graph: Repertoire {
                 nodes: n as u32 + 1,
@@ -343,6 +359,20 @@ pub enum Event {
         active: u32,
         kind: ActivityKind,
     },
+    Phase {
+        at: u32,
+        kind: ActivityKind,
+    },
+    BudgetCharge {
+        at: u32,
+        active: u32,
+        overrun: u32,
+        kind: ActivityKind,
+    },
+    // Owner-observed gap, not a claimed human cognitive duration.
+    Unobserved {
+        at: u32,
+    },
     Skip {
         at: u32,
         active: u32,
@@ -407,9 +437,9 @@ struct Review {
     due: u32,
 }
 
-// Original events stay in SQLite. Compact ordered records are retained solely
-// for exact cross-scope merges (streaks depend on interleaving). Dense key IDs
-// are stable within this projection, including retired keys.
+// Original events stay in SQLite. Compact ordered records are materialized
+// only during explicit full audit/merge/oracle operations. Ordinary learning
+// and anchored restore retain per-identity sufficient statistics only.
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 struct Record(u32, u32, u32, u8, u32); // key, at, active, grade, due
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -464,6 +494,7 @@ struct History {
     ids: BTreeMap<ResponseKey, u32>,
     records: Vec<Record>,
     summaries: Vec<Summary>,
+    retain_records: bool,
 }
 impl History {
     fn intern(&mut self, key: &ResponseKey) -> u32 {
@@ -489,12 +520,21 @@ impl History {
         };
         let compact = Record(id, r.at, r.active, grade, r.due);
         self.summaries[id as usize].observe(compact);
-        self.records.push(compact);
+        if self.retain_records {
+            self.records.push(compact);
+        }
     }
     fn get(&self, key: &ResponseKey) -> Option<&Summary> {
         self.ids.get(key).map(|id| &self.summaries[*id as usize])
     }
-    fn migrate(&mut self, mappings: &BTreeMap<&ResponseKey, &ResponseKey>) {
+    fn discard_records(&mut self) {
+        self.records = Vec::new();
+        self.retain_records = false;
+    }
+    fn migrate(&mut self, mappings: &BTreeMap<&ResponseKey, &ResponseKey>) -> Result<(), String> {
+        if !self.retain_records {
+            return Err("migration requires full audit".into());
+        }
         let mut remap = BTreeMap::new();
         for (from, to) in mappings {
             if let Some(id) = self.ids.get(*from).copied() {
@@ -508,6 +548,7 @@ impl History {
             }
             self.summaries[r.0 as usize].observe(*r);
         }
+        Ok(())
     }
     fn restore(
         keys: Vec<ResponseKey>,
@@ -532,7 +573,18 @@ impl History {
         }
         h.records = records;
         // Trusted projection only; full audit independently replays originals.
+        if summaries.iter().any(|s| {
+            s.success > s.reviews
+                || s.streak > s.success
+                || s.grade > 3
+                || s.count
+                    < usize::try_from(u64::from(s.reviews) + u64::from(s.exposures))
+                        .unwrap_or(usize::MAX)
+        }) {
+            return Err("invalid materialized summary".into());
+        }
         h.summaries = summaries;
+        h.discard_records();
         Ok(h)
     }
 }
@@ -550,6 +602,10 @@ struct Session {
     window: u32,
     paused_at: Option<u32>,
     paused_seconds: u32,
+    #[serde(default)]
+    unobserved_seconds: u32,
+    #[serde(default)]
+    overrun_seconds: u32,
     variation: Option<((String, String), usize)>,
     variation_finished: bool,
     costs: StudyCosts,
@@ -559,6 +615,7 @@ impl Session {
     fn opportunity(&self, now: u32) -> u32 {
         now.saturating_sub(self.start)
             .saturating_sub(self.paused_seconds)
+            .saturating_sub(self.unobserved_seconds)
             .saturating_sub(self.paused_at.map_or(0, |p| now.saturating_sub(p)))
             .min(self.window)
     }
@@ -572,6 +629,12 @@ pub struct Progress {
     pub allocated_seconds: u32,
     pub paused: bool,
     pub opportunity_seconds: u32,
+    #[serde(default)]
+    pub paused_seconds: u32,
+    #[serde(default)]
+    pub unobserved_seconds: u32,
+    #[serde(default)]
+    pub overrun_seconds: u32,
     pub costs: StudyCosts,
 }
 
@@ -628,7 +691,7 @@ impl State {
                     }
                 }
                 // Each original observation is transferred at most once.
-                self.history.migrate(&mapping);
+                self.history.migrate(&mapping)?;
                 self.catalog = Some(Arc::new(new));
                 self.revision = revision.number;
             }
@@ -697,6 +760,8 @@ impl State {
                     window,
                     paused_at: None,
                     paused_seconds: 0,
+                    unobserved_seconds: 0,
+                    overrun_seconds: 0,
                     variation,
                     variation_finished: false,
                     costs: StudyCosts::default(),
@@ -711,6 +776,9 @@ impl State {
                     | Event::Reveal { at, .. }
                     | Event::Activity { at, .. }
                     | Event::Skip { at, .. }
+                    | Event::Unobserved { at }
+                    | Event::Phase { at, .. }
+                    | Event::BudgetCharge { at, .. }
                     | Event::Pause { at }
                     | Event::Resume { at }
                     | Event::End { at } => *at,
@@ -725,6 +793,7 @@ impl State {
                     | Event::Hint { active, .. }
                     | Event::Reveal { active, .. }
                     | Event::Activity { active, .. }
+                    | Event::BudgetCharge { active, .. }
                     | Event::Skip { active, .. } => *active,
                     _ => 0,
                 };
@@ -768,7 +837,7 @@ impl State {
                         let question = if let Some((path, cursor)) = &s.variation {
                             &catalog.variations[path].questions[*cursor]
                         } else {
-                            &catalog.questions[index]
+                            catalog.question(index)
                         };
                         if input.len() > 32 || question.assess(input)? != *assessment {
                             return Err("invalid answer evidence".into());
@@ -898,6 +967,36 @@ impl State {
                             s.variation_finished = true;
                         }
                     }
+                    Event::BudgetCharge { overrun, .. } => {
+                        if active.checked_add(*overrun).is_none_or(|n| n > at - s.last)
+                            || (*overrun > 0 && active != s.allocation - s.active)
+                        {
+                            return Err("invalid budget overrun".into());
+                        }
+                        s.overrun_seconds = s
+                            .overrun_seconds
+                            .checked_add(*overrun)
+                            .ok_or("overrun overflow")?;
+                        if active > 0
+                            && let Some(key) = &s.pending
+                        {
+                            self.history.push(Review {
+                                key: key.clone(),
+                                at,
+                                active,
+                                recalled: None,
+                                observed: false,
+                                due: 0,
+                            });
+                        }
+                    }
+                    Event::Phase { .. } => {}
+                    Event::Unobserved { .. } => {
+                        s.unobserved_seconds = s
+                            .unobserved_seconds
+                            .checked_add(at - s.last)
+                            .ok_or("unobserved overflow")?;
+                    }
                     Event::Pause { .. } => {
                         s.paused = true;
                         s.paused_at = Some(at);
@@ -929,7 +1028,7 @@ impl State {
                     _ => unreachable!(),
                 }
                 let kind = match other {
-                    Event::Activity { kind, .. } => *kind,
+                    Event::Activity { kind, .. } | Event::BudgetCharge { kind, .. } => *kind,
                     Event::Skip { .. } => ActivityKind::Navigation,
                     _ => ActivityKind::Retrieval,
                 };
@@ -957,7 +1056,7 @@ pub enum StudyAction {
     Stop,
 }
 
-#[derive(Serialize, Deserialize)]
+#[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Projection {
     version: u32,
@@ -973,6 +1072,24 @@ struct Projection {
     records: Vec<Record>,
     #[serde(default)]
     summaries: Vec<Summary>,
+    last: u32,
+    prior_opportunity: u32,
+}
+
+#[derive(Serialize)]
+struct RevisionRef<'a> {
+    number: u64,
+    variations: Vec<&'a Variation>,
+}
+#[derive(Serialize)]
+struct ProjectionRef<'a> {
+    version: u32,
+    profile: &'a Profile,
+    revision: RevisionRef<'a>,
+    session: &'a Option<Session>,
+    completed_sessions: &'a BTreeSet<String>,
+    keys: &'a [ResponseKey],
+    summaries: &'a [Summary],
     last: u32,
     prior_opportunity: u32,
 }
@@ -997,13 +1114,47 @@ impl Runtime {
         })
     }
 
-    pub fn open(path: &Path) -> Result<Self, String> {
-        let ledger = Store::open(path)?;
+    /// Synthetic engineering fixture admission only; unavailable in the
+    /// normal runtime feature and never used by a product owner/GUI/MCP.
+    #[cfg(feature = "engineering-fixtures")]
+    pub fn create_fixture(
+        path: &Path,
+        profile: Profile,
+        revision: Revision,
+        events: impl Iterator<Item = (String, Event)>,
+    ) -> Result<Self, String> {
         let mut state = State::default();
-        ledger.replay(0, "", |event| state.apply(&event))?;
+        state.history.retain_records = true;
+        let mut ledger = Store::create(path)?;
+        let initial = std::iter::once(("create".to_string(), Event::Create { profile, revision }));
+        ledger.import_fixture(initial.chain(events).map(|(id, event)| {
+            state.apply(&event)?;
+            Ok((id, event))
+        }))?;
+        state.history.discard_records();
+        Ok(Self {
+            ledger,
+            state,
+            poisoned: false,
+        })
+    }
+
+    fn replay_state(ledger: &Store<Event>, retain: bool) -> Result<State, String> {
+        let mut state = State::default();
+        state.history.retain_records = true;
+        ledger.replay(0, "", |e| state.apply(&e))?;
         if state.profile.is_none() {
             return Err("missing profile".into());
         }
+        if !retain {
+            state.history.discard_records();
+        }
+        Ok(state)
+    }
+
+    pub fn open(path: &Path) -> Result<Self, String> {
+        let ledger = Store::open(path)?;
+        let state = Self::replay_state(&ledger, false)?;
         Ok(Self {
             ledger,
             state,
@@ -1015,12 +1166,14 @@ impl Runtime {
     pub fn migrate_v1(source: &Path, destination: &Path) -> Result<Self, String> {
         let old = Ledger::<Event>::open(source).map_err(|e| e.to_string())?;
         let mut state = State::default();
+        state.history.retain_records = true;
         for event in old.events() {
             state.apply(event)?;
         }
         if state.profile.is_none() {
             return Err("missing profile".into());
         }
+        state.history.discard_records();
         let mut ledger = Store::create(destination)?;
         ledger.import(&old.records())?;
         Ok(Self {
@@ -1035,19 +1188,17 @@ impl Runtime {
             return Err("runtime poisoned; reopen".into());
         }
         let c = self.state.catalog.as_ref().ok_or("no repertoire")?;
-        let p = Projection {
-            version: 3,
-            profile: self.state.profile.clone().ok_or("no profile")?,
-            revision: Revision {
+        let p = ProjectionRef {
+            version: 4,
+            profile: self.state.profile.as_ref().ok_or("no profile")?,
+            revision: RevisionRef {
                 number: self.state.revision,
-                variations: c.variations.values().cloned().collect(),
+                variations: c.variations.values().collect(),
             },
-            session: self.state.session.clone(),
-            completed_sessions: self.state.completed_sessions.clone(),
-            reviews: vec![],
-            keys: self.state.history.keys.clone(),
-            records: self.state.history.records.clone(),
-            summaries: self.state.history.summaries.clone(),
+            session: &self.state.session,
+            completed_sessions: &self.state.completed_sessions,
+            keys: &self.state.history.keys,
+            summaries: &self.state.history.summaries,
             last: self.state.last,
             prior_opportunity: self.state.prior_opportunity,
         };
@@ -1056,14 +1207,26 @@ impl Runtime {
     }
 
     pub fn open_anchored(path: &Path, anchor: &Anchor) -> Result<Self, String> {
+        Self::open_anchored_with(path, || Ok((anchor.clone(), ()))).map(|(r, ())| r)
+    }
+
+    // Read the external receipt only after acquiring the database owner lock.
+    pub(crate) fn open_anchored_with<T>(
+        path: &Path,
+        load: impl FnOnce() -> Result<(Anchor, T), String>,
+    ) -> Result<(Self, T), String> {
         let ledger = Store::open_fast(path)?;
-        let p: Projection = serde_json::from_slice(&ledger.anchored_projection(anchor)?)
+        let (anchor, extra) = load()?;
+        let p: Projection = serde_json::from_slice(&ledger.anchored_projection(&anchor)?)
             .map_err(|e| e.to_string())?;
-        if p.version != 2 && p.version != 3 {
+        if !matches!(p.version, 2..=4) {
             return Err("unknown projection schema".into());
         }
         p.profile.validate()?;
         let catalog = Arc::new(Catalog::build(&p.revision)?);
+        if p.version == 4 && (!p.records.is_empty() || !p.reviews.is_empty()) {
+            return Err("invalid projection version".into());
+        }
         let history = if p.version == 2 {
             let mut h = History::default();
             for r in p.reviews {
@@ -1083,12 +1246,54 @@ impl Runtime {
             last: p.last,
             prior_opportunity: p.prior_opportunity,
         };
-        ledger.replay(anchor.count, &anchor.digest, |event| state.apply(&event))?;
+        let mut needs_audit = false;
+        ledger.replay(anchor.count, &anchor.digest, |event| {
+            if matches!(event, Event::Migrate { .. }) {
+                needs_audit = true;
+            }
+            if needs_audit {
+                Ok(())
+            } else {
+                state.apply(&event)
+            }
+        })?;
+        // Merge interleaving cannot be derived from independent summaries.
+        // Verify the full original chain, including all migrations, on this
+        // exceptional path. Never approximate a streak or duplicate credit.
+        if needs_audit {
+            state = Self::replay_state(&ledger, false)?;
+        }
+        Ok((
+            Self {
+                ledger,
+                state,
+                poisoned: false,
+            },
+            extra,
+        ))
+    }
+
+    pub(crate) fn verify_checkpoint(&self, anchor: &Anchor) -> Result<(), String> {
+        self.ledger.anchored_projection(anchor).map(|_| ())
+    }
+
+    pub(crate) fn copy_history_to(&self, path: &Path) -> Result<Self, String> {
+        self.check_ready()?;
+        let ledger = self.ledger.copy_history_to(path)?;
+        let state = Self::replay_state(&ledger, false)?;
         Ok(Self {
             ledger,
             state,
             poisoned: false,
         })
+    }
+
+    pub(crate) fn check_ready(&self) -> Result<(), String> {
+        if self.poisoned {
+            Err("runtime poisoned; reopen".into())
+        } else {
+            Ok(())
+        }
     }
 
     /// Full event audit/export. Not used on the warm action path.
@@ -1109,7 +1314,18 @@ impl Runtime {
         if let Some(seq) = self.ledger.duplicate(id, &event)? {
             return Ok(Commit::Duplicate(seq));
         }
-        self.state.apply(&event)?;
+        if matches!(event, Event::Migrate { .. }) {
+            let mut history = Self::replay_state(&self.ledger, true)?.history;
+            std::mem::swap(&mut self.state.history, &mut history);
+            let result = self.state.apply(&event);
+            if let Err(error) = result {
+                self.state.history = history;
+                return Err(error);
+            }
+            self.state.history.discard_records();
+        } else {
+            self.state.apply(&event)?;
+        }
         match self.ledger.append(id, &event) {
             Ok(receipt) => Ok(receipt),
             Err(error) => {
@@ -1154,7 +1370,7 @@ impl Runtime {
         let q = if let Some((path, cursor)) = &s.variation {
             &c.variations[path].questions[*cursor]
         } else {
-            &c.questions[i]
+            c.question(i)
         };
         let assessment = q.assess(input)?;
         let receipt = self.commit(
@@ -1225,6 +1441,9 @@ impl Runtime {
             allocated_seconds: s.allocation,
             paused: s.paused,
             opportunity_seconds: s.opportunity(s.last),
+            paused_seconds: s.paused_seconds + s.paused_at.map_or(0, |p| s.last - p),
+            unobserved_seconds: s.unobserved_seconds,
+            overrun_seconds: s.overrun_seconds,
             costs: s.costs.clone(),
         })
     }
@@ -1250,7 +1469,7 @@ impl Runtime {
                 v.line.as_ref()?.opponent_before(*cursor).ok()?,
             )
         } else {
-            (&c.questions[c.keys.binary_search(key).ok()?], vec![])
+            (c.question(c.keys.binary_search(key).ok()?), vec![])
         };
         Some(Prompt {
             opponent_moves,
@@ -1320,10 +1539,15 @@ impl Runtime {
     /// Derived in-memory due count; avoids allocating response keys for status.
     pub fn due_count(&self, now: u32) -> usize {
         self.state.catalog.as_ref().map_or(0, |c| {
-            c.keys
-                .iter()
-                .filter(|k| self.state.history.get(k).is_none_or(|s| s.due <= now))
-                .count()
+            c.keys.len()
+                - self
+                    .state
+                    .history
+                    .keys
+                    .iter()
+                    .zip(&self.state.history.summaries)
+                    .filter(|(k, s)| s.due > now && c.keys.binary_search(k).is_ok())
+                    .count()
         })
     }
     pub fn event_count(&self) -> u64 {
@@ -1357,24 +1581,25 @@ impl Runtime {
     /// Automatic scheduling selects position prompts. Explicit variation sessions
     /// follow the validated selected path without inventing opponent responses.
     pub fn recommend(&self, now: u32) -> Result<NextAction, String> {
-        self.recommend_impl(now, false)
+        Self::recommend_impl(&self.state, now, false)
     }
     /// Engineering oracle: reconstruct every original observation, then invoke
     /// the unmodified public policy interface. Never used by the owner hot path.
     #[doc(hidden)]
     pub fn recommend_full_history(&self, now: u32) -> Result<NextAction, String> {
-        self.recommend_impl(now, true)
+        let replay = Self::replay_state(&self.ledger, true)?;
+        Self::recommend_impl(&replay, now, true)
     }
-    fn recommend_impl(&self, now: u32, full: bool) -> Result<NextAction, String> {
-        let s = self.state.session.as_ref().ok_or("no session")?;
+    fn recommend_impl(state: &State, now: u32, full: bool) -> Result<NextAction, String> {
+        let s = state.session.as_ref().ok_or("no session")?;
         if s.paused || s.pending.is_some() || now < s.last {
             return Err("session unavailable".into());
         }
         if s.active == s.allocation || s.opportunity(now) >= s.window || s.variation_finished {
             return Ok(NextAction::Stop);
         }
-        let c = self.state.catalog.as_ref().ok_or("no repertoire")?;
-        let p = self.state.profile.as_ref().ok_or("no profile")?;
+        let c = state.catalog.as_ref().ok_or("no repertoire")?;
+        let p = state.profile.as_ref().ok_or("no profile")?;
         if let Some((path, cursor)) = &s.variation {
             return match c.variations[path].questions.get(*cursor) {
                 Some(q) => Ok(NextAction::Practice(q.primary_key()?)),
@@ -1382,12 +1607,25 @@ impl Runtime {
             };
         }
         let h3 = matches!(p.scheduler, Scheduler::H3Item | Scheduler::H3Graph);
-        let available: Vec<_> = c
-            .keys
-            .iter()
-            .enumerate()
-            .filter(|(_, k)| self.state.history.get(k).is_none_or(|s| s.due <= now))
-            .map(|(i, _)| ActionId(i as u32))
+        let mut unavailable = Vec::new();
+        for (key, s) in state.history.keys.iter().zip(&state.history.summaries) {
+            if s.due > now
+                && let Ok(i) = c.keys.binary_search(key)
+            {
+                unavailable.push(i);
+            }
+        }
+        unavailable.sort_unstable();
+        let mut blocked = unavailable.into_iter().peekable();
+        let available: Vec<_> = (0..c.keys.len())
+            .filter_map(|i| {
+                if blocked.peek() == Some(&i) {
+                    blocked.next();
+                    None
+                } else {
+                    Some(ActionId(i as u32))
+                }
+            })
             .collect();
         let remaining = s.allocation - s.active;
         let session_remaining = s.window - s.opportunity(now);
@@ -1395,7 +1633,7 @@ impl Runtime {
             let earliest = c
                 .keys
                 .iter()
-                .filter_map(|k| self.state.history.get(k).map(|s| s.due))
+                .filter_map(|k| state.history.get(k).map(|s| s.due))
                 .min()
                 .unwrap_or(now);
             return Ok(if earliest > now && earliest - now <= session_remaining {
@@ -1407,7 +1645,7 @@ impl Runtime {
         let end = now.checked_add(session_remaining).ok_or("clock range")?;
         // Prior retained observations are replayed as public history. The
         // current opportunity window is explicit; past idle gaps are not study.
-        let prior = if h3 { self.state.prior_opportunity } else { 0 };
+        let prior = if h3 { state.prior_opportunity } else { 0 };
         let elapsed = prior
             .checked_add(s.opportunity(now))
             .ok_or("opportunity overflow")?;
@@ -1416,9 +1654,9 @@ impl Runtime {
         let mut items = Vec::new();
         let mut consumed = 0usize;
         let mut spent = 0u64;
-        for (i, key) in c.keys.iter().enumerate() {
-            let summary = self.state.history.get(key);
-            if h3 {
+        if h3 {
+            for key in &c.keys {
+                let summary = state.history.get(key);
                 items.push(summary.map_or([0; 5], Summary::item));
                 if let Some(s) = summary {
                     consumed = consumed
@@ -1426,8 +1664,15 @@ impl Runtime {
                         .ok_or("history count overflow")?;
                     spent = spent.checked_add(s.cost).ok_or("history cost overflow")?;
                 }
-            } else if let Some(s) = summary.filter(|s| s.grade != 0) {
-                // GraphGreedy reads only the latest answer/action timestamp and grade.
+            }
+        } else if !full {
+            for (key, s) in state.history.keys.iter().zip(&state.history.summaries) {
+                if s.grade == 0 {
+                    continue;
+                }
+                let Ok(i) = c.keys.binary_search(key) else {
+                    continue;
+                };
                 history.push(Observation {
                     action: ActionId(i as u32),
                     started: s.last,
@@ -1446,11 +1691,11 @@ impl Runtime {
         }
         if full {
             history.clear();
-            for r in &self.state.history.records {
+            for r in &state.history.records {
                 if r.3 == 0 && !h3 {
                     continue;
                 }
-                let key = &self.state.history.keys[r.0 as usize];
+                let key = &state.history.keys[r.0 as usize];
                 let Ok(i) = c.keys.binary_search(key) else {
                     continue;
                 };

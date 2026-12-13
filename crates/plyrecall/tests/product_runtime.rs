@@ -430,7 +430,21 @@ fn crash_child() {
         return;
     };
     let path = PathBuf::from(path);
-    if std::env::var("PLYRECALL_CRASH_MODE").unwrap() == "before" {
+    let mode = std::env::var("PLYRECALL_CRASH_MODE").unwrap();
+    if mode == "busy" {
+        assert!(matches!(Runtime::open(&path),Err(e) if e=="learning store is busy"));
+        std::process::exit(73);
+    }
+    if mode == "custody-after" || mode == "custody-ack" {
+        let receipt = path.with_extension("receipt");
+        let (mut c, mut r) = plyrecall::runtime::custody::Custody::open(&receipt, &path).unwrap();
+        r.submit("durable", "e4", 12, 2).unwrap();
+        if mode == "custody-ack" {
+            c.acknowledge(&mut r).unwrap();
+        }
+        std::process::exit(74);
+    }
+    if mode == "before" {
         let conn = rusqlite::Connection::open(&path).unwrap();
         conn.execute_batch(
             "BEGIN IMMEDIATE; INSERT INTO events VALUES(999,'uncommitted','x','x','x');",
@@ -710,4 +724,324 @@ fn compact_policy_matches_full_history() {
             r.recommend_full_history(2100).unwrap()
         );
     }
+}
+
+#[test]
+fn custody_recovers_only_verified_original_frames() {
+    use plyrecall::runtime::custody::Custody;
+    let t = Temp::new();
+    let path = t.0.join("db");
+    let receipt = t.0.join("receipt");
+    let rev = revision(1, "e4", &[]);
+    let key = rev.variations[0].questions[0].primary_key().unwrap();
+    let mut r = Runtime::create(
+        &path,
+        Profile::new("l".into(), "r".into(), Scheduler::H3Graph),
+        rev,
+    )
+    .unwrap();
+    let mut c = Custody::enroll(&receipt, &mut r).unwrap();
+    r.commit(
+        "begin",
+        Event::Begin {
+            session: "s".into(),
+            at: 10,
+            allocation: 60,
+        },
+    )
+    .unwrap();
+    r.next_prompt("prompt", 10).unwrap();
+    r.submit("answer", "e4", 11, 1).unwrap();
+    c.acknowledge(&mut r).unwrap();
+    let tip = r.tip();
+    drop(c);
+    drop(r);
+    assert_eq!(Custody::audit(&receipt, &path).unwrap(), tip);
+    // A partial receipt update is not authoritative.
+    fs::write(t.0.join("receipt.pending"), b"partial").unwrap();
+    let (c, r) = Custody::open(&receipt, &path).unwrap();
+    assert_eq!(r.review_counts(&key), (1, 0, 0));
+    drop(c);
+    drop(r);
+    {
+        let conn = rusqlite::Connection::open(&path).unwrap();
+        conn.execute("UPDATE checkpoints SET projection=x'00'", [])
+            .unwrap();
+    }
+    assert!(Custody::open(&receipt, &path).is_err());
+    assert!(Custody::audit(&receipt, &path).is_err());
+    let recovered = t.0.join("recovered");
+    let new_receipt = t.0.join("new-receipt");
+    assert_eq!(
+        Custody::recover_to(&receipt, &path, &recovered, &new_receipt).unwrap(),
+        tip
+    );
+    assert!(Custody::open(&receipt, &path).is_err());
+    let (c, r) = Custody::open(&new_receipt, &recovered).unwrap();
+    assert_eq!(r.review_counts(&key), (1, 0, 0));
+    assert_eq!(r.tip(), tip);
+    drop(c);
+    drop(r);
+    {
+        let conn = rusqlite::Connection::open(&recovered).unwrap();
+        conn.execute("UPDATE events SET payload='{}' WHERE request='answer'", [])
+            .unwrap();
+    }
+    // Prefix corruption before checkpoint is discovered by the explicit audit.
+    assert!(Custody::audit(&new_receipt, &recovered).is_err());
+    assert!(
+        Custody::recover_to(
+            &new_receipt,
+            &recovered,
+            &t.0.join("bad-recovery"),
+            &t.0.join("bad-receipt")
+        )
+        .is_err()
+    );
+}
+
+#[test]
+fn custody_rejects_replaced_suffix_and_missing_receipt_before_mutation() {
+    use plyrecall::runtime::{
+        custody::Custody,
+        service::{Command, Service},
+    };
+    let t = Temp::new();
+    let path = t.0.join("db");
+    let receipt = t.0.join("receipt");
+    let mut r = Runtime::create(
+        &path,
+        Profile::new("l".into(), "r".into(), Scheduler::GraphOblivious),
+        revision(1, "e4", &[]),
+    )
+    .unwrap();
+    let c = Custody::enroll(&receipt, &mut r).unwrap();
+    let mut s = Service::attach_custodied(r, c).unwrap();
+    s.dispatch(
+        "begin",
+        Command::Begin {
+            session: "s".into(),
+            allocation: 60,
+            window: 60,
+        },
+    )
+    .unwrap();
+    let saved = fs::read(&receipt).unwrap();
+    fs::remove_file(&receipt).unwrap();
+    assert!(s.dispatch("next", Command::Next).is_err());
+    assert!(s.needs_reopen());
+    drop(s);
+    fs::write(&receipt, saved).unwrap();
+    let (c, r) = Custody::open(&receipt, &path).unwrap();
+    assert!(r.receipt("next").unwrap().is_none());
+    drop(c);
+    drop(r);
+    {
+        let conn = rusqlite::Connection::open(&path).unwrap();
+        conn.execute("UPDATE events SET payload='{}' WHERE request='begin'", [])
+            .unwrap();
+    }
+    assert!(Custody::open(&receipt, &path).is_err());
+}
+
+#[test]
+fn anchored_restore_across_scope_merge_matches_full_replay() {
+    use plyrecall::runtime::chess::Scope;
+    for scheduler in [
+        Scheduler::GraphOblivious,
+        Scheduler::GraphWeighted,
+        Scheduler::H3Item,
+        Scheduler::H3Graph,
+    ] {
+        let t = Temp::new();
+        let path = t.0.join("db");
+        let mut rev = revision(1, "e4", &[]);
+        let mut second = rev.variations[0].clone();
+        second.id = "second".into();
+        rev.variations[0].questions[0].scope = Scope::Occurrence {
+            family: "opening".into(),
+            variation: "main".into(),
+            ply: 0,
+        };
+        second.questions[0].scope = Scope::Occurrence {
+            family: "opening".into(),
+            variation: "second".into(),
+            ply: 0,
+        };
+        rev.variations.push(second);
+        let keys: Vec<_> = rev
+            .variations
+            .iter()
+            .map(|v| v.questions[0].primary_key().unwrap())
+            .collect();
+        let mut r =
+            Runtime::create(&path, Profile::new("l".into(), "r".into(), scheduler), rev).unwrap();
+        let anchor = r.checkpoint().unwrap();
+        r.commit(
+            "begin",
+            Event::Begin {
+                session: "s".into(),
+                at: 10,
+                allocation: 60,
+            },
+        )
+        .unwrap();
+        for (i, key) in keys.iter().cycle().take(6).enumerate() {
+            let at = 10 + i as u32 * 3;
+            r.commit(
+                &format!("p{i}"),
+                Event::Prompt {
+                    key: key.clone(),
+                    at,
+                },
+            )
+            .unwrap();
+            if i == 3 {
+                r.submit("wrong", "d4", at + 1, 1).unwrap();
+            }
+            r.submit(&format!("a{i}"), "e4", at + 2, 1).unwrap();
+        }
+        r.commit("end", Event::End { at: 30 }).unwrap();
+        let new = revision(2, "e4", &[]);
+        let shared = new.variations[0].questions[0].primary_key().unwrap();
+        r.commit(
+            "merge",
+            Event::Migrate {
+                revision: new,
+                mappings: keys.into_iter().map(|k| (k, shared.clone())).collect(),
+            },
+        )
+        .unwrap();
+        assert_eq!(r.review_counts(&shared), (5, 1, 1));
+        r.commit(
+            "probe",
+            Event::Begin {
+                session: "probe".into(),
+                at: 100000,
+                allocation: 60,
+            },
+        )
+        .unwrap();
+        let expected = r.recommend_full_history(100000).unwrap();
+        assert_eq!(r.recommend(100000).unwrap(), expected);
+        drop(r);
+        let r = Runtime::open_anchored(&path, &anchor).unwrap();
+        assert_eq!(r.review_counts(&shared), (5, 1, 1));
+        assert_eq!(r.recommend(100000).unwrap(), expected);
+    }
+}
+
+#[test]
+fn repeated_process_restart_and_receipt_ack_boundaries() {
+    use plyrecall::runtime::custody::Custody;
+    for mode in [
+        "custody-after",
+        "custody-ack",
+        "custody-after",
+        "custody-ack",
+    ] {
+        let t = Temp::new();
+        let path = t.0.join("db");
+        let receipt = path.with_extension("receipt");
+        let rev = revision(1, "e4", &[]);
+        let key = rev.variations[0].questions[0].primary_key().unwrap();
+        let mut r = Runtime::create(
+            &path,
+            Profile::new("l".into(), "r".into(), Scheduler::GraphOblivious),
+            rev,
+        )
+        .unwrap();
+        let mut c = Custody::enroll(&receipt, &mut r).unwrap();
+        r.commit(
+            "begin",
+            Event::Begin {
+                session: "s".into(),
+                at: 10,
+                allocation: 60,
+            },
+        )
+        .unwrap();
+        r.next_prompt("p", 10).unwrap();
+        c.acknowledge(&mut r).unwrap();
+        let child = |mode: &str| {
+            std::process::Command::new(std::env::current_exe().unwrap())
+                .args(["--exact", "crash_child", "--nocapture"])
+                .env("PLYRECALL_CRASH_FIXTURE", &path)
+                .env("PLYRECALL_CRASH_MODE", mode)
+                .status()
+                .unwrap()
+                .code()
+        };
+        assert_eq!(child("busy"), Some(73));
+        drop(c);
+        drop(r);
+        assert_eq!(child(mode), Some(74));
+        let (mut c, mut r) = Custody::open(&receipt, &path).unwrap();
+        assert_eq!(r.review_counts(&key), (1, 0, 0));
+        assert!(matches!(
+            r.submit("durable", "e4", 12, 2).unwrap().0,
+            Commit::Duplicate(_)
+        ));
+        c.acknowledge(&mut r).unwrap();
+        drop(c);
+        drop(r);
+        Custody::audit(&receipt, &path).unwrap();
+    }
+}
+
+#[test]
+fn interrupted_checkpoint_publication_preserves_previous_receipt() {
+    use plyrecall::runtime::{custody::Custody, session::ActivityKind};
+    let t = Temp::new();
+    let path = t.0.join("db");
+    let receipt = t.0.join("receipt");
+    let mut r = Runtime::create(
+        &path,
+        Profile::new("l".into(), "r".into(), Scheduler::GraphOblivious),
+        revision(1, "e4", &[]),
+    )
+    .unwrap();
+    let mut c = Custody::enroll(&receipt, &mut r).unwrap();
+    let original = fs::read(&receipt).unwrap();
+    r.commit(
+        "begin",
+        Event::Begin {
+            session: "s".into(),
+            at: 10,
+            allocation: 60,
+        },
+    )
+    .unwrap();
+    for i in 0..1024 {
+        r.commit(
+            &format!("phase{i}"),
+            Event::Phase {
+                at: 10,
+                kind: ActivityKind::Navigation,
+            },
+        )
+        .unwrap();
+    }
+    // Directory occupies the atomic staging path; publication fails after
+    // the database checkpoint transaction but before receipt replacement.
+    let pending = t.0.join("receipt.pending");
+    fs::create_dir(&pending).unwrap();
+    assert!(c.acknowledge(&mut r).is_err());
+    assert_eq!(fs::read(&receipt).unwrap(), original);
+    let tip = r.tip();
+    drop(c);
+    drop(r);
+    fs::remove_dir(&pending).unwrap();
+    let (mut c, mut r) = Custody::open(&receipt, &path).unwrap();
+    assert_eq!(r.tip(), tip);
+    c.acknowledge(&mut r).unwrap();
+    drop(c);
+    drop(r);
+    assert_ne!(fs::read(&receipt).unwrap(), original);
+    assert_eq!(Custody::audit(&receipt, &path).unwrap(), tip);
+    let db = rusqlite::Connection::open(&path).unwrap();
+    let checkpoints: i64 = db
+        .query_row("SELECT count(*) FROM checkpoints", [], |r| r.get(0))
+        .unwrap();
+    assert_eq!(checkpoints, 1);
 }

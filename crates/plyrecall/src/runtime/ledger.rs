@@ -79,6 +79,11 @@ pub struct Ledger<E> {
     poisoned: bool,
 }
 
+impl<E> Drop for Ledger<E> {
+    fn drop(&mut self) {
+        let _ = self.file.unlock();
+    }
+}
 impl<E: Serialize + DeserializeOwned> Ledger<E> {
     /// Explicit creation only. Never replaces an existing journal.
     pub fn create(path: &Path) -> Result<Self, Error> {

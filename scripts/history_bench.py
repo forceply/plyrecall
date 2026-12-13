@@ -16,7 +16,8 @@ if len(sys.argv) == 3:
     sys.exit(0)
 failures = []
 with open("history-bench-results.jsonl", "w", encoding="utf8") as f:
-    for n,p in [(n,p) for n in (10000,100000) for p in ("oblivious","weighted","h3-item","h3-graph")]+[(1000000,p) for p in ("oblivious","h3-graph")]:
+    policies=[sys.argv[1]] if len(sys.argv)==2 else ["oblivious","weighted","h3-item","h3-graph"]
+    for n,p in [(n,p) for n in (10000,100000,1000000) for p in policies]:
         try:
             result = subprocess.run([sys.executable,__file__,str(n),p], text=True,
                                     capture_output=True, timeout=620, check=True)
@@ -24,7 +25,8 @@ with open("history-bench-results.jsonl", "w", encoding="utf8") as f:
             row["status"]="ok"
             row["gates_pass"]=(row["next_action"]["p95"]<=50 and row["answer_commit"]["p95"]<=100
                                and row["peak_process_bytes"]<=256*1024*1024 and row["checkpoint_ms"]<=5000
-                               and row["anchored_ms"]<=5000 and row["full_replay_ms"]<=30000)
+                               and row["anchored_ms"]<=5000 and row["full_replay_ms"]<=30000
+                               and row["ordinary_startup_ms"]<=5000 and row["owner_answer_commit"]["p95"]<=100)
             if n<1000000 and not row["gates_pass"]:failures.append((n,p,"gate"))
         except Exception as e:
             row={"requested_events":n,"scheduler":p,"status":"failed","error":str(e),"stderr":getattr(e,"stderr","")}

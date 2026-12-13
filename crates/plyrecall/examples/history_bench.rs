@@ -2,10 +2,11 @@
 mod bench {
     use plyrecall::runtime::{
         chess::{Question, Scope},
+        custody::Custody,
         session::{Event, NextAction, Profile, Revision, Runtime, Scheduler, Variation},
     };
     use serde_json::json;
-    use std::{path::Path, time::Instant};
+    use std::{collections::VecDeque, path::Path, time::Instant};
     const START: &str = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
     fn elapsed(t: Instant) -> f64 {
         t.elapsed().as_secs_f64() * 1000.
@@ -65,71 +66,154 @@ mod bench {
         profile.parameters.incorrect_interval = 1;
         profile.parameters.exposure_interval = 1;
         let mut rev = revision(1, false);
-        let mut r = Runtime::create(&path, profile, rev.clone()).unwrap();
-        let start = Instant::now();
+        let initial = rev.clone();
         let mut now = 100u32;
         let mut i = 0u64;
-        while r.event_count() + 40 < target {
-            r.commit(
-                &format!("b{i}"),
-                Event::BeginWindow {
-                    session: format!("s{i}"),
-                    at: now,
-                    allocation: 100,
-                    window: 100,
-                },
-            )
-            .unwrap();
-            for j in 0..16 {
-                let q = &rev.variations[0].questions[j];
-                let key = q.primary_key().unwrap();
-                r.commit(&format!("p{i}-{j}"), Event::Prompt { key, at: now })
-                    .unwrap();
-                now += 1;
-                if j % 4 == 0 {
-                    r.hint(&format!("h{i}-{j}"), now, 1).unwrap();
-                    now += 1;
-                }
-                if j % 5 == 0 {
-                    r.submit(&format!("w{i}-{j}"), "Nc3", now, 1).unwrap();
-                    now += 1;
-                }
-                r.submit(&format!("a{i}-{j}"), &q.primary, now, 1).unwrap();
-                now += 1;
+        let mut remaining = target - 1;
+        let mut queue = VecDeque::new();
+        let start = Instant::now();
+        let bulk = target == 1_000_000;
+        let mut trace = std::iter::from_fn(|| {
+            if let Some(e) = queue.pop_front() {
+                return Some(e);
             }
-            r.commit(&format!("pause{i}"), Event::Pause { at: now })
-                .unwrap();
-            now += 2;
-            r.commit(&format!("resume{i}"), Event::Resume { at: now })
-                .unwrap();
-            r.commit(&format!("end{i}"), Event::End { at: now })
-                .unwrap();
-            now += 1;
-            if i == 10 {
-                let next = revision(2, true);
-                let mappings = rev.variations[0]
-                    .questions
-                    .iter()
-                    .zip(&next.variations[0].questions)
-                    .map(|(a, b)| (a.primary_key().unwrap(), b.primary_key().unwrap()))
-                    .collect();
-                r.commit(
-                    "migration",
-                    Event::Migrate {
-                        revision: next.clone(),
-                        mappings,
+            if remaining == 0 {
+                return None;
+            }
+            let mut push = |id: String, e: Event| queue.push_back((id, e));
+            let full = 44 + u64::from(i == 10);
+            if remaining >= full {
+                push(
+                    format!("b{i}"),
+                    Event::BeginWindow {
+                        session: format!("s{i}"),
+                        at: now,
+                        allocation: 100,
+                        window: 100,
                     },
-                )
-                .unwrap();
-                rev = next;
+                );
+                for (j, q) in rev.variations[0].questions.iter().enumerate() {
+                    let key = q.primary_key().unwrap();
+                    push(
+                        format!("p{i}-{j}"),
+                        Event::Prompt {
+                            key: key.clone(),
+                            at: now,
+                        },
+                    );
+                    now += 1;
+                    if j % 4 == 0 {
+                        push(
+                            format!("h{i}-{j}"),
+                            Event::Hint {
+                                key: key.clone(),
+                                at: now,
+                                active: 1,
+                            },
+                        );
+                        now += 1;
+                    }
+                    if j % 5 == 0 {
+                        push(
+                            format!("w{i}-{j}"),
+                            Event::Answer {
+                                input: "Nc3".into(),
+                                assessment: q.assess("Nc3").unwrap(),
+                                at: now,
+                                active: 1,
+                            },
+                        );
+                        now += 1;
+                    }
+                    push(
+                        format!("a{i}-{j}"),
+                        Event::Answer {
+                            input: q.primary.clone(),
+                            assessment: q.assess(&q.primary).unwrap(),
+                            at: now,
+                            active: 1,
+                        },
+                    );
+                    now += 1;
+                }
+                push(format!("pause{i}"), Event::Pause { at: now });
+                now += 2;
+                push(format!("resume{i}"), Event::Resume { at: now });
+                push(format!("end{i}"), Event::End { at: now });
+                now += 1;
+                if i == 10 {
+                    let next = revision(2, true);
+                    let mappings = rev.variations[0]
+                        .questions
+                        .iter()
+                        .zip(&next.variations[0].questions)
+                        .map(|(a, b)| (a.primary_key().unwrap(), b.primary_key().unwrap()))
+                        .collect();
+                    push(
+                        "migration".into(),
+                        Event::Migrate {
+                            revision: next.clone(),
+                            mappings,
+                        },
+                    );
+                    rev = next;
+                }
+                assert_eq!(queue.len() as u64, full);
+                remaining -= full;
+                i += 1;
+            } else {
+                if remaining == 1 {
+                    rev.number += 1;
+                    rev.variations[0].weight += 1;
+                    push(
+                        "extent-edit".into(),
+                        Event::Edit {
+                            revision: rev.clone(),
+                        },
+                    );
+                } else {
+                    push(
+                        "extent-begin".into(),
+                        Event::Begin {
+                            session: "extent".into(),
+                            at: now,
+                            allocation: 100,
+                        },
+                    );
+                    for j in 0..remaining - 2 {
+                        push(
+                            format!("extent-{j}"),
+                            Event::Phase {
+                                at: now,
+                                kind: plyrecall::runtime::session::ActivityKind::Navigation,
+                            },
+                        );
+                    }
+                    push("extent-end".into(), Event::End { at: now });
+                }
+                remaining = 0;
             }
-            i += 1;
-        }
+            queue.pop_front()
+        });
+        let mut r = if bulk {
+            Runtime::create_fixture(&path, profile, initial, &mut trace).unwrap()
+        } else {
+            let mut r = Runtime::create(&path, profile, initial).unwrap();
+            for (id, e) in &mut trace {
+                r.commit(&id, e).unwrap();
+            }
+            r
+        };
+        assert_eq!(r.event_count(), target);
         let build_ms = elapsed(start);
         let events = r.event_count();
+        let receipt = root.join("owner.receipt");
         let t = Instant::now();
         let anchor = r.checkpoint().unwrap();
         let checkpoint_ms = elapsed(t);
+        let t = Instant::now();
+        let mut custody = Custody::enroll(&receipt, &mut r).unwrap();
+        let enrollment_ms = elapsed(t);
         r.commit(
             "probe",
             Event::BeginWindow {
@@ -147,7 +231,9 @@ mod bench {
             .iter()
             .map(|q| r.review_counts(&q.primary_key().unwrap()))
             .collect();
+        custody.acknowledge(&mut r).unwrap();
         let wal_bytes = bytes(&root.join("history.sqlite-wal"));
+        drop(custody);
         drop(r);
         let t = Instant::now();
         let r = Runtime::open_anchored(&path, &anchor).unwrap();
@@ -155,7 +241,13 @@ mod bench {
         assert_eq!(r.recommend(now).unwrap(), expected);
         drop(r);
         let t = Instant::now();
-        let mut r = Runtime::open(&path).unwrap();
+        let (custody, r) = Custody::open(&receipt, &path).unwrap();
+        let startup_ms = elapsed(t);
+        assert_eq!(r.recommend(now).unwrap(), expected);
+        drop(custody);
+        drop(r);
+        let t = Instant::now();
+        let r = Runtime::open(&path).unwrap();
         let full_ms = elapsed(t);
         assert_eq!(r.recommend(now).unwrap(), expected);
         assert_eq!(
@@ -166,8 +258,11 @@ mod bench {
                 .map(|q| r.review_counts(&q.primary_key().unwrap()))
                 .collect::<Vec<_>>()
         );
+        drop(r);
+        let (mut custody, mut r) = Custody::open(&receipt, &path).unwrap();
         let mut next = vec![];
         let mut commit = vec![];
+        let mut owner_commit = vec![];
         for j in 0..32 {
             let t = Instant::now();
             let d = r.recommend(now).unwrap();
@@ -182,10 +277,13 @@ mod bench {
                         },
                     )
                     .unwrap();
+                    custody.acknowledge(&mut r).unwrap();
                     now += 1;
                     let t = Instant::now();
                     r.submit(&format!("warm-a{j}"), &key.uci, now, 1).unwrap();
                     commit.push(elapsed(t));
+                    custody.acknowledge(&mut r).unwrap();
+                    owner_commit.push(elapsed(t));
                     now += 1;
                 }
                 NextAction::Wait(n) => now += n,
@@ -202,7 +300,7 @@ mod bench {
         drop(r);
         println!(
             "{}",
-            json!({"requested_events":target,"events":events,"scheduler":args[2],"build_ms":build_ms,"checkpoint_ms":checkpoint_ms,"anchored_ms":anchored_ms,"full_replay_ms":full_ms,"next_action":summary(next),"answer_commit":summary(commit),"edit_ms":edit_ms,"db_bytes":bytes(&path),"wal_bytes":wal_bytes})
+            json!({"requested_events":target,"events":events,"scheduler":args[2],"fixture_setup":if bulk {"validated_bulk_import"}else{"individual_durable_commits"},"ordinary_startup_ms":startup_ms,"owner_answer_commit":summary(owner_commit),"build_ms":build_ms,"checkpoint_ms":checkpoint_ms,"enrollment_ms":enrollment_ms,"anchored_ms":anchored_ms,"full_replay_ms":full_ms,"next_action":summary(next),"answer_commit":summary(commit),"edit_ms":edit_ms,"db_bytes":bytes(&path),"wal_bytes":wal_bytes})
         );
     }
 }

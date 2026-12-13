@@ -10,7 +10,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Receipt {
     version: u32,
@@ -27,7 +27,7 @@ pub struct Custody {
 impl Custody {
     /// Explicit admission of a fully audited existing/new store. No overwrite.
     pub fn enroll(path: &Path, runtime: &mut Runtime) -> Result<Self, String> {
-        if path.exists() {
+        if path.symlink_metadata().is_ok() {
             return Err("receipt already exists".into());
         }
         let checkpoint = runtime.checkpoint()?;
@@ -46,6 +46,56 @@ impl Custody {
     }
 
     pub fn open(path: &Path, database: &Path) -> Result<(Self, Runtime), String> {
+        let (runtime, receipt) = Runtime::open_anchored_with(database, || {
+            let receipt = Self::read(path)?;
+            Ok((receipt.checkpoint.clone(), receipt))
+        })?;
+        runtime.verify_tip(receipt.acknowledged_count, &receipt.acknowledged_digest)?;
+        Ok((
+            Self {
+                path: path.into(),
+                receipt,
+            },
+            runtime,
+        ))
+    }
+
+    /// Complete original-event audit, including the independently held
+    /// acknowledgment and checkpoint bytes. Does not adopt or write progress.
+    pub fn audit(path: &Path, database: &Path) -> Result<(u64, String), String> {
+        let runtime = Runtime::open(database)?;
+        let receipt = Self::read(path)?;
+        runtime.verify_tip(receipt.acknowledged_count, &receipt.acknowledged_digest)?;
+        runtime.verify_checkpoint(&receipt.checkpoint)?;
+        Ok(runtime.tip())
+    }
+
+    /// Explicit non-destructive recovery from a damaged derived checkpoint.
+    /// The original database and receipt remain intact. A valid, independently
+    /// retained receipt and a complete, valid original event chain are required.
+    pub fn recover_to(
+        path: &Path,
+        database: &Path,
+        new_database: &Path,
+        new_receipt: &Path,
+    ) -> Result<(u64, String), String> {
+        let runtime = Runtime::open(database)?;
+        let receipt = Self::read(path)?;
+        runtime.verify_tip(receipt.checkpoint.count, &receipt.checkpoint.digest)?;
+        runtime.verify_tip(receipt.acknowledged_count, &receipt.acknowledged_digest)?;
+        if new_receipt.symlink_metadata().is_ok() {
+            return Err("recovery receipt already exists".into());
+        }
+        let mut restored = runtime.copy_history_to(new_database)?;
+        let tip = restored.tip();
+        if tip != runtime.tip() {
+            return Err("recovered history differs".into());
+        }
+        Self::enroll(new_receipt, &mut restored)?;
+        Ok(tip)
+    }
+
+    fn read(path: &Path) -> Result<Receipt, String> {
         let meta = fs::symlink_metadata(path).map_err(|e| format!("receipt unavailable: {e}"))?;
         if !meta.is_file() || meta.len() > 16384 {
             return Err("invalid receipt file".into());
@@ -55,15 +105,7 @@ impl Custody {
         if receipt.version != 1 || receipt.acknowledged_count < receipt.checkpoint.count {
             return Err("invalid receipt schema".into());
         }
-        let runtime = Runtime::open_anchored(database, &receipt.checkpoint)?;
-        runtime.verify_tip(receipt.acknowledged_count, &receipt.acknowledged_digest)?;
-        Ok((
-            Self {
-                path: path.into(),
-                receipt,
-            },
-            runtime,
-        ))
+        Ok(receipt)
     }
 
     fn publish(&self) -> Result<(), String> {
@@ -101,10 +143,30 @@ impl Custody {
         Ok(())
     }
 
+    pub(crate) fn verify_current(&self, runtime: &Runtime) -> Result<(), String> {
+        runtime.check_ready()?;
+        if Self::read(&self.path)? != self.receipt {
+            return Err("receipt changed; reopen required".into());
+        }
+        if runtime.tip()
+            != (
+                self.receipt.acknowledged_count,
+                self.receipt.acknowledged_digest.clone(),
+            )
+        {
+            return Err("unacknowledged progress; retry original request".into());
+        }
+        Ok(())
+    }
+
     /// Acknowledgment boundary: if publication fails, return error and retry
     /// the original durable request after reopening. The old receipt still
     /// anchors its acknowledged prefix. A newer valid suffix is recovered.
     pub fn acknowledge(&mut self, runtime: &mut Runtime) -> Result<(), String> {
+        runtime.check_ready()?;
+        if Self::read(&self.path)? != self.receipt {
+            return Err("receipt changed; reopen required".into());
+        }
         let (count, digest) = runtime.tip();
         if count < self.receipt.acknowledged_count {
             return Err("receipt rollback".into());
@@ -128,7 +190,9 @@ impl Custody {
             return Err(e);
         }
         // Receipt already durable; cleanup is best effort, not an ack condition.
-        let _ = runtime.retain_checkpoint(self.receipt.checkpoint.count);
+        if prior.checkpoint.count != self.receipt.checkpoint.count {
+            let _ = runtime.retain_checkpoint(self.receipt.checkpoint.count);
+        }
         Ok(())
     }
 }

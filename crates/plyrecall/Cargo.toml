@@ -9,6 +9,7 @@ description = "Internal experimental chess-learning research infrastructure"
 [features]
 chessdb = ["dep:chessdb", "dep:gigachess"]
 runtime = ["dep:gigachess", "dep:serde_json", "dep:sha2", "dep:rusqlite"]
+engineering-fixtures = ["runtime"]
 
 [dependencies]
 chessdb = {version = "=0.3.0", optional = true, default-features = false}
@@ -22,3 +23,7 @@ rusqlite = { version = "=0.41.1", features = ["bundled"], optional = true }
 
 [dev-dependencies]
 serde_json = { version = "1.0", features = ["float_roundtrip"] }
+
+[[example]]
+name = "history_bench"
+required-features = ["engineering-fixtures"]

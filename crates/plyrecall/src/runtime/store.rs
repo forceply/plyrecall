@@ -67,18 +67,41 @@ fn valid_id(id: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b"-_.".contains(&b))
 }
 
+// Explicit unlock is important on Unix: a concurrently spawned child can
+// inherit the open file description between fork and exec, even with CLOEXEC.
+// Closing only the parent's descriptor need not release flock immediately.
+// SQLite connection is dropped first (declaration order); never unlink the lock.
+struct OwnerLock(File);
+impl Drop for OwnerLock {
+    fn drop(&mut self) {
+        let _ = self.0.unlock();
+    }
+}
+
 pub struct Store<E> {
     conn: Connection,
     // Separate lock file: never interfere with SQLite's own byte-range locks.
-    _owner: File,
+    _owner: OwnerLock,
     count: u64,
     digest: String,
     poisoned: bool,
     marker: PhantomData<E>,
+    #[cfg(test)]
+    fault: Option<Fault>,
+}
+#[cfg(test)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Fault {
+    BeforeInsert,
+    AfterInsert,
+    BeforeCommit,
+    AfterCommit,
+    Checkpoint,
+    Import,
 }
 
 impl<E: Serialize + DeserializeOwned> Store<E> {
-    fn lock(path: &Path) -> Result<File, String> {
+    fn lock(path: &Path) -> Result<OwnerLock, String> {
         let mut name = path.as_os_str().to_os_string();
         name.push(".owner");
         let f = OpenOptions::new()
@@ -88,9 +111,11 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             .truncate(false)
             .open(name)
             .map_err(err)?;
-        f.try_lock()
-            .map_err(|_| "learning store is busy".to_string())?;
-        Ok(f)
+        f.try_lock().map_err(|e| match e {
+            std::fs::TryLockError::WouldBlock => "learning store is busy".to_string(),
+            std::fs::TryLockError::Error(e) => format!("learning owner lock: {e}"),
+        })?;
+        Ok(OwnerLock(f))
     }
 
     fn connect(path: &Path) -> Result<Connection, String> {
@@ -109,7 +134,7 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             return Err("WAL unavailable".into());
         }
         conn.execute_batch(
-            "PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA wal_autocheckpoint=1000;",
+            "PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA wal_autocheckpoint=1000; PRAGMA journal_size_limit=8388608;",
         )
         .map_err(err)
     }
@@ -144,6 +169,8 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             digest: String::new(),
             poisoned: false,
             marker: PhantomData,
+            #[cfg(test)]
+            fault: None,
         })
     }
 
@@ -198,6 +225,8 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             digest,
             poisoned: false,
             marker: PhantomData,
+            #[cfg(test)]
+            fault: None,
         })
     }
 
@@ -299,6 +328,10 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
         if let Some(seq) = self.duplicate(id, event)? {
             return Ok(Commit::Duplicate(seq));
         }
+        #[cfg(test)]
+        if self.fault == Some(Fault::BeforeInsert) {
+            return Err("injected before insert".into());
+        }
         let payload = serde_json::to_string(event).map_err(err)?;
         if payload.len() > MAX_PAYLOAD {
             return Err("event extent exceeded".into());
@@ -313,12 +346,24 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             params![sql_int(self.count)?, id, payload, self.digest, next],
         )
         .map_err(err)?;
+        #[cfg(test)]
+        if self.fault == Some(Fault::AfterInsert) {
+            return Err("injected after insert".into());
+        }
         let changed = tx.execute("UPDATE tip SET count=count+1,digest=?1 WHERE singleton=1 AND count=?2 AND digest=?3", params![next,sql_int(self.count)?,self.digest]).map_err(err)?;
         if changed != 1 {
             return Err("stale writer".into());
         }
+        #[cfg(test)]
+        if self.fault == Some(Fault::BeforeCommit) {
+            return Err("injected before commit".into());
+        }
         self.poisoned = true;
         tx.commit().map_err(err)?;
+        #[cfg(test)]
+        if self.fault == Some(Fault::AfterCommit) {
+            return Err("injected after durable commit".into());
+        }
         self.poisoned = false;
         let seq = self.count;
         self.count += 1;
@@ -329,7 +374,27 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
     /// Import an already validated, immutable v1 sequence in one transaction.
     /// An interrupted migration never exposes a valid partial learner history.
     pub fn import(&mut self, records: &[(&str, &E)]) -> Result<(), String> {
-        if self.count != 0 || self.poisoned || records.is_empty() {
+        self.import_payloads(
+            records
+                .iter()
+                .map(|(id, e)| Ok(((*id).to_owned(), serde_json::to_string(e).map_err(err)?))),
+        )
+    }
+    #[cfg(feature = "engineering-fixtures")]
+    pub(crate) fn import_fixture(
+        &mut self,
+        records: impl Iterator<Item = Result<(String, E), String>>,
+    ) -> Result<(), String> {
+        self.import_payloads(records.map(|r| {
+            let (id, e) = r?;
+            Ok((id, serde_json::to_string(&e).map_err(err)?))
+        }))
+    }
+    fn import_payloads(
+        &mut self,
+        records: impl Iterator<Item = Result<(String, String), String>>,
+    ) -> Result<(), String> {
+        if self.count != 0 || self.poisoned {
             return Err("migration destination must be empty".into());
         }
         let tx = self
@@ -337,33 +402,93 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             .transaction_with_behavior(TransactionBehavior::Immediate)
             .map_err(err)?;
         let mut previous = String::new();
-        for (index, (id, event)) in records.iter().enumerate() {
-            if !valid_id(id) {
-                return Err("invalid migration request".into());
+        let mut count = 0u64;
+        for record in records {
+            let (id, payload) = record?;
+            if !valid_id(&id) || payload.len() > MAX_PAYLOAD {
+                return Err("invalid migration record".into());
             }
-            let payload = serde_json::to_string(event).map_err(err)?;
-            if payload.len() > MAX_PAYLOAD {
-                return Err("migration event too large".into());
-            }
-            let next = digest(index as u64, id, &payload, &previous);
+            let next = digest(count, &id, &payload, &previous);
             tx.execute(
                 "INSERT INTO events VALUES(?1,?2,?3,?4,?5)",
-                params![sql_int(index as u64)?, id, payload, previous, next],
+                params![sql_int(count)?, id, payload, previous, next],
             )
             .map_err(err)?;
             previous = next;
+            count += 1;
+            #[cfg(test)]
+            if self.fault == Some(Fault::Import) {
+                return Err("injected interrupted migration".into());
+            }
+        }
+        if count == 0 {
+            return Err("empty migration".into());
         }
         tx.execute(
             "UPDATE tip SET count=?1,digest=?2 WHERE singleton=1",
-            params![sql_int(records.len() as u64)?, previous],
+            params![sql_int(count)?, previous],
         )
         .map_err(err)?;
         self.poisoned = true;
         tx.commit().map_err(err)?;
         self.poisoned = false;
-        self.count = records.len() as u64;
+        self.count = count;
         self.digest = previous;
         Ok(())
+    }
+
+    /// Copy the verified original frames, not a regenerated history. The
+    /// destination is new and its entire imported sequence is one transaction.
+    pub(crate) fn copy_history_to(&self, path: &Path) -> Result<Self, String> {
+        if self.poisoned {
+            return Err("store poisoned; reopen".into());
+        }
+        let mut dest = Self::create(path)?;
+        let tx = dest
+            .conn
+            .transaction_with_behavior(TransactionBehavior::Immediate)
+            .map_err(err)?;
+        let mut stmt = self
+            .conn
+            .prepare("SELECT seq,request,payload,previous,digest FROM events ORDER BY seq")
+            .map_err(err)?;
+        let mut rows = stmt.query([]).map_err(err)?;
+        let mut count = 0u64;
+        let mut previous = String::new();
+        while let Some(row) = rows.next().map_err(err)? {
+            let seq = nonnegative(row.get(0).map_err(err)?)?;
+            let id: String = row.get(1).map_err(err)?;
+            let payload: String = row.get(2).map_err(err)?;
+            let prior: String = row.get(3).map_err(err)?;
+            let hash: String = row.get(4).map_err(err)?;
+            if seq != count
+                || !valid_id(&id)
+                || payload.len() > MAX_PAYLOAD
+                || prior != previous
+                || digest(seq, &id, &payload, &prior) != hash
+            {
+                return Err("event chain corrupt".into());
+            }
+            tx.execute(
+                "INSERT INTO events VALUES(?1,?2,?3,?4,?5)",
+                params![sql_int(seq)?, id, payload, prior, hash],
+            )
+            .map_err(err)?;
+            count += 1;
+            previous = hash;
+        }
+        if count != self.count || previous != self.digest {
+            return Err("event tip mismatch".into());
+        }
+        tx.execute(
+            "UPDATE tip SET count=?1,digest=?2 WHERE singleton=1",
+            params![sql_int(count)?, previous],
+        )
+        .map_err(err)?;
+        tx.commit().map_err(err)?;
+        dest.count = count;
+        dest.digest = previous;
+        Ok(dest)
     }
 
     /// Snapshot is useful only with an independently retained receipt. An
@@ -371,6 +496,27 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
     pub fn checkpoint(&mut self, projection: &[u8]) -> Result<Anchor, String> {
         if self.poisoned || projection.len() > MAX_PAYLOAD {
             return Err("checkpoint unavailable".into());
+        }
+        // A receipt may already refer to this count. Never overwrite its
+        // projection (including after upgrading the projection encoder).
+        let existing: Option<(String, Vec<u8>, String)> = self
+            .conn
+            .query_row(
+                "SELECT digest,projection,checksum FROM checkpoints WHERE count=?1",
+                [sql_int(self.count)?],
+                |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
+            )
+            .optional()
+            .map_err(err)?;
+        if let Some((digest, bytes, hash)) = existing {
+            if digest != self.digest || bytes.len() > MAX_PAYLOAD || checksum(&bytes) != hash {
+                return Err("existing checkpoint corrupt".into());
+            }
+            return Ok(Anchor {
+                count: self.count,
+                digest,
+                checkpoint_sha256: hash,
+            });
         }
         let anchor = Anchor {
             count: self.count,
@@ -382,7 +528,7 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             .transaction_with_behavior(TransactionBehavior::Immediate)
             .map_err(err)?;
         tx.execute(
-            "INSERT OR REPLACE INTO checkpoints VALUES(?1,?2,?3,?4)",
+            "INSERT INTO checkpoints VALUES(?1,?2,?3,?4)",
             params![
                 sql_int(anchor.count)?,
                 anchor.digest,
@@ -391,6 +537,10 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             ],
         )
         .map_err(err)?;
+        #[cfg(test)]
+        if self.fault == Some(Fault::Checkpoint) {
+            return Err("injected interrupted checkpoint".into());
+        }
         tx.commit().map_err(err)?;
         Ok(anchor)
     }
@@ -466,5 +616,125 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
             return Err("trusted checkpoint mismatch".into());
         }
         Ok(bytes)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static SERIAL: AtomicU64 = AtomicU64::new(0);
+    struct Temp(std::path::PathBuf);
+    impl Temp {
+        fn new() -> Self {
+            let p = std::env::temp_dir().join(format!(
+                "plyrecall-store-{}-{}",
+                std::process::id(),
+                SERIAL.fetch_add(1, Ordering::Relaxed)
+            ));
+            std::fs::create_dir(&p).unwrap();
+            Self(p)
+        }
+    }
+    impl Drop for Temp {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn owner_release_even_with_retained_descriptor() {
+        let t = Temp::new();
+        let path = t.0.join("store");
+        let mut s = Store::<u32>::create(&path).unwrap();
+        s.append("first", &1).unwrap();
+        let inherited = s._owner.0.try_clone().unwrap();
+        assert!(matches!(Store::<u32>::open(&path),Err(e) if e=="learning store is busy"));
+        drop(s);
+        let s = Store::<u32>::open(&path).unwrap();
+        assert_eq!(s.count(), 1);
+        drop(s);
+        drop(inherited);
+    }
+
+    #[test]
+    fn actual_transaction_fault_boundaries() {
+        for f in [
+            Fault::BeforeInsert,
+            Fault::AfterInsert,
+            Fault::BeforeCommit,
+            Fault::AfterCommit,
+        ] {
+            let t = Temp::new();
+            let path = t.0.join("store");
+            let mut s = Store::<u32>::create(&path).unwrap();
+            s.append("first", &1).unwrap();
+            s.fault = Some(f);
+            assert!(s.append("second", &2).is_err());
+            drop(s);
+            let mut s = Store::<u32>::open(&path).unwrap();
+            let committed = f == Fault::AfterCommit;
+            assert_eq!(s.count(), if committed { 2 } else { 1 });
+            assert_eq!(
+                s.append("second", &2).unwrap(),
+                if committed {
+                    Commit::Duplicate(1)
+                } else {
+                    Commit::Appended(1)
+                }
+            );
+            assert!(s.append("second", &3).is_err());
+            let mut events = Vec::new();
+            s.replay(0, "", |e| {
+                events.push(e);
+                Ok(())
+            })
+            .unwrap();
+            assert_eq!(events, [1, 2]);
+        }
+    }
+
+    #[test]
+    fn checkpoint_and_import_failures_are_atomic() {
+        let t = Temp::new();
+        let path = t.0.join("store");
+        let mut s = Store::<u32>::create(&path).unwrap();
+        s.fault = Some(Fault::Import);
+        assert!(s.import(&[("one", &1), ("two", &2)]).is_err());
+        drop(s);
+        let mut s = Store::<u32>::open(&path).unwrap();
+        assert_eq!(s.count(), 0);
+        s.import(&[("one", &1), ("two", &2)]).unwrap();
+        let a = s.checkpoint(b"first").unwrap();
+        assert_eq!(a, s.checkpoint(b"new encoder").unwrap());
+        assert_eq!(s.anchored_projection(&a).unwrap(), b"first");
+        s.append("three", &3).unwrap();
+        s.fault = Some(Fault::Checkpoint);
+        assert!(s.checkpoint(b"second").is_err());
+        drop(s);
+        let mut s = Store::<u32>::open(&path).unwrap();
+        assert_eq!(s.anchored_projection(&a).unwrap(), b"first");
+        let b = s.checkpoint(b"second").unwrap();
+        assert_eq!(s.anchored_projection(&b).unwrap(), b"second");
+    }
+
+    #[test]
+    fn sqlite_full_does_not_publish_partial_event() {
+        let t = Temp::new();
+        let path = t.0.join("store");
+        let mut s = Store::<String>::create(&path).unwrap();
+        s.append("one", &"short".to_string()).unwrap();
+        let pages: i64 = s
+            .conn
+            .query_row("PRAGMA page_count", [], |r| r.get(0))
+            .unwrap();
+        s.conn.pragma_update(None, "max_page_count", pages).unwrap();
+        let large = "x".repeat(1024 * 1024);
+        let error = s.append("full", &large).unwrap_err();
+        assert!(error.to_lowercase().contains("full"), "{error}");
+        drop(s);
+        let s = Store::<String>::open(&path).unwrap();
+        assert_eq!(s.count(), 1);
+        assert!(s.event_by_id("full").unwrap().is_none());
     }
 }
