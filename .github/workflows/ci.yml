@@ -34,6 +34,23 @@ jobs:
           name: product-bench-${{ matrix.os }}
           path: product-bench-results.jsonl
           if-no-files-found: warn
+  long-history:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install 1.97.1 --profile minimal
+      - run: cargo +1.97.1 build --release --locked -p plyrecall --features runtime --example history_bench
+      - run: python3 scripts/history_bench.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: long-history-qualification
+          path: history-bench-results.jsonl
+          if-no-files-found: warn
   research-contract:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

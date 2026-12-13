@@ -407,6 +407,40 @@ impl Policy for Scheduler {
     }
     fn choose(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
         self.sync(&v)?;
+        self.choose_synced(v)
+    }
+}
+impl Scheduler {
+    #[cfg(feature = "runtime")]
+    pub(crate) fn prepare_product(
+        &mut self,
+        r: &Repertoire,
+        items: &[[u32; 5]],
+        consumed: usize,
+    ) -> Result<(), String> {
+        if !matches!(self.config.family, Family::ItemGain | Family::GraphGain)
+            || items.len() != r.knowledge_count as usize
+        {
+            return Err("unsupported prepared policy".into());
+        }
+        self.index = Some(Index::build(r, self.relevance.as_deref())?);
+        self.state = State {
+            items: items
+                .iter()
+                .map(|x| Item {
+                    last: x[0],
+                    reviews: x[1],
+                    success: x[2],
+                    streak: x[3],
+                    exposures: x[4],
+                })
+                .collect(),
+            consumed,
+        };
+        Ok(())
+    }
+
+    pub(crate) fn choose_synced(&mut self, v: PublicView<'_>) -> Result<Decision, String> {
         if v.available.is_empty() {
             // No currently affordable action: cross the public session boundary if
             // there is remaining time and any action could fit the remaining budget.

@@ -148,6 +148,12 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
     }
 
     pub fn open(path: &Path) -> Result<Self, String> {
+        Self::open_impl(path, true)
+    }
+    pub(crate) fn open_fast(path: &Path) -> Result<Self, String> {
+        Self::open_impl(path, false)
+    }
+    fn open_impl(path: &Path, audit: bool) -> Result<Self, String> {
         let owner = Self::lock(path)?;
         let conn = Self::connect(path)?;
         let app: i64 = conn
@@ -159,11 +165,13 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
         if app != APPLICATION || version != VERSION {
             return Err("unknown learning store schema; explicit migration required".into());
         }
-        let check: String = conn
-            .query_row("PRAGMA quick_check", [], |r| r.get(0))
-            .map_err(err)?;
-        if check != "ok" {
-            return Err("SQLite integrity check failed".into());
+        if audit {
+            let check: String = conn
+                .query_row("PRAGMA quick_check", [], |r| r.get(0))
+                .map_err(err)?;
+            if check != "ok" {
+                return Err("SQLite integrity check failed".into());
+            }
         }
         Self::configure(&conn)?;
         let (count, digest) = conn
@@ -171,9 +179,15 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
                 Ok((r.get::<_, i64>(0)?, r.get::<_, String>(1)?))
             })
             .map_err(err)?;
-        let actual: i64 = conn
-            .query_row("SELECT count(*) FROM events", [], |r| r.get(0))
-            .map_err(err)?;
+        let actual: i64 = if audit {
+            conn.query_row("SELECT count(*) FROM events", [], |r| r.get(0))
+                .map_err(err)?
+        } else {
+            conn.query_row("SELECT coalesce(max(seq)+1,0) FROM events", [], |r| {
+                r.get(0)
+            })
+            .map_err(err)?
+        };
         if count != actual {
             return Err("event extent mismatch".into());
         }
@@ -379,6 +393,43 @@ impl<E: Serialize + DeserializeOwned> Store<E> {
         .map_err(err)?;
         tx.commit().map_err(err)?;
         Ok(anchor)
+    }
+
+    pub(crate) fn tip(&self) -> (u64, String) {
+        (self.count, self.digest.clone())
+    }
+
+    pub(crate) fn verify_tip(&self, count: u64, digest: &str) -> Result<(), String> {
+        if count > self.count {
+            return Err("acknowledged tip missing".into());
+        }
+        let found: String = if count == 0 {
+            String::new()
+        } else {
+            self.conn
+                .query_row(
+                    "SELECT digest FROM events WHERE seq=?1",
+                    [sql_int(count - 1)?],
+                    |r| r.get(0),
+                )
+                .map_err(err)?
+        };
+        if found != digest {
+            return Err("acknowledged tip mismatch".into());
+        }
+        Ok(())
+    }
+
+    /// Only discard obsolete derived checkpoints after the replacement receipt
+    /// has been published by its custodian. Original event rows are never removed.
+    pub(crate) fn retain_checkpoint(&mut self, count: u64) -> Result<(), String> {
+        self.conn
+            .execute(
+                "DELETE FROM checkpoints WHERE count < ?1",
+                [sql_int(count)?],
+            )
+            .map_err(err)?;
+        Ok(())
     }
 
     pub fn anchored_projection(&self, anchor: &Anchor) -> Result<Vec<u8>, String> {

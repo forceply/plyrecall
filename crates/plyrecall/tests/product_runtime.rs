@@ -591,3 +591,123 @@ fn explicit_alternative_follows_real_existing_branch() {
         Assessment::Correct(_)
     ));
 }
+
+#[test]
+fn custody_rollback_and_unacknowledged_suffix() {
+    use plyrecall::runtime::custody::Custody;
+    let t = Temp::new();
+    let path = t.0.join("study");
+    let receipt = t.0.join("receipt");
+    let mut r = Runtime::create(
+        &path,
+        Profile::new("l".into(), "r".into(), Scheduler::H3Graph),
+        revision(1, "e4", &[]),
+    )
+    .unwrap();
+    let mut c = Custody::enroll(&receipt, &mut r).unwrap();
+    r.commit(
+        "begin",
+        Event::Begin {
+            session: "s".into(),
+            at: 10,
+            allocation: 60,
+        },
+    )
+    .unwrap();
+    c.acknowledge(&mut r).unwrap();
+    drop(c);
+    drop(r);
+    let original = fs::read(&path).unwrap();
+    let (c, mut r) = Custody::open(&receipt, &path).unwrap();
+    r.next_prompt("p", 10).unwrap();
+    r.submit("a", "e4", 11, 1).unwrap();
+    drop(c);
+    drop(r);
+    let (mut c, mut r) = Custody::open(&receipt, &path).unwrap();
+    assert!(matches!(
+        r.submit("a", "e4", 11, 1).unwrap().0,
+        Commit::Duplicate(_)
+    ));
+    c.acknowledge(&mut r).unwrap();
+    drop(c);
+    drop(r);
+    fs::write(&path, original).unwrap();
+    assert!(Custody::open(&receipt, &path).is_err());
+    fs::remove_file(&receipt).unwrap();
+    assert!(Custody::open(&receipt, &path).is_err());
+}
+
+#[test]
+fn compact_policy_matches_full_history() {
+    for scheduler in [
+        Scheduler::GraphOblivious,
+        Scheduler::GraphWeighted,
+        Scheduler::H3Item,
+        Scheduler::H3Graph,
+    ] {
+        let t = Temp::new();
+        let path = t.0.join("study");
+        let rev = revision(1, "e4", &[]);
+        let key = rev.variations[0].questions[0].primary_key().unwrap();
+        let mut profile = Profile::new("l".into(), "r".into(), scheduler);
+        profile.parameters.correct_interval = 1;
+        profile.parameters.incorrect_interval = 1;
+        profile.parameters.exposure_interval = 1;
+        let mut r = Runtime::create(&path, profile, rev).unwrap();
+        for i in 0..20u32 {
+            let at = 10 + i * 100;
+            r.commit(
+                &format!("b{i}"),
+                Event::Begin {
+                    session: format!("s{i}"),
+                    at,
+                    allocation: 60,
+                },
+            )
+            .unwrap();
+            assert_eq!(
+                r.recommend(at).unwrap(),
+                r.recommend_full_history(at).unwrap()
+            );
+            r.commit(
+                &format!("p{i}"),
+                Event::Prompt {
+                    key: key.clone(),
+                    at,
+                },
+            )
+            .unwrap();
+            if i % 2 == 0 {
+                r.hint(&format!("h{i}"), at + 1, 1).unwrap();
+            }
+            if i % 3 == 0 {
+                r.submit(&format!("w{i}"), "d4", at + 2, 1).unwrap();
+            }
+            r.submit(&format!("a{i}"), "e4", at + 3, 1).unwrap();
+            assert_eq!(
+                r.recommend(at + 4).unwrap(),
+                r.recommend_full_history(at + 4).unwrap()
+            );
+            r.commit(&format!("e{i}"), Event::End { at: at + 5 })
+                .unwrap();
+        }
+        let anchor = r.checkpoint().unwrap();
+        let counts = r.review_counts(&key);
+        drop(r);
+        let mut r = Runtime::open_anchored(&path, &anchor).unwrap();
+        assert_eq!(r.review_counts(&key), counts);
+        r.commit(
+            "b-final",
+            Event::Begin {
+                session: "last".into(),
+                at: 2100,
+                allocation: 60,
+            },
+        )
+        .unwrap();
+        assert_eq!(
+            r.recommend(2100).unwrap(),
+            r.recommend_full_history(2100).unwrap()
+        );
+    }
+}

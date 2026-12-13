@@ -87,11 +87,45 @@ impl Policy for TemporalScheduler {
                 (budget, v.opportunity_total)
             }
         };
+        self.choose_allocated(v, budget, horizon, false)
+    }
+}
+impl TemporalScheduler {
+    #[cfg(feature = "runtime")]
+    pub(crate) fn choose_product(
+        &mut self,
+        v: PublicView<'_>,
+        items: &[[u32; 5]],
+        consumed: usize,
+        spent: u32,
+    ) -> Result<Decision, String> {
+        self.inner.prepare_product(v.repertoire, items, consumed)?;
+        let budget = v
+            .remaining_budget
+            .checked_add(spent)
+            .ok_or("cadence budget overflow")?;
+        if budget == 0 {
+            return Ok(Decision::Stop);
+        }
+        let horizon = v.opportunity_total;
+        self.choose_allocated(v, budget, horizon, true)
+    }
+    fn choose_allocated(
+        &mut self,
+        v: PublicView<'_>,
+        budget: u32,
+        horizon: u32,
+        prepared: bool,
+    ) -> Result<Decision, String> {
         if v.opportunity_total != horizon || v.remaining_budget > budget {
             return Err("cadence allocation changed".into());
         }
         if v.available.is_empty() {
-            return self.inner.choose(v);
+            return if prepared {
+                self.inner.choose_synced(v)
+            } else {
+                self.inner.choose(v)
+            };
         }
         let spent = budget - v.remaining_budget;
         let slack = horizon.saturating_sub(budget);
@@ -115,9 +149,14 @@ impl Policy for TemporalScheduler {
             .now
             .saturating_add(max_cost.max(interval.saturating_mul(2)))
             .min(v.study_window_end);
-        self.inner.choose(PublicView {
+        let view = PublicView {
             forecast_horizon: probe,
             ..v
-        })
+        };
+        if prepared {
+            self.inner.choose_synced(view)
+        } else {
+            self.inner.choose(view)
+        }
     }
 }

@@ -10,8 +10,8 @@ use crate::{
     adaptive_temporal::{TemporalFamily, TemporalScheduler},
     reference::GraphGreedy,
     research::{
-        Action, ActionId, Answer, Capabilities, Cost, CostBounds, Decision, Edge, KnowledgeId,
-        Observation, Path as StudyPath, PathId, Policy, PracticeKind, PublicView, Repertoire,
+        Action, ActionId, Answer, Cost, CostBounds, Decision, Edge, KnowledgeId, Observation,
+        Path as StudyPath, PathId, Policy, PracticeKind, PublicView, Repertoire,
     },
 };
 use serde::{Deserialize, Serialize};
@@ -407,6 +407,136 @@ struct Review {
     due: u32,
 }
 
+// Original events stay in SQLite. Compact ordered records are retained solely
+// for exact cross-scope merges (streaks depend on interleaving). Dense key IDs
+// are stable within this projection, including retired keys.
+#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
+struct Record(u32, u32, u32, u8, u32); // key, at, active, grade, due
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+struct Summary {
+    last: u32,
+    reviews: u32,
+    success: u32,
+    streak: u32,
+    exposures: u32,
+    count: usize,
+    cost: u64,
+    grade: u8,
+    due: u32,
+}
+impl Summary {
+    fn observe(&mut self, r: Record) {
+        self.count += 1;
+        self.cost += u64::from(r.2);
+        if r.3 == 0 {
+            return;
+        }
+        self.last = r.1;
+        self.grade = r.3;
+        self.due = r.4;
+        match r.3 {
+            1 => self.exposures = self.exposures.saturating_add(1),
+            2 => {
+                self.reviews = self.reviews.saturating_add(1);
+                self.streak = 0;
+            }
+            3 => {
+                self.reviews = self.reviews.saturating_add(1);
+                self.success = self.success.saturating_add(1);
+                self.streak = self.streak.saturating_add(1);
+            }
+            _ => unreachable!(),
+        }
+    }
+    fn item(&self) -> [u32; 5] {
+        [
+            self.last,
+            self.reviews,
+            self.success,
+            self.streak,
+            self.exposures,
+        ]
+    }
+}
+#[derive(Clone, Default)]
+struct History {
+    keys: Vec<ResponseKey>,
+    ids: BTreeMap<ResponseKey, u32>,
+    records: Vec<Record>,
+    summaries: Vec<Summary>,
+}
+impl History {
+    fn intern(&mut self, key: &ResponseKey) -> u32 {
+        if let Some(id) = self.ids.get(key) {
+            return *id;
+        }
+        let id = self.keys.len() as u32;
+        self.keys.push(key.clone());
+        self.ids.insert(key.clone(), id);
+        self.summaries.push(Summary::default());
+        id
+    }
+    fn push(&mut self, r: Review) {
+        let id = self.intern(&r.key);
+        let grade = if !r.observed {
+            0
+        } else {
+            match r.recalled {
+                None => 1,
+                Some(false) => 2,
+                Some(true) => 3,
+            }
+        };
+        let compact = Record(id, r.at, r.active, grade, r.due);
+        self.summaries[id as usize].observe(compact);
+        self.records.push(compact);
+    }
+    fn get(&self, key: &ResponseKey) -> Option<&Summary> {
+        self.ids.get(key).map(|id| &self.summaries[*id as usize])
+    }
+    fn migrate(&mut self, mappings: &BTreeMap<&ResponseKey, &ResponseKey>) {
+        let mut remap = BTreeMap::new();
+        for (from, to) in mappings {
+            if let Some(id) = self.ids.get(*from).copied() {
+                remap.insert(id, self.intern(to));
+            }
+        }
+        self.summaries.fill(Summary::default());
+        for r in &mut self.records {
+            if let Some(to) = remap.get(&r.0) {
+                r.0 = *to;
+            }
+            self.summaries[r.0 as usize].observe(*r);
+        }
+    }
+    fn restore(
+        keys: Vec<ResponseKey>,
+        records: Vec<Record>,
+        summaries: Vec<Summary>,
+    ) -> Result<Self, String> {
+        if keys.len() != summaries.len() {
+            return Err("invalid history projection extent".into());
+        }
+        let mut h = Self::default();
+        for key in keys {
+            let n = h.keys.len();
+            if h.intern(&key) as usize != n {
+                return Err("duplicate history identity".into());
+            }
+        }
+        if records
+            .iter()
+            .any(|r| r.0 as usize >= h.keys.len() || r.3 > 3 || r.2 > r.1)
+        {
+            return Err("invalid compact observation".into());
+        }
+        h.records = records;
+        // Trusted projection only; full audit independently replays originals.
+        h.summaries = summaries;
+        Ok(h)
+    }
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 struct Session {
     id: String,
@@ -452,7 +582,7 @@ struct State {
     catalog: Option<Arc<Catalog>>,
     session: Option<Session>,
     completed_sessions: BTreeSet<String>,
-    reviews: Vec<Review>,
+    history: History,
     last: u32,
     prior_opportunity: u32,
 }
@@ -498,11 +628,7 @@ impl State {
                     }
                 }
                 // Each original observation is transferred at most once.
-                for r in &mut self.reviews {
-                    if let Some(to) = mapping.get(&r.key) {
-                        r.key = (*to).clone();
-                    }
-                }
+                self.history.migrate(&mapping);
                 self.catalog = Some(Arc::new(new));
                 self.revision = revision.number;
             }
@@ -661,7 +787,7 @@ impl State {
                                         _ => Some(false),
                                     }
                                 };
-                                self.reviews.push(Review {
+                                self.history.push(Review {
                                     key: key.clone(),
                                     at,
                                     active,
@@ -720,7 +846,7 @@ impl State {
                                 }
                             }
                             Assessment::Illegal | Assessment::Ambiguous => {
-                                self.reviews.push(Review {
+                                self.history.push(Review {
                                     key: key.clone(),
                                     at,
                                     active,
@@ -736,7 +862,7 @@ impl State {
                             return Err("invalid exposure".into());
                         }
                         s.assisted = true;
-                        self.reviews.push(Review {
+                        self.history.push(Review {
                             key: s.pending.clone().ok_or("no prompt")?,
                             at,
                             active,
@@ -747,7 +873,7 @@ impl State {
                     }
                     Event::Activity { .. } => {
                         if let Some(key) = &s.pending {
-                            self.reviews.push(Review {
+                            self.history.push(Review {
                                 key: key.clone(),
                                 at,
                                 active,
@@ -759,7 +885,7 @@ impl State {
                     }
                     Event::Skip { .. } => {
                         let key = s.pending.take().ok_or("no prompt to skip")?;
-                        self.reviews.push(Review {
+                        self.history.push(Review {
                             key,
                             at,
                             active,
@@ -839,7 +965,14 @@ struct Projection {
     revision: Revision,
     session: Option<Session>,
     completed_sessions: BTreeSet<String>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
     reviews: Vec<Review>,
+    #[serde(default)]
+    keys: Vec<ResponseKey>,
+    #[serde(default)]
+    records: Vec<Record>,
+    #[serde(default)]
+    summaries: Vec<Summary>,
     last: u32,
     prior_opportunity: u32,
 }
@@ -903,7 +1036,7 @@ impl Runtime {
         }
         let c = self.state.catalog.as_ref().ok_or("no repertoire")?;
         let p = Projection {
-            version: 2,
+            version: 3,
             profile: self.state.profile.clone().ok_or("no profile")?,
             revision: Revision {
                 number: self.state.revision,
@@ -911,7 +1044,10 @@ impl Runtime {
             },
             session: self.state.session.clone(),
             completed_sessions: self.state.completed_sessions.clone(),
-            reviews: self.state.reviews.clone(),
+            reviews: vec![],
+            keys: self.state.history.keys.clone(),
+            records: self.state.history.records.clone(),
+            summaries: self.state.history.summaries.clone(),
             last: self.state.last,
             prior_opportunity: self.state.prior_opportunity,
         };
@@ -920,21 +1056,30 @@ impl Runtime {
     }
 
     pub fn open_anchored(path: &Path, anchor: &Anchor) -> Result<Self, String> {
-        let ledger = Store::open(path)?;
+        let ledger = Store::open_fast(path)?;
         let p: Projection = serde_json::from_slice(&ledger.anchored_projection(anchor)?)
             .map_err(|e| e.to_string())?;
-        if p.version != 2 {
+        if p.version != 2 && p.version != 3 {
             return Err("unknown projection schema".into());
         }
         p.profile.validate()?;
         let catalog = Arc::new(Catalog::build(&p.revision)?);
+        let history = if p.version == 2 {
+            let mut h = History::default();
+            for r in p.reviews {
+                h.push(r);
+            }
+            h
+        } else {
+            History::restore(p.keys, p.records, p.summaries)?
+        };
         let mut state = State {
             profile: Some(p.profile),
             revision: p.revision.number,
             catalog: Some(catalog),
             session: p.session,
             completed_sessions: p.completed_sessions,
-            reviews: p.reviews,
+            history,
             last: p.last,
             prior_opportunity: p.prior_opportunity,
         };
@@ -1085,17 +1230,13 @@ impl Runtime {
     }
 
     pub fn review_counts(&self, key: &ResponseKey) -> (usize, usize, usize) {
-        self.state
-            .reviews
-            .iter()
-            .filter(|r| &r.key == key && r.observed)
-            .fold((0, 0, 0), |(correct, incorrect, assisted), r| {
-                match r.recalled {
-                    Some(true) => (correct + 1, incorrect, assisted),
-                    Some(false) => (correct, incorrect + 1, assisted),
-                    None => (correct, incorrect, assisted + 1),
-                }
-            })
+        self.state.history.get(key).map_or((0, 0, 0), |s| {
+            (
+                s.success as usize,
+                (s.reviews - s.success) as usize,
+                s.exposures as usize,
+            )
+        })
     }
 
     pub fn prompt(&self) -> Option<Prompt> {
@@ -1155,17 +1296,10 @@ impl Runtime {
         let Some(c) = &self.state.catalog else {
             return vec![];
         };
-        let latest: BTreeMap<_, _> = self
-            .state
-            .reviews
-            .iter()
-            .filter(|r| r.observed)
-            .map(|r| (&r.key, r.due))
-            .collect();
         c.keys
             .iter()
             .filter_map(|k| {
-                let due = latest.get(k).copied().unwrap_or(0);
+                let due = self.state.history.get(k).map_or(0, |s| s.due);
                 (due <= now).then(|| (k.clone(), due))
             })
             .collect()
@@ -1174,12 +1308,46 @@ impl Runtime {
     pub fn receipt(&self, id: &str) -> Result<Option<(u64, Event)>, String> {
         self.ledger.event_by_id(id)
     }
+    pub fn tip(&self) -> (u64, String) {
+        self.ledger.tip()
+    }
+    pub fn verify_tip(&self, count: u64, digest: &str) -> Result<(), String> {
+        self.ledger.verify_tip(count, digest)
+    }
+    pub fn retain_checkpoint(&mut self, count: u64) -> Result<(), String> {
+        self.ledger.retain_checkpoint(count)
+    }
+    /// Derived in-memory due count; avoids allocating response keys for status.
+    pub fn due_count(&self, now: u32) -> usize {
+        self.state.catalog.as_ref().map_or(0, |c| {
+            c.keys
+                .iter()
+                .filter(|k| self.state.history.get(k).is_none_or(|s| s.due <= now))
+                .count()
+        })
+    }
     pub fn event_count(&self) -> u64 {
         self.ledger.count()
     }
 
     pub fn last_time(&self) -> u32 {
         self.state.last
+    }
+    pub fn profile(&self) -> Option<&Profile> {
+        self.state.profile.as_ref()
+    }
+    pub fn revision(&self) -> Option<Revision> {
+        Some(Revision {
+            number: self.state.revision,
+            variations: self
+                .state
+                .catalog
+                .as_ref()?
+                .variations
+                .values()
+                .cloned()
+                .collect(),
+        })
     }
     pub fn revision_number(&self) -> u64 {
         self.state.revision
@@ -1189,6 +1357,15 @@ impl Runtime {
     /// Automatic scheduling selects position prompts. Explicit variation sessions
     /// follow the validated selected path without inventing opponent responses.
     pub fn recommend(&self, now: u32) -> Result<NextAction, String> {
+        self.recommend_impl(now, false)
+    }
+    /// Engineering oracle: reconstruct every original observation, then invoke
+    /// the unmodified public policy interface. Never used by the owner hot path.
+    #[doc(hidden)]
+    pub fn recommend_full_history(&self, now: u32) -> Result<NextAction, String> {
+        self.recommend_impl(now, true)
+    }
+    fn recommend_impl(&self, now: u32, full: bool) -> Result<NextAction, String> {
         let s = self.state.session.as_ref().ok_or("no session")?;
         if s.paused || s.pending.is_some() || now < s.last {
             return Err("session unavailable".into());
@@ -1204,51 +1381,12 @@ impl Runtime {
                 None => Ok(NextAction::Stop),
             };
         }
-        let mut policy = p.scheduler.policy_with(&p.parameters);
-        if !policy.capabilities().supports(Capabilities::ALL) {
-            return Err("unsupported capabilities".into());
-        }
         let h3 = matches!(p.scheduler, Scheduler::H3Item | Scheduler::H3Graph);
-        let history: Vec<_> = self
-            .state
-            .reviews
-            .iter()
-            .filter_map(|r| {
-                if !r.observed && !h3 {
-                    return None;
-                }
-                let i = c.keys.binary_search(&r.key).ok()? as u32;
-                Some(Observation {
-                    action: ActionId(i),
-                    started: r.at - r.active,
-                    completed: r.at,
-                    cost: Cost {
-                        retrieval_or_exposure: r.active,
-                        ..Cost::default()
-                    },
-                    answers: if r.observed {
-                        vec![Answer {
-                            knowledge: KnowledgeId(i),
-                            recalled: r.recalled,
-                        }]
-                    } else {
-                        vec![]
-                    },
-                })
-            })
-            .collect();
-        let latest: BTreeMap<_, _> = self
-            .state
-            .reviews
-            .iter()
-            .filter(|r| r.observed)
-            .map(|r| (&r.key, r.due))
-            .collect();
         let available: Vec<_> = c
             .keys
             .iter()
             .enumerate()
-            .filter(|(_, k)| latest.get(k).is_none_or(|due| *due <= now))
+            .filter(|(_, k)| self.state.history.get(k).is_none_or(|s| s.due <= now))
             .map(|(i, _)| ActionId(i as u32))
             .collect();
         let remaining = s.allocation - s.active;
@@ -1257,9 +1395,8 @@ impl Runtime {
             let earliest = c
                 .keys
                 .iter()
-                .filter_map(|k| latest.get(k))
+                .filter_map(|k| self.state.history.get(k).map(|s| s.due))
                 .min()
-                .copied()
                 .unwrap_or(now);
             return Ok(if earliest > now && earliest - now <= session_remaining {
                 NextAction::Wait(earliest - now)
@@ -1275,7 +1412,73 @@ impl Runtime {
             .checked_add(s.opportunity(now))
             .ok_or("opportunity overflow")?;
         let total = prior.checked_add(s.window).ok_or("opportunity overflow")?;
-        let decision = policy.choose(PublicView {
+        let mut history = Vec::new();
+        let mut items = Vec::new();
+        let mut consumed = 0usize;
+        let mut spent = 0u64;
+        for (i, key) in c.keys.iter().enumerate() {
+            let summary = self.state.history.get(key);
+            if h3 {
+                items.push(summary.map_or([0; 5], Summary::item));
+                if let Some(s) = summary {
+                    consumed = consumed
+                        .checked_add(s.count)
+                        .ok_or("history count overflow")?;
+                    spent = spent.checked_add(s.cost).ok_or("history cost overflow")?;
+                }
+            } else if let Some(s) = summary.filter(|s| s.grade != 0) {
+                // GraphGreedy reads only the latest answer/action timestamp and grade.
+                history.push(Observation {
+                    action: ActionId(i as u32),
+                    started: s.last,
+                    completed: s.last,
+                    cost: Cost::default(),
+                    answers: vec![Answer {
+                        knowledge: KnowledgeId(i as u32),
+                        recalled: match s.grade {
+                            2 => Some(false),
+                            3 => Some(true),
+                            _ => None,
+                        },
+                    }],
+                });
+            }
+        }
+        if full {
+            history.clear();
+            for r in &self.state.history.records {
+                if r.3 == 0 && !h3 {
+                    continue;
+                }
+                let key = &self.state.history.keys[r.0 as usize];
+                let Ok(i) = c.keys.binary_search(key) else {
+                    continue;
+                };
+                let i = i as u32;
+                history.push(Observation {
+                    action: ActionId(i),
+                    started: r.1 - r.2,
+                    completed: r.1,
+                    cost: Cost {
+                        retrieval_or_exposure: r.2,
+                        ..Cost::default()
+                    },
+                    answers: if r.3 == 0 {
+                        vec![]
+                    } else {
+                        vec![Answer {
+                            knowledge: KnowledgeId(i),
+                            recalled: match r.3 {
+                                2 => Some(false),
+                                3 => Some(true),
+                                _ => None,
+                            },
+                        }]
+                    },
+                });
+            }
+        }
+        let view = PublicView {
             repertoire: &c.graph,
             available: &available,
             history: &history,
@@ -1292,7 +1495,26 @@ impl Runtime {
             secondary_horizons: &[],
             action_deadlines: &[],
             initial_practiced: &[],
-        })?;
+        };
+        let decision = if h3 && !full {
+            let mut config = Config::new(Family::ItemGain);
+            config.time_unit_seconds = p.parameters.time_unit_seconds;
+            config.candidate_limit = p.parameters.candidate_limit;
+            config.beam = p.parameters.beam;
+            let family = if p.scheduler == Scheduler::H3Item {
+                TemporalFamily::Item
+            } else {
+                TemporalFamily::Graph
+            };
+            TemporalScheduler::new(family, config, None).choose_product(
+                view,
+                &items,
+                consumed,
+                u32::try_from(spent).map_err(|_| "cadence budget overflow")?,
+            )?
+        } else {
+            p.scheduler.policy_with(&p.parameters).choose(view)?
+        };
         match decision {
             Decision::Practice(id) => c
                 .keys

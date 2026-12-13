@@ -2,6 +2,7 @@
 //! wall-clock timestamps, active duration, or an arbitrary answer identity.
 use super::{
     chess::Assessment,
+    custody::Custody,
     session::{ActivityKind, Event, Progress, Revision, Runtime, StudyAction},
     store::Anchor,
 };
@@ -86,6 +87,7 @@ pub struct Service {
     runtime: Runtime,
     wall: u32,
     tick: Instant,
+    custody: Option<Custody>,
 }
 
 impl Service {
@@ -105,11 +107,33 @@ impl Service {
             runtime,
             wall: wall_now()?,
             tick: Instant::now(),
+            custody: None,
         })
     }
 
     pub fn open(path: &Path) -> Result<Self, String> {
         Self::attach(Runtime::open(path)?)
+    }
+
+    pub fn attach_custodied(runtime: Runtime, custody: Custody) -> Result<Self, String> {
+        let mut service = Self::attach(runtime)?;
+        service.custody = Some(custody);
+        service.acknowledge()?;
+        Ok(service)
+    }
+
+    fn acknowledge(&mut self) -> Result<(), String> {
+        if let Some(c) = &mut self.custody {
+            c.acknowledge(&mut self.runtime)?;
+        }
+        Ok(())
+    }
+
+    pub fn profile(&self) -> Option<&super::session::Profile> {
+        self.runtime.profile()
+    }
+    pub fn revision(&self) -> Option<Revision> {
+        self.runtime.revision()
     }
 
     fn active(&self, at: u32) -> Result<u32, String> {
@@ -126,6 +150,11 @@ impl Service {
     }
 
     pub fn dispatch(&mut self, id: &str, command: Command) -> Result<Reply, String> {
+        let result = self.dispatch_inner(id, command);
+        self.acknowledge()?;
+        result
+    }
+    fn dispatch_inner(&mut self, id: &str, command: Command) -> Result<Reply, String> {
         if id.starts_with("owner-") {
             return Err("reserved request namespace".into());
         }
@@ -203,7 +232,7 @@ impl Service {
             return Ok(Reply::Status {
                 progress: self.runtime.progress(),
                 prompt: self.runtime.prompt(),
-                due: self.runtime.due_reviews(now).len(),
+                due: self.runtime.due_count(now),
                 revision: self.runtime.revision_number(),
             });
         }
