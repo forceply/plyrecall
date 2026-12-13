@@ -11,6 +11,27 @@ pub struct PositionKey(String);
 pub struct ResponseKey {
     pub position: PositionKey,
     pub uci: String,
+    #[serde(default, skip_serializing_if = "Scope::is_shared")]
+    pub scope: Scope,
+}
+
+/// Knowledge credit is separate from the actual legal chess response.
+#[derive(Clone, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+pub enum Scope {
+    #[default]
+    Shared,
+    Family(String),
+    Occurrence {
+        family: String,
+        variation: String,
+        ply: u32,
+    },
+}
+
+impl Scope {
+    pub fn is_shared(&self) -> bool {
+        matches!(self, Self::Shared)
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -19,6 +40,8 @@ pub struct Question {
     pub fen: String,
     pub primary: String,
     pub alternatives: Vec<String>,
+    #[serde(default, skip_serializing_if = "Scope::is_shared")]
+    pub scope: Scope,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -91,6 +114,28 @@ fn resolve(b: &Board, input: &str) -> Result<Move, Assessment> {
     if input.len() > 32 || !input.is_ascii() {
         return Err(Assessment::Illegal);
     }
+    if matches!(input.len(), 4 | 5)
+        && input.as_bytes()[0].is_ascii_lowercase()
+        && matches!(input.as_bytes()[1], b'1'..=b'8')
+        && matches!(input.as_bytes()[2], b'a'..=b'h')
+        && matches!(input.as_bytes()[3], b'1'..=b'8')
+    {
+        let mut promotions = 0;
+        for m in b.legal_moves() {
+            let coordinate = uci(b, m);
+            if coordinate == input {
+                return Ok(m);
+            }
+            if coordinate.len() == 5 && &coordinate[..4] == input {
+                promotions += 1;
+            }
+        }
+        return Err(if promotions > 1 {
+            Assessment::Ambiguous
+        } else {
+            Assessment::Illegal
+        });
+    }
     let normalized = input.replace('0', "O");
     let text = stripped(&normalized);
     let mut exact = Vec::new();
@@ -151,6 +196,7 @@ impl Question {
             fen: b.to_fen(),
             primary,
             alternatives,
+            scope: Scope::Shared,
         })
     }
 
@@ -163,11 +209,14 @@ impl Question {
         Ok(ResponseKey {
             position: self.position()?,
             uci: self.primary.clone(),
+            scope: self.scope.clone(),
         })
     }
 
     pub fn validate(&self) -> Result<(), String> {
-        if Self::new(&self.fen, &self.primary, &self.alternatives)? != *self {
+        let mut canonical = Self::new(&self.fen, &self.primary, &self.alternatives)?;
+        canonical.scope = self.scope.clone();
+        if canonical != *self {
             return Err("noncanonical question".into());
         }
         Ok(())
@@ -183,6 +232,7 @@ impl Question {
         let response = ResponseKey {
             position: key(&b),
             uci: uci(&b, m),
+            scope: Scope::Shared,
         };
         Ok(if response.uci == self.primary {
             Assessment::Correct(response)

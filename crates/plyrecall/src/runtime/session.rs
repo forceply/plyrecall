@@ -1,7 +1,9 @@
 //! Deterministic event-driven study sessions. The journal is authoritative.
 use super::{
-    chess::{Assessment, Question, ResponseKey, describe_position},
+    chess::{Assessment, Question, ResponseKey, Scope, describe_position},
     ledger::{Commit, Ledger},
+    repertoire::Line,
+    store::{Anchor, Store},
 };
 use crate::{
     adaptive::{Config, Family},
@@ -29,8 +31,13 @@ pub enum Scheduler {
 
 impl Scheduler {
     pub fn policy(self) -> Box<dyn Policy> {
+        self.policy_with(&Parameters::default())
+    }
+    pub fn policy_with(self, parameters: &Parameters) -> Box<dyn Policy> {
         let mut config = Config::new(Family::ItemGain);
-        config.time_unit_seconds = 3600;
+        config.time_unit_seconds = parameters.time_unit_seconds;
+        config.candidate_limit = parameters.candidate_limit;
+        config.beam = parameters.beam;
         match self {
             Self::GraphOblivious => Box::new(GraphGreedy(false)),
             Self::GraphWeighted => Box::new(GraphGreedy(true)),
@@ -43,6 +50,8 @@ impl Scheduler {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Profile {
+    #[serde(default)]
+    pub parameters: Parameters,
     pub learner: String,
     pub repertoire: String,
     pub scheduler: Scheduler,
@@ -50,11 +59,54 @@ pub struct Profile {
     pub policy_version: String,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Parameters {
+    pub adapter_version: u32,
+    pub candidate_limit: usize,
+    pub beam: usize,
+    pub time_unit_seconds: u32,
+    pub correct_interval: u32,
+    pub incorrect_interval: u32,
+    pub exposure_interval: u32,
+}
+impl Default for Parameters {
+    fn default() -> Self {
+        Self {
+            adapter_version: 2,
+            candidate_limit: 1024,
+            beam: 4,
+            time_unit_seconds: 3600,
+            correct_interval: 86400,
+            incorrect_interval: 600,
+            exposure_interval: 60,
+        }
+    }
+}
+impl Parameters {
+    fn validate(&self) -> bool {
+        self.adapter_version == 2
+            && (1..=100_000).contains(&self.candidate_limit)
+            && (1..=64).contains(&self.beam)
+            && self.time_unit_seconds > 0
+            && self.correct_interval > 0
+            && self.incorrect_interval > 0
+            && self.exposure_interval > 0
+    }
+    fn due(&self, at: u32, recalled: Option<bool>) -> u32 {
+        at.saturating_add(match recalled {
+            Some(true) => self.correct_interval,
+            Some(false) => self.incorrect_interval,
+            None => self.exposure_interval,
+        })
+    }
+}
 impl Profile {
     pub fn new(learner: String, repertoire: String, scheduler: Scheduler) -> Self {
         let policy = scheduler.policy();
         let identity = policy.identity();
         Self {
+            parameters: Parameters::default(),
             learner,
             repertoire,
             scheduler,
@@ -63,19 +115,13 @@ impl Profile {
         }
     }
     fn validate(&self) -> Result<(), String> {
-        if matches!(self.scheduler, Scheduler::H3Item | Scheduler::H3Graph) {
-            return Err("H3 product opportunity adapter not supported yet".into());
-        }
         if self.learner.is_empty()
             || self.repertoire.is_empty()
             || self.learner.len() > 128
             || self.repertoire.len() > 128
-            || *self
-                != Self::new(
-                    self.learner.clone(),
-                    self.repertoire.clone(),
-                    self.scheduler,
-                )
+            || !self.parameters.validate()
+            || self.policy_id != self.scheduler.policy().identity().id
+            || self.policy_version != self.scheduler.policy().identity().version
         {
             return Err("invalid learner or unsupported policy identity/version".into());
         }
@@ -93,6 +139,8 @@ pub struct Variation {
     pub id: String,
     pub weight: u32,
     pub questions: Vec<Question>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub line: Option<Line>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -107,6 +155,7 @@ struct Catalog {
     keys: Vec<ResponseKey>,
     graph: Repertoire,
     weights: Vec<u32>,
+    variations: BTreeMap<(String, String), Variation>,
 }
 
 impl Catalog {
@@ -116,6 +165,7 @@ impl Catalog {
         let mut goal_keys = Vec::new();
         let mut weights = Vec::new();
         let mut count = 0usize;
+        let mut stored_variations = BTreeMap::new();
         if rev.variations.len() > 100_000 {
             return Err("variation limit".into());
         }
@@ -139,15 +189,30 @@ impl Catalog {
             if count > 100_000 {
                 return Err("occurrence limit".into());
             }
+            if let Some(line) = &v.line
+                && line.compile(&v.family, &v.id, v.weight)? != *v
+            {
+                return Err("line and required responses disagree".into());
+            }
+            stored_variations.insert((v.family.clone(), v.id.clone()), v.clone());
             let mut goal = Vec::new();
+            let mut goal_seen = BTreeSet::new();
             for q in &v.questions {
+                match &q.scope {
+                    Scope::Shared => {}
+                    Scope::Family(f) if f == &v.family => {}
+                    Scope::Occurrence {
+                        family, variation, ..
+                    } if family == &v.family && variation == &v.id => {}
+                    _ => return Err("knowledge scope does not match variation".into()),
+                }
                 let key = q.primary_key()?;
                 if let Some(previous) = distinct.insert(key.clone(), q.clone())
                     && previous.alternatives != q.alternatives
                 {
                     return Err("conflicting accepted alternatives for shared response".into());
                 }
-                if !goal.contains(&key) {
+                if goal_seen.insert(key.clone()) {
                     goal.push(key);
                 }
             }
@@ -216,6 +281,7 @@ impl Catalog {
                 goals,
             },
             weights,
+            variations: stored_variations,
         })
     }
 }
@@ -228,6 +294,24 @@ pub enum Event {
     },
     Edit {
         revision: Revision,
+    },
+    Migrate {
+        revision: Revision,
+        mappings: Vec<(ResponseKey, ResponseKey)>,
+    },
+    BeginVariation {
+        session: String,
+        family: String,
+        variation: String,
+        at: u32,
+        allocation: u32,
+        window: u32,
+    },
+    BeginWindow {
+        session: String,
+        at: u32,
+        allocation: u32,
+        window: u32,
     },
     Begin {
         session: String,
@@ -254,6 +338,11 @@ pub enum Event {
         at: u32,
         active: u32,
     },
+    Activity {
+        at: u32,
+        active: u32,
+        kind: ActivityKind,
+    },
     Skip {
         at: u32,
         active: u32,
@@ -269,21 +358,56 @@ pub enum Event {
     },
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ActivityKind {
+    Retrieval,
+    Navigation,
+    Entry,
+    Feedback,
+    Accessibility,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct StudyCosts {
+    pub retrieval: u32,
+    pub navigation: u32,
+    pub entry: u32,
+    pub feedback: u32,
+    pub accessibility: u32,
+}
+
+impl StudyCosts {
+    fn add(&mut self, kind: ActivityKind, duration: u32) {
+        // The overall session allocation and active total are checked first.
+        let target = match kind {
+            ActivityKind::Retrieval => &mut self.retrieval,
+            ActivityKind::Navigation => &mut self.navigation,
+            ActivityKind::Entry => &mut self.entry,
+            ActivityKind::Feedback => &mut self.feedback,
+            ActivityKind::Accessibility => &mut self.accessibility,
+        };
+        *target += duration;
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Prompt {
     pub fen: String,
     pub text: String,
+    pub opponent_moves: Vec<String>,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 struct Review {
     key: ResponseKey,
     at: u32,
     active: u32,
     recalled: Option<bool>,
+    observed: bool,
+    due: u32,
 }
 
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Serialize, Deserialize)]
 struct Session {
     id: String,
     start: u32,
@@ -293,15 +417,32 @@ struct Session {
     paused: bool,
     pending: Option<ResponseKey>,
     assisted: bool,
+    window: u32,
+    paused_at: Option<u32>,
+    paused_seconds: u32,
+    variation: Option<((String, String), usize)>,
+    variation_finished: bool,
+    costs: StudyCosts,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+impl Session {
+    fn opportunity(&self, now: u32) -> u32 {
+        now.saturating_sub(self.start)
+            .saturating_sub(self.paused_seconds)
+            .saturating_sub(self.paused_at.map_or(0, |p| now.saturating_sub(p)))
+            .min(self.window)
+    }
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Progress {
     pub session: String,
     pub active_seconds: u32,
     pub elapsed_seconds: u32,
     pub allocated_seconds: u32,
     pub paused: bool,
+    pub opportunity_seconds: u32,
+    pub costs: StudyCosts,
 }
 
 #[derive(Clone, Default)]
@@ -313,6 +454,7 @@ struct State {
     completed_sessions: BTreeSet<String>,
     reviews: Vec<Review>,
     last: u32,
+    prior_opportunity: u32,
 }
 
 impl State {
@@ -337,11 +479,74 @@ impl State {
                 self.catalog = Some(Arc::new(Catalog::build(revision)?));
                 self.revision = revision.number;
             }
+            Event::Migrate { revision, mappings } => {
+                if self.session.is_some() || self.revision.checked_add(1) != Some(revision.number) {
+                    return Err("migration requires ended session and next revision".into());
+                }
+                let old = self.catalog.as_ref().ok_or("no repertoire")?;
+                let new = Catalog::build(revision)?;
+                let mut mapping = BTreeMap::new();
+                for (from, to) in mappings {
+                    if from.position != to.position
+                        || from.uci != to.uci
+                        || old.keys.binary_search(from).is_err()
+                        || new.keys.binary_search(to).is_err()
+                        || new.keys.binary_search(from).is_ok()
+                        || mapping.insert(from, to).is_some()
+                    {
+                        return Err("ambiguous or unrelated migration".into());
+                    }
+                }
+                // Each original observation is transferred at most once.
+                for r in &mut self.reviews {
+                    if let Some(to) = mapping.get(&r.key) {
+                        r.key = (*to).clone();
+                    }
+                }
+                self.catalog = Some(Arc::new(new));
+                self.revision = revision.number;
+            }
             Event::Begin {
                 session,
                 at,
                 allocation,
+            }
+            | Event::BeginWindow {
+                session,
+                at,
+                allocation,
+                ..
+            }
+            | Event::BeginVariation {
+                session,
+                at,
+                allocation,
+                ..
             } => {
+                let window = match event {
+                    Event::BeginWindow { window, .. } | Event::BeginVariation { window, .. } => {
+                        *window
+                    }
+                    _ => *allocation,
+                };
+                let variation = match event {
+                    Event::BeginVariation {
+                        family, variation, ..
+                    } => {
+                        let key = (family.clone(), variation.clone());
+                        if self
+                            .catalog
+                            .as_ref()
+                            .and_then(|c| c.variations.get(&key))
+                            .and_then(|v| v.line.as_ref())
+                            .is_none()
+                        {
+                            return Err("validated full variation required".into());
+                        }
+                        Some((key, 0))
+                    }
+                    _ => None,
+                };
                 if self.profile.is_none()
                     || self.session.is_some()
                     || session.is_empty()
@@ -349,7 +554,8 @@ impl State {
                     || self.completed_sessions.contains(session)
                     || *at < self.last
                     || *allocation == 0
-                    || at.checked_add(*allocation).is_none()
+                    || window < *allocation
+                    || at.checked_add(window).is_none()
                 {
                     return Err("invalid session start".into());
                 }
@@ -362,6 +568,12 @@ impl State {
                     paused: false,
                     pending: None,
                     assisted: false,
+                    window,
+                    paused_at: None,
+                    paused_seconds: 0,
+                    variation,
+                    variation_finished: false,
+                    costs: StudyCosts::default(),
                 });
                 self.last = *at;
             }
@@ -371,6 +583,7 @@ impl State {
                     | Event::Answer { at, .. }
                     | Event::Hint { at, .. }
                     | Event::Reveal { at, .. }
+                    | Event::Activity { at, .. }
                     | Event::Skip { at, .. }
                     | Event::Pause { at }
                     | Event::Resume { at }
@@ -385,6 +598,7 @@ impl State {
                     Event::Answer { active, .. }
                     | Event::Hint { active, .. }
                     | Event::Reveal { active, .. }
+                    | Event::Activity { active, .. }
                     | Event::Skip { active, .. } => *active,
                     _ => 0,
                 };
@@ -395,13 +609,24 @@ impl State {
                     return Err("session paused".into());
                 }
                 let catalog = self.catalog.as_ref().ok_or("no repertoire")?;
+                let parameters = &self.profile.as_ref().ok_or("no profile")?.parameters;
                 match other {
                     Event::Prompt { key, .. } => {
                         if s.pending.is_some()
                             || s.active == s.allocation
+                            || s.opportunity(at) >= s.window
                             || catalog.keys.binary_search(key).is_err()
                         {
                             return Err("invalid prompt".into());
+                        }
+                        if let Some((path, cursor)) = &s.variation {
+                            let required = catalog.variations[path]
+                                .questions
+                                .get(*cursor)
+                                .ok_or("variation completed")?;
+                            if s.variation_finished || required.primary_key()? != *key {
+                                return Err("out of sequence variation prompt".into());
+                            }
                         }
                         s.pending = Some(key.clone());
                         s.assisted = false;
@@ -414,18 +639,18 @@ impl State {
                             .keys
                             .binary_search(key)
                             .map_err(|_| "unknown response")?;
-                        if input.len() > 32
-                            || catalog.questions[index].assess(input)? != *assessment
-                        {
+                        let question = if let Some((path, cursor)) = &s.variation {
+                            &catalog.variations[path].questions[*cursor]
+                        } else {
+                            &catalog.questions[index]
+                        };
+                        if input.len() > 32 || question.assess(input)? != *assessment {
                             return Err("invalid answer evidence".into());
                         }
                         match assessment {
                             Assessment::Correct(_)
                             | Assessment::AcceptedAlternative(_)
                             | Assessment::IncorrectLegal(_) => {
-                                if active == 0 {
-                                    return Err("zero-cost answer".into());
-                                }
                                 let recalled = if s.assisted {
                                     None
                                 } else {
@@ -441,6 +666,8 @@ impl State {
                                     at,
                                     active,
                                     recalled,
+                                    observed: true,
+                                    due: parameters.due(at, recalled),
                                 });
                                 if matches!(
                                     assessment,
@@ -448,16 +675,64 @@ impl State {
                                 ) {
                                     s.pending = None;
                                     s.assisted = false;
+                                    if let Some((path, cursor)) = &mut s.variation {
+                                        if let Assessment::AcceptedAlternative(actual) = assessment
+                                        {
+                                            let current = catalog.variations[path]
+                                                .line
+                                                .as_ref()
+                                                .expect("validated line");
+                                            let ply = current
+                                                .learner_ply(*cursor)
+                                                .expect("validated learner ply");
+                                            let target = catalog
+                                                .variations
+                                                .iter()
+                                                .filter(|((family, _), v)| {
+                                                    family == &path.0
+                                                        && v.line.as_ref().is_some_and(|l| {
+                                                            l.start_fen == current.start_fen
+                                                                && l.learner == current.learner
+                                                                && l.moves.get(..ply)
+                                                                    == current.moves.get(..ply)
+                                                                && l.moves.get(ply)
+                                                                    == Some(&actual.uci)
+                                                        })
+                                                })
+                                                .max_by(|(ka, va), (kb, vb)| {
+                                                    va.weight
+                                                        .cmp(&vb.weight)
+                                                        .then_with(|| kb.cmp(ka))
+                                                });
+                                            if let Some((new_path, _)) = target {
+                                                *path = new_path.clone();
+                                            } else {
+                                                s.variation_finished = true;
+                                            }
+                                        }
+                                        *cursor += 1;
+                                        s.variation_finished |=
+                                            *cursor >= catalog.variations[path].questions.len();
+                                    }
                                 } else {
                                     // Repetition after an incorrect attempt is not fresh recall.
                                     s.assisted = true;
                                 }
                             }
-                            Assessment::Illegal | Assessment::Ambiguous => {}
+                            Assessment::Illegal | Assessment::Ambiguous => {
+                                self.reviews.push(Review {
+                                    key: key.clone(),
+                                    at,
+                                    active,
+                                    recalled: None,
+                                    observed: false,
+                                    due: 0,
+                                });
+                            }
                         }
                     }
                     Event::Hint { key, .. } | Event::Reveal { key, .. } => {
-                        if s.pending.as_ref() != Some(key) || active == 0 {
+                        if s.pending.as_ref() != Some(key) {
                             return Err("invalid exposure".into());
                         }
                         s.assisted = true;
@@ -466,24 +741,60 @@ impl State {
                             at,
                             active,
                             recalled: None,
+                            observed: true,
+                            due: parameters.due(at, None),
                         });
                     }
-                    Event::Skip { .. } => {
-                        if s.pending.take().is_none() {
-                            return Err("no prompt to skip".into());
+                    Event::Activity { .. } => {
+                        if let Some(key) = &s.pending {
+                            self.reviews.push(Review {
+                                key: key.clone(),
+                                at,
+                                active,
+                                recalled: None,
+                                observed: false,
+                                due: 0,
+                            });
                         }
+                    }
+                    Event::Skip { .. } => {
+                        let key = s.pending.take().ok_or("no prompt to skip")?;
+                        self.reviews.push(Review {
+                            key,
+                            at,
+                            active,
+                            recalled: None,
+                            observed: false,
+                            due: 0,
+                        });
                         s.assisted = false;
+                        if s.variation.is_some() {
+                            s.variation_finished = true;
+                        }
                     }
                     Event::Pause { .. } => {
                         s.paused = true;
+                        s.paused_at = Some(at);
                     }
                     Event::Resume { .. } => {
                         if !s.paused {
                             return Err("session not paused".into());
                         }
+                        let pause = s.paused_at.ok_or("missing pause")?;
+                        let total = s
+                            .paused_seconds
+                            .checked_add(at - pause)
+                            .ok_or("pause overflow")?;
+                        s.paused_seconds = total;
+                        s.paused_at = None;
                         s.paused = false;
                     }
                     Event::End { .. } => {
+                        let elapsed = s.opportunity(at);
+                        self.prior_opportunity = self
+                            .prior_opportunity
+                            .checked_add(elapsed)
+                            .ok_or("opportunity overflow")?;
                         self.completed_sessions.insert(s.id.clone());
                         self.session = None;
                         self.last = at;
@@ -491,6 +802,12 @@ impl State {
                     }
                     _ => unreachable!(),
                 }
+                let kind = match other {
+                    Event::Activity { kind, .. } => *kind,
+                    Event::Skip { .. } => ActivityKind::Navigation,
+                    _ => ActivityKind::Retrieval,
+                };
+                s.costs.add(kind, active);
                 s.active += active;
                 s.last = at;
                 self.last = at;
@@ -507,15 +824,29 @@ pub enum NextAction {
     Stop,
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum StudyAction {
     Prompt(Prompt),
     Wait(u32),
     Stop,
 }
 
+#[derive(Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Projection {
+    version: u32,
+    profile: Profile,
+    revision: Revision,
+    session: Option<Session>,
+    completed_sessions: BTreeSet<String>,
+    reviews: Vec<Review>,
+    last: u32,
+    prior_opportunity: u32,
+}
+
 pub struct Runtime {
-    ledger: Ledger<Event>,
+    ledger: Store<Event>,
+    poisoned: bool,
     state: State,
 }
 
@@ -524,48 +855,125 @@ impl Runtime {
         let event = Event::Create { profile, revision };
         let mut state = State::default();
         state.apply(&event)?;
-        let mut ledger = Ledger::create(path).map_err(|e| e.to_string())?;
-        ledger.append("create", event).map_err(|e| e.to_string())?;
-        Ok(Self { ledger, state })
+        let mut ledger = Store::create(path)?;
+        ledger.append("create", &event)?;
+        Ok(Self {
+            ledger,
+            state,
+            poisoned: false,
+        })
     }
 
     pub fn open(path: &Path) -> Result<Self, String> {
-        let ledger = Ledger::open(path).map_err(|e| e.to_string())?;
+        let ledger = Store::open(path)?;
         let mut state = State::default();
-        for event in ledger.events() {
+        ledger.replay(0, "", |event| state.apply(&event))?;
+        if state.profile.is_none() {
+            return Err("missing profile".into());
+        }
+        Ok(Self {
+            ledger,
+            state,
+            poisoned: false,
+        })
+    }
+
+    /// Explicit v1 -> v2 migration, never overwriting original evidence.
+    pub fn migrate_v1(source: &Path, destination: &Path) -> Result<Self, String> {
+        let old = Ledger::<Event>::open(source).map_err(|e| e.to_string())?;
+        let mut state = State::default();
+        for event in old.events() {
             state.apply(event)?;
         }
         if state.profile.is_none() {
             return Err("missing profile".into());
         }
-        Ok(Self { ledger, state })
+        let mut ledger = Store::create(destination)?;
+        ledger.import(&old.records())?;
+        Ok(Self {
+            ledger,
+            state,
+            poisoned: false,
+        })
     }
 
-    /// Recover a torn tail into a new file, then validate all study transitions.
-    /// The caller must explicitly choose the recovered file as the new store.
-    pub fn recover_torn_tail(source: &Path, destination: &Path) -> Result<Self, String> {
-        Ledger::<Event>::recover_torn_tail(source, destination).map_err(|e| e.to_string())?;
-        Self::open(destination)
+    pub fn checkpoint(&mut self) -> Result<Anchor, String> {
+        if self.poisoned {
+            return Err("runtime poisoned; reopen".into());
+        }
+        let c = self.state.catalog.as_ref().ok_or("no repertoire")?;
+        let p = Projection {
+            version: 2,
+            profile: self.state.profile.clone().ok_or("no profile")?,
+            revision: Revision {
+                number: self.state.revision,
+                variations: c.variations.values().cloned().collect(),
+            },
+            session: self.state.session.clone(),
+            completed_sessions: self.state.completed_sessions.clone(),
+            reviews: self.state.reviews.clone(),
+            last: self.state.last,
+            prior_opportunity: self.state.prior_opportunity,
+        };
+        self.ledger
+            .checkpoint(&serde_json::to_vec(&p).map_err(|e| e.to_string())?)
     }
 
-    pub fn events(&self) -> &[Event] {
-        self.ledger.events()
+    pub fn open_anchored(path: &Path, anchor: &Anchor) -> Result<Self, String> {
+        let ledger = Store::open(path)?;
+        let p: Projection = serde_json::from_slice(&ledger.anchored_projection(anchor)?)
+            .map_err(|e| e.to_string())?;
+        if p.version != 2 {
+            return Err("unknown projection schema".into());
+        }
+        p.profile.validate()?;
+        let catalog = Arc::new(Catalog::build(&p.revision)?);
+        let mut state = State {
+            profile: Some(p.profile),
+            revision: p.revision.number,
+            catalog: Some(catalog),
+            session: p.session,
+            completed_sessions: p.completed_sessions,
+            reviews: p.reviews,
+            last: p.last,
+            prior_opportunity: p.prior_opportunity,
+        };
+        ledger.replay(anchor.count, &anchor.digest, |event| state.apply(&event))?;
+        Ok(Self {
+            ledger,
+            state,
+            poisoned: false,
+        })
+    }
+
+    /// Full event audit/export. Not used on the warm action path.
+    pub fn events(&self) -> Result<Vec<Event>, String> {
+        let mut events = Vec::new();
+        self.ledger.replay(0, "", |event| {
+            events.push(event);
+            Ok(())
+        })?;
+        Ok(events)
     }
 
     /// Commit only after validation. Never publish a new projection on an I/O failure.
     pub fn commit(&mut self, id: &str, event: Event) -> Result<Commit, String> {
-        if let Some(seq) = self
-            .ledger
-            .duplicate(id, &event)
-            .map_err(|e| e.to_string())?
-        {
+        if self.poisoned {
+            return Err("runtime poisoned; reopen".into());
+        }
+        if let Some(seq) = self.ledger.duplicate(id, &event)? {
             return Ok(Commit::Duplicate(seq));
         }
-        let mut next = self.state.clone();
-        next.apply(&event)?;
-        let receipt = self.ledger.append(id, event).map_err(|e| e.to_string())?;
-        self.state = next;
-        Ok(receipt)
+        self.state.apply(&event)?;
+        match self.ledger.append(id, &event) {
+            Ok(receipt) => Ok(receipt),
+            Err(error) => {
+                // No state is visible after a failed durable transition.
+                self.poisoned = true;
+                self.state = State::default();
+                Err(error)
+            }
+        }
     }
 
     /// Submit an actual answer. A duplicate request can be recovered after the
@@ -577,13 +985,13 @@ impl Runtime {
         at: u32,
         active: u32,
     ) -> Result<(Commit, Assessment), String> {
-        if let Some(previous) = self.ledger.event_by_id(id) {
+        if let Some((_, previous)) = self.ledger.event_by_id(id)? {
             if let Event::Answer {
                 input: old,
                 assessment,
                 at: old_at,
                 active: old_active,
-            } = previous
+            } = &previous
                 && old == input
                 && *old_at == at
                 && *old_active == active
@@ -598,7 +1006,12 @@ impl Runtime {
         let key = s.pending.as_ref().ok_or("no prompt")?;
         let c = self.state.catalog.as_ref().ok_or("no repertoire")?;
         let i = c.keys.binary_search(key).map_err(|_| "unknown response")?;
-        let assessment = c.questions[i].assess(input)?;
+        let q = if let Some((path, cursor)) = &s.variation {
+            &c.variations[path].questions[*cursor]
+        } else {
+            &c.questions[i]
+        };
+        let assessment = q.assess(input)?;
         let receipt = self.commit(
             id,
             Event::Answer {
@@ -630,9 +1043,9 @@ impl Runtime {
         active: u32,
         hint: bool,
     ) -> Result<ResponseKey, String> {
-        let key = match self.ledger.event_by_id(id) {
-            Some(Event::Hint { key, .. }) if hint => key.clone(),
-            Some(Event::Reveal { key, .. }) if !hint => key.clone(),
+        let key = match self.ledger.event_by_id(id)? {
+            Some((_, Event::Hint { key, .. })) if hint => key,
+            Some((_, Event::Reveal { key, .. })) if !hint => key,
             Some(_) => return Err("conflicting idempotency key".into()),
             None => self
                 .state
@@ -666,25 +1079,40 @@ impl Runtime {
             elapsed_seconds: s.last - s.start,
             allocated_seconds: s.allocation,
             paused: s.paused,
+            opportunity_seconds: s.opportunity(s.last),
+            costs: s.costs.clone(),
         })
     }
 
     pub fn review_counts(&self, key: &ResponseKey) -> (usize, usize, usize) {
-        self.state.reviews.iter().filter(|r| &r.key == key).fold(
-            (0, 0, 0),
-            |(correct, incorrect, assisted), r| match r.recalled {
-                Some(true) => (correct + 1, incorrect, assisted),
-                Some(false) => (correct, incorrect + 1, assisted),
-                None => (correct, incorrect, assisted + 1),
-            },
-        )
+        self.state
+            .reviews
+            .iter()
+            .filter(|r| &r.key == key && r.observed)
+            .fold((0, 0, 0), |(correct, incorrect, assisted), r| {
+                match r.recalled {
+                    Some(true) => (correct + 1, incorrect, assisted),
+                    Some(false) => (correct, incorrect + 1, assisted),
+                    None => (correct, incorrect, assisted + 1),
+                }
+            })
     }
 
     pub fn prompt(&self) -> Option<Prompt> {
         let key = self.state.session.as_ref()?.pending.as_ref()?;
         let c = self.state.catalog.as_ref()?;
-        let q = &c.questions[c.keys.binary_search(key).ok()?];
+        let session = self.state.session.as_ref()?;
+        let (q, opponent_moves) = if let Some((path, cursor)) = &session.variation {
+            let v = c.variations.get(path)?;
+            (
+                v.questions.get(*cursor)?,
+                v.line.as_ref()?.opponent_before(*cursor).ok()?,
+            )
+        } else {
+            (&c.questions[c.keys.binary_search(key).ok()?], vec![])
+        };
         Some(Prompt {
+            opponent_moves,
             fen: q.fen.clone(),
             text: format!(
                 "{} Enter a repertoire move in SAN or UCI.",
@@ -697,12 +1125,13 @@ impl Runtime {
     /// answer. If the request was already committed, return the current prompt
     /// only when it still belongs to that request; otherwise report stale.
     pub fn next_prompt(&mut self, id: &str, now: u32) -> Result<StudyAction, String> {
-        if let Some(previous) = self.ledger.event_by_id(id) {
-            let Event::Prompt { key, at } = previous else {
+        if let Some((seq, previous)) = self.ledger.event_by_id(id)? {
+            let Event::Prompt { key, at } = &previous else {
                 return Err("conflicting idempotency key".into());
             };
             let current = self.state.session.as_ref().and_then(|s| s.pending.as_ref());
-            if *at != now || current != Some(key) || self.ledger.events().last() != Some(previous) {
+            if *at != now || current != Some(key) || seq.checked_add(1) != Some(self.ledger.count())
+            {
                 return Err("stale prompt request; query current session".into());
             }
             return self
@@ -722,32 +1151,72 @@ impl Runtime {
         }
     }
 
+    pub fn due_reviews(&self, now: u32) -> Vec<(ResponseKey, u32)> {
+        let Some(c) = &self.state.catalog else {
+            return vec![];
+        };
+        let latest: BTreeMap<_, _> = self
+            .state
+            .reviews
+            .iter()
+            .filter(|r| r.observed)
+            .map(|r| (&r.key, r.due))
+            .collect();
+        c.keys
+            .iter()
+            .filter_map(|k| {
+                let due = latest.get(k).copied().unwrap_or(0);
+                (due <= now).then(|| (k.clone(), due))
+            })
+            .collect()
+    }
+
+    pub fn receipt(&self, id: &str) -> Result<Option<(u64, Event)>, String> {
+        self.ledger.event_by_id(id)
+    }
+    pub fn event_count(&self) -> u64 {
+        self.ledger.count()
+    }
+
+    pub fn last_time(&self) -> u32 {
+        self.state.last
+    }
+    pub fn revision_number(&self) -> u64 {
+        self.state.revision
+    }
+
     /// Pure policy query, using stable-history migration by exact primary response.
-    /// This is bounded position-prompt practice; full path actions are not yet exposed.
+    /// Automatic scheduling selects position prompts. Explicit variation sessions
+    /// follow the validated selected path without inventing opponent responses.
     pub fn recommend(&self, now: u32) -> Result<NextAction, String> {
         let s = self.state.session.as_ref().ok_or("no session")?;
         if s.paused || s.pending.is_some() || now < s.last {
             return Err("session unavailable".into());
         }
-        if s.active == s.allocation {
+        if s.active == s.allocation || s.opportunity(now) >= s.window || s.variation_finished {
             return Ok(NextAction::Stop);
         }
         let c = self.state.catalog.as_ref().ok_or("no repertoire")?;
         let p = self.state.profile.as_ref().ok_or("no profile")?;
-        // Cadence H3 needs the complete allocated opportunity history, including
-        // waits/interruptions. Fail closed until the product adapter is qualified.
-        if matches!(p.scheduler, Scheduler::H3Item | Scheduler::H3Graph) {
-            return Err("H3 product opportunity adapter not supported yet".into());
+        if let Some((path, cursor)) = &s.variation {
+            return match c.variations[path].questions.get(*cursor) {
+                Some(q) => Ok(NextAction::Practice(q.primary_key()?)),
+                None => Ok(NextAction::Stop),
+            };
         }
-        let mut policy = p.scheduler.policy();
+        let mut policy = p.scheduler.policy_with(&p.parameters);
         if !policy.capabilities().supports(Capabilities::ALL) {
             return Err("unsupported capabilities".into());
         }
+        let h3 = matches!(p.scheduler, Scheduler::H3Item | Scheduler::H3Graph);
         let history: Vec<_> = self
             .state
             .reviews
             .iter()
             .filter_map(|r| {
+                if !r.observed && !h3 {
+                    return None;
+                }
                 let i = c.keys.binary_search(&r.key).ok()? as u32;
                 Some(Observation {
                     action: ActionId(i),
@@ -757,16 +1226,55 @@ impl Runtime {
                         retrieval_or_exposure: r.active,
                         ..Cost::default()
                     },
-                    answers: vec![Answer {
-                        knowledge: KnowledgeId(i),
-                        recalled: r.recalled,
-                    }],
+                    answers: if r.observed {
+                        vec![Answer {
+                            knowledge: KnowledgeId(i),
+                            recalled: r.recalled,
+                        }]
+                    } else {
+                        vec![]
+                    },
                 })
             })
             .collect();
-        let available: Vec<_> = (0..c.keys.len()).map(|i| ActionId(i as u32)).collect();
+        let latest: BTreeMap<_, _> = self
+            .state
+            .reviews
+            .iter()
+            .filter(|r| r.observed)
+            .map(|r| (&r.key, r.due))
+            .collect();
+        let available: Vec<_> = c
+            .keys
+            .iter()
+            .enumerate()
+            .filter(|(_, k)| latest.get(k).is_none_or(|due| *due <= now))
+            .map(|(i, _)| ActionId(i as u32))
+            .collect();
         let remaining = s.allocation - s.active;
-        let end = now.checked_add(remaining).ok_or("clock range")?;
+        let session_remaining = s.window - s.opportunity(now);
+        if available.is_empty() {
+            let earliest = c
+                .keys
+                .iter()
+                .filter_map(|k| latest.get(k))
+                .min()
+                .copied()
+                .unwrap_or(now);
+            return Ok(if earliest > now && earliest - now <= session_remaining {
+                NextAction::Wait(earliest - now)
+            } else {
+                NextAction::Stop
+            });
+        }
+        let end = now.checked_add(session_remaining).ok_or("clock range")?;
+        // Prior retained observations are replayed as public history. The
+        // current opportunity window is explicit; past idle gaps are not study.
+        let prior = if h3 { self.state.prior_opportunity } else { 0 };
+        let elapsed = prior
+            .checked_add(s.opportunity(now))
+            .ok_or("opportunity overflow")?;
+        let total = prior.checked_add(s.window).ok_or("opportunity overflow")?;
         let decision = policy.choose(PublicView {
             repertoire: &c.graph,
             available: &available,
@@ -774,10 +1282,10 @@ impl Runtime {
             now,
             remaining_budget: remaining,
             horizon: end,
-            session_remaining: remaining,
+            session_remaining,
             study_window_end: end,
-            opportunity_elapsed: s.active,
-            opportunity_total: s.allocation,
+            opportunity_elapsed: elapsed,
+            opportunity_total: total,
             forecast_horizon: end,
             study_interruptions: &[],
             public_goal_weights: &c.weights,
@@ -792,7 +1300,7 @@ impl Runtime {
                 .cloned()
                 .map(NextAction::Practice)
                 .ok_or("policy returned unavailable action".into()),
-            Decision::Wait(seconds) if seconds > 0 && seconds <= remaining => {
+            Decision::Wait(seconds) if seconds > 0 && seconds <= session_remaining => {
                 Ok(NextAction::Wait(seconds))
             }
             Decision::Wait(_) => Err("invalid wait".into()),

@@ -119,6 +119,7 @@ fn revision(number: u64, primary: &str, alternatives: &[&str]) -> Revision {
             family: "opening".into(),
             id: "main".into(),
             weight: 1,
+            line: None,
             questions: vec![Question::new(START, primary, &texts(alternatives)).unwrap()],
         }],
     }
@@ -196,12 +197,47 @@ fn persistent_retrieval_retry_resume_edit_and_idempotence() {
 }
 
 #[test]
-fn unsupported_h3_product_rejected_without_creating_file() {
-    let temp = Temp::new();
-    let path = temp.0.join("unsupported");
-    let p = Profile::new("l".into(), "r".into(), Scheduler::H3Graph);
-    assert!(Runtime::create(&path, p, revision(1, "e4", &[])).is_err());
-    assert!(!path.exists());
+fn h3_portfolio_restores_across_sessions() {
+    for scheduler in [Scheduler::H3Item, Scheduler::H3Graph] {
+        let temp = Temp::new();
+        let path = temp.0.join("study");
+        let p = Profile::new("l".into(), "r".into(), scheduler);
+        let mut r = Runtime::create(&path, p, revision(1, "e4", &[])).unwrap();
+        r.commit(
+            "begin",
+            Event::BeginWindow {
+                session: "s1".into(),
+                at: 10,
+                allocation: 30,
+                window: 60,
+            },
+        )
+        .unwrap();
+        assert!(matches!(
+            r.next_prompt("p", 10).unwrap(),
+            StudyAction::Prompt(_)
+        ));
+        r.submit("answer", "e4", 12, 2).unwrap();
+        r.commit("end", Event::End { at: 15 }).unwrap();
+        drop(r);
+        let mut r = Runtime::open(&path).unwrap();
+        assert!(r.due_reviews(86411).is_empty());
+        assert_eq!(r.due_reviews(86412).len(), 1);
+        r.commit(
+            "begin2",
+            Event::BeginWindow {
+                session: "s2".into(),
+                at: 86412,
+                allocation: 30,
+                window: 60,
+            },
+        )
+        .unwrap();
+        let decision = r.recommend(86412).unwrap();
+        drop(r);
+        let r = Runtime::open(&path).unwrap();
+        assert_eq!(r.recommend(86412).unwrap(), decision);
+    }
 }
 
 #[test]
@@ -242,4 +278,316 @@ fn nonvisual_prompt_and_exposure_receipt() {
     drop(r);
     let r = Runtime::open(&path).unwrap();
     assert_eq!(r.review_counts(&key), (0, 0, 2));
+}
+
+#[test]
+fn full_line_scope_migration_and_anchored_suffix() {
+    use plyrecall::runtime::repertoire::{CreditScope, Line, Side};
+    use std::collections::BTreeMap;
+    let line = Line {
+        start_fen: START.into(),
+        moves: texts(&["e4", "e5", "Nf3", "Nc6", "Bb5"]),
+        learner: Side::White,
+        scope: CreditScope::Shared,
+        alternatives: BTreeMap::new(),
+    };
+    let v = line.compile("open", "main", 1).unwrap();
+    let key = v.questions[0].primary_key().unwrap();
+    let rev = Revision {
+        number: 1,
+        variations: vec![v],
+    };
+    let temp = Temp::new();
+    let path = temp.0.join("study");
+    let p = Profile::new("l".into(), "r".into(), Scheduler::GraphWeighted);
+    let mut r = Runtime::create(&path, p, rev).unwrap();
+    r.commit(
+        "begin",
+        Event::BeginVariation {
+            session: "s".into(),
+            family: "open".into(),
+            variation: "main".into(),
+            at: 10,
+            allocation: 60,
+            window: 120,
+        },
+    )
+    .unwrap();
+    let StudyAction::Prompt(p) = r.next_prompt("p1", 10).unwrap() else {
+        panic!("prompt")
+    };
+    assert!(p.opponent_moves.is_empty());
+    r.submit("a1", "e4", 12, 2).unwrap();
+    let anchor = r.checkpoint().unwrap();
+    let StudyAction::Prompt(p) = r.next_prompt("p2", 13).unwrap() else {
+        panic!("prompt")
+    };
+    assert_eq!(p.opponent_moves, texts(&["e7e5"]));
+    r.submit("a2", "Nf3", 15, 2).unwrap();
+    let StudyAction::Prompt(p) = r.next_prompt("p3", 16).unwrap() else {
+        panic!("prompt")
+    };
+    assert_eq!(p.opponent_moves, texts(&["b8c6"]));
+    r.submit("a3", "Bb5", 18, 2).unwrap();
+    assert_eq!(r.recommend(19).unwrap(), NextAction::Stop);
+    r.commit("end", Event::End { at: 20 }).unwrap();
+    drop(r);
+    let mut r = Runtime::open_anchored(&path, &anchor).unwrap();
+    assert!(r.progress().is_none());
+    assert_eq!(r.review_counts(&key), (1, 0, 0));
+    let scoped = Line {
+        scope: CreditScope::Family,
+        ..line
+    };
+    let va = scoped.compile("open", "main", 1).unwrap();
+    let vb = scoped.compile("other", "other", 1).unwrap();
+    let new = va.questions[0].primary_key().unwrap();
+    let other = vb.questions[0].primary_key().unwrap();
+    let rev = Revision {
+        number: 2,
+        variations: vec![va, vb],
+    };
+    assert!(
+        r.commit(
+            "ambiguous",
+            Event::Migrate {
+                revision: rev.clone(),
+                mappings: vec![(key.clone(), new.clone()), (key.clone(), other.clone())]
+            }
+        )
+        .is_err()
+    );
+    r.commit(
+        "split",
+        Event::Migrate {
+            revision: rev,
+            mappings: vec![(key, new.clone())],
+        },
+    )
+    .unwrap();
+    assert_eq!(r.review_counts(&new), (1, 0, 0));
+    assert_eq!(r.review_counts(&other), (0, 0, 0));
+    drop(r);
+    let r = Runtime::open(&path).unwrap();
+    assert_eq!(r.review_counts(&new), (1, 0, 0));
+}
+
+#[test]
+fn v1_migration_and_trusted_checkpoint_tamper() {
+    let temp = Temp::new();
+    let old_path = temp.0.join("old");
+    let path = temp.0.join("new");
+    let rev = revision(1, "e4", &[]);
+    let p = Profile::new("l".into(), "r".into(), Scheduler::GraphOblivious);
+    {
+        let mut old = Ledger::create(&old_path).unwrap();
+        old.append(
+            "create",
+            Event::Create {
+                profile: p,
+                revision: rev,
+            },
+        )
+        .unwrap();
+        old.append(
+            "begin",
+            Event::Begin {
+                session: "s".into(),
+                at: 10,
+                allocation: 30,
+            },
+        )
+        .unwrap();
+    }
+    let original = fs::read(&old_path).unwrap();
+    let mut r = Runtime::migrate_v1(&old_path, &path).unwrap();
+    r.next_prompt("prompt", 10).unwrap();
+    r.submit("a", "e4", 12, 2).unwrap();
+    let anchor = r.checkpoint().unwrap();
+    drop(r);
+    assert_eq!(fs::read(&old_path).unwrap(), original);
+    {
+        let conn = rusqlite::Connection::open(&path).unwrap();
+        conn.execute(
+            "UPDATE checkpoints SET projection=x'00' WHERE count=?1",
+            [anchor.count],
+        )
+        .unwrap();
+    }
+    assert!(Runtime::open_anchored(&path, &anchor).is_err());
+    assert!(Runtime::open(&path).is_ok()); // full audit can ignore a damaged derived snapshot
+    {
+        let conn = rusqlite::Connection::open(&path).unwrap();
+        conn.execute("UPDATE events SET payload='{}' WHERE seq=0", [])
+            .unwrap();
+    }
+    assert!(Runtime::open(&path).is_err());
+}
+
+#[test]
+fn crash_child() {
+    let Ok(path) = std::env::var("PLYRECALL_CRASH_FIXTURE") else {
+        return;
+    };
+    let path = PathBuf::from(path);
+    if std::env::var("PLYRECALL_CRASH_MODE").unwrap() == "before" {
+        let conn = rusqlite::Connection::open(&path).unwrap();
+        conn.execute_batch(
+            "BEGIN IMMEDIATE; INSERT INTO events VALUES(999,'uncommitted','x','x','x');",
+        )
+        .unwrap();
+        std::process::exit(71); // no destructors, uncommitted transaction
+    }
+    let mut r = Runtime::open(&path).unwrap();
+    r.submit("durable", "e4", 12, 2).unwrap();
+    std::process::exit(72); // no destructors, committed transaction
+}
+
+#[test]
+fn abrupt_process_exit_before_and_after_commit() {
+    let temp = Temp::new();
+    let path = temp.0.join("crash");
+    let rev = revision(1, "e4", &[]);
+    let key = rev.variations[0].questions[0].primary_key().unwrap();
+    let mut r = Runtime::create(
+        &path,
+        Profile::new("l".into(), "r".into(), Scheduler::GraphOblivious),
+        rev,
+    )
+    .unwrap();
+    r.commit(
+        "begin",
+        Event::Begin {
+            session: "s".into(),
+            at: 10,
+            allocation: 60,
+        },
+    )
+    .unwrap();
+    r.next_prompt("prompt", 10).unwrap();
+    drop(r);
+    for (mode, code) in [("before", 71), ("after", 72)] {
+        let status = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", "crash_child", "--nocapture"])
+            .env("PLYRECALL_CRASH_FIXTURE", &path)
+            .env("PLYRECALL_CRASH_MODE", mode)
+            .status()
+            .unwrap();
+        assert_eq!(status.code(), Some(code));
+        let mut r = Runtime::open(&path).unwrap();
+        if mode == "before" {
+            assert_eq!(r.review_counts(&key), (0, 0, 0));
+            assert!(r.prompt().is_some());
+        } else {
+            assert_eq!(r.review_counts(&key), (1, 0, 0));
+            assert!(matches!(
+                r.submit("durable", "e4", 12, 2).unwrap().0,
+                Commit::Duplicate(_)
+            ));
+        }
+    }
+}
+
+#[test]
+fn service_clock_and_restart() {
+    use plyrecall::runtime::service::{Command, Reply, Service, checked_clock};
+    assert_eq!(checked_clock(100, 103, 3).unwrap(), 3);
+    assert!(checked_clock(100, 90, 3).is_err());
+    assert!(checked_clock(100, 130, 3).is_err());
+    let temp = Temp::new();
+    let path = temp.0.join("service");
+    let r = Runtime::create(
+        &path,
+        Profile::new("l".into(), "r".into(), Scheduler::H3Item),
+        revision(1, "e4", &[]),
+    )
+    .unwrap();
+    let mut service = Service::attach(r).unwrap();
+    service
+        .dispatch(
+            "begin",
+            Command::Begin {
+                session: "s".into(),
+                allocation: 30,
+                window: 60,
+            },
+        )
+        .unwrap();
+    assert!(matches!(
+        service.dispatch("prompt", Command::Next).unwrap(),
+        Reply::Study(StudyAction::Prompt(_))
+    ));
+    drop(service);
+    let mut service = Service::open(&path).unwrap();
+    let Reply::Status {
+        progress: Some(p),
+        prompt: Some(_),
+        ..
+    } = service.dispatch("status", Command::Status).unwrap()
+    else {
+        panic!("status")
+    };
+    assert!(p.paused);
+    service.dispatch("resume", Command::Resume).unwrap();
+    let answer = Command::Answer { input: "e4".into() };
+    let reply = service.dispatch("a", answer.clone()).unwrap();
+    assert_eq!(service.dispatch("a", answer).unwrap(), reply);
+    assert!(matches!(reply, Reply::Answer(Assessment::Correct(_))));
+}
+
+#[test]
+fn explicit_alternative_follows_real_existing_branch() {
+    use plyrecall::runtime::repertoire::{CreditScope, Line, Side};
+    use std::collections::BTreeMap;
+    let main = Line {
+        start_fen: START.into(),
+        moves: texts(&["e4", "e5", "Nf3"]),
+        learner: Side::White,
+        scope: CreditScope::Shared,
+        alternatives: BTreeMap::from([(0, texts(&["d4"]))]),
+    };
+    let alt = Line {
+        moves: texts(&["d4", "d5", "c4"]),
+        alternatives: BTreeMap::new(),
+        ..main.clone()
+    };
+    let v1 = main.compile("open", "a", 1).unwrap();
+    let key = v1.questions[0].primary_key().unwrap();
+    let v2 = alt.compile("open", "b", 2).unwrap();
+    let temp = Temp::new();
+    let mut r = Runtime::create(
+        &temp.0.join("branch"),
+        Profile::new("l".into(), "r".into(), Scheduler::GraphOblivious),
+        Revision {
+            number: 1,
+            variations: vec![v1, v2],
+        },
+    )
+    .unwrap();
+    r.commit(
+        "begin",
+        Event::BeginVariation {
+            session: "s".into(),
+            family: "open".into(),
+            variation: "a".into(),
+            at: 10,
+            allocation: 60,
+            window: 60,
+        },
+    )
+    .unwrap();
+    r.next_prompt("p", 10).unwrap();
+    assert!(matches!(
+        r.submit("a", "d4", 12, 2).unwrap().1,
+        Assessment::AcceptedAlternative(_)
+    ));
+    assert_eq!(r.review_counts(&key), (0, 0, 1));
+    let StudyAction::Prompt(p) = r.next_prompt("p2", 13).unwrap() else {
+        panic!("branch prompt")
+    };
+    assert_eq!(p.opponent_moves, texts(&["d7d5"]));
+    assert!(matches!(
+        r.submit("a2", "c4", 15, 2).unwrap().1,
+        Assessment::Correct(_)
+    ));
 }

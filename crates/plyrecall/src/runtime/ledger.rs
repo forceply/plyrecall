@@ -226,6 +226,19 @@ impl<E: Serialize + DeserializeOwned> Ledger<E> {
         &self.events
     }
 
+    pub fn records(&self) -> Vec<(&str, &E)> {
+        let mut records: Vec<_> = self
+            .ids
+            .iter()
+            .map(|(id, (seq, _))| (*seq, id.as_str(), &self.events[*seq as usize]))
+            .collect();
+        records.sort_unstable_by_key(|r| r.0);
+        records
+            .into_iter()
+            .map(|(_, id, event)| (id, event))
+            .collect()
+    }
+
     pub fn event_by_id(&self, id: &str) -> Option<&E> {
         self.ids
             .get(id)
