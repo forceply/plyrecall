@@ -15,8 +15,10 @@
 ## 4. Qualification and delivery
 - [x] 4.1 Add independent replay/identity oracles, crash/fault tests, actual legal/incorrect chess fixtures, migration, budgets and unsupported cases; retain negative results.
 - [x] 4.2 Run consolidated GitHub-hosted Linux/macOS/Windows correctness, formatting, strict Clippy, docs, consumer smoke and bounded warm/large workload qualification; resolve failures, no aiserver heavy builds.
-- [ ] 4.3 Run authorized BlindBase consumer CI, document actual macOS/Windows accessibility tests and any owner-only gates.
-- [ ] 4.4 Provide exact library and consumer commits, API and migration guide, feature matrix, resource evidence, reproduction/checksums and independent-review handoff; validate OpenSpec strictly. No merge/archive/tag without owner and review acceptance.
+- [x] 4.3a Complete authorized BlindBase local engineering verification under ADR-083; retain exact receipt and owner-platform instructions.
+- [ ] 4.3b Actual owner macOS/Windows native packaging and assistive-technology acceptance.
+- [x] 4.4 Provide exact implementation and evidence identities, API/migration guide, resource evidence, reproduction/checksums and final independent closure-review handoff; validate OpenSpec strictly.
+- [ ] 4.5 Independent closure ACCEPT and corresponding owner release authorization. No merge/archive/tag before acceptance.
 
 ## Evidence and outstanding gates
 
@@ -28,3 +30,5 @@ See [remediation dossier](../../../docs/internal/pr020-remediation.md).
 Task 4.3 means the permitted local consumer gate under ADR-083, with actual
 owner-native accessibility acceptance separately pending. No new private
 hosted workflow is authorized. Closure review and release approval remain open.
+
+The private exact corrected consumer candidate passed direct npm run verify:local (exit 0) on 2026-12-13. Both packaging configurations passed; actual native owner accessibility and independent closure remain open. The complete consumer logs, immutable source and evidence commits, manifest and reviewer assignment are retained exclusively in the authorized private consumer workspace.

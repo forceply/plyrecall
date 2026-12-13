@@ -49,3 +49,14 @@ the original independent assertions and added regressions, persistence
 contract and exact CI receipt. Recompute the frozen gates. Review the
 separately held private consumer qualification and packaging/owner acceptance
 handoff. Report ACCEPT or HOLD per PR020-01–06. Native AT remains owner-only.
+
+## Consumer closure
+The corrected immutable private consumer pin has passed the full direct
+local gate (exit 0), both packaging gates and the authenticated owner
+fixture, including supplemental exact due-count and duplicate-receipt
+assertions. The complete private evidence, immutable source/evidence
+revisions, owner decision and native owner acceptance instructions are
+retained in the consumer workspace. Do not rerun scientific comparisons.
+Actual native Mac/Windows installation and assistive-technology observation
+and independent closure acceptance remain separate gates. No release or
+merge authorized.
